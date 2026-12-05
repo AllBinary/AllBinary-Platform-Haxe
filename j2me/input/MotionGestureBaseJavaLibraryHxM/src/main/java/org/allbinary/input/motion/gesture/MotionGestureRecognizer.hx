@@ -92,20 +92,20 @@ class MotionGestureRecognizer {
         this.line.setP1(this.previous);
         this.line.setP2(current);
         var minimumMotionGesture : Int = MotionGestureConfigurationFactory.getInstance().getMinimumMotionGesture();
-        if (this.j2seMath.abs(this.line.getDeltaX()) < minimumMotionGesture && this.j2seMath.abs(this.line.getDeltaY()) < minimumMotionGesture) {
+        if (this.j2seMath.abs(jre.lang.JavaNumber.toFloat(this.line.getDeltaX())) < minimumMotionGesture && this.j2seMath.abs(jre.lang.JavaNumber.toFloat(this.line.getDeltaY())) < minimumMotionGesture) {
             this.intermediate = current;
             return;
         }
         var gradient : Float = this.line.getGradient();
-        var absGradient : Float = this.j2seMath.abs(gradient);
+        var absGradient : Float = jre.lang.JavaNumber.toFloat(this.j2seMath.abs(gradient));
         final conf : MotionGestureConfiguration = MotionGestureConfigurationFactory.getInstance();
         final touchMotionGestureFactory : TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
         var newMotionGesture : MotionGestureInput = touchMotionGestureFactory.NO_MOTION;
         var diagonalToleranceHigher : Float = 12.0;
         var diagonalToleranceLower : Float = 12.0;
         if (conf.isDiagonalMotionGestureAllowed()) {
-            diagonalToleranceHigher = (90 - conf.getDiagonalTolerance());
-            diagonalToleranceLower = conf.getDiagonalTolerance();
+            diagonalToleranceHigher = jre.lang.JavaNumber.toFloat((90 - conf.getDiagonalTolerance()));
+            diagonalToleranceLower = jre.lang.JavaNumber.toFloat(conf.getDiagonalTolerance());
         }
         if (absGradient > Math.tan(((diagonalToleranceHigher) * Math.PI / 180))) {
             if (this.line.getDeltaY() > 0) {

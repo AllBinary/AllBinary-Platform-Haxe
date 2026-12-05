@@ -29,13 +29,13 @@ class ImageCreationUtil {
 
     // throws Exception
     public function createImageWH(width : Int, height : Int) : Image {
-        final image : Image = GameFeatureImageCacheFactory.getInstance().get(Type.getClassName(Type.getClass(this)), width, height);
+        final image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(this)), width, height);
         return image;
     }
 
     // throws Exception
     public function createImage(width : Int, height : Int, maxScaleX : Float, maxScaleY : Float) : Image {
-        final image : Image = GameFeatureImageCacheFactory.getInstance().get(Type.getClassName(Type.getClass(this)), Std.int((width * maxScaleX)) + 1, Std.int((height * maxScaleY)) + 1);
+        final image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(this)), Std.int((width * maxScaleX)) + 1, Std.int((height * maxScaleY)) + 1);
         return image;
     }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.displayable.canvas;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.image.GameFeatureImageCacheFactory;
 import org.allbinary.logic.system.security.licensing.LockedResources;
 import org.allbinary.logic.system.security.licensing.LockedUtil;
@@ -28,7 +28,7 @@ class PreGameLockablePaintable extends LockablePaintable {
     public function new(paintableForm : ScrollCurrentSelectionForm, lockedIndex : Int) {
         super(lockedIndex);
         this.paintableForm = paintableForm;
-        this.halfWidth = GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() / 2;
+        this.halfWidth = jre.lang.JavaNumber.divide(GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth(), 2);
     }
 
     public override function paint(graphics : Graphics, currentIndex : Int, x : Int, y : Int) : Void {

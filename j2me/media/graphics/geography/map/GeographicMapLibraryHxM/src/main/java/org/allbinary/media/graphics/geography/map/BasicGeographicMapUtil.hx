@@ -38,7 +38,7 @@ class BasicGeographicMapUtil {
             case switchValue if (switchValue == 3):
                 return oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE;
             default:
-                throw new haxe.Exception("Only Four Directions");
+                throw new jre.lang.JavaException("Only Four Directions");
         }
     }
 
@@ -55,7 +55,7 @@ class BasicGeographicMapUtil {
             case switchValue if (switchValue == 3):
                 return oldGeographicMapCellPosition.getColumn();
             default:
-                throw new haxe.Exception("Only Four Directions");
+                throw new jre.lang.JavaException("Only Four Directions");
         }
     }
 

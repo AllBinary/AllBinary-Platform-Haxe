@@ -20,7 +20,7 @@ import org.allbinary.view.ViewPositionFactoryInterface;
 
 class StaticTileLayerViewPositionFactory implements ViewPositionFactoryInterface {
     // throws Exception
-    public function getInstance() : ViewPositionBase {
+    public function getInstanceFor() : ViewPositionBase {
         return new StaticTileLayerIntoPositionViewPosition();
     }
 

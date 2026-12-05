@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.unit;
 
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.ImageItem;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.ImageItem;
 import org.allbinary.game.layer.RTSGameStrings;
 import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem;
 import org.allbinary.game.layer.item.RTSLayerTextAnimation;
@@ -45,7 +45,7 @@ class UnitItemArrayFactory implements ItemArraySingletonFactoryInterface {
     // throws Exception
     public function createFlagItem(flagResources : FlagGameResources, layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface) : ABCustomItem {
         var name : String = flagResources.NAME;
-        var index : Int = name.indexOf(this.commonSeps.SPACE);
+        var index : Int = name.indexOf(jre.lang.JavaString.text(this.commonSeps.SPACE));
         if (index >= 0) {
             name = name.substring(index);
         }
@@ -56,7 +56,7 @@ class UnitItemArrayFactory implements ItemArraySingletonFactoryInterface {
     public function createNamedFlagItem(flagResources : FlagGameResources, name : String, layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface) : ABCustomItem {
         final IMAGE_CACHE : ImageCache = GameFeatureImageCacheFactory.getInstance();
         final image : Image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON);
-        final item : ABCustomItem = new LayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, this.basicColor, haxe.ds.Vector.fromArrayCopy([new RTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image)]), layerInterfaceFactoryInterface);
+        final item : ABCustomItem = new LayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, this.basicColor, haxe.ds.Vector.fromArrayCopy(([new RTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image)] : Array<Animation>)), layerInterfaceFactoryInterface);
         return item;
     }
 

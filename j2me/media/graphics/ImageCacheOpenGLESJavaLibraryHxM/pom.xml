@@ -159,8 +159,17 @@
         <dependency>
             <groupId>org.microemu</groupId>
             <artifactId>microemu-midpHaxe</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
+            <!-- Haxe s4: 2.0.4 like TS/JS and AssemblyScript s2 (root RunnableCanvas naming, media Player) -->
+            <version>2.0.4</version>
             <optional>true</optional>
+        </dependency>
+        <!-- Haxe s5: the microemu-midp 2.0.4 GL10 (all GL methods) is unpacked after the OpenGLJ2MENone stub GL10, so the stub
+             NullGL10 of OpenGLJ2MENone does not implement it: the full NullGL10 of OpenGLNone (built against that GL10 in the
+             root) is the winner below -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
         </dependency>
 
     </dependencies>
@@ -186,6 +195,40 @@
                             <includes>META-INF/haxe/**</includes>
                             <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
                             <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                    <!-- Haxe s5: classes more than one dependency has: the copy with the most members is written again last
+                         (TempBase stub TsUtil without gc; OpenGLJ2MENone stub NullGL10 vs the midp 2.0.4 GL10) -->
+                    <execution>
+                        <id>unpack-haxe-winners</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <markersDirectory>${project.build.directory}/haxe-winner-markers</markersDirectory>
+                            <overWriteReleases>true</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>J2SEForJ2MEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/TsUtil.hx</includes>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>OpenGLNoneJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/device/NullGL10.hx</includes>
+                                </artifactItem>
+                            </artifactItems>
                         </configuration>
                     </execution>
                 </executions>

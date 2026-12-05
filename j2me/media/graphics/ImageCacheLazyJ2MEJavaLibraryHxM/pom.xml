@@ -267,6 +267,120 @@
         </dependency>
         -->
 
+        <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary.media.image</groupId>
+            <artifactId>ImageSwtJ2SEJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>MicroEmulatorCustomUIJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FullScreenJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESFileConfigurationJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s5: fixer dry run wdeps_d3 -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s5: providers GameJ2ME has as optional dependencies, imported by its dependency .hx (as PreGameSelection; SWTUtil is a winner: NoSWT brings a stub SWT Display) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AdvertisementClientNoneJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FormJMEJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPCMotionJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPersistanceLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPCJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameLicensingOnlyDemoJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameLicensingNullJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameNotificationJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameScoresBaseJ2MELibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSensorJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoTouchButtonJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchButtonBaseJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESBaseJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ScreenCaptureNoneJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEWindowingJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s6: ImageSwtJ2SE ImageCopyUtil imports microemu javase-swt (optional there) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-javase-swtHaxe</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <!-- optional like in ImageSwtJ2SE: GeographicMap (root microemu 2.0.4) got the javase-swt classes without their midp -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <build>
@@ -289,6 +403,60 @@
                             <includes>META-INF/haxe/**</includes>
                             <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
                             <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                    <!-- Haxe s5: written again last: J2SEForJ2ME TsUtil, LogJ2SE AbPathData (stubs win otherwise) and the SWT
+                         classes of SWTJavaLibraryHaxe (SWTUtil, SWTProcessorUtil: GameJ2ME AllBinaryGameCanvas, javase-swt BareMain) -->
+                    <execution>
+                        <id>unpack-haxe-winners</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <markersDirectory>${project.build.directory}/haxe-winner-markers</markersDirectory>
+                            <overWriteReleases>true</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>J2SEForJ2MEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/TsUtil.hx</includes>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>LogJ2SEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/logic/io/path/AbPathData.hx</includes>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>SWTJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/emulator/swt/*.hx,META-INF/haxe/org/allbinary/game/layer/SWTUtil.hx</includes>
+                                </artifactItem>
+                                <!-- Haxe s6: the real ABCustomItem family (MicroEmulatorCustomUI CustomForm uses hasFocus/traverse), not the
+                                     NullCustomUIPre stubs -->
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>MicroEmulatorCustomUIPreJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/graphics/form/item/*.hx</includes>
+                                </artifactItem>
+                            </artifactItems>
                         </configuration>
                     </execution>
                 </executions>

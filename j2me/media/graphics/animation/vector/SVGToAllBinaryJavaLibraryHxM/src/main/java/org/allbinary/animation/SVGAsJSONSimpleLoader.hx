@@ -15,7 +15,6 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation;
 
-//import java.util.Enumeration;
 import org.allbinary.graphics.GraphicsStrings;
 import org.allbinary.logic.math.PrimitiveIntUtil;
 import org.allbinary.logic.string.StringMaker;
@@ -50,7 +49,7 @@ class SVGAsJSONSimpleLoader {
     private final ERROR_INVALID_NUMBER_PREFIX : String = "Invalid number for key: ";
     private final ERROR_EXPECTED_OBJECT_PREFIX : String = "Expected object for: ";
     private final EMPTY_POINTS : haxe.ds.Vector<haxe.ds.Vector<Int>> = PrimitiveIntUtil.getTwoDimensionalArrayInstance();
-    private final SHAPE_SEPARATOR : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([1000, 1000]);
+    private final SHAPE_SEPARATOR : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([1000, 1000] : Array<Int>));
     private final CIRCLE_SEGMENTS : Int = 16;
     // throws Exception
     public function load(svgAsJson : String) : haxe.ds.Vector<haxe.ds.Vector<Int>> {
@@ -62,15 +61,16 @@ class SVGAsJSONSimpleLoader {
             final svgValue : Any = root.opt(KEY_SVG);
             final svg : JSONObject = (svgValue == null ? root : this.asObject(svgValue, KEY_SVG));
             final pointVector : BasicArrayList = new BasicArrayListD();
-            final keys : Enumeration = svg.keys();
-            while (keys.hasMoreElements()) {
-                final key : String = (cast keys.nextElement() : String);
+            final objectArray : haxe.ds.Vector<Any> = svg.keysAsArray();
+            final size : Int = objectArray.length;
+            for (index in 0...size) {
+                final key : String = (cast objectArray[index] : String);
                 final value : Any = svg.opt(key);
-                if (this.shapeTypeFactory.KEY_LINE.equals(key)) {
+                if (jre.lang.JavaObject.equals(this.shapeTypeFactory.KEY_LINE, key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.LINE);
-                } else if (this.shapeTypeFactory.equals(key)) {
+                } else if (jre.lang.JavaObject.equals(this.shapeTypeFactory, key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.CIRCLE);
-                } else if (this.shapeTypeFactory.KEY_RECT.equals(key) || this.shapeTypeFactory.KEY_RECTANGLE.equals(key)) {
+                } else if (jre.lang.JavaObject.equals(this.shapeTypeFactory.KEY_RECT, key) || jre.lang.JavaObject.equals(this.shapeTypeFactory.KEY_RECTANGLE, key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.RECTANGLE);
                 }
             }
@@ -118,9 +118,9 @@ class SVGAsJSONSimpleLoader {
         final cy : Int = this.readInt(circle, KEY_CY);
         final radius : Int = this.readInt(circle, KEY_R);
         for (index in 0...CIRCLE_SEGMENTS + 1) {
-            final angle : Float = (Math.PI * 2.0 * index) / CIRCLE_SEGMENTS;
-            final x : Int = Std.int(Math.round(cx + (Math.cos(angle) * radius)));
-            final y : Int = Std.int(Math.round(cy + (Math.sin(angle) * radius)));
+            final angle : Float = jre.lang.JavaNumber.divide((jre.lang.JavaNumber.toFloat(Math.PI) *2.0 * index), CIRCLE_SEGMENTS);
+            final x : Int = jre.lang.JavaNumber.toInt(Math.round(cx + (Math.cos(angle) * radius)));
+            final y : Int = jre.lang.JavaNumber.toInt(Math.round(cy + (Math.sin(angle) * radius)));
             this.addPoint(pointVector, x, y);
         }
         this.addSeparator(pointVector);
@@ -141,15 +141,25 @@ class SVGAsJSONSimpleLoader {
     }
 
     private function addPoint(pointVector : BasicArrayList, x : Int, y : Int) : Void {
-        pointVector.add(haxe.ds.Vector.fromArrayCopy([x, y]));
+        pointVector.add(haxe.ds.Vector.fromArrayCopy(([x, y] : Array<Int>)));
     }
 
     private function addSeparator(pointVector : BasicArrayList) : Void {
-        pointVector.add(haxe.ds.Vector.fromArrayCopy([SHAPE_SEPARATOR[0], SHAPE_SEPARATOR[1]]));
+        pointVector.add(haxe.ds.Vector.fromArrayCopy(([SHAPE_SEPARATOR[0], SHAPE_SEPARATOR[1]] : Array<Int>)));
+    }
+
+    private function readInt(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.readInt_JSONObject_String(args[0], args[1]);
+        }
+        if (args.length == 3) {
+            return this.readInt_JSONObject_String_int(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: readInt");
     }
 
     // throws Exception
-    private function readInt(anyType : JSONObject, key : String) : Int {
+    private function readInt_JSONObject_String(anyType : JSONObject, key : String) : Int {
         final value : Any = anyType.get(key);
         if (value == null) {
             throw new IllegalArgumentException(ERROR_MISSING_KEY_PREFIX + key);
@@ -157,7 +167,7 @@ class SVGAsJSONSimpleLoader {
         return this.toInt(value, key);
     }
 
-    private function readInt(anyType : JSONObject, key : String, defaultValue : Int) : Int {
+    private function readInt_JSONObject_String_int(anyType : JSONObject, key : String, defaultValue : Int) : Int {
         try {
             if (anyType.has(key)) {
                 final value : Any = anyType.get(key);
@@ -170,11 +180,11 @@ class SVGAsJSONSimpleLoader {
     }
 
     private function toInt(value : Any, key : String) : Int {
-        if (Std.isOfType(value, Number)) {
-            return Std.int(Math.round(((cast value : Number))));
+        if (jre.lang.JavaObject.isNumber(value)) {
+            return jre.lang.JavaNumber.toInt(Math.round(jre.lang.JavaObject.doubleValue(((cast value : Dynamic)))));
         }
         if (Std.isOfType(value, String)) {
-            return Std.int(Math.round(Std.parseFloat((cast value : String))));
+            return jre.lang.JavaNumber.toInt(Math.round(Std.parseFloat((cast value : String))));
         }
         throw new IllegalArgumentException(ERROR_INVALID_NUMBER_PREFIX + key);
     }
@@ -207,11 +217,11 @@ class SVGAsJSONSimpleLoader {
         for (index in 0...size) {
             final size2 : Int = points[index].length;
             for (index2 in 0...size2) {
-                stringBuilder.appendint(Std.int(points[index][index2]));
+                stringBuilder.appendint(jre.lang.JavaNumber.toInt(points[index][index2]));
                 stringBuilder.append(CommonSeps.getInstance().COMMA);
             }
         }
-        trace(stringBuilder.toString());
+        trace(Std.string(stringBuilder));
     }
 
     public function new() {

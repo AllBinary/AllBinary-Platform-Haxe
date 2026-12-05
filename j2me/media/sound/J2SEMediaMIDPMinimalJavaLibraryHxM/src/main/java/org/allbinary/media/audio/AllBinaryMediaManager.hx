@@ -15,13 +15,13 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.audio;
 
-//import java.io.BufferedInputStream;
-//import java.io.ByteArrayInputStream;
-//import java.io.IOException;
-//import java.io.InputStream;
-//import javax.microedition.media.Manager;
-//import javax.microedition.media.MediaException;
-//import javax.microedition.media.Player;
+import jre.io.BufferedInputStream;
+import jre.io.ByteArrayInputStream;
+import jre.io.IOException;
+import jre.io.InputStream;
+import javax.microedition.media.Manager;
+import javax.microedition.media.MediaException;
+import javax.microedition.media.Player;
 import org.allbinary.TsUtil;
 import org.allbinary.audio.AudioContentTypeDataFactory;
 import org.allbinary.data.resource.ResourceUtil;
@@ -72,7 +72,7 @@ class AllBinaryMediaManager {
             return AllBinaryMediaManager.createPlayerFromInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName());
         } else if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             try {
-                final inputStream : InputStream = ResourceUtil.getInstance().getResourceAsStream(resource);
+                final inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(resource);
                 final bufferedInputStream : BufferedInputStream = new BufferedInputStream(inputStream);
                 return new PCClipWavPlayer(bufferedInputStream);
             } catch (e : haxe.Exception) {

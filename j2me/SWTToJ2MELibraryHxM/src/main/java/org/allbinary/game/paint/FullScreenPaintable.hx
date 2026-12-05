@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.paint;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 import org.allbinary.graphics.font.MyFontProcessor;
@@ -31,16 +31,17 @@ class FullScreenPaintable extends Paintable implements UpdateMyFontInterface {
     }
 
     private final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this);
+    private var myFontProcessor : MyFontProcessor;
     private final FULLSCREEN_TEXT : String = "F11 - Toggle Fullscreen";
     private var anchor : Int = Anchor.TOP_LEFT;
     private var Y : Int = 0;
     private var beginWidth : Int = 0;
     public function new() {
         super();
+        this.myFontProcessor = new UpdateMyFontProcessor(this);
     }
 
-    public override function updateMeasurement(graphics : Graphics) : Void {
+    public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
         this.Y = 4 * font.getHeight();
         this.beginWidth = (font.stringWidth(this.FULLSCREEN_TEXT) >> 1);

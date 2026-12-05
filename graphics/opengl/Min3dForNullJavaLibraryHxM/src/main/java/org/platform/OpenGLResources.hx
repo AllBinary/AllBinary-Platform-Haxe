@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 package org.platform;
 
-//import java.io.InputStream;
+import jre.io.InputStream;
 
 class OpenGLResources {
     private static final instance : OpenGLResources = new OpenGLResources();
@@ -13,30 +13,30 @@ class OpenGLResources {
     }
 
     public function isExcluded(name : String) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getIdentifier(name : String, defType : String, defPackage : String) : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function openRawResource(id : Int) : InputStream {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function openRawResourceFromName(resourceName : String) : InputStream {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getResourceAsStream(resourceName : String) : InputStream {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getPackageName() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

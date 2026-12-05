@@ -22,6 +22,7 @@ import org.allbinary.string.CommonStrings;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.ImageData;
+import org.eclipse.swt.graphics.Image;
 
 class ImageSwtRotationUtil {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -38,7 +39,7 @@ class ImageSwtRotationUtil {
     public function new() {
     }
 
-    public function getRotatedImage(bufferedImage : org.eclipse.swt.graphics.Image, totalAngle : Int) : org.eclipse.swt.graphics.Image {
+    public function getRotatedImage(bufferedImage : Image, totalAngle : Int) : Image {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return bufferedImage;
@@ -46,7 +47,7 @@ class ImageSwtRotationUtil {
         return bufferedImage;
     }
 
-    private function getRotatedImage2(bufferedImage : org.eclipse.swt.graphics.Image, newBufferedImage : org.eclipse.swt.graphics.Image, gc : GC, angle : Float) : org.eclipse.swt.graphics.Image {
+    private function getRotatedImage2(bufferedImage : Image, newBufferedImage : Image, gc : GC, angle : Float) : Image {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return bufferedImage;
@@ -54,16 +55,16 @@ class ImageSwtRotationUtil {
         return bufferedImage;
     }
 
-    public function rotateImage(originalSwtImage : org.eclipse.swt.graphics.Image, newSwtImage : org.eclipse.swt.graphics.Image, gc : GC, totalAngle : Int) : org.eclipse.swt.graphics.Image {
+    public function rotateImage(originalSwtImage : Image, newSwtImage : Image, gc : GC, totalAngle : Int) : Image {
         return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);
     }
 
-    public function getRotatedImageSWT(bufferedImage : org.eclipse.swt.graphics.Image, newSwtImage : org.eclipse.swt.graphics.Image, gc : GC, totalAngle : Int) : org.eclipse.swt.graphics.Image {
+    public function getRotatedImageSWT(bufferedImage : Image, newSwtImage : Image, gc : GC, totalAngle : Int) : Image {
         return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);
     }
 
-    public function getRotatedImages(bufferedImage : org.eclipse.swt.graphics.Image, numberOfFrames : Int, totalAngle : Int) : haxe.ds.Vector<org.eclipse.swt.graphics.Image> {
-        final bufferedImageArray : haxe.ds.Vector<org.eclipse.swt.graphics.Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...numberOfFrames) null]);
+    public function getRotatedImages(bufferedImage : Image, numberOfFrames : Int, totalAngle : Int) : haxe.ds.Vector<Image> {
+        final bufferedImageArray : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...numberOfFrames) null]);
         var angle : Int = 0;
         final size : Int = bufferedImageArray.length;
         for (index in 0...size) {
@@ -73,7 +74,7 @@ class ImageSwtRotationUtil {
         return bufferedImageArray;
     }
 
-    public function createSpriteImage(bufferedImageArray : haxe.ds.Vector<org.eclipse.swt.graphics.Image>) : org.eclipse.swt.graphics.Image {
+    public function createSpriteImage(bufferedImageArray : haxe.ds.Vector<Image>) : Image {
         var columns : Int = 9;
         var rows : Int = 0;
         final size : Int = bufferedImageArray.length;
@@ -84,15 +85,15 @@ class ImageSwtRotationUtil {
         if (size % columns != 0) {
             rows++;
         }
-        final firstBufferedImage : org.eclipse.swt.graphics.Image = bufferedImageArray[0];
+        final firstBufferedImage : Image = bufferedImageArray[0];
         var imageData : ImageData = firstBufferedImage.getImageData();
-        final bufferedImage : org.eclipse.swt.graphics.Image = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
+        final bufferedImage : Image = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
         final gc : GC = new GC(bufferedImage);
         gc.setAntialias(SWT.ON);
         gc.setInterpolation(SWT.HIGH);
         var columnIndex : Int = 0;
         var rowIndex : Int = 0;
-        var nextBufferedImage : org.eclipse.swt.graphics.Image = null;
+        var nextBufferedImage : Image = null;
         for (index in 0...size) {
             if (Std.int(index / 9) != 0 && index % 9 == 0) {
                 rowIndex++;

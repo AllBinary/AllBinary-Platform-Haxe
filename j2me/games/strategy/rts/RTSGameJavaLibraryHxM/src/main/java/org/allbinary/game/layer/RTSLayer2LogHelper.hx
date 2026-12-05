@@ -46,10 +46,26 @@ class RTSLayer2LogHelper {
     public function buildingChaseUp(pathFindingLayerInterface : PathFindingLayerInterface, angle : Int) : Void {
     }
 
-    public function buildingLeft() : Void {
+    public function buildingLeft(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.buildingLeft_();
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: buildingLeft");
     }
 
-    public function buildingRight() : Void {
+    public function buildingLeft_() : Void {
+    }
+
+    public function buildingRight(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.buildingRight_();
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: buildingRight");
+    }
+
+    public function buildingRight_() : Void {
     }
 
     public function new() {

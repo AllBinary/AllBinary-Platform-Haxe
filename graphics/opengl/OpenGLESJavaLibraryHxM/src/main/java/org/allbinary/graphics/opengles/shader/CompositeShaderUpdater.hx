@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles.shader;
 
-//import javax.microedition.khronos.egl.EGLConfig;
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
@@ -45,7 +45,15 @@ class CompositeShaderUpdater extends ShaderUpdater {
         this.attributeHandleArray = attributeHandleArray;
     }
 
-    public function onSurfaceCreated(gl : GL10, eglConfig : EGLConfig, programHandle : Int) : Void {
+    public override function onSurfaceCreated(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.onSurfaceCreated_GL10_EGLConfig_int(args[0], args[1], args[2]);
+            return null;
+        }
+        return super.onSurfaceCreated(...args);
+    }
+
+    public function onSurfaceCreated_GL10_EGLConfig_int(gl : GL10, eglConfig : EGLConfig, programHandle : Int) : Void {
     }
 
     public function onSurfaceDestroyed(gl : GL10) : Void {

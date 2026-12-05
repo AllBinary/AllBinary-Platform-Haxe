@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
 import org.allbinary.logic.java.character.CharArrayFactory;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
@@ -48,7 +48,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
         this.charWidth = MyFontProcessor.defaultCharWidth(font);
     }
 
-    public override function update() : Void {
+    public override function update_() : Void {
         super.update();
         final commonButtons : CommonButtons = CommonButtons.getInstance();
         this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE);

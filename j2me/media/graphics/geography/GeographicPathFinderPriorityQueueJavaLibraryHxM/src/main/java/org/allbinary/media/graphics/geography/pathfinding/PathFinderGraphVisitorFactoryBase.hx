@@ -18,8 +18,8 @@ package org.allbinary.media.graphics.geography.pathfinding;
 import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 
 class PathFinderGraphVisitorFactoryBase {
-    public function getInstance(geographicMapInterface : BasicGeographicMap) : PathFinderGraphVisitorBase {
-        throw new haxe.Exception();
+    public function getInstanceFor(geographicMapInterface : BasicGeographicMap) : PathFinderGraphVisitorBase {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

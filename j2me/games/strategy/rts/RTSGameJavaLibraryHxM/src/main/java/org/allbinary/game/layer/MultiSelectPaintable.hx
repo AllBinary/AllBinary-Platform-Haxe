@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.string.CommonSeps;
@@ -30,7 +30,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     private var totalCharArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_CHAR_ARRAY;
     private var rootNamesString : String = StringUtil.getInstance().EMPTY_STRING;
     private final TOTAL : String = "Total Selected: ";
-    private final backgroundColor : Int = Std.int(BasicColorFactory.getInstance().GREY);
+    private final backgroundColor_MultiSelectPaintable : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
     private var totalWidth : Int = 0;
     private var textLine2Y : Int = 0;
     public function new() {
@@ -44,7 +44,15 @@ class MultiSelectPaintable extends SelectionHudPaintable {
         this.textLine2Y = (this.y + font.getHeight());
     }
 
-    public function update(list : BasicArrayList) : Void {
+    public override function update(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.update_BasicArrayList(args[0]);
+            return null;
+        }
+        return super.update(...args);
+    }
+
+    public function update_BasicArrayList(list : BasicArrayList) : Void {
         this.clear();
         var size : Int = list.size();
         this.totalCharArray = this.getPrimitiveLongUtil().getCharArray(size);
@@ -71,7 +79,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
                 index--;
             }
         }
-        this.rootNamesString = stringBuffer.toString();
+        this.rootNamesString = Std.string(stringBuffer);
     }
 
     private function clear() : Void {
@@ -79,7 +87,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     }
 
     public override function paint(graphics : Graphics) : Void {
-        graphics.setColor(this.backgroundColor);
+        graphics.setColor(this.backgroundColor_MultiSelectPaintable);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
         graphics.setColor(this.getColor());
         graphics.drawString(this.TOTAL, this.textX, this.y, 0);

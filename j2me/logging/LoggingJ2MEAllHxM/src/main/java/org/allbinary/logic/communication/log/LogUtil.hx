@@ -41,8 +41,8 @@ class LogUtil {
 
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
-            className = Std.string(new StringMaker().append(Type.getClassName(Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType))));
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(this.LOG_SUCCESS);
@@ -58,10 +58,10 @@ class LogUtil {
     private final LOG_SUCCESS : String = "org.allbinary: ";
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
             final hashCodeValue : Int = TsUtil.getInstance().hashCode(anyType);
             final hexString : String = StringTools.hex(hashCodeValue);
-            className = Std.string(new StringMaker().append(Type.getClassName(Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(hexString));
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(hexString)));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
         trace(this.LOG_SUCCESS);

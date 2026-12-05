@@ -56,12 +56,12 @@ class AnimationFactoryImageScaleUtil {
         final scaleProperties : ScaleProperties = baseImageAnimationFactory.getScalePropertiesP();
         if (scaleProperties.scaleWidth != 0 && scaleProperties.scaleHeight != 0) {
             final animationFactoryInitializationVisitor : AnimationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP();
-            final scaleX : Float = (scaleProperties.scaleWidth) / (animationFactoryInitializationVisitor.width);
-            final scaleY : Float = (scaleProperties.scaleHeight) / (animationFactoryInitializationVisitor.height);
+            final scaleX : Float = (jre.lang.JavaNumber.toFloat(scaleProperties.scaleWidth)) / (jre.lang.JavaNumber.toFloat(animationFactoryInitializationVisitor.width));
+            final scaleY : Float = (jre.lang.JavaNumber.toFloat(scaleProperties.scaleHeight)) / (jre.lang.JavaNumber.toFloat(animationFactoryInitializationVisitor.height));
             if ((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0)) {
             } else {
-                animationFactoryInitializationVisitor.dx = jre.lang.JavaNumber.toInt((animationFactoryInitializationVisitor.originalDx * scaleX));
-                animationFactoryInitializationVisitor.dy = jre.lang.JavaNumber.toInt((animationFactoryInitializationVisitor.originalDy * scaleY));
+                animationFactoryInitializationVisitor.dx = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(animationFactoryInitializationVisitor.originalDx) *scaleX));
+                animationFactoryInitializationVisitor.dy = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(animationFactoryInitializationVisitor.originalDy) *scaleY));
             }
         } else {
         }

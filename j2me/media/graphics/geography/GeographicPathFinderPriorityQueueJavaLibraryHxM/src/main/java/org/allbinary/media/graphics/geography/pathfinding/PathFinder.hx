@@ -15,8 +15,6 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.graphics.geography.pathfinding;
 
-//import java.util.HashSet;
-//import java.util.PriorityQueue;
 import org.allbinary.game.layer.AllBinaryTiledLayer;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -27,6 +25,8 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPosition
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType;
+import org.allbinary.util.ABHashSet;
+import org.allbinary.util.ABPriorityQueue;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
@@ -35,8 +35,8 @@ class PathFinder extends GeographicPathFinderBase {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
     private final mathUtil : MathUtil = MathUtil.getInstance();
-    private final openPriorityQueue : PriorityQueue<PathFindingNodeCost> = new PriorityQueue<PathFindingNodeCost>();
-    private final closedSet : HashSet<PathFindingNodeCost> = new HashSet<PathFindingNodeCost>();
+    private final openPriorityQueue : ABPriorityQueue<PathFindingNodeCost> = new ABPriorityQueue<PathFindingNodeCost>();
+    private final closedSet : ABHashSet<PathFindingNodeCost> = new ABHashSet<PathFindingNodeCost>();
     private var geographicMapInterface : Any = NullUtil.getInstance().NULL_OBJECT;
     private var costArray : haxe.ds.Vector<haxe.ds.Vector<PathFindingNodeCost>> = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
     // throws Exception
@@ -52,7 +52,7 @@ class PathFinder extends GeographicPathFinderBase {
             for (row in 0...sizeY) {
                 final geographicMapCellType : GeographicMapCellType = geographicMapInterface.getCellTypeAt(basicGeographicMapCellPositionFactory.getAt(column, row));
                 final raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType = (cast geographicMapCellType : RaceTrackGeographicMapCellType);
-                node = new PathFindingNodeCost(NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), new PathFindingNodeCostInfo(haxe.Int64.ofInt(raceTrackGeographicMapCellType.getTravelCost()), haxe.Int64.ofInt(-1)));
+                node = new PathFindingNodeCost(NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), new PathFindingNodeCostInfo(jre.lang.JavaNumber.toInt64(raceTrackGeographicMapCellType.getTravelCost()), haxe.Int64.ofInt(-1)));
                 this.costArray[column][row] = node;
             }
         }
@@ -118,7 +118,7 @@ class PathFinder extends GeographicPathFinderBase {
         final sizeY : Int = this.costArray[0].length;
         for (column in 0...sizeX) {
             for (row in 0...sizeY) {
-                discoveryCalculation = haxe.Int64.ofInt(this.mathUtil.abs(column - targetColumn)) + this.mathUtil.abs(row - targetRow);
+                discoveryCalculation = jre.lang.JavaNumber.toInt64(this.mathUtil.abs(column - targetColumn)) + this.mathUtil.abs(row - targetRow);
                 node = this.costArray[column][row];
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -134,7 +134,7 @@ class PathFinder extends GeographicPathFinderBase {
         do {
             current = this.openPriorityQueue.poll();
             this.closedSet.add(current);
-            if (current.equals(targetNode)) {
+            if (jre.lang.JavaObject.equals(current, targetNode)) {
                 return this.extractPath(start, current);
             }
             var neighbor : PathFindingNodeCost = null;
@@ -162,7 +162,7 @@ class PathFinder extends GeographicPathFinderBase {
                 }
             }
         } while (!this.openPriorityQueue.isEmpty());
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
@@ -177,7 +177,7 @@ class PathFinder extends GeographicPathFinderBase {
         final sizeY : Int = this.costArray[0].length;
         for (column in 0...sizeX) {
             for (row in 0...sizeY) {
-                discoveryCalculation = haxe.Int64.ofInt(this.mathUtil.abs(column - targetColumn)) + this.mathUtil.abs(row - targetRow);
+                discoveryCalculation = jre.lang.JavaNumber.toInt64(this.mathUtil.abs(column - targetColumn)) + this.mathUtil.abs(row - targetRow);
                 node = this.costArray[column][row];
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -199,7 +199,7 @@ class PathFinder extends GeographicPathFinderBase {
         do {
             current = this.openPriorityQueue.poll();
             this.closedSet.add(current);
-            if (current.equals(targetNode)) {
+            if (jre.lang.JavaObject.equals(current, targetNode)) {
                 return this.extractPath(start, current);
             }
             var neighbor : PathFindingNodeCost = null;
@@ -231,7 +231,7 @@ class PathFinder extends GeographicPathFinderBase {
                 return this.basicArrayListUtil.getImmutableInstance();
             }
         } while (!this.openPriorityQueue.isEmpty());
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     private function extractPath(start : GeographicMapCellPosition, current : PathFindingNodeCost) : BasicArrayList {

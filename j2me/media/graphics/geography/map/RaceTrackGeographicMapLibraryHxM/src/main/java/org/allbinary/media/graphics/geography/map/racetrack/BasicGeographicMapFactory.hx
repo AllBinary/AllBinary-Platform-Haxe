@@ -24,8 +24,8 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
 
 class BasicGeographicMapFactory {
     // throws Exception
-    public function getInstance(raceTrackInfo : RaceTrackInfo, raceTrackData : RaceTrackData, tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory : GeographicMapCellTypeFactory) : BasicGeographicMap {
-        return new BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt(Std.int(raceTrackInfo.getId()) + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), BasicColorFactory.getInstance().CLEAR_COLOR, BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory);
+    public function getInstanceFor(raceTrackInfo : RaceTrackInfo, raceTrackData : RaceTrackData, tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory : GeographicMapCellTypeFactory) : BasicGeographicMap {
+        return new BasicGeographicMap(SmallIntegerSingletonFactory.getInstance().getAt(jre.lang.JavaObject.intValue(raceTrackInfo.getId()) + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), BasicColorFactory.getInstance().CLEAR_COLOR, BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory);
     }
 
     public function new() {

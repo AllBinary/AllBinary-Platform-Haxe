@@ -42,12 +42,12 @@ class TimeUtil {
     }
 
     public function setExpirationCalendar(calendar : Calendar, yearsString : String, monthsString : String, daysString : String, hoursString : String, minutesString : String, secondsString : String) : Void {
-        var year : Int = calendar.get(Calendar.YEAR) + jre.lang.JavaObject.intValue(yearsString);
-        var month : Int = calendar.get(Calendar.MONTH) + jre.lang.JavaObject.intValue(monthsString);
-        var day : Int = calendar.get(Calendar.DAY_OF_MONTH) + jre.lang.JavaObject.intValue(daysString);
-        var hour : Int = calendar.get(Calendar.HOUR) + jre.lang.JavaObject.intValue(hoursString);
-        var minute : Int = calendar.get(Calendar.MINUTE) + jre.lang.JavaObject.intValue(minutesString);
-        var second : Int = calendar.get(Calendar.SECOND) + jre.lang.JavaObject.intValue(secondsString);
+        var year : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.YEAR) + jre.lang.JavaObject.intValue(yearsString));
+        var month : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.MONTH) + jre.lang.JavaObject.intValue(monthsString));
+        var day : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.DAY_OF_MONTH) + jre.lang.JavaObject.intValue(daysString));
+        var hour : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.HOUR) + jre.lang.JavaObject.intValue(hoursString));
+        var minute : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.MINUTE) + jre.lang.JavaObject.intValue(minutesString));
+        var second : Int = jre.lang.JavaNumber.toInt(calendar.get(Calendar.SECOND) + jre.lang.JavaObject.intValue(secondsString));
         calendar.set(year, month, day, hour, minute, second);
     }
 

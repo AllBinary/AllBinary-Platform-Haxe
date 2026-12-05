@@ -26,11 +26,11 @@ class GeographicMapCellHistoryProgressBase {
     }
 
     public function init() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isAnyProgress() : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

@@ -29,7 +29,7 @@ class PathFindingNode {
         this.parent = parent;
         this.setGeographicMapCellPositionP(geographicMapCellPosition);
         if (this.geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            throw new haxe.Exception("No GeographicMapCellPosition");
+            throw new jre.lang.JavaException("No GeographicMapCellPosition");
         }
     }
 
@@ -43,17 +43,17 @@ class PathFindingNode {
 
     public function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(Type.getClassName(Type.getClass(this)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(this)));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
         stringBuffer.append(" Path: ");
-        stringBuffer.append(this.geographicMapCellPosition.toString());
+        stringBuffer.append(Std.string(this.geographicMapCellPosition));
         var pathFindingNode : PathFindingNode = this.getParentP();
         while (pathFindingNode != null) {
-            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString());
+            stringBuffer.append(Std.string(pathFindingNode.geographicMapCellPosition));
             stringBuffer.append(CommonSeps.getInstance().SPACE);
             pathFindingNode = pathFindingNode.getParentP();
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

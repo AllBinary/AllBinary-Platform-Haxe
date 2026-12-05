@@ -1,8 +1,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.displayable.canvas;
 
-//import javax.microedition.lcdui.Canvas;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.canvas.BaseGameStatistics;
 import org.allbinary.canvas.GameStatisticsFactory;
 
@@ -18,7 +18,7 @@ class NullDisplayable extends Canvas {
     }
 
     private final baseGameStatistics : BaseGameStatistics = GameStatisticsFactory.getInstance();
-    public override function paint(graphics : Graphics) : Void {
+    public function paint(graphics : Graphics) : Void {
         this.baseGameStatistics.nextRefresh();
     }
 

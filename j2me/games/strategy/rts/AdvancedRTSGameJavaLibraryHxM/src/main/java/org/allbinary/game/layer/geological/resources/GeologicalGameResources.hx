@@ -19,9 +19,17 @@ import org.allbinary.game.layer.resources.BasicGameResources;
 import org.allbinary.game.layer.resources.GameGraphicsResourceUtil;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.configuration.feature.GraphicsFeatureFactory;
+import org.allbinary.logic.NullUtil;
 
 class GeologicalGameResources extends BasicGameResources {
-    private static final instance : GeologicalGameResources = new GeologicalGameResources();
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    public static function getInstance() : BasicGameResources {
+        if (GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT) {
+            GeologicalGameResources.instance = new GeologicalGameResources();
+        }
+        return (cast GeologicalGameResources.instance : GeologicalGameResources);
+    }
+
     public function new() {
         super();
         final ROOT : String = "/resource";
@@ -30,7 +38,7 @@ class GeologicalGameResources extends BasicGameResources {
         final SIZE_FOUR : String = SMALL;
         final SIZE_FIVE : String = SMALL;
         final SIZE_SIX : String = SMALL;
-        final SIZE : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]);
+        final SIZE : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX] : Array<String>));
         super.init(ROOT, SIZE);
     }
 
@@ -46,10 +54,6 @@ class GeologicalGameResources extends BasicGameResources {
         } else {
             return super.getString();
         }
-    }
-
-    public static function getInstance() : BasicGameResources {
-        return GeologicalGameResources.instance;
     }
 
 }

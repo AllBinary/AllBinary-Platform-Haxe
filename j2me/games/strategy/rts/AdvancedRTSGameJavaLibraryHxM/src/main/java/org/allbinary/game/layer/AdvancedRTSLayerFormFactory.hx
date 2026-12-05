@@ -38,7 +38,7 @@ class AdvancedRTSLayerFormFactory extends RTSLayerFormFactory {
         this.scrollSelectionForm = scrollSelectionForm;
     }
 
-    public override function getInstance(rtsLayer : RTSLayer) : ScrollSelectionForm {
+    public override function getInstanceFor(rtsLayer : RTSLayer) : ScrollSelectionForm {
         return this.scrollSelectionForm;
     }
 

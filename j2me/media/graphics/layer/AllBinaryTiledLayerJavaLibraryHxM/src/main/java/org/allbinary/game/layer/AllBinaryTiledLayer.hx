@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.graphics.paint.PaintableInterface;
@@ -55,7 +55,7 @@ class AllBinaryTiledLayer extends Layer implements NamedInterface implements Pai
         stringBuffer.appendint(this.getRows());
         stringBuffer.append(" columns: ");
         stringBuffer.appendint(this.getColumns());
-        this.logUtil.putF(stringBuffer.toString(), this, "setCells");
+        this.logUtil.putF(Std.string(stringBuffer), this, "setCells");
         final rows : Int = this.getRows();
         final columns : Int = this.getColumns();
         for (col in 0...columns) {
@@ -78,14 +78,14 @@ class AllBinaryTiledLayer extends Layer implements NamedInterface implements Pai
         }
     }
 
-    public override function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+    public function getName() : String {
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     public override function paint(graphics : Graphics) : Void {
     }
 
-    public override function paintThreed(graphics : Graphics) : Void {
+    public function paintThreed(graphics : Graphics) : Void {
     }
 
     public function getX2() : Int {
@@ -97,7 +97,7 @@ class AllBinaryTiledLayer extends Layer implements NamedInterface implements Pai
     }
 
     public function getZ2() : Int {
-        return Std.int((this.z + this.getDepth()));
+        return jre.lang.JavaNumber.toInt((this.z + this.getDepth()));
     }
 
     public function getCellWidth() : Int {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.logic.string.StringMaker;
@@ -33,12 +33,12 @@ class RTSLayerCompositePaintable extends Paintable {
 
     public function update(rtsLayer : RTSLayer) : Void {
         if (rtsLayer.isUpgradeable()) {
-            this.setUpgradeCost(new StringMaker().append(this.UPGRADE).appendint(Std.int(rtsLayer.getUpgradeCost())).toString());
+            this.setUpgradeCost(Std.string(new StringMaker().append(this.UPGRADE).appendint(jre.lang.JavaNumber.toInt(rtsLayer.getUpgradeCost()))));
         } else {
             this.setUpgradeCost(StringUtil.getInstance().EMPTY_STRING);
         }
         if (rtsLayer.isDowngradeable()) {
-            this.setDownGradeCost(new StringMaker().append(this.DOWNGRADE).appendint(Std.int(rtsLayer.getDowngradeCost())).toString());
+            this.setDownGradeCost(Std.string(new StringMaker().append(this.DOWNGRADE).appendint(jre.lang.JavaNumber.toInt(rtsLayer.getDowngradeCost()))));
         } else {
             this.setDownGradeCost(StringUtil.getInstance().EMPTY_STRING);
         }

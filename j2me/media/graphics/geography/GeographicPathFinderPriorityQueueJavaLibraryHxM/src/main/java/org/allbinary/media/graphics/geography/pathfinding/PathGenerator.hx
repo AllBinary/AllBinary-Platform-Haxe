@@ -40,7 +40,7 @@ class PathGenerator implements PathGeneratorInterface {
 
     // throws Exception
     public function createList(geographicMapInterface : BasicGeographicMap, geographicMapCellHistory : GeographicMapCellHistory, pathFindingInfo : PathFindingInfo, totalPaths : Int) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
@@ -63,7 +63,7 @@ class PathGenerator implements PathGeneratorInterface {
 
     // throws Exception
     private function isValid(pathList : BasicArrayList, geographicMapCellHistory : GeographicMapCellHistory) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

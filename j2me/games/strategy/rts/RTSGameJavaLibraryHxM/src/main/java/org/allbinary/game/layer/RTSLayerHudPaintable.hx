@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;

@@ -35,7 +35,7 @@ class CustomMapGenerator extends CustomMapGeneratorBase {
         final size2 : Int = mapArray[0].length;
         this.customMapArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...mapArray.length) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...size2) 0])]);
         if (mapArray.length != this.customMapArray.length || mapArray[0].length != this.customMapArray[0].length) {
-            throw new haxe.Exception("Array Incorrect");
+            throw new jre.lang.JavaException("Array Incorrect");
         }
     }
 

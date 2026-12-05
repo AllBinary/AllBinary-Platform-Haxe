@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary;
 
-//import javax.microedition.lcdui.Displayable;
-//import javax.microedition.lcdui.Form;
-//import javax.microedition.rms.InvalidRecordIDException;
-//import javax.microedition.rms.RecordStore;
-//import javax.microedition.rms.RecordStoreException;
-//import javax.microedition.rms.RecordStoreNotOpenException;
+import javax.microedition.lcdui.Displayable;
+import javax.microedition.lcdui.Form;
+import javax.microedition.rms.InvalidRecordIDException;
+import javax.microedition.rms.RecordStore;
+import javax.microedition.rms.RecordStoreException;
+import javax.microedition.rms.RecordStoreNotOpenException;
 import org.allbinary.logic.NullUtil;
 
 //SWT
@@ -30,14 +30,22 @@ class TsUtil {
         return TsUtil.instance;
     }
 
+    public function longBitsToDouble(bits : haxe.Int64) : Float {
+        return jre.lang.Double.longBitsToDouble(bits);
+    }
+
+    public function intBitsToFloat(bits : Int) : Float {
+        return jre.lang.Float.intBitsToFloat(bits);
+    }
+
     public function hashCode(anyType : Any) : Int {
-        return anyType.hashCode();
+        return jre.lang.JavaObject.hashCode(anyType);
     }
 
     // throws InterruptedException
     public function waitFor(any : Any, timeoutMillis : haxe.Int64) : Void {
         final anyType : Any = (cast any : Any);
-        anyType.wait(timeoutMillis);
+        jre.lang.JavaObject.wait(anyType, timeoutMillis);
     }
 
     // throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
@@ -61,11 +69,11 @@ class TsUtil {
     }
 
     public function equalsNotstring(anyType : Any, object2 : Any) : Bool {
-        return anyType.equals(object2);
+        return jre.lang.JavaObject.equals(anyType, object2);
     }
 
     public function getClassClassLoader(anyType : Any) : ClassLoader {
-        return Type.getClass(anyType).getClassLoader();
+        return jre.lang.ClassLoader.getSystemClassLoader();
     }
 
     public function toNumberFromChar(value : Int) : Int {
@@ -77,7 +85,7 @@ class TsUtil {
     }
 
     public function getByteArray(string : String) : haxe.ds.Vector<Int> {
-        return haxe.io.Bytes.ofString(string);
+        return jre.lang.JavaString.getBytes(string);
     }
 
     public function isItemListener(owner : Displayable) : Bool {

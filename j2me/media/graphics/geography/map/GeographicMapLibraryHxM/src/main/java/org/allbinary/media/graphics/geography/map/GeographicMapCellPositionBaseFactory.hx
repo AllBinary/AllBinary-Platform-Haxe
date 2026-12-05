@@ -18,7 +18,7 @@ package org.allbinary.media.graphics.geography.map;
 
 class GeographicMapCellPositionBaseFactory {
     // throws Exception
-    public function getInstance(geographicMapInterface : BasicGeographicMap) : BasicGeographicMapCellPositionFactory {
+    public function getInstanceFor(geographicMapInterface : BasicGeographicMap) : BasicGeographicMapCellPositionFactory {
         return new BasicGeographicMapCellPositionFactory(geographicMapInterface);
     }
 

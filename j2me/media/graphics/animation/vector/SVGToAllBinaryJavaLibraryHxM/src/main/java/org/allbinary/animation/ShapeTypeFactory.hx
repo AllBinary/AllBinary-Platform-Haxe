@@ -26,10 +26,14 @@ class ShapeTypeFactory {
     public final KEY_CIRCLE : String = "circle";
     public final KEY_RECTANGLE : String = "rectangle";
     public final KEY_RECT : String = "rect";
-    public final LINE : ShapeType = new ShapeType(KEY_LINE);
-    public final CIRCLE : ShapeType = new ShapeType(KEY_CIRCLE);
-    public final RECTANGLE : ShapeType = new ShapeType(KEY_RECTANGLE);
+    public final LINE : ShapeType;
+    public final CIRCLE : ShapeType;
+    public final RECTANGLE : ShapeType;
     public function new() {
+        this.LINE = new ShapeType(this.KEY_LINE);
+        this.CIRCLE = new ShapeType(this.KEY_CIRCLE);
+        this.RECTANGLE = new ShapeType(this.KEY_RECTANGLE);
     }
+
 }
 

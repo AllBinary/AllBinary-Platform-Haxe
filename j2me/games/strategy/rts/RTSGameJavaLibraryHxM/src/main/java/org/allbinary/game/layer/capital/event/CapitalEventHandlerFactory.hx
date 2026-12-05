@@ -18,9 +18,8 @@ package org.allbinary.game.layer.capital.event;
 import org.allbinary.game.identification.Group;
 
 class CapitalEventHandlerFactory {
-    private static final capitalEventHandlerArray : haxe.ds.Vector<CapitalEventHandler> = null;
+    private static final capitalEventHandlerArray : haxe.ds.Vector<CapitalEventHandler> = haxe.ds.Vector.fromArrayCopy([for (index in 0...10) null]);
     static function __init__() {
-        capitalEventHandlerArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...10) null]);
         {
             var index : Int = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1;
             while (index >= 0) {
@@ -30,7 +29,8 @@ class CapitalEventHandlerFactory {
         }
     }
     public static function getInstance(groupInterface : Group) : CapitalEventHandler {
-        return CapitalEventHandlerFactory.capitalEventHandlerArray[Std.int(groupInterface.getGroupId())];
+        final groupId : Int = jre.lang.JavaNumber.toInt(groupInterface.getGroupId());
+        return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId];
     }
 
     public static function removeAll() : Void {

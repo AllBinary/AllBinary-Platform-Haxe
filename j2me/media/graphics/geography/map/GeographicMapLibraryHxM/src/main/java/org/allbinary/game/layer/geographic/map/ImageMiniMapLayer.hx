@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.geographic.map;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.image.PaintableToImageUtil;
 import org.allbinary.media.graphics.geography.map.BasicGeographicMap;

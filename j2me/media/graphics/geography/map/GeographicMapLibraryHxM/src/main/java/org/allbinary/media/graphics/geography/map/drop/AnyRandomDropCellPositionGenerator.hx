@@ -35,7 +35,7 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
         final basicGeographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         final randomFactory : MyRandomFactory = MyRandomFactory.getInstance();
         final tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        final total : Int = tiledLayer.getColumns() * tiledLayer.getRows();
+        final total : Int = jre.lang.JavaNumber.toInt(tiledLayer.getColumns() * tiledLayer.getRows());
         var randomColumn : Int = 0;
         var randomRow : Int = 0;
         var geographicMapCellPosition : GeographicMapCellPosition = null;

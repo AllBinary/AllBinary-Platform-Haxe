@@ -15,12 +15,14 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles.shader;
 
+import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListUtil;
 
 class Shader {
-    public var shaderName : String = null;
-    public var shaderStringList : BasicArrayList = null;
-    public var shaderAsString : String = null;
+    public var shaderName : String = StringUtil.getInstance().EMPTY_STRING;
+    public var shaderStringList : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
+    public var shaderAsString : String = StringUtil.getInstance().EMPTY_STRING;
     public var shaderHandle : Int = 0;
     public function new() {
     }

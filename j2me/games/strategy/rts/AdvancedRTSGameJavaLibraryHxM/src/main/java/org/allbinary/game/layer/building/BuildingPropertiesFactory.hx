@@ -36,7 +36,7 @@ class BuildingPropertiesFactory {
     }
 
     public function getEfficiencyPerLevel(buildingLayer : BuildingLayer) : Int {
-        return 10000 / buildingLayer.getMaxLevel() + 10000 % buildingLayer.getMaxLevel();
+        return jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(10000, buildingLayer.getMaxLevel()) + 10000 % buildingLayer.getMaxLevel());
     }
 
     public var damageFloatersPaintableInterface : Paintable = NullPaintable.getInstance();

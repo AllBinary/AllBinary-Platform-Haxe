@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.configuration.feature.InputFeatureFactory;
@@ -40,13 +40,14 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
     private var maxRight : Int = 0;
     public function new(geographicMapInterface : BasicGeographicMap, list : BasicArrayList, playerInputId : Int) {
         super(list, new BasicArrayListD(), playerInputId);
+        this.scrollMapEvent = new ScrollMapEvent(this);
         this.initInputProcessors();
         this.geographicMapInterface = geographicMapInterface;
         this.inputList = list;
         this.init();
     }
 
-    private final scrollMapEvent : ScrollMapEvent = new ScrollMapEvent(this);
+    private final scrollMapEvent : ScrollMapEvent;
     // throws Exception
     private function move(dx : Int, dy : Int) : Void {
         var terrainTiledLayer : AllBinaryTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
@@ -86,10 +87,10 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
             this.move(0, diffY);
         } else if (anchor == Graphics.VCENTER) {
             this.logUtil.putF("Center", this, "scrollY");
-            var diffY : Int = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) / 2;
+            var diffY : Int = jre.lang.JavaNumber.divide((terrainTiledLayer.getHeight() - displayInfo.getLastHeight()), 2);
             this.move(0, diffY);
         } else {
-            throw new haxe.Exception("No Such Anchor Supported");
+            throw new jre.lang.JavaException("No Such Anchor Supported");
         }
     }
 

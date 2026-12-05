@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.animation.Animation;
 import org.allbinary.animation.NullAnimationFactory;
@@ -32,10 +32,10 @@ import org.allbinary.input.motion.button.TouchButtonLocationHelper;
 import org.allbinary.logic.math.PrimitiveLongUtil;
 
 class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
-    public final y : Int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17;
+    public final y : Int = jre.lang.JavaNumber.toInt(CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17);
     private final primitiveLongUtil : PrimitiveLongUtil;
-    public final updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this);
-    public var myFontProcessor : MyFontProcessor = updateMyFontProcessor;
+    public final updateMyFontProcessor : MyFontProcessor;
+    public var myFontProcessor : MyFontProcessor;
     private var x : Int = 0;
     public var textX : Int = 0;
     public var imageX : Int = 0;
@@ -44,22 +44,24 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     private var width : Int = 0;
     private var height : Int = 0;
     private var name : String = StringUtil.getInstance().EMPTY_STRING;
-    private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
-    private final backgroundColor : Int = Std.int(BasicColorFactory.getInstance().GREY);
+    private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+    private final backgroundColor : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
     public function new() {
         super();
+        this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
+        this.myFontProcessor = this.updateMyFontProcessor;
         this.update();
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
     }
 
-    public override function updateMeasurement(graphics : Graphics) : Void {
+    public function updateMeasurement(graphics : Graphics) : Void {
         final commonButtons : CommonButtons = CommonButtons.getInstance();
         final font : Font = graphics.getFont();
         this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight());
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
 
-    public override function update() : Void {
+    public override function update_() : Void {
         final commonButtons : CommonButtons = CommonButtons.getInstance();
         final touchButtonLocationHelper : TouchButtonLocationHelper = new TouchButtonLocationHelper();
         final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
@@ -98,7 +100,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
 
     public override function setBasicColorP(basicColor : BasicColor) : Void {
         this.basicColor = basicColor;
-        this.setColor(Std.int(basicColor));
+        this.setColor(jre.lang.JavaObject.intValue(basicColor));
     }
 
     public function getBasicColorP() : BasicColor {

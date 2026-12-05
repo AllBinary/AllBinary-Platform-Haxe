@@ -22,12 +22,10 @@ class TouchScreenTypeFactory {
         return TouchScreenTypeFactory.instance;
     }
 
-    public function TouchScreenTypeFactory() : Void {
+    public function new() {
         final touchScreenFactory : TouchScreenFactory = TouchScreenFactory.getInstance();
         touchScreenFactory.setTouch(false);
     }
 
-    public function new() {
-    }
 }
 

@@ -33,10 +33,12 @@ class GeographicMapCellPositionArea extends GeographicMapCellPositionAreaBase {
     private final surroundingCircularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(0);
     private final layerInterface : AllBinaryLayer;
     private var LIST : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
-    private var occupyingGeographicMapCellPositionList : BasicArrayList = this.LIST;
-    private var surroundingGeographicMapCellPositionList : BasicArrayList = this.LIST;
+    private var occupyingGeographicMapCellPositionList : BasicArrayList;
+    private var surroundingGeographicMapCellPositionList : BasicArrayList;
     public function new(layerInterface : AllBinaryLayer) {
         super();
+        this.occupyingGeographicMapCellPositionList = this.LIST;
+        this.surroundingGeographicMapCellPositionList = this.LIST;
         this.layerInterface = layerInterface;
     }
 

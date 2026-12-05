@@ -26,7 +26,7 @@ class ColorFromEventUtil {
     }
 
     private final YELLOW : BasicColor = BasicColorFactory.getInstance().YELLOW;
-    public final COLOR_INT : Int = Std.int(this.YELLOW);
+    public final COLOR_INT : Int;
     public function getForegroundColor(gameCanvasInterface : AllBinaryGameCanvas) : BasicColor {
         var color : BasicColor = this.YELLOW;
         final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast gameCanvasInterface.getLayerManager() : GeographicMapCompositeInterface);
@@ -39,6 +39,7 @@ class ColorFromEventUtil {
     }
 
     public function new() {
+        this.COLOR_INT = jre.lang.JavaObject.intValue(this.YELLOW);
     }
 }
 

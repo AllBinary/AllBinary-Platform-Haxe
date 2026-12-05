@@ -25,7 +25,7 @@ class PlayerOwnedRTSLayers {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("All: ");
         stringBuffer.appendint(this.rtsLayerList.size());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function new() {

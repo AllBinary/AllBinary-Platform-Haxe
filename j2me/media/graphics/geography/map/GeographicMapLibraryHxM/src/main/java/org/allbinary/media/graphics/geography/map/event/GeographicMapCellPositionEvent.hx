@@ -46,7 +46,7 @@ class GeographicMapCellPositionEvent extends AllBinaryEventObject {
         stringBuffer.append("CellPositionEvent: ");
         stringBuffer.append("\nGeographicMapCellPosition: ");
         stringBuffer.append(StringUtil.getInstance().toString(this.getGeographicMapCellPosition()));
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

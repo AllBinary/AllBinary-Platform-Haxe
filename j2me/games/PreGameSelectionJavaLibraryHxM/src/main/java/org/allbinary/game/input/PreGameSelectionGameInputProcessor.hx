@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil;
 import org.allbinary.logic.system.security.licensing.LockedUtil;
@@ -34,7 +34,7 @@ import org.allbinary.thread.ABRunnable;
 import org.allbinary.thread.ThreadObjectUtil;
 import org.allbinary.time.TimeDelayHelper;
 
-class PreGameSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface implements PlayerGameInputCompositeInterface {
+@:allow(org.allbinary.game.input) class PreGameSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface implements PlayerGameInputCompositeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final gameCanvas : AllBinaryGameCanvas;
     private final preGameSelectorPaintable : PreGameSelectorPaintable;
@@ -42,25 +42,10 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     private final nextGameState : GameState;
     private final playerGameInput : PlayerGameInput;
     private final lockedIndex : Int;
-    private final abRunnable : ABRunnable = /* anonymous class body:
-        public function run() : Void {
-            try {
-                this.setRunning(true);
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
-                gameCanvas.setGameState(nextGameState);
-                GameKeyEventHandler.getInstance().removeListener(getPlayerGameInput());
-                this.setRunning(false);
-            } catch (e : haxe.Exception) {
-                this.setRunning(false);
-                final logUtil : LogUtil = LogUtil.getInstance();
-                final commonStrings : CommonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-*/ new ABRunnable();
+    private final abRunnable : ABRunnable;
     public function new(gameCanvas : AllBinaryGameCanvas, preGameSelectorPaintable : PreGameSelectorPaintable, nextGameState : GameState, lockedIndex : Int) {
         super();
+        this.abRunnable = new PGSGIP_PreGameSelectionRunnable_11lv34b(this, this);
         this.gameCanvas = gameCanvas;
         this.preGameSelectorPaintable = preGameSelectorPaintable;
         this.nextGameState = nextGameState;
@@ -74,7 +59,7 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     }
 
     // throws Exception
-    public override function onInput(list : BasicArrayList) : Void {
+    public function onInput(list : BasicArrayList) : Void {
         var size : Int = list.size();
         for (index in 0...size) {
             var anyType : Any = list.get(index);
@@ -106,17 +91,17 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     }
 
     // throws Exception
-    public override function processInput(layerManager : AllBinaryLayerManager) : Void {
+    public function processInput(layerManager : AllBinaryLayerManager) : Void {
     }
 
-    public override function initInputProcessors() : Void {
+    public function initInputProcessors() : Void {
     }
 
-    public override function getName() : String {
-        return this.toString();
+    public function getName() : String {
+        return Std.string(this);
     }
 
-    public override function getPlayerGameInput() : PlayerGameInput {
+    public function getPlayerGameInput() : PlayerGameInput {
         return this.playerGameInput;
     }
 

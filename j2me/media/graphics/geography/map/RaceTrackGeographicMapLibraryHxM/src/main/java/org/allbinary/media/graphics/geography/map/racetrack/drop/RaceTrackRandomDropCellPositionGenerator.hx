@@ -35,21 +35,22 @@ class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPosition
 
     private final myRandomFactory : MyRandomFactory = MyRandomFactory.getInstance();
     private final cellsPerRowOrColumn : Int = 3;
-    private final totalCells : Int = this.cellsPerRowOrColumn * this.cellsPerRowOrColumn;
-    private final rowArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([0, 1, 2, 0, 1, 2, 0, 1, 2]);
-    private final columnArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([0, 0, 0, 1, 1, 1, 2, 2, 2]);
+    private final totalCells : Int;
+    private final rowArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([0, 1, 2, 0, 1, 2, 0, 1, 2] : Array<Int>));
+    private final columnArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([0, 0, 0, 1, 1, 1, 2, 2, 2] : Array<Int>));
     private var cellWidth : Int = 0;
     private var cellHeight : Int = 0;
     public function new() {
         super();
+        this.totalCells = this.cellsPerRowOrColumn * this.cellsPerRowOrColumn;
     }
 
     // throws Exception
     public override function update(allBinaryGameLayerManager : AllBinaryGameLayerManager, geographicMapInterface : BasicGeographicMap) : Void {
         super.update(allBinaryGameLayerManager, geographicMapInterface);
         var tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        this.cellWidth = tiledLayer.getCellWidth() / this.cellsPerRowOrColumn;
-        this.cellHeight = tiledLayer.getCellHeight() / this.cellsPerRowOrColumn;
+        this.cellWidth = jre.lang.JavaNumber.divide(tiledLayer.getCellWidth(), this.cellsPerRowOrColumn);
+        this.cellHeight = jre.lang.JavaNumber.divide(tiledLayer.getCellHeight(), this.cellsPerRowOrColumn);
     }
 
     // throws Exception

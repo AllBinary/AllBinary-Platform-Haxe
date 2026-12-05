@@ -26,80 +26,80 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
     public static final NULL_RACE_TRACK_GEOGRAPHIC_MAP : NullRaceTrackGeographicMap = new NullRaceTrackGeographicMap();
     public function getId() : Null<Int> {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getName() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function reset() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getAllBinaryTiledLayer() : AllBinaryTiledLayer {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getCellPositionsAt(layer : Layer, currentCellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>, cellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getCellPositionAtXY(x : Int, y : Int) : GeographicMapCellPosition {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getCellPositionAtXYNoThrow(x : Int, y : Int) : GeographicMapCellPosition {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getCellTypeFromMapCellTypeInt(cellTypeId : Int) : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getCellTypeAtXY(x : Int, y : Int) : GeographicMapCellType {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getCellTypeAt(geographicMapCellPosition : GeographicMapCellPosition) : GeographicMapCellType {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getGeographicMapCellPositionFactory() : BasicGeographicMapCellPositionFactory {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getGeographicMapCellPositionFactoryInterface() : GeographicMapCellPositionFactoryInterface {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getForegroundBasicColor() : BasicColor {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getBackgroundBasicColor() : BasicColor {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getRaceTrackInfo() : RaceTrackInfo {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function setRaceTrackInfo(aRaceTrackInfo : RaceTrackInfo) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getRaceTrackData() : RaceTrackData {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function setRaceTrackData(raceTrackData : RaceTrackData) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

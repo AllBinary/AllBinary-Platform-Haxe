@@ -22,8 +22,10 @@ interface PathFindingNodeCostInfoFactoryBaseInterface {
     // throws Exception
     function create(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : Void;
 
+    function getTotalCost(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function getTotalCost(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64;
+    function getTotalCost_BasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64;
 
 }
 

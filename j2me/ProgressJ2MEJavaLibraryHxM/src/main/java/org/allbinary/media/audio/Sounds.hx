@@ -53,7 +53,7 @@ class Sounds {
                 stringBuffer.append(commonLabels.INDEX_LABEL);
                 stringBuffer.append(indexString);
                 stringBuffer.append(this.soundStrings.SOUND);
-                stringBuffer.append(Type.getClassName(Type.getClass(soundInterface)));
+                stringBuffer.append(std.Type.getClassName(std.Type.getClass(soundInterface)));
                 this.logUtil.putF(Std.string(stringBuffer), this, this.commonStrings.INIT);
                 soundInterface.init();
                 progressCanvas.addNormalPortion(100, Std.string(new StringMaker().append(this.soundStrings.INIT_SOUND).append(indexString)));

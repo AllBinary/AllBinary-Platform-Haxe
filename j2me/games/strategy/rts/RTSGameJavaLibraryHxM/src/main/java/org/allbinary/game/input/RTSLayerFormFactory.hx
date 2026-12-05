@@ -19,8 +19,8 @@ import org.allbinary.game.layer.RTSLayer;
 import org.allbinary.graphics.form.ScrollSelectionForm;
 
 class RTSLayerFormFactory implements RTSLayerFormFactoryInterface {
-    public function getInstance(rtsLayer : RTSLayer) : ScrollSelectionForm {
-        throw new haxe.Exception();
+    public function getInstanceFor(rtsLayer : RTSLayer) : ScrollSelectionForm {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

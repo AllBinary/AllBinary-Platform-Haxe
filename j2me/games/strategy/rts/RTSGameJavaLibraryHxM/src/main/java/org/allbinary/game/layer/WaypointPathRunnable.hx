@@ -31,7 +31,7 @@ class WaypointPathRunnable extends WaypointPathRunnableBase {
             final waypointBehavior : WaypointBehaviorBase = this.pathFindingLayer.getWaypointBehavior();
             final geographicMapCellPosition : GeographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
-                throw new haxe.Exception("Should never be running here");
+                throw new jre.lang.JavaException("Should never be running here");
             }
             waypointBehavior.setWaypointPathsList(this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition));
             this.pathFindingLayer.getWaypointRunnableLogHelper().end(this.pathFindingLayer);

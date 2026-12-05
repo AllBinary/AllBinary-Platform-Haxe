@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.image.opengles;
 
-//import java.io.InputStream;
-//import javax.microedition.khronos.opengles.GL10;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import jre.io.InputStream;
+import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.device.NullGL10;
 import org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3;
 import org.allbinary.util.BasicArrayList;
@@ -33,7 +33,7 @@ class OpenGLImageCache extends ImageCache {
     private final imageCache : ImageCache = ImageCacheFactory.getInstance();
     private final preResourceImageUtil : PreResourceImageUtil = PreResourceImageUtil.getInstance();
     private var gl : GL10 = NullGL10.NULL_GL10;
-    private final lock : SynchObject = new SynchObject();
+    private final lock_OpenGLImageCache : SynchObject = new SynchObject();
     private final list : BasicArrayList = new BasicArrayListD();
     private var renderer : AllBinaryRendererBase3 = new AllBinaryRendererBase3();
     public function new() {
@@ -47,7 +47,7 @@ class OpenGLImageCache extends ImageCache {
     // throws Exception
     public function update(gl : GL10) : Void {
         this.gl = gl;
-        // synchronized (this.lock)
+        // synchronized (this.lock_OpenGLImageCache)
         {
             {
                 var index : Int = this.list.size() - 1;
@@ -63,7 +63,7 @@ class OpenGLImageCache extends ImageCache {
     }
 
     // throws Exception
-    public override function createImage(caller : String, width : Int, height : Int) : Image {
+    public override function createImage_String_int_int(caller : String, width : Int, height : Int) : Image {
         var textureSize : Int = width;
         if (height > width) {
             textureSize = height;
@@ -75,7 +75,7 @@ class OpenGLImageCache extends ImageCache {
         height = textureSize;
         final image2 : Image = this.imageCache.get(caller, width, height);
         final image : Image = this.preResourceImageUtil.encapsulate(image2);
-        // synchronized (this.lock)
+        // synchronized (this.lock_OpenGLImageCache)
         {
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
@@ -88,7 +88,7 @@ class OpenGLImageCache extends ImageCache {
     public override function createImageFromInputStream(key : Any, inputStream : InputStream) : Image {
         final cachedImage : Image = this.imageCache.getWithKey(key);
         final image : Image = this.preResourceImageUtil.encapsulate(cachedImage);
-        // synchronized (this.lock)
+        // synchronized (this.lock_OpenGLImageCache)
         {
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
@@ -101,12 +101,12 @@ class OpenGLImageCache extends ImageCache {
         return this.gl;
     }
 
-    public override function init(image : Image) : Void {
+    public override function init_Image(image : Image) : Void {
         try {
-            // synchronized (this.lock)
+            // synchronized (this.lock_OpenGLImageCache)
             {
                 if (this.list.contains(image)) {
-                    throw new haxe.Exception();
+                    throw new jre.lang.JavaException();
                 }
                 this.list.add(image);
             }

@@ -23,7 +23,7 @@ class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
     public var translateX2 : Float = 0.0;
     public var translateY2 : Float = 0.0;
     public override function translate(gl : GL10, openGLESImage : OpenGLESImage, x : Float, y : Float) : Void {
-        openGLESImage.imageProcessor.translate(gl, translateX + (openGLESImage.openGLESImageProperties.scaleX * x), translateY + (openGLESImage.openGLESImageProperties.scaleY * y));
+        openGLESImage.imageProcessor.translate(gl, translateX + (jre.lang.JavaNumber.toFloat(openGLESImage.openGLESImageProperties.scaleX) *x), translateY + (jre.lang.JavaNumber.toFloat(openGLESImage.openGLESImageProperties.scaleY) *y));
     }
 
     public override function translate2(gl : GL10, openGLESImage : OpenGLESImage) : Void {

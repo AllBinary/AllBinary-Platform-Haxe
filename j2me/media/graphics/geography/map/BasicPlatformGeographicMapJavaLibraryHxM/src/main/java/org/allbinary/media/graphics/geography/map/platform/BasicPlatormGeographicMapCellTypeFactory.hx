@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.graphics.geography.map.platform;
 
-//import java.util.Enumeration;
+import jre.util.Enumeration;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
@@ -41,7 +41,7 @@ class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
         final PLATFORM : String = "Platform";
         final JUMP_TRHU : String = "JumpThru";
         final LADDER : String = "Ladder";
-        final enumeration : Enumeration = tileTypeToTileIdsMap.keys();
+        final enumeration : Enumeration<Dynamic> = tileTypeToTileIdsMap.keys();
         var idsWithTypeList : BasicArrayList = null;
         var key : String = null;
         var basicPlatormGeographicMapCellType : BasicPlatormGeographicMapCellType = null;

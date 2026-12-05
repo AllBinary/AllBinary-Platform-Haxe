@@ -88,10 +88,17 @@
         <dependency>
             <groupId>org.microemu</groupId>
             <artifactId>microemu-midpHaxe</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
+            <!-- Haxe s4: 2.0.4 like TS/JS and AssemblyScript s2 (root RunnableCanvas naming, media Player) -->
+            <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
         
+        <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <build>

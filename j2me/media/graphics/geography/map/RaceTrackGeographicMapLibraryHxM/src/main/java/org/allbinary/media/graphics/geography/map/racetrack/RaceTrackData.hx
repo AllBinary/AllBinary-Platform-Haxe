@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.graphics.geography.map.racetrack;
 
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.graphics.CellPosition;
 import org.allbinary.logic.NullUtil;
 
@@ -30,9 +30,10 @@ class RaceTrackData {
     private var mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
     private var cellTypeIdToGeographicMapCellTypeArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_INT_ARRAY;
     private var NO_OVER_PASSES_ARRAY : haxe.ds.Vector<CellPosition> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
-    private var overPassGeographicMapCellPositionArray : haxe.ds.Vector<CellPosition> = this.NO_OVER_PASSES_ARRAY;
+    private var overPassGeographicMapCellPositionArray : haxe.ds.Vector<CellPosition>;
     private var id : Null<Int>;
     public function new(id : Null<Int>, cellWidth : Int, cellHeight : Int, miniCellWidth : Int, miniCellHeight : Int, cellTypeIdToGeographicMapCellTypeArray : haxe.ds.Vector<Int>, mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>>) {
+        this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY;
         this.id = id;
         this.cellWidth = cellWidth;
         this.cellHeight = cellHeight;

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.building;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.ag.layer.hud.basic.NumberStringHud;
 import org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory;
 import org.allbinary.game.layer.SelectionHudPaintable;
@@ -29,7 +29,7 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.logic.math.MathUtil;
 
-class BuildingInfoHudPaintable extends SelectionHudPaintable {
+@:allow(org.allbinary.game.layer.building) class BuildingInfoHudPaintable extends SelectionHudPaintable {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private static final instance : BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
     public static function getInstance() : BuildingInfoHudPaintable {
@@ -51,79 +51,14 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
         var healthHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         var maxHealthHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         try {
-            var index : Int = 0;
             final basicHudFactory : BasicHudFactory = BasicHudFactory.getInstance();
             final basicColor : BasicColor = this.getBasicColorP();
             final textX : Int = this.textX;
             final y : Int = this.y;
-            final firstIndex : Int = index;
-            // Java inner class: Haxe does not nest classes so move this to its own module
-            class ProductivityNumberStringHud extends NumberStringHud {
-                public function new() {
-                    super("Productivity:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
-                }
-
-                public override function updateMeasurement(graphics : Graphics) : Void {
-                    final font : Font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((firstIndex + 1) * font.getHeight());
-                    super.updateMeasurement(graphics);
-                }
-
-            }
-            productivityHud = new ProductivityNumberStringHud();
-            index++;
-            final secondIndex : Int = index;
-            // Java inner class: Haxe does not nest classes so move this to its own module
-            class EfficiencyNumberStringHud extends NumberStringHud {
-                public function new() {
-                    super("Efficiency:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
-                }
-
-                public override function updateMeasurement(graphics : Graphics) : Void {
-                    super.updateMeasurement(graphics);
-                    final font : Font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((secondIndex + 1) * font.getHeight());
-                }
-
-            }
-            efficiencyHud = new EfficiencyNumberStringHud();
-            index++;
-            final HEALTH : String = this.HEALTH;
-            final thirdIndex : Int = index;
-            // Java inner class: Haxe does not nest classes so move this to its own module
-            class HealthNumberStringHud extends NumberStringHud {
-                public function new() {
-                    super(HEALTH, 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
-                }
-
-                public override function updateMeasurement(graphics : Graphics) : Void {
-                    final font : Font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((thirdIndex + 1) * font.getHeight());
-                    super.updateMeasurement(graphics);
-                }
-
-            }
-            final totalLength : Int = HEALTH.length + 1;
-            healthHud = new HealthNumberStringHud();
-            final fourthIndex : Int = index;
-            // Java inner class: Haxe does not nest classes so move this to its own module
-            class MaxHealthNumberStringHud extends NumberStringHud {
-                public function new() {
-                    super("/ ", 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor);
-                }
-
-                public override function updateMeasurement(graphics : Graphics) : Void {
-                    super.updateMeasurement(graphics);
-                    final font : Font = graphics.getFont();
-                    this.updateMaxWidth = textX + (totalLength * font.getHeight());
-                    this.updateMaxHeight = y + ((fourthIndex + 1) * font.getHeight());
-                }
-
-            }
-            maxHealthHud = new MaxHealthNumberStringHud();
+            productivityHud = new BIHP_BuildingNumberHud_0343y5r("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+            efficiencyHud = new BIHP_BuildingNumberHud_0343y5r("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+            healthHud = new BIHP_BuildingNumberHud_0343y5r(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+            maxHealthHud = new BIHP_BuildingNumberHud_0343y5r("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length + 1, false);
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e);
@@ -164,7 +99,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
         this.setName(buildingLayer.getName());
         this.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface());
         this.productivityHud.set(buildingLayer.getProductivity());
-        this.efficiencyHud.set(buildingLayer.getEfficiency() / 100);
+        this.efficiencyHud.set(jre.lang.JavaNumber.divide(buildingLayer.getEfficiency(), 100));
         this.currentHealth = buildingLayer.getHealthInterface().getHealth();
         this.healthHud.set(this.currentHealth);
         this.myFontProcessor = this.updateMyFontProcessor;

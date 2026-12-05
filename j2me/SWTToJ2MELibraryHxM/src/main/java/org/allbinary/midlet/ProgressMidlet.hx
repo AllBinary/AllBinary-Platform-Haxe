@@ -24,12 +24,12 @@ import org.allbinary.thread.ThreadPool;
 
 //SWTForJ2ME
 class ProgressMidlet extends AllBinaryMidlet {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_ProgressMidlet : LogUtil = LogUtil.getInstance();
     public final abeClientInformation : AbeClientInformationInterface;
     public function new(clientInformationFactory : ClientInformationFactory) {
         super();
         this.preInit();
-        this.abeClientInformation = clientInformationFactory.getInstance();
+        this.abeClientInformation = clientInformationFactory.getInstanceFor();
     }
 
     public function preInit() : Void {
@@ -42,11 +42,11 @@ class ProgressMidlet extends AllBinaryMidlet {
             var runnable : Runnable = new ExitRunnable(this, processor, isProgress);
             primaryThreadPool.runTask(runnable);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e);
+            this.logUtil_ProgressMidlet.put(this.commonStrings.EXCEPTION, this, "exit", e);
             try {
                 processor.process();
             } catch (e2 : haxe.Exception) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e);
+                this.logUtil_ProgressMidlet.put(this.commonStrings.EXCEPTION, this, "exit", e);
             }
         }
     }

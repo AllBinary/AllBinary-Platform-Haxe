@@ -40,7 +40,7 @@ import org.allbinary.midlet.AllBinaryMidlet;
 import org.allbinary.thread.PathFindingThreadPool;
 import org.allbinary.thread.ThreadPool;
 
-class ProgressCanvas extends RunnableCanvas implements PaintableInterface implements UpdateMyFontInterface {
+@:allow(org.allbinary.graphics.canvas.transition.progress) class ProgressCanvas extends RunnableCanvas implements PaintableInterface implements UpdateMyFontInterface {
     public var hasPainted : Bool = false;
     private final backgroundBasicColor : BasicColor;
     public final GAUGE_PAINTABLE : Paintable;
@@ -55,7 +55,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface implem
     private var background : Bool = true;
     public var paintable : PaintableInterface;
     public var inProgress : Bool = false;
-    private final IN_GAME_PROCESSOR : Processor;
+    private final IN_GAME_PROCESSOR : Processor = new ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
     public var inGameProcessor : Processor = Processor.getInstance();
     public var progressEndListener : ProgressEndListener = ProgressEndListener.instance;
     public function new(title : String, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
@@ -66,14 +66,6 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface implem
         this.myFontProcessor = this.updateMyFontProcessor;
         this.text = this.TEXT;
         this.paintable = this.GAUGE_PAINTABLE;
-        this.IN_GAME_PROCESSOR = /* anonymous class body:
-        private final pathFindingThreadPool : ThreadPool = PathFindingThreadPool.getInstance();
-        // throws Exception
-        public function process() : Void {
-            this.pathFindingThreadPool.runAPriorityTask();
-        }
-
-*/ new Processor();
         this.backgroundBasicColor = backgroundBasicColor;
         this.gauge = new ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, Std.int(this.maxValue), 0, backgroundBasicColor, foregroundBasicColor);
     }

@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.image;
 
-//import javax.microedition.khronos.opengles.GL;
-//import javax.microedition.lcdui.ChoiceGroupImageFactory;
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.khronos.opengles.GL;
+import javax.microedition.lcdui.ChoiceGroupImageFactory;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.opengles.OpenGLFeatureFactory;
 import org.allbinary.game.configuration.feature.Features;
 
@@ -42,7 +42,19 @@ class ChoiceGroupImageUtil {
         }
     }
 
-    public function update(gl : GL) : Void {
+    public function update(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], GL)) {
+            this.update_GL(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.update_Graphics(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: update");
+    }
+
+    public function update_GL(gl : GL) : Void {
         final features : Features = Features.getInstance();
         final choiceGroupFactory : ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance();
         final imageArray : haxe.ds.Vector<Image> = choiceGroupFactory.getImageArray();
@@ -56,7 +68,7 @@ class ChoiceGroupImageUtil {
         choiceGroupFactory.init(imageArray);
     }
 
-    public function update(graphics : Graphics) : Void {
+    public function update_Graphics(graphics : Graphics) : Void {
         final features : Features = Features.getInstance();
         final choiceGroupFactory : ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance();
         final imageArray : haxe.ds.Vector<Image> = choiceGroupFactory.getImageArray();

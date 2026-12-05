@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.image;
 
-//import java.io.InputStream;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import jre.io.InputStream;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.J2MEUtil;
 import org.allbinary.TsUtil;
 import org.allbinary.animation.image.LazyImageRotationAnimation;
@@ -43,10 +43,10 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.ABSystemWrapper;
 
-class ImageCache extends ImageCacheBase {
+@:allow(org.allbinary.image) class ImageCache extends ImageCacheBase {
     public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache();
     private final tsUtil : TsUtil = TsUtil.getInstance();
-    private final concurrentImageLoadingProcessor : BaseImageLoadingProcessor = new ConcurrentImageLoadingProcessor(this);
+    private final concurrentImageLoadingProcessor : BaseImageLoadingProcessor;
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     public final commonSeps : CommonSeps = CommonSeps.getInstance();
     public final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
@@ -59,61 +59,14 @@ class ImageCache extends ImageCacheBase {
     private final lock : SynchObject = new SynchObject();
     private var firstTime : Bool = true;
     private var totalLoaded : Int = 0;
-    public var progressEnded : Bool = false;
+    public var progressEndedField : Bool = false;
     public var hasAnyLazyAnimationFactories : Bool = false;
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class NotHTMLProcessor extends Processor {
-        public override function process() : Void {
-            concurrentImageLoadingProcessor.runTask();
-        }
-
-        public function new() {
-            super();
-        }
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class NotHTMLEndProcessor extends Processor {
-        public override function process() : Void {
-            final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();
-            progressCanvas.endIfPaintedSinceStart();
-        }
-
-        public function new() {
-            super();
-        }
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class HTMLEndProcessor extends Processor {
-        public override function process() : Void {
-            final size : Int = gdResources.currentLayoutRequiredTotal;
-            if (size == 0) {
-                final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();
-                progressCanvas.endIfPaintedSinceStart();
-            } else if (totalLoaded > Std.int(size / 12)) {
-                final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();
-                progressCanvas.endIfPaintedSinceStart();
-                endProcessor = new NotHTMLEndProcessor();
-            }
-        }
-
-        public function new() {
-            super();
-        }
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class FirstProcessor extends Processor {
-        public override function process() : Void {
-            this.firstProcess();
-        }
-
-        public function new() {
-            super();
-        }
-    }
-    private var processor : Processor = new FirstProcessor();
+    private var processor : Processor;
     private var endProcessor : Processor = Processor.getInstance();
     public function new() {
         super();
+        this.concurrentImageLoadingProcessor = new ConcurrentImageLoadingProcessor(this);
+        this.processor = new ImageCache_FirstProcessor(this);
     }
 
     public function firstProcess() : Void {
@@ -121,10 +74,10 @@ class ImageCache extends ImageCacheBase {
         final isHTML : Bool = J2MEUtil.isHTML();
         if (isHTML) {
             this.processor = Processor.getInstance();
-            this.endProcessor = new HTMLEndProcessor();
+            this.endProcessor = new ImageCache_HTMLEndProcessor(this);
         } else {
-            this.processor = new NotHTMLProcessor();
-            this.endProcessor = new NotHTMLEndProcessor();
+            this.processor = new ImageCache_NotHTMLProcessor(this);
+            this.endProcessor = new ImageCache_NotHTMLEndProcessor(this);
             try {
                 this.runTask();
             } catch (e : haxe.Exception) {
@@ -141,7 +94,7 @@ class ImageCache extends ImageCacheBase {
         if (this.firstTime) {
             final abToGBUtil : ABToGBUtil = ABToGBUtil.getInstance();
             final abCanvas : AllBinaryGameCanvas = (cast abToGBUtil.abCanvas : AllBinaryGameCanvas);
-            while (this.loadNowList.isEmpty() && (!abCanvas.isInitialized() || (abCanvas.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEnded) {
+            while (this.loadNowList.isEmpty() && (!abCanvas.isInitialized() || (abCanvas.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEndedField) {
                 Sys.sleep(haxe.Int64.toInt(120) / 1000);
             }
             this.firstTime = false;
@@ -290,21 +243,29 @@ class ImageCache extends ImageCacheBase {
         return false;
     }
 
+    public override function init(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.init_Image_Image(args[0], args[1]);
+            return null;
+        }
+        return super.init(...args);
+    }
+
     // throws Exception
-    public function init(image : Image, image2 : Image) : Void {
+    public function init_Image_Image(image : Image, image2 : Image) : Void {
         image.init(image2.getImage());
     }
 
     // throws Exception
     public function creatImage(key : String) : Image {
-        final inputStream : InputStream = this.resourceUtil.getResourceAsStream(key);
+        final inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(key);
         final image : Image = ImageFactory.getInstance().createImageFromInputStream(inputStream);
         image.setName(key);
         return image;
     }
 
     // throws Exception
-    public override function get(caller : String, width : Int, height : Int) : Image {
+    public override function get_String_int_int(caller : String, width : Int, height : Int) : Image {
         var foundIndex : Int = this.getIndexWH(width, height);
         var image : Image = this.getFromAvailable(foundIndex, width, height);
         if (image == NullImage.NULL_IMAGE) {
@@ -336,7 +297,7 @@ class ImageCache extends ImageCacheBase {
                 image = this.createImageFromInputStream(key, inputStream);
             } catch (e : haxe.Exception) {
                 this.logUtil.put("Exception: Trying Again After GC", this, this.commonStrings.GET, e);
-                this.logUtil.putF(new StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(inputStream)).toString(), this, this.commonStrings.GET);
+                this.logUtil.putF(Std.string(new StringMaker().append("InputStream: ").append(StringUtil.getInstance().toString(inputStream))), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
                 this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.GET);
@@ -357,8 +318,8 @@ class ImageCache extends ImageCacheBase {
                 return index;
             }
         }
-        this.logUtil.putF(new StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN);
-        throw new haxe.Exception();
+        this.logUtil.putF(Std.string(new StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key))), this, this.commonStrings.RUN);
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
@@ -429,7 +390,7 @@ class ImageCache extends ImageCacheBase {
     }
 
     public function progressEnded() : Void {
-        this.progressEnded = true;
+        this.progressEndedField = true;
     }
 
     // throws Exception

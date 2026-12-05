@@ -8,26 +8,26 @@ import org.allbinary.logic.StdUtil;
 class PathParser {
     private static function tokenize(d : String) : haxe.ds.Vector<String> {
         final tokens : BasicArrayList = new BasicArrayListD();
-        final sb : StringBuf = new StringBuf();
+        final sb : jre.lang.StringBuilder = new jre.lang.StringBuilder();
         for (i in 0...d.length) {
             var c : Int = d.charCodeAt(i);
             if (c == " ".code || c == ",".code || c == "\t".code || c == "\n".code || c == "\r".code) {
                 if (sb.length() > 0) {
-                    tokens.add(sb.toString());
+                    tokens.add(Std.string(sb));
                     sb.setLength(0);
                 }
             } else if (c == "M".code || c == "m".code || c == "L".code || c == "l".code || c == "V".code || c == "v".code || c == "C".code || c == "c".code || c == "Z".code || c == "z".code) {
                 if (sb.length() > 0) {
-                    tokens.add(sb.toString());
+                    tokens.add(Std.string(sb));
                     sb.setLength(0);
                 }
                 tokens.add(Std.string(c));
             } else {
-                sb.append(c);
+                sb.appendChar(c);
             }
         }
         if (sb.length() > 0) {
-            tokens.add(sb.toString());
+            tokens.add(Std.string(sb));
         }
         final res : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([for (index in 0...tokens.size()) null]);
         tokens.toArrayType(res);
@@ -36,7 +36,7 @@ class PathParser {
 
     public static function parsePath(d : String, outX : haxe.ds.Vector<Int>, outY : haxe.ds.Vector<Int>, maxPoints : Int) : Int {
         var tokens : haxe.ds.Vector<String> = tokenize(d);
-        var count : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([0]);
+        var count : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([0] : Array<Int>));
         final fixedPoint : FixedPoint = FixedPoint.getInstance();
         var curX : Int = 0;
         var curY : Int = 0;
@@ -136,7 +136,7 @@ class PathParser {
 
     private static function isCommand(tok : String) : Bool {
         var c : Int = tok.charCodeAt(0);
-        return "MmLlVvCcZz".indexOf(c) >= 0;
+        return "MmLlVvCcZz".indexOf(String.fromCharCode(c)) >= 0;
     }
 
     public function new() {

@@ -28,7 +28,7 @@ class GeologicalGeographicMapCellPositionFactory implements GeographicMapCellPos
     }
 
     // throws Exception
-    public function getInstance(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition {
+    public function getInstanceFor(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition {
         var tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         var resources : Int = this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory.getInstance().getAbsoluteNextInt(1000);
         return new GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, new GeologicalResource(resources));

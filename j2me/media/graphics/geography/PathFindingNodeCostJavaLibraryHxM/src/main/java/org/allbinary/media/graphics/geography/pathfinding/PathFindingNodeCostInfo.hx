@@ -41,7 +41,7 @@ class PathFindingNodeCostInfo implements Comparable<PathFindingNodeCostInfo> {
     public function setCalculatedTotalCost() : Void {
         this.totalCostP = this.costFromStartP + this.costToEndP;
         if (this.totalCostP > this.pathFindingNodeCostInfoData.MAX_NODE_COST) {
-            throw new haxe.Exception("Max Cost Exceeded");
+            throw new jre.lang.JavaException("Max Cost Exceeded");
         }
     }
 
@@ -54,12 +54,17 @@ class PathFindingNodeCostInfo implements Comparable<PathFindingNodeCostInfo> {
     }
 
     public function compareTo(pathFindingNodeCostInfo : PathFindingNodeCostInfo) : Int {
-        return java.lang.Long.compare(this.totalCostP, pathFindingNodeCostInfo.totalCostP);
+        if (this.totalCostP < pathFindingNodeCostInfo.totalCostP) {
+            return -1;
+        } else if (this.totalCostP > pathFindingNodeCostInfo.totalCostP) {
+            return 1;
+        }
+        return 0;
     }
 
     public function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(Type.getClassName(Type.getClass(this)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(this)));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
         stringBuffer.append("CostFromStart: ");
         stringBuffer.appendlong(this.costFromStartP);
@@ -67,7 +72,7 @@ class PathFindingNodeCostInfo implements Comparable<PathFindingNodeCostInfo> {
         stringBuffer.appendlong(this.costToEndP);
         stringBuffer.append(" TotalCost: ");
         stringBuffer.appendlong(this.totalCostP);
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

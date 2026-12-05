@@ -22,7 +22,7 @@ import org.allbinary.logic.communication.log.LogUtil;
 
 //This is mainly for network communications.
 class ImageThreadPool extends ThreadPool {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_ImageThreadPool : LogUtil = LogUtil.getInstance();
     private static final instance : ThreadPool = new ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
     public static function getInstance() : ThreadPool {
         return ImageThreadPool.instance;

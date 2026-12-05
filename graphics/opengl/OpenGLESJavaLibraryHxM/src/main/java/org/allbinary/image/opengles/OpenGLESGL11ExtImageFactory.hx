@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary.image.opengles;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.platform.graphics.PlatformBitmapBaseFactory;
 import org.allbinary.platform.opengles.PlatformTextureBaseFactory;
 
 class OpenGLESGL11ExtImageFactory extends OpenGLImageFactory {
-    public override function getInstance(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) : Image {
+    public override function getInstanceFor(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) : Image {
         return new OpenGLESGL11ExtImage(image, bitmapFactory, textureFactory);
     }
 

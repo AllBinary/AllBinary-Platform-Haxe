@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.input.form.RTSFormInput;
 import org.allbinary.game.layer.RTSLayer;
 import org.allbinary.game.layer.RTSLayerInfoPaintable;
@@ -170,7 +170,7 @@ class RTSPlayerGameInput extends PlayerGameInput {
             this.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition);
         } else {
             final commonLabels : CommonLabels = CommonLabels.getInstance();
-            this.logUtil.putF(new StringMaker().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(Std.int(allBinaryTiledLayer.getWidth())).append(commonLabels.HEIGHT_LABEL).appendint(Std.int(allBinaryTiledLayer.getHeight())).toString(), this, "select");
+            this.logUtil.putF(Std.string(new StringMaker().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(jre.lang.JavaNumber.toInt(allBinaryTiledLayer.getWidth())).append(commonLabels.HEIGHT_LABEL).appendint(jre.lang.JavaNumber.toInt(allBinaryTiledLayer.getHeight()))), this, "select");
         }
     }
 
@@ -184,7 +184,7 @@ class RTSPlayerGameInput extends PlayerGameInput {
         final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.gameCanvas.getLayerManager() : GeographicMapCompositeInterface);
         final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
         final allBinaryTiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        graphics.setColor(Std.int(BasicColorFactory.getInstance().GREEN));
+        graphics.setColor(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREEN));
         var list : BasicArrayList = this.getSelectedBuildingPlayerGameInput().getPaintSelectedRTSLayersList();
         var width : Int = 0;
         var height : Int = 0;
@@ -219,7 +219,7 @@ class RTSPlayerGameInput extends PlayerGameInput {
     }
 
     public function setSelectedRtsFormInput(selectedRtsFormInput : RTSFormInput) : Void {
-        this.logUtil.putF(new StringMaker().append("RTSFormInput: ").append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, "setSelectedRtsFormInput");
+        this.logUtil.putF(Std.string(new StringMaker().append("RTSFormInput: ").append(StringUtil.getInstance().toString(selectedRtsFormInput))), this, "setSelectedRtsFormInput");
         this.selectedRtsFormInput = selectedRtsFormInput;
     }
 

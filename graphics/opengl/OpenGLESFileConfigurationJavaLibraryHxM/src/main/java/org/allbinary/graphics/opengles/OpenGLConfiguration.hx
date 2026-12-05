@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles;
 
-//import java.io.Closeable;
-//import java.io.DataInputStream;
-//import java.io.InputStream;
-//import java.io.OutputStream;
+import jre.io.Closeable;
+import jre.io.DataInputStream;
+import jre.io.InputStream;
+import jre.io.OutputStream;
 import org.allbinary.TsUtil;
 import org.allbinary.logic.io.AbDataOutputStream;
 import org.allbinary.logic.io.FileStreamFactory;
@@ -78,7 +78,7 @@ class OpenGLConfiguration {
         } else if (openGLValue == 1) {
             this.setOpenGL(true);
         } else {
-            throw new haxe.Exception("Invalid OpenGL Setting");
+            throw new jre.lang.JavaException("Invalid OpenGL Setting");
         }
         final version : String = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT.getName()) == 0) {
@@ -86,7 +86,7 @@ class OpenGLConfiguration {
         } else if (this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0) {
             this.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM);
         } else {
-            throw new haxe.Exception("OpenGLConfiguration: Error reading version selector: " + version);
+            throw new jre.lang.JavaException("OpenGLConfiguration: Error reading version selector: " + version);
         }
         final type : String = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0) {
@@ -94,7 +94,7 @@ class OpenGLConfiguration {
         } else if (this.tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) == 0) {
             this.setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS);
         } else {
-            throw new haxe.Exception("OpenGLConfiguration: Error reading image color");
+            throw new jre.lang.JavaException("OpenGLConfiguration: Error reading image color");
         }
         final imageColor : String = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0) {
@@ -104,7 +104,7 @@ class OpenGLConfiguration {
         } else if (this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0) {
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444);
         } else {
-            throw new haxe.Exception("OpenGLConfiguration: Error reading image color: " + imageColor);
+            throw new jre.lang.JavaException("OpenGLConfiguration: Error reading image color: " + imageColor);
         }
         final color : String = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0) {
@@ -114,16 +114,16 @@ class OpenGLConfiguration {
         } else if (this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0) {
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888);
         } else {
-            throw new haxe.Exception("OpenGLConfiguration: Error reading color: " + color);
+            throw new jre.lang.JavaException("OpenGLConfiguration: Error reading color: " + color);
         }
-        PreLogUtil.put("Read Configuration: " + this.toString(), this, "read");
+        PreLogUtil.put("Read Configuration: " + Std.string(this), this, "read");
     }
 
     // throws Exception
     public function write() : Void {
         var closeable : Closeable = NullCloseable.NULL_CLOSEABLE;
         try {
-            PreLogUtil.put("Write Configuration: " + this.toString(), this, "write");
+            PreLogUtil.put("Write Configuration: " + Std.string(this), this, "write");
             final fileInputStreamFactory : FileStreamFactory = FileStreamFactory.getInstance();
             final fileOutputStream : OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
             final dataOutputStream : AbDataOutputStream = new AbDataOutputStream(fileOutputStream);
@@ -177,7 +177,7 @@ class OpenGLConfiguration {
                 PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", this, this.commonStrings.INIT);
             }
         }
-        PreLogUtil.put(this.toString(), this, this.commonStrings.INIT);
+        PreLogUtil.put(Std.string(this), this, this.commonStrings.INIT);
     }
 
     // throws Exception
@@ -295,7 +295,7 @@ class OpenGLConfiguration {
         stringBuffer.append(stringUtil.toString(this.getImageColor()));
         stringBuffer.append(" Color: ");
         stringBuffer.append(stringUtil.toString(this.getColor()));
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

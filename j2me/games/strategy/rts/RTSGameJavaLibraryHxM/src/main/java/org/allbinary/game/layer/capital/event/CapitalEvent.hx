@@ -27,7 +27,7 @@ class CapitalEvent extends AllBinaryEventObject {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("CapitalEvent: Value: \n");
         stringBuffer.appendint(this.getValue());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function getValue() : Int {

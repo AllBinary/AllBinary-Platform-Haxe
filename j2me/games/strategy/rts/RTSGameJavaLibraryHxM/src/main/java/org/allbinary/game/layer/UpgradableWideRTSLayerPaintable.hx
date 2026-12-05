@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
@@ -28,7 +28,7 @@ class UpgradableWideRTSLayerPaintable extends RTSLayerCompositePaintable {
 
     public override function update(rtsLayer : RTSLayer) : Void {
         super.update(rtsLayer);
-        this.setCost(new StringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).toString());
+        this.setCost(Std.string(new StringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost())));
     }
 
     public override function paint(graphics : Graphics) : Void {

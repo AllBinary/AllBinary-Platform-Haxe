@@ -34,17 +34,17 @@ class BasicTouchInputFactory {
     }
 
     public final logUtil : LogUtil = LogUtil.getInstance();
-    public final SPECIAL_BUTTON_SIX : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 30, "Button 6");
-    public final SPECIAL_BUTTON_FIVE : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 31, "Button 5");
-    public final SPECIAL_BUTTON_FOUR : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 32, "Button 4");
-    public final SPECIAL_BUTTON_THREE : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 33, "Button 3");
-    public final SPECIAL_BUTTON_TWO : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 34, "Button 2");
-    public final SPECIAL_BUTTON_ONE : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 35, "Button 1");
-    public final UP : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 36, "Up Button");
-    public final LEFT : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 37, "Left Button");
-    public final RIGHT : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 38, "Right Button");
-    public final DOWN : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 39, "Down Button");
-    public final NONE : TouchButtonInput = new TouchButtonInput(InputFactory.getInstance().MAX - 40, "No Button");
+    public final SPECIAL_BUTTON_SIX : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 30), "Button 6");
+    public final SPECIAL_BUTTON_FIVE : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 31), "Button 5");
+    public final SPECIAL_BUTTON_FOUR : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 32), "Button 4");
+    public final SPECIAL_BUTTON_THREE : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 33), "Button 3");
+    public final SPECIAL_BUTTON_TWO : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 34), "Button 2");
+    public final SPECIAL_BUTTON_ONE : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 35), "Button 1");
+    public final UP : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 36), "Up Button");
+    public final LEFT : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 37), "Left Button");
+    public final RIGHT : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 38), "Right Button");
+    public final DOWN : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 39), "Down Button");
+    public final NONE : TouchButtonInput = new TouchButtonInput(cast (InputFactory.getInstance().MAX - 40), "No Button");
     private var initialized : Bool = false;
     private final list : BasicArrayList = new BasicArrayListD();
     // synchronized

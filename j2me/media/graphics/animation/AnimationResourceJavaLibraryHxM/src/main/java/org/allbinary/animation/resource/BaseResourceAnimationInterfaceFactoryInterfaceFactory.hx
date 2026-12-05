@@ -118,7 +118,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory implements FeatureRe
     }
 
     public function toString() : String {
-        return Std.string(new StringMaker().append(Type.getClassName(Type.getClass(this))).append(CommonSeps.getInstance().SEMICOLON).append(CommonSeps.getInstance().SPACE).append(this.name));
+        return Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(this))).append(CommonSeps.getInstance().SEMICOLON).append(CommonSeps.getInstance().SPACE).append(this.name));
     }
 
     public function getHashtable() : ABHashtable<Any, Any> {

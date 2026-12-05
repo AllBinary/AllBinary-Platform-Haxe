@@ -23,12 +23,12 @@ class GeographicPathFinderBase {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     // throws Exception
     public function searchTotalPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, totalPaths : Int) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function searchTotalPathN(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, totalPaths : Int, multipassState : MultipassState) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

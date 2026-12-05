@@ -35,7 +35,7 @@ class NullUtil {
     public final NULL_INT_ARRAY_ARRAY_ARRAY : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) haxe.ds.Vector.fromArrayCopy([for (index3 in 0...0) 0])])]);
     public final NULL_FLOAT_ARRAY : haxe.ds.Vector<Float> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) 0.0]);
     public function new() {
-        this.NULL_CLASS = Type.getClass(this.NULL_OBJECT);
+        this.NULL_CLASS = std.Type.getClass(this.NULL_OBJECT);
     }
 }
 

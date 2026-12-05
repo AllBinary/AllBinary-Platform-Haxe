@@ -32,7 +32,7 @@ class RTSScrollSelectionFormFactory {
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
         final touchButtonLocationHelper : TouchButtonLocationHelper = new TouchButtonLocationHelper();
         final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-        final menuX : Int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf();
+        final menuX : Int = jre.lang.JavaNumber.toInt(CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf());
         final width : Int = displayInfo.getLastWidth() - (menuX * 2);
         final menuRectangle : Rectangle = new Rectangle(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE);
         return MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE);

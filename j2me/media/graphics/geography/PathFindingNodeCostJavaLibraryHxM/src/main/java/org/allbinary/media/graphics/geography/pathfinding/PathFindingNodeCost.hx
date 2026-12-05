@@ -28,10 +28,10 @@ class PathFindingNodeCost extends PathFindingNode implements Comparable<PathFind
         super(parent, geographicMapCellPosition);
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
         if (this.geographicMapCellPosition == null) {
-            throw new haxe.Exception("No GeographicMapCellPosition");
+            throw new jre.lang.JavaException("No GeographicMapCellPosition");
         }
         if (this.getPathFindingNodeCostInfo() == null) {
-            throw new haxe.Exception("No PathFindingNodeCostInfo");
+            throw new jre.lang.JavaException("No PathFindingNodeCostInfo");
         }
     }
 
@@ -43,24 +43,24 @@ class PathFindingNodeCost extends PathFindingNode implements Comparable<PathFind
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
     }
 
-    public override function compareTo(pathFindingNodeCost : PathFindingNodeCost) : Int {
+    public function compareTo(pathFindingNodeCost : PathFindingNodeCost) : Int {
         return this.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP);
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(Type.getClassName(Type.getClass(this)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(this)));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
-        stringBuffer.append(this.getPathFindingNodeCostInfo().toString());
+        stringBuffer.append(Std.string(this.getPathFindingNodeCostInfo()));
         stringBuffer.append(" Path: ");
-        stringBuffer.append(this.geographicMapCellPosition.toString());
+        stringBuffer.append(Std.string(this.geographicMapCellPosition));
         var pathFindingNode : PathFindingNode = (cast this.parent : PathFindingNode);
         while (pathFindingNode != null) {
-            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString());
+            stringBuffer.append(Std.string(pathFindingNode.geographicMapCellPosition));
             stringBuffer.append(this.commonSeps.SPACE);
             pathFindingNode = (cast pathFindingNode.parent : PathFindingNode);
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

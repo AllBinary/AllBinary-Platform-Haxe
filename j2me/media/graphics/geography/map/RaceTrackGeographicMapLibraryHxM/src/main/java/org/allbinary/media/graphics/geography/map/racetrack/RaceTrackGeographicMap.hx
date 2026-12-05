@@ -24,7 +24,7 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
 class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
     private final customMapGenerator : CustomMapGeneratorBase;
     public function new(raceTrackInfo : RaceTrackInfo, raceTrackData : RaceTrackData, tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory : GeographicMapCellTypeFactory, customMapGeneratorBaseFactory : CustomMapGeneratorBaseFactory) {
-        super(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), new BasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
+        super(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstanceFor(raceTrackInfo, raceTrackData), new BasicGeographicMapFactory().getInstanceFor(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
         this.customMapGenerator = customMapGeneratorBaseFactory.create(this);
     }
 
@@ -38,10 +38,10 @@ class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
         if (geographicMapCellPosition.getColumn() >= customMapArray[0].length) {
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Column: ");
-            stringBuffer.appendint(Std.int(geographicMapCellPosition.getColumn()));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt(geographicMapCellPosition.getColumn()));
             stringBuffer.append(" not in: ");
             stringBuffer.appendint(customMapArray[0].length);
-            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
+            this.logUtil.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
             if (geographicMapCellPosition.getColumn() == customMapArray[0].length) {
                 return true;
             } else {
@@ -50,10 +50,10 @@ class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
         } else if (geographicMapCellPosition.getRow() > customMapArray.length) {
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Row: ");
-            stringBuffer.appendint(Std.int(geographicMapCellPosition.getRow()));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt(geographicMapCellPosition.getRow()));
             stringBuffer.append(" not in: ");
             stringBuffer.appendint(customMapArray.length);
-            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
+            this.logUtil.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
             if (geographicMapCellPosition.getRow() == customMapArray.length) {
                 return true;
             } else {

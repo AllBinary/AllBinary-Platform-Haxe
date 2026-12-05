@@ -59,7 +59,7 @@ class AllBinaryMidlet extends MIDlet implements CommandListener {
 
     public function setDisplay(newDisplay : Displayable) : Void {
         var title : String = StringUtil.getInstance().EMPTY_STRING;
-        if (newDisplay != NullCanvas.NULL_CANVAS) {
+        if ((cast newDisplay : Dynamic) != NullCanvas.NULL_CANVAS) {
             title = newDisplay.getTitle();
             this.logUtil.putF(Std.string(new StringMaker().append(this.SETTING_).append(title).append(this._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay))), this, this.SET_DISPLAY);
         }

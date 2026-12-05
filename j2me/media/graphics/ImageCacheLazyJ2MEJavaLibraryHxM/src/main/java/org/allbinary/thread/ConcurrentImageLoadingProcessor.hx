@@ -21,40 +21,12 @@ import org.allbinary.image.ImageCache;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
-class ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor {
+@:allow(org.allbinary.thread) class ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor {
     public final logUtil : LogUtil = LogUtil.getInstance();
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class ImageCacheRunnable extends ABRunnable {
-        private final imageCache : ImageCache;
-        public function new(imageCache : ImageCache) {
-            super();
-            this.imageCache = imageCache;
-        }
-
-        public override function run() : Void {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            try {
-                this.setRunning(true);
-                this.imageCache.waitForLoadNow();
-                this.imageCache.loadImages();
-                this.imageCache.loadRemainingAnimations();
-                this.setRunning(false);
-                final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();
-                if (!progressCanvas.inProgress) {
-                    progressCanvas.endFromInitialLazyLoadingComplete();
-                }
-            } catch (e : haxe.Exception) {
-                this.setRunning(false);
-                final commonStrings : CommonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-    }
     private final runnable : ABRunnable;
     public function new(imageCache : ImageCache) {
         super();
-        this.runnable = new ImageCacheRunnable(imageCache);
+        this.runnable = new CILP_ImageCacheRunnable_0qxk62g(this, imageCache);
     }
 
     public override function runTask() : Void {

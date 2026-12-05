@@ -15,17 +15,13 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles.shader;
 
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory;
 import org.allbinary.graphics.opengles.OpenGLCapabilities;
 import org.allbinary.graphics.opengles.OpenGLProcessor;
 
-class NullShaderComposite extends ShaderComposite {
-    private static final instance : NullShaderComposite = /* anonymous class body:
-        public function init(gl : GL10) : Void {
-        }
-
-*/ new NullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, haxe.ds.Vector.fromArrayCopy([new Shader(), new Shader()]), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), null, null, NullOpenGLProcessorFactory.getInstance());
+@:allow(org.allbinary.graphics.opengles.shader) class NullShaderComposite extends ShaderComposite {
+    private static final instance : NullShaderComposite = new NullShaderComposite_Anon_instance_1(OpenGLCapabilities.getInstance().VERSION_2_0, haxe.ds.Vector.fromArrayCopy(([new Shader(), new Shader()] : Array<Shader>)), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance());
     public static function getInstance() : ShaderComposite {
         return NullShaderComposite.instance;
     }

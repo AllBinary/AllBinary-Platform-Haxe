@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.unit;
 
-//import javax.microedition.lcdui.Canvas;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.J2MEUtil;
 import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound;
 import org.allbinary.animation.Animation;
@@ -51,7 +51,7 @@ import org.allbinary.game.layer.AdvancedRTSGameLayer;
 import org.allbinary.game.layer.AdvancedRTSProperties;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 import org.allbinary.game.layer.AllBinaryTiledLayer;
-import org.allbinary.game.layer.CaptionResources;
+import org.allbinary.game.layer.LayerCaptionResources;
 import org.allbinary.game.layer.LinePathRelativeAnimation;
 import org.allbinary.game.layer.PathAnimation;
 import org.allbinary.game.layer.PathFindingLayerInterface;
@@ -131,7 +131,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     private final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
     private final groupCommonFactory : GroupCommonFactory = GroupCommonFactory.getInstance();
     private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
-    private final layerDistanceUtil : LayerDistanceUtil = LayerDistanceUtil.getInstance();
+    private final layerDistanceUtil_UnitLayer : LayerDistanceUtil = LayerDistanceUtil.getInstance();
     private final angleFactory : AngleFactory = AngleFactory.getInstance();
     private final cellPositionFactory : CellPositionFactory = CellPositionFactory.getInstance();
     private final maxResourceLoad : Int;
@@ -144,10 +144,10 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     private final healthBar : Paintable = null;
     private final moveSoundInterface : Sound;
     private final initResourceAnimation : RotationAnimation;
-    private var resourceAnimation : IndexedAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstance(0) : IndexedAnimation);
+    private var resourceAnimation : IndexedAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstanceFor(0) : IndexedAnimation);
     private final initPathAnimation : PathAnimation;
-    private var pathAnimation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
-    private final captionAnimationHelper : CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(CaptionResources.getInstance().RESOURCE).getInstance(0), -23, -25, 6, 0);
+    private var pathAnimation : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+    private final captionAnimationHelper : CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LayerCaptionResources.getInstance().RESOURCE).getInstanceFor(0), -23, -25, 6, 0);
     private final decalAnimation : RotationAnimation;
     private final waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface;
     private static final partialPositionList : BasicArrayList = new BasicArrayListS(4);
@@ -155,13 +155,15 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     private var weaponRange : Int = 0;
     public var rtsLogHelper : RTSLayerLogHelper = RTSLayerLogHelper.getInstance();
     public var rotationAnimationInterfaceP : RotationAnimation;
-    private var movementAngle : NamedAngle = this.angleFactory.NOT_ANGLE;
+    private var movementAngle : NamedAngle;
     private var steeringInsideGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     public function new(remoteInfo : RemoteInfo, parentLayer : PathFindingLayerInterface, advancedRTSProperties : AdvancedRTSProperties, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, vehicleProperties : VehicleProperties, healthInterface : Health, maxResourceLoad : Null<Int>, moveSoundInterface : Sound, waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, direction : Direction, x : Int, y : Int, z : Int, viewPosition : ViewPositionBase) {
         super(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+        this.movementAngle = this.angleFactory.NOT_ANGLE;
+        this.CAPITAL_EVENT = new CapitalEvent(this);
         this.setCollidableInferface(new CollidableUnitBehavior(true));
         this.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface;
-        this.maxResourceLoad = Std.int(maxResourceLoad);
+        this.maxResourceLoad = jre.lang.JavaNumber.toInt(maxResourceLoad);
         this.moveSoundInterface = moveSoundInterface;
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS)) {
             this.damageFloaters = new PtsDamageFloaters(this);
@@ -175,8 +177,8 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         } else {
             this.healthBar = NullPaintable.getInstance();
         }
-        this.decalAnimation = (cast decalAnimationInterfaceFactoryInterface.getInstance(0) : RotationAnimation);
-        this.initResourceAnimation = (cast resourceAnimationInterfaceFactoryInterface.getInstance(0) : RotationAnimation);
+        this.decalAnimation = (cast decalAnimationInterfaceFactoryInterface.getInstanceFor(0) : RotationAnimation);
+        this.initResourceAnimation = (cast resourceAnimationInterfaceFactoryInterface.getInstanceFor(0) : RotationAnimation);
         this.initResourceAnimation.setFrameByDirection(direction);
         this.decalAnimation.setFrameByDirection(direction);
         this.rotationAnimationInterfaceP = (cast this.indexedButShouldBeRotationAnimationInterface : RotationAnimation);
@@ -229,7 +231,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
             final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
             final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
             final tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-            final totalCells : Int = (sensorRange / tiledLayer.getCellHeight()) / 2;
+            final totalCells : Int = jre.lang.JavaNumber.divide((jre.lang.JavaNumber.divide(sensorRange, tiledLayer.getCellHeight())), 2);
             final geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
             final column : Int = currentGeographicMapCellPosition.getColumn();
             final row : Int = currentGeographicMapCellPosition.getRow();
@@ -278,7 +280,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     }
 
     public override function deselect() : Void {
-        this.pathAnimation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+        this.pathAnimation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         super.deselect();
     }
 
@@ -308,7 +310,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
             while (index >= 0) {
             final geographicMapCellPositionBasicArrayList : BasicArrayList = (cast pathsList.get(index) : BasicArrayList);
             final geographicMapCellPosition : GeographicMapCellPosition = (cast geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1) : GeographicMapCellPosition);
-            currentDistance = this.layerDistanceUtil.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
+            currentDistance = this.layerDistanceUtil_UnitLayer.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
             if (currentDistance < shortestDistance) {
                 shortestDistance = currentDistance;
                 closestIndex = index;
@@ -357,7 +359,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final sensorRange : Int = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
         this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.RED);
         this.getUnitWaypointBehavior().initRange(this.weaponRange);
-        this.fireTimeHelper.delay = (Std.int(weaponProperties.getReloadTime()));
+        this.fireTimeHelper.delay = (jre.lang.JavaNumber.toInt(weaponProperties.getReloadTime()));
     }
 
     // throws Exception
@@ -399,7 +401,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final geographicMapCellPosition : GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(this.x + this.getHalfWidth(), this.y + this.getHalfHeight());
         final raceTrackGeographicMap : RaceTrackGeographicMap = (cast geographicMapInterface : RaceTrackGeographicMap);
         if (!raceTrackGeographicMap.isValid(geographicMapCellPosition)) {
-            throw new haxe.Exception("Position is not really on the map: " + geographicMapCellPosition);
+            throw new jre.lang.JavaException("Position is not really on the map: " + geographicMapCellPosition);
         }
         return geographicMapCellPosition;
     }
@@ -466,14 +468,14 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     }
 
     public function accelerate(accelerate : BasicDecimal) : Void {
-        this.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), Std.int(this.rotationAnimationInterfaceP.getAngleInfoP().getAngle()), 90);
+        this.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), jre.lang.JavaNumber.toInt(this.rotationAnimationInterfaceP.getAngleInfoP().getAngle()), 90);
     }
 
     // throws Exception
     public function fireAll(layerManager : AllBinaryLayerManager) : Void {
         final angleInfo : AngleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
-        final angle : Int = Std.int((angleInfo.getAngle() + this.slightAngle));
-        this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(Std.int(AngleFactory.getInstance().getAt(angle).getValue())));
+        final angle : Int = jre.lang.JavaNumber.toInt((angleInfo.getAngle() + this.slightAngle));
+        this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(jre.lang.JavaNumber.toInt(AngleFactory.getInstance().getAt(angle).getValue())));
         final salvoInterface : SalvoInterface = (cast this.getPartInterfaceArray()[0] : SalvoInterface);
         salvoInterface.process(layerManager, angle, 90);
     }
@@ -528,7 +530,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         if (dx == 0 && dy == 0) {
             this.rtsLogHelper.doneMoving(this);
             return true;
-        } else if ((Std.int(this.movementAngle.getValue())) == angle) {
+        } else if ((jre.lang.JavaNumber.toInt(this.movementAngle.getValue())) == angle) {
             if (dx > 0 && this.movementAngle == this.angleFactory.LEFT) {
                 this.rtsLogHelper.movingLeft(this);
                 return false;
@@ -555,7 +557,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         } else {
             if (nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
                 if (this.steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-                    if (Math.abs(dx) > Math.abs(dy) && dy != 0) {
+                    if (jre.lang.JavaMath.iabs(dx) > jre.lang.JavaMath.iabs(dy) && dy != 0) {
                         this.handleDeltalY(dx, dy);
                     } else if (dx != 0) {
                         this.handleDeltalX(dx, dy);
@@ -648,8 +650,8 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     public override function move() : Void {
         try {
             final velocityProperties : VelocityProperties = this.getVehicleProperties().getVelocityProperties();
-            final velocityXScaled : haxe.Int64 = haxe.Int64.ofInt(velocityProperties.getVelocityXBasicDecimalP().getScaled());
-            final velocityYScaled : haxe.Int64 = haxe.Int64.ofInt(velocityProperties.getVelocityYBasicDecimalP().getScaled());
+            final velocityXScaled : haxe.Int64 = jre.lang.JavaNumber.toInt64(velocityProperties.getVelocityXBasicDecimalP().getScaled());
+            final velocityYScaled : haxe.Int64 = jre.lang.JavaNumber.toInt64(velocityProperties.getVelocityYBasicDecimalP().getScaled());
             this.getUnitWaypointBehavior().move();
             if (velocityXScaled != haxe.Int64.ofInt(0) || velocityYScaled != haxe.Int64.ofInt(0)) {
                 this.getUnitWaypointBehavior().setMoving(true);
@@ -708,7 +710,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     }
 
     // throws Exception
-    public override function onBuildingEvent(event : RTSLayerEvent) : Void {
+    public function onBuildingEvent(event : RTSLayerEvent) : Void {
         var buildingLayer : BuildingLayer = (cast event.getRtsLayer() : BuildingLayer);
         this.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer);
     }
@@ -764,7 +766,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
 
     // throws Exception
     public function clearResourceAnimation() : Void {
-        this.resourceAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstance(0) : IndexedAnimation);
+        this.resourceAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstanceFor(0) : IndexedAnimation);
     }
 
     // throws Exception
@@ -781,7 +783,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         this.resourceLoad += resource;
     }
 
-    private final CAPITAL_EVENT : CapitalEvent = new CapitalEvent(this);
+    private final CAPITAL_EVENT : CapitalEvent;
     // throws Exception
     public override function handleCost(ownerLayer : PathFindingLayerInterface) : Void {
         if (this.getLoad() > 0) {
@@ -804,7 +806,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     }
 
     public override function getType() : Int {
-        return UnitLayer.getStaticType();
+        return 1;
     }
 
     public static function getStaticType() : Int {

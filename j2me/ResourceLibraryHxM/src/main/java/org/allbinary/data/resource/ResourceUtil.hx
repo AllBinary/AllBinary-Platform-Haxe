@@ -39,7 +39,7 @@ class ResourceUtil {
     }
 
     public function setClassLoader(classLoader : ClassLoader) : Void {
-        this.logUtil.putF(Std.string(new StringMaker().append("Resource Loader: ").append(Type.getClassName(Type.getClass(classLoader)))), this, "setClassLoader");
+        this.logUtil.putF(Std.string(new StringMaker().append("Resource Loader: ").append(std.Type.getClassName(std.Type.getClass(classLoader)))), this, "setClassLoader");
         ResourceUtil.classLoader = classLoader;
     }
 

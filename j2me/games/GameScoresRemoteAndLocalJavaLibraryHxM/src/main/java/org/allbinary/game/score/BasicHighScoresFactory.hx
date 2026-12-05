@@ -27,7 +27,7 @@ import org.allbinary.logic.system.SoftwareInformation;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.thread.SecondaryThreadPool;
 
-class BasicHighScoresFactory extends HighScoresBase {
+@:allow(org.allbinary.game.score) class BasicHighScoresFactory extends HighScoresBase {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final abeClientInformation : AbeClientInformationInterface;
     private final softwareInformation : SoftwareInformation;
@@ -49,30 +49,7 @@ class BasicHighScoresFactory extends HighScoresBase {
     }
 
     public override function fetchHighScoresPreload(gameInfo : GameInfo, highScoresResultsListener : HighScoresResultsListener, preload : Bool) : Void {
-        SecondaryThreadPool.getInstance().runTask(/* anonymous class body:
-            public function run() : Void {
-                final logUtil : LogUtil = LogUtil.getInstance();
-                try {
-                    logUtil.putF(this.commonStrings.START, this, FETCH);
-                    highScoresArray[0] = RecordStoreHighScores.getInstance(abeClientInformation, gameInfo, TOP, PERSONAL_HIGH_SCORES, SCORES, new ScoreComparator(true));
-                    final gameType : GameType = gameInfo.getGameType();
-                    final gameTypeFactory : GameTypeFactory = GameTypeFactory.getInstance();
-                    var gameInfo2 : GameInfo = gameInfo;
-                    if (gameType == gameTypeFactory.SINGLE_PLAYER || gameType == gameTypeFactory.BOT) {
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER;
-                    } else if (gameType == gameTypeFactory.MULTI_PLAYER) {
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER;
-                    }
-                    highScoresArray[1] = RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo2, WORLD_TOP_SCORES, SCORES, BooleanFactory.getInstance().FALSE, preload);
-                    logUtil.putF(this.commonStrings.END, this, FETCH);
-                    LastFetchHighScoresFactory.getInstance().highScoresArray = highScoresArray;
-                    highScoresResultsListener.setHighScoresArray(highScoresArray);
-                } catch (e : haxe.Exception) {
-                    logUtil.put(commonStrings.EXCEPTION, this, FETCH, e);
-                }
-            }
-
-*/ new ARunnable());
+        SecondaryThreadPool.getInstance().runTask(new BHSF_Anon_fetchHighScoresPreload_1f2ko6p(gameInfo, preload, highScoresResultsListener, this));
     }
 
     public override function createHighScoresHelper() : HighScoresHelperBaseInterface {

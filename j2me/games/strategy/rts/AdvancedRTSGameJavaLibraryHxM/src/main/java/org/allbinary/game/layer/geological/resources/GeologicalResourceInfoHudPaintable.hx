@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.geological.resources;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.layer.RTSLayer;
 import org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable;
 import org.allbinary.util.BasicArrayList;
@@ -24,11 +24,11 @@ import org.allbinary.graphics.draw.KeyValueDrawCharArray;
 
 class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
     private static final RESOURCES : String = "Resources: ";
-    private final keyvalueDrawString : KeyValueDrawCharArray;
+    private final keyvalueDrawString_GeologicalResourceInfoHudPaintable : KeyValueDrawCharArray;
     private var fontHeight : Int = 0;
     public function new() {
         super();
-        this.keyvalueDrawString = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
     }
 
     public override function updateMeasurement(graphics : Graphics) : Void {
@@ -49,12 +49,12 @@ class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
             total += geographicMapCellPosition.getGeologicalResource().getTotal();
             }
         }
-        this.keyvalueDrawString.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
+        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
     }
 
     public override function paint(graphics : Graphics) : Void {
         super.paint(graphics);
-        this.keyvalueDrawString.paint(graphics, (this.y + this.fontHeight));
+        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable.paint(graphics, (this.y + this.fontHeight));
     }
 
 }

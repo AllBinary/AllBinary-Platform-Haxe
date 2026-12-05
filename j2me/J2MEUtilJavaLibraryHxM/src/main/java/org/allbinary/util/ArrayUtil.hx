@@ -16,7 +16,7 @@ class ArrayUtil {
 
     private final mathUtil : MathUtil = MathUtil.getInstance();
     public function copyOf(original : haxe.ds.Vector<Any>, newLength : Int) : haxe.ds.Vector<Any> {
-        return this.copyOfType(original, newLength, Type.getClass(original));
+        return this.copyOfType(original, newLength, std.Type.getClass(original));
     }
 
     public function copyOfType(original : haxe.ds.Vector<Any>, newLength : Int, newType : Class<Dynamic>) : haxe.ds.Vector<Any> {

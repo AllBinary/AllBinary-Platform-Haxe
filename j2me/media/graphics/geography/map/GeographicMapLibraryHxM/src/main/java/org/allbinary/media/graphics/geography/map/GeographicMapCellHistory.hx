@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.graphics.geography.map;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.string.CommonStrings;
@@ -40,12 +40,14 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     private final list : BasicArrayList;
     private final visitedList : BasicArrayList;
     private final MISSED_INFO : String = "Missed";
-    private final animation : Animation = new TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
-    private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this);
+    private final animation : Animation;
+    private var myFontProcessor : MyFontProcessor;
     private var totalVisited : Int = 0;
     private var halfWidth : Int = 0;
     private var fontHeight : Int = 0;
     public function new() {
+        this.animation = new TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
+        this.myFontProcessor = new UpdateMyFontProcessor(this);
         this.list = new BasicArrayListD();
         this.visitedList = new BasicArrayListD();
         this.init();
@@ -194,7 +196,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     // throws Exception
     public function isPortionVisited(basicDecimal : BasicDecimal) : Bool {
         final size : Int = this.getSize();
-        final numberRequired : Int = Std.int((size << basicDecimal.getScaledFactor()) / Std.int(basicDecimal.getUnscaled()));
+        final numberRequired : Int = Std.int((size << basicDecimal.getScaledFactor()) / jre.lang.JavaNumber.toInt(basicDecimal.getUnscaled()));
         final numberNotVisited : Int = this.getSize() - 1 - this.totalVisited;
         if (size - numberNotVisited > numberRequired) {
             return true;
@@ -228,7 +230,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
         this.animation.paintXY(graphics, x + this.halfWidth, y + (height));
     }
 
-    private final RED : Int = Std.int(BasicColorFactory.getInstance().RED);
+    private final RED : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().RED);
     public function paintNotVisited(graphics : Graphics, geographicMapInterface : BasicGeographicMap) : Void {
         try {
             this.myFontProcessor.process(graphics);

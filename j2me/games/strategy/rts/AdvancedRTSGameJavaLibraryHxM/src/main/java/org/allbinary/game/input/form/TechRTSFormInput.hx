@@ -40,10 +40,11 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
 
 class TechRTSFormInput extends RTSFormInput {
-    private final EVENT : AllBinaryEventObject = new AllBinaryEventObject(this);
+    private final EVENT : AllBinaryEventObject;
     public final noMoneyGameNotificationEvent : GameNotificationEvent;
     public function new(groupInterface : haxe.ds.Vector<Group>) {
         super(groupInterface);
+        this.EVENT = new AllBinaryEventObject(this);
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
         this.noMoneyGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE);
     }
@@ -63,12 +64,12 @@ class TechRTSFormInput extends RTSFormInput {
         final stringMaker : StringMaker = new StringMaker();
         final technologyRTSInterfaceImageItem : TechnologyRTSInterfaceImageItem = (cast item : TechnologyRTSInterfaceImageItem);
         final rtsInterface : RTSInterface = technologyRTSInterfaceImageItem.getRtsInterface();
-        this.logUtil.putF(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable()).toString(), this, commonStrings.PROCESS);
+        this.logUtil.putF(Std.string(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable())), this, commonStrings.PROCESS);
         if (rtsInterface.isUpgradeable()) {
             final cost : Int = rtsInterface.getUpgradeCost();
             final capital : Capital = rtsPlayerLayerInterface.getCapital();
             stringMaker.delete(0, stringMaker.length());
-            this.logUtil.putF(stringMaker.appendint(cost).append("<=").appendint(Std.int(capital.getTotalMoney())).toString(), this, commonStrings.PROCESS);
+            this.logUtil.putF(Std.string(stringMaker.appendint(cost).append("<=").appendint(jre.lang.JavaNumber.toInt(capital.getTotalMoney()))), this, commonStrings.PROCESS);
             if (cost <= capital.getTotalMoney()) {
                 rtsPlayerLayerInterface.add(BuildingSound.getInstance());
                 capital.removeMoney(cost);

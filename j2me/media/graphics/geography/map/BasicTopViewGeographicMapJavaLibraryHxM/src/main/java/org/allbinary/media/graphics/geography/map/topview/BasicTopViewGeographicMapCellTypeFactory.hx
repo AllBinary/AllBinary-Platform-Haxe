@@ -122,8 +122,8 @@ class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
         return false;
     }
 
-    public override function toString() : String {
-        return new StringMaker().append("key: WALL/BLOCK_CELL_TYPE: ").append(this.BLOCK_CELL_TYPE.toString()).append("key: FLOOR_CELL_TYPE: ").append(this.FLOOR_CELL_TYPE.toString()).append("key: OTHER_CELL_TYPE: ").append(this.OTHER_CELL_TYPE.toString()).append("key: OFF_MAP_CELL_TYPE: ").append(this.OFF_MAP_CELL_TYPE.toString()).append("key: DOOR_CELL_TYPE: ").append(this.DOOR_CELL_TYPE.toString()).append("key: STAIRS_DOWN_CELL_TYPE: ").append(this.STAIRS_DOWN_CELL_TYPE.toString()).append("key: STAIRS_UP_CELL_TYPE: ").append(this.STAIRS_UP_CELL_TYPE.toString()).toString();
+    public function toString() : String {
+        return Std.string(new StringMaker().append("key: WALL/BLOCK_CELL_TYPE: ").append(Std.string(this.BLOCK_CELL_TYPE)).append("key: FLOOR_CELL_TYPE: ").append(Std.string(this.FLOOR_CELL_TYPE)).append("key: OTHER_CELL_TYPE: ").append(Std.string(this.OTHER_CELL_TYPE)).append("key: OFF_MAP_CELL_TYPE: ").append(Std.string(this.OFF_MAP_CELL_TYPE)).append("key: DOOR_CELL_TYPE: ").append(Std.string(this.DOOR_CELL_TYPE)).append("key: STAIRS_DOWN_CELL_TYPE: ").append(Std.string(this.STAIRS_DOWN_CELL_TYPE)).append("key: STAIRS_UP_CELL_TYPE: ").append(Std.string(this.STAIRS_UP_CELL_TYPE)));
     }
 
 }

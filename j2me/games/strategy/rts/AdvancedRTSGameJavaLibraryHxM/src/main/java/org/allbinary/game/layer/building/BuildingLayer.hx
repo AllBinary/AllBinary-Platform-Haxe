@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.building;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound;
 import org.allbinary.animation.NullAnimationFactory;
 import org.allbinary.animation.NullIndexedAnimationFactory;
@@ -61,6 +61,7 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayListS;
 import org.allbinary.game.multiplayer.layer.RemoteInfo;
 import org.allbinary.util.ABHashtable;
+import org.allbinary.animation.RotationAnimation;
 
 class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInterfaceCompositeInterface implements TrackingEventListenerInterface {
     // throws Exception
@@ -161,18 +162,18 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     }
 
     public override function getCost() : Int {
-        final total : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(haxe.Int64.ofInt((this.getLevel() * this.getBuildingLevelCost())));
+        final total : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64((this.getLevel() * this.getBuildingLevelCost())));
         return haxe.Int64.toInt(total);
     }
 
     public override function getDowngradeCost() : Int {
-        final downgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(haxe.Int64.ofInt(((this.getLevel() - 1) * this.getBuildingLevelCost())));
+        final downgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64(((this.getLevel() - 1) * this.getBuildingLevelCost())));
         this.logUtil.putF("Cost: " + downgradeCost, this, "getDowngradeCost");
         return Std.int(haxe.Int64.toInt(downgradeCost) * 9 / 10);
     }
 
     public override function getUpgradeCost() : Int {
-        final upgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(haxe.Int64.ofInt(((this.getLevel() + 1) * this.getBuildingLevelCost())));
+        final upgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64(((this.getLevel() + 1) * this.getBuildingLevelCost())));
         return haxe.Int64.toInt(upgradeCost);
     }
 
@@ -343,6 +344,14 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
 
     public static function getStaticType() : Int {
         return 2;
+    }
+
+    public override function getRotationAnimationInterface() : RotationAnimation {
+        return super.getRotationAnimationInterface();
+    }
+
+    public override function setFrame(index : Int) : Void {
+        super.setFrame(index);
     }
 
 }

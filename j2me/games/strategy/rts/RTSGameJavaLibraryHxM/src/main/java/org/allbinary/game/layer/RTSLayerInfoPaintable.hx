@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.paint.InitUpdatePaintable;
 import org.allbinary.graphics.paint.NullInitUpdatePaintable;
 
@@ -25,7 +25,7 @@ class RTSLayerInfoPaintable extends InitUpdatePaintable {
         super();
     }
 
-    public override function update() : Void {
+    public override function update_() : Void {
         this.initUpdatePaintable.update();
     }
 

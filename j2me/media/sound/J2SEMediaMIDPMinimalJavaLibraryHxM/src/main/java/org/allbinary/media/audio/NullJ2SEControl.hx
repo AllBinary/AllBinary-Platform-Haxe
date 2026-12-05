@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.audio;
 
-//import javax.sound.sampled.Control;
+import javax.sound.sampled.Control;
+import javax.sound.sampled.Control.Type;
 
 class NullJ2SEControl extends Control {
     public function new(type : Type) {

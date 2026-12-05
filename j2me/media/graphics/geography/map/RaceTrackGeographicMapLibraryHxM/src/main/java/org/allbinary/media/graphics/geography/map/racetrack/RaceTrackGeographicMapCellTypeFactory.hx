@@ -25,7 +25,7 @@ class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory
     }
 
     public var EMPTY_CELL_TYPE : GeographicMapCellType = new GeographicMapCellType(0, -1);
-    public var EASY_CELL_TYPE : GeographicMapCellType = this.EMPTY_CELL_TYPE;
+    public var EASY_CELL_TYPE : GeographicMapCellType;
     public final BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
     public final BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
     public final TOP_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
@@ -37,6 +37,7 @@ class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory
     public var FINISH_LINE_ROAD_CELL_TYPE : GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
     public function new() {
         super();
+        this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
         final raceTrackGeographicMapCellTypes : RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance();
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
         this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;

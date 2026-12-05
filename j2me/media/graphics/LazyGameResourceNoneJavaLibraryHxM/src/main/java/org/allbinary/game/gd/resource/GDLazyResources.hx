@@ -22,9 +22,9 @@ class GDLazyResources {
         return GDLazyResources.instance;
     }
 
-    public final imageResourceWidthArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([]);
-    public final imageResourceHeightArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([]);
-    public final requiredResourcesBeforeLoadingArray : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([]);
+    public final imageResourceWidthArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([] : Array<Int>));
+    public final imageResourceHeightArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([] : Array<Int>));
+    public final requiredResourcesBeforeLoadingArray : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(([] : Array<String>));
     public function new() {
     }
 }

@@ -44,10 +44,12 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
     public final ownerLayer : PathFindingLayerInterface;
-    private var endList : BasicArrayList = this.basicArrayListUtil.getImmutableInstance();
-    private var paths : haxe.ds.Vector<haxe.ds.Vector<BasicArrayList>> = this.basicArrayListUtil.NULL_ARRAY_OF_ARRAY;
+    private var endList : BasicArrayList;
+    private var paths : haxe.ds.Vector<haxe.ds.Vector<BasicArrayList>>;
     public function new(ownerLayer : PathFindingLayerInterface, sound : Sound) {
         super(sound);
+        this.endList = this.basicArrayListUtil.getImmutableInstance();
+        this.paths = this.basicArrayListUtil.NULL_ARRAY_OF_ARRAY;
         this.ownerLayer = ownerLayer;
     }
 
@@ -58,7 +60,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
         final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
         final tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         if (this.paths != this.basicArrayListUtil.NULL_ARRAY_OF_ARRAY) {
-            throw new haxe.Exception();
+            throw new jre.lang.JavaException();
         }
         this.endList = this.ownerLayer.getEndGeographicMapCellPositionList();
         this.paths = haxe.ds.Vector.fromArrayCopy([for (index in 0...tiledLayer.getColumns()) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...tiledLayer.getRows()) null])]);
@@ -127,7 +129,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
             if (this.ownerLayer.shouldHandleStartSameAsEnd()) {
                 return this.basicArrayListUtil.getImmutableInstance();
             } else {
-                throw new haxe.Exception("Start should not be End: " + this.endList.size());
+                throw new jre.lang.JavaException("Start should not be End: " + this.endList.size());
             }
         }
         final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
@@ -142,7 +144,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
         final pathFindingInfo : PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
         final list : BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
         if (list.size() < 1) {
-            throw new haxe.Exception("Path may have been cleared by clearing caching");
+            throw new jre.lang.JavaException("Path may have been cleared by clearing caching");
         }
         return list;
     }
@@ -152,7 +154,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     }
 
     // throws Exception
-    public override function onBuildingEvent(event : RTSLayerEvent) : Void {
+    public function onBuildingEvent(event : RTSLayerEvent) : Void {
         this.clearPaths();
     }
 
@@ -176,7 +178,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     }
 
     // throws Exception
-    public override function visit(unitLayer : PathFindingLayerInterface) : Void {
+    public override function visit_PathFindingLayerInterface(unitLayer : PathFindingLayerInterface) : Void {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }

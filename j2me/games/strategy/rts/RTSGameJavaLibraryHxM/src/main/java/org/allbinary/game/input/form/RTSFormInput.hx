@@ -106,20 +106,20 @@ class RTSFormInput {
 
     // throws Exception
     public function getItemAt(rtsPlayerLayerInterface : RTSPlayerLayerInterface, point : GPoint) : ABCustomItem {
-        this.logUtil.putF(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point)).toString(), this, "getItemAt");
+        this.logUtil.putF(Std.string(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), this, "getItemAt");
         final scrollSelectionForm : ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
         return scrollSelectionForm.getSelectedItem(point);
     }
 
     // throws Exception
     public function getIndexAt(rtsPlayerLayerInterface : RTSPlayerLayerInterface, point : GPoint) : Int {
-        this.logUtil.putF(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point)).toString(), this, "getItemAt");
+        this.logUtil.putF(Std.string(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), this, "getItemAt");
         final scrollSelectionForm : ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
         return scrollSelectionForm.getSelectedIndexForPoint(point);
     }
 
     // throws Exception
-    public function getInstance(layerManager : AllBinaryLayerManager, aItem : ABCustomItem, geographicMapCellPosition : GeographicMapCellPosition) : CollidableDestroyableDamageableLayer {
+    public function getInstanceFor(layerManager : AllBinaryLayerManager, aItem : ABCustomItem, geographicMapCellPosition : GeographicMapCellPosition) : CollidableDestroyableDamageableLayer {
         final item : LayerInterfaceFactoryImageItem = (cast aItem : LayerInterfaceFactoryImageItem);
         final layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface();
         final cellPoint : GPoint = geographicMapCellPosition.getPoint();
@@ -135,7 +135,7 @@ class RTSFormInput {
     }
 
     public function setSelectedGeographicCellPosition(selectedGeographicCellPosition : GeographicMapCellPosition) : Void {
-        this.logUtil.putF(new StringMaker().append("Selected GeographicMapCellPosition: ").append(selectedGeographicCellPosition.toString()).toString(), this, "setSelectedGeographicCellPosition");
+        this.logUtil.putF(Std.string(new StringMaker().append("Selected GeographicMapCellPosition: ").append(Std.string(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition");
         this.selectedGeographicCellPosition = selectedGeographicCellPosition;
     }
 

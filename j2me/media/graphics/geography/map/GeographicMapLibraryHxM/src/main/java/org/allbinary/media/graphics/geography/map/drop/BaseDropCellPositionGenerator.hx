@@ -22,7 +22,7 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 
 class BaseDropCellPositionGenerator implements DropCellPositionGeneratorInterface {
     public function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     // throws Exception

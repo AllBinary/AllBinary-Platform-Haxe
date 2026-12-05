@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.audio;
 
-//import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioFormat;
 
 class NullAudioFormat {
     public static final NULL_AUDIO_FORMAT : AudioFormat = new AudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false);

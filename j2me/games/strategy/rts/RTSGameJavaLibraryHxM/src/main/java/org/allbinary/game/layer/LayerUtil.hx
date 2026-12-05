@@ -38,7 +38,7 @@ class LayerUtil {
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(positionStrings.Z_LABEL);
         stringBuffer.appendint(z);
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function new() {

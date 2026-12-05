@@ -27,7 +27,7 @@ class AnimationFrameToImageUtil {
 
     // throws Exception
     public function getInstanceTranslate(width : Int, height : Int, animationInterface : Animation) : Image {
-        var image : Image = GameFeatureImageCacheFactory.getInstance().get(Type.getClassName(Type.getClass(AnimationFrameToImageUtil.instance)), ((width * 3) >> 1), ((height * 3) >> 1));
+        var image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(AnimationFrameToImageUtil.instance)), ((width * 3) >> 1), ((height * 3) >> 1));
         var graphics : Graphics = image.getGraphics();
         var tranlateX : Int = (width >> 2);
         var tranlateY : Int = (height >> 2);
@@ -39,7 +39,7 @@ class AnimationFrameToImageUtil {
 
     // throws Exception
     public function getInstanceWH(width : Int, height : Int, animationInterface : Animation) : Image {
-        var image : Image = GameFeatureImageCacheFactory.getInstance().get(Type.getClassName(Type.getClass(AnimationFrameToImageUtil.instance)), width, height);
+        var image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(AnimationFrameToImageUtil.instance)), width, height);
         var graphics : Graphics = image.getGraphics();
         animationInterface.paintXY(graphics, 0, 0);
         return image;

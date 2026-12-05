@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.input.form.RTSFormInput;
 import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer;
 import org.allbinary.animation.Animation;
@@ -70,7 +70,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     }
 
     public final debug : Bool = true;
-    public final showMoreCaptionStates : Bool = this.debug;
+    public final showMoreCaptionStates : Bool;
     public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
     public var rtsLayer2LogHelper : RTSLayer2LogHelper = RTSLayer2LogHelper.getInstance();
     public var waypointLogHelperP : WaypointLogHelper = WaypointLogHelper.getInstance();
@@ -99,7 +99,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     private static final id : Int = 0;
     private var level : Int = 1;
     private var maxLevel : Int = 1;
-    private var hackVerticleBuild : Int = this.BUILD_VALUE;
+    private var hackVerticleBuild : Int;
     public var slightAngle : Int = 0;
     public static final MAIN_INDEX : Int = 0;
     public static final SECONDARY_INDEX : Int = 1;
@@ -108,19 +108,21 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     private var selected : Bool = false;
     public function new(remoteInfo : RemoteInfo, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, healthInterface : Health, rtsFormInput : RTSFormInput, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, x : Int, y : Int, viewPosition : ViewPositionBase) {
         super(remoteInfo, groupInterface, name, rectangle, viewPosition);
+        this.showMoreCaptionStates = this.debug;
+        this.hackVerticleBuild = this.BUILD_VALUE;
         this.initInputProcessors();
         this.rootName = rootName;
         this.healthInterface = healthInterface;
         this.rtsFormInput = rtsFormInput;
         this.setPosition(x, y, this.z);
-        this.verticleBuildAnimationInterface = (cast verticleBuildAnimationInterfaceFactoryInterface.getInstance(0) : IndexedAnimation);
-        this.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0);
-        this.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0);
-        this.emptyAnimationInterface = (cast emptyAnimationInterfaceFactoryInterface.getInstance(0) : IndexedAnimation);
-        this.indexedButShouldBeRotationAnimationInterface = (cast animationInterfaceFactoryInterface.getInstance(0) : IndexedAnimation);
+        this.verticleBuildAnimationInterface = (cast verticleBuildAnimationInterfaceFactoryInterface.getInstanceFor(0) : IndexedAnimation);
+        this.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstanceFor(0);
+        this.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstanceFor(0);
+        this.emptyAnimationInterface = (cast emptyAnimationInterfaceFactoryInterface.getInstanceFor(0) : IndexedAnimation);
+        this.indexedButShouldBeRotationAnimationInterface = (cast animationInterfaceFactoryInterface.getInstanceFor(0) : IndexedAnimation);
         this.initAnimationInterface = this.indexedButShouldBeRotationAnimationInterface;
         this.destroyAnimationInterface = (cast proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface) : IndexedAnimation);
-        final animation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+        final animation : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         this.rangeAnimation = animation;
         this.initRangeAnimation = animation;
         this.sensorRangeAnimation = animation;
@@ -159,7 +161,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     }
 
     public function deselect() : Void {
-        final animation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+        final animation : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         this.rangeAnimation = animation;
         this.sensorRangeAnimation = animation;
         this.setSelected(false);
@@ -169,11 +171,11 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         this.selected = selected;
     }
 
-    public override function isSelected() : Bool {
+    public function isSelected() : Bool {
         return this.selected;
     }
 
-    public override function getPercentComplete() : Int {
+    public function getPercentComplete() : Int {
         return this.percentCompleteP;
     }
 
@@ -181,7 +183,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         return ScrollSelectionForm.getNullScrollSelectionForm();
     }
 
-    public override function initInputProcessors() : Void {
+    public function initInputProcessors() : Void {
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
 
@@ -228,20 +230,20 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     public override function damage(damage : Int, damageType : Int) : Void {
     }
 
-    public override function getSourceId() : Int {
+    public function getSourceId() : Int {
         return RTSLayer.id;
     }
 
     private final rtsLayerUtil : RTSLayerUtil = RTSLayerUtil.getInstance();
-    public override function downgrade() : Void {
+    public function downgrade() : Void {
         this.rtsLayerUtil.downgrade(this);
     }
 
-    public override function upgrade() : Void {
+    public function upgrade() : Void {
         this.rtsLayerUtil.upgrade(this);
     }
 
-    public override function isCompleted() : Bool {
+    public function isCompleted() : Bool {
         if (this.hackVerticleBuild < this.BUILD_VALUE) {
             return false;
         } else {
@@ -260,23 +262,23 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         this.getHudPaintable().updateInfo();
     }
 
-    public override function isSelfUpgradeable() : Bool {
+    public function isSelfUpgradeable() : Bool {
         return true;
     }
 
-    public override function getCost() : Int {
+    public function getCost() : Int {
         return this.rtsLayerUtil.getCost(this);
     }
 
-    public override function getDowngradeCost() : Int {
+    public function getDowngradeCost() : Int {
         return this.rtsLayerUtil.getDowngradeCost(this);
     }
 
-    public override function getUpgradeCost() : Int {
+    public function getUpgradeCost() : Int {
         return this.rtsLayerUtil.getUpgradeCost(this);
     }
 
-    public override function isUpgradeable() : Bool {
+    public function isUpgradeable() : Bool {
         if (this.getLevel() < this.getMaxLevel()) {
             return true;
         } else {
@@ -284,7 +286,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         }
     }
 
-    public override function isDowngradeable() : Bool {
+    public function isDowngradeable() : Bool {
         if (this.getLevel() > 1) {
             return true;
         } else {
@@ -292,7 +294,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         }
     }
 
-    public override function getLevel() : Int {
+    public function getLevel() : Int {
         return this.level;
     }
 
@@ -314,21 +316,21 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
 
     private final layerDistanceUtil : LayerDistanceUtil = LayerDistanceUtil.getInstance();
     // throws Exception
-    public override function setTarget(targetGameLayer : PathFindingLayerInterface) : Void {
+    public function setTarget(targetGameLayer : PathFindingLayerInterface) : Void {
         final anotherTargetDistance : Int = this.layerDistanceUtil.getDistance((cast this : AllBinaryLayer), (cast targetGameLayer : AllBinaryLayer));
         final waypointBehaviorBase : WaypointBehaviorBase = this.getWaypointBehavior();
         waypointBehaviorBase.setTargetWithDistance((cast targetGameLayer : PathFindingLayerInterface), anotherTargetDistance);
     }
 
     public function createHudPaintable() : SelectionHudPaintable {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
-    public override function getHudPaintable() : SelectionHudPaintable {
-        throw new haxe.Exception();
+    public function getHudPaintable() : SelectionHudPaintable {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getMaxLevel() : Int {
+    public function getMaxLevel() : Int {
         return this.maxLevel;
     }
 
@@ -362,114 +364,114 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         }
     }
 
-    public override function getEndGeographicMapCellPositionList() : BasicArrayList {
+    public function getEndGeographicMapCellPositionList() : BasicArrayList {
         return this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
     }
 
-    public override function getGeographicMapCellPositionArea() : GeographicMapCellPositionAreaBase {
+    public function getGeographicMapCellPositionArea() : GeographicMapCellPositionAreaBase {
         return this.geographicMapCellPositionAreaBase;
     }
 
-    public override function shouldHandleStartSameAsEnd() : Bool {
+    public function shouldHandleStartSameAsEnd() : Bool {
         return true;
     }
 
     // throws Exception
-    public override function handleCost(ownerLayer : PathFindingLayerInterface) : Void {
+    public function handleCost(ownerLayer : PathFindingLayerInterface) : Void {
     }
 
-    public override function getWaypointBehavior() : WaypointBehaviorBase {
-        throw new haxe.Exception();
+    public function getWaypointBehavior() : WaypointBehaviorBase {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getParentLayer() : PathFindingLayerInterface {
-        throw new haxe.Exception();
+    public function getParentLayer() : PathFindingLayerInterface {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getRTSLayer2LogHelper() : RTSLayer2LogHelper {
+    public function getRTSLayer2LogHelper() : RTSLayer2LogHelper {
         return this.rtsLayer2LogHelper;
     }
 
-    public override function getWaypointLogHelper() : WaypointLogHelper {
+    public function getWaypointLogHelper() : WaypointLogHelper {
         return this.waypointLogHelperP;
     }
 
-    public override function getWaypoint2LogHelper() : Waypoint2LogHelper {
+    public function getWaypoint2LogHelper() : Waypoint2LogHelper {
         return this.waypoint2LogHelperP;
     }
 
-    public override function getWaypointRunnableLogHelper() : WaypointRunnableLogHelper {
+    public function getWaypointRunnableLogHelper() : WaypointRunnableLogHelper {
         return this.waypointRunnableLogHelperP;
     }
 
-    public override function shouldAddWaypointFromBuilding() : Bool {
+    public function shouldAddWaypointFromBuilding() : Bool {
         return false;
     }
 
-    public override function getCaptionAnimationHelper() : CaptionAnimationHelperBase {
-        throw new haxe.Exception();
+    public function getCaptionAnimationHelper() : CaptionAnimationHelperBase {
+        throw new jre.lang.JavaException();
     }
 
-    public override function isShowMoreCaptionStates() : Bool {
+    public function isShowMoreCaptionStates() : Bool {
         return this.showMoreCaptionStates;
     }
 
     // throws Exception
-    public override function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
+    public function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
     }
 
     // throws Exception
-    public override function getCurrentGeographicMapCellPosition() : GeographicMapCellPosition {
-        throw new haxe.Exception();
+    public function getCurrentGeographicMapCellPosition() : GeographicMapCellPosition {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function getTopLeftGeographicMapCellPosition() : GeographicMapCellPosition {
-        throw new haxe.Exception();
+    public function getTopLeftGeographicMapCellPosition() : GeographicMapCellPosition {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getMoveOutOfBuildAreaPath(geographicMapCellPosition : GeographicMapCellPosition) : BasicArrayList {
-        throw new haxe.Exception();
-    }
-
-    // throws Exception
-    public override function setClosestGeographicMapCellHistory(pathsList : BasicArrayList) : Void {
-    }
-
-    public override function teleportTo(geographicMapCellPosition : GeographicMapCellPosition) : Void {
+    public function getMoveOutOfBuildAreaPath(geographicMapCellPosition : GeographicMapCellPosition) : BasicArrayList {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function setLoad(resource : Int) : Void {
+    public function setClosestGeographicMapCellHistory(pathsList : BasicArrayList) : Void {
+    }
+
+    public function teleportTo(geographicMapCellPosition : GeographicMapCellPosition) : Void {
     }
 
     // throws Exception
-    public override function getSurroundingGeographicMapCellPositionList() : BasicArrayList {
-        throw new haxe.Exception();
+    public function setLoad(resource : Int) : Void {
     }
 
     // throws Exception
-    public override function trackTo(reason : String) : Void {
+    public function getSurroundingGeographicMapCellPositionList() : BasicArrayList {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function trackToDXY(dx : Int, dy : Int) : Void {
+    public function trackTo(reason : String) : Void {
     }
 
-    public override function isWaypointListEmptyOrOnlyTargets() : Bool {
+    // throws Exception
+    public function trackToDXY(dx : Int, dy : Int) : Void {
+    }
+
+    public function isWaypointListEmptyOrOnlyTargets() : Bool {
         return false;
     }
 
-    public override function getTrackingEvent() : TrackingEvent {
-        throw new haxe.Exception();
+    public function getTrackingEvent() : TrackingEvent {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function buildingChase(allbinaryLayer : AllBinaryLayer, cellPosition : GeographicMapCellPosition) : Bool {
+    public function buildingChase(allbinaryLayer : AllBinaryLayer, cellPosition : GeographicMapCellPosition) : Bool {
         return false;
     }
 
-    public override function allStop() : Void {
+    public function allStop() : Void {
     }
 
     public static function getMinStaticType() : Int {

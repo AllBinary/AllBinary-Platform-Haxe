@@ -44,8 +44,16 @@ class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior {
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
 
+    public override function gravity(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.gravity_VelocityProperties_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        return super.gravity(...args);
+    }
+
     // throws Exception
-    public function gravity(velocityProperties : VelocityProperties, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellTypeArray : haxe.ds.Vector<GeographicMapCellType>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
+    public function gravity_VelocityProperties_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(velocityProperties : VelocityProperties, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellTypeArray : haxe.ds.Vector<GeographicMapCellType>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
     }
 
     // throws Exception

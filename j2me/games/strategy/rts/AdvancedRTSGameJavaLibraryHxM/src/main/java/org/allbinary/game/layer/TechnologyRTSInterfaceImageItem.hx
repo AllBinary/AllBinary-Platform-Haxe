@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.graphics.form.item.ABCustomImageItem;
 import org.allbinary.logic.java.character.CharArrayFactory;
 import org.allbinary.graphics.color.BasicColor;
@@ -33,7 +33,7 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     private final LEVEL : String = "Level";
     private final COST : String = "Cost";
     private final DOLLAR : String = "$";
-    private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this);
+    private var myFontProcessor : MyFontProcessor;
     private var costString : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
     private var costLength : Int = 0;
     private var levelString : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
@@ -45,11 +45,12 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     private var adjustedLevelY : Int = 0;
     public function new(label : String, img : Image, layout : Int, altText : String, basicColor : BasicColor, rtsInterface : RTSInterface) {
         super(label, img, layout, altText, basicColor, 0);
+        this.myFontProcessor = new UpdateMyFontProcessor(this);
         this.rtsInterface = rtsInterface;
         this.update();
     }
 
-    public override function updateMeasurement(graphics : Graphics) : Void {
+    public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
         final fontHeight : Int = font.getHeight();
         var imageHeight : Int = 0;

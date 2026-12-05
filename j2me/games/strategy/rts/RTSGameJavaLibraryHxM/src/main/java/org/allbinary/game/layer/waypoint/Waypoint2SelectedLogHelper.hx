@@ -51,7 +51,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.appendint(closeRange);
         stringBuffer.append(this.SENSOR_RANGE);
         stringBuffer.appendint(sensorRange);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: initRange");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: initRange");
     }
 
     public override function processPossibleTarget(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, waypointBehaviorBase : WaypointBehaviorBase, layerInterface : PathFindingLayerInterface, anotherTargetDistance : Int, isShorterThanCurrentTargetDistance : Bool, isCurrentTargetDestroyed : Bool) : Void {
@@ -66,7 +66,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
             stringBuffer.appendboolean(isCurrentTargetDestroyed);
             stringBuffer.append(this.CURRENT_TARGET_NOT_AVAILABLE);
             stringBuffer.appendboolean((waypointBehaviorBase.getCurrentTargetLayerInterface() == null));
-            this.logUtil.putF(stringBuffer.toString(), this, this.PROCESS_POSSIBLE_TARGET);
+            this.logUtil.putF(Std.string(stringBuffer), this, this.PROCESS_POSSIBLE_TARGET);
         }
     }
 
@@ -79,7 +79,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(layerInterface.getName());
         stringBuffer.append(" anotherTargetDistance: ");
         stringBuffer.appendint(anotherTargetDistance);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processPossibleTarget2");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processPossibleTarget2");
     }
 
     public override function processPossibleTargetCloser(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, waypointBehaviorBase : WaypointBehaviorBase, layerInterface : PathFindingLayerInterface, anotherTargetDistance : Int) : Void {
@@ -91,7 +91,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(layerInterface.getName());
         stringBuffer.append(" anotherTargetDistance: ");
         stringBuffer.appendint(anotherTargetDistance);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processPossibleTarget3");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processPossibleTarget3");
     }
 
     public override function setTarget(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, waypointBehaviorBase : WaypointBehaviorBase, layerInterface : PathFindingLayerInterface, anotherTargetDistance : Int) : Void {
@@ -105,7 +105,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.appendint(anotherTargetDistance);
         stringBuffer.append(" instead of: ");
         stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString());
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: setTarget");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: setTarget");
     }
 
     public override function setTargetPath(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
@@ -119,7 +119,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(waypointBehaviorBase.getCurrentTargetLayerInterface().getName());
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: setTargetPath");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: setTargetPath");
     }
 
     public override function processWaypoint(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, waypointBehaviorBase : WaypointBehaviorBase, targetLayer : PathFindingLayerInterface, size : Int) : Void {
@@ -135,7 +135,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.appendboolean(waypointBehaviorBase.isTrackingWaypoint());
         stringBuffer.append(" WaypointOverridesAttacking: ");
         stringBuffer.appendboolean(waypointBehaviorBase.isWaypointOverridesAttacking());
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processWaypoint");
     }
 
     public override function processWaypointTracked(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, waypointBehaviorBase : WaypointBehaviorBase) : Void {
@@ -147,7 +147,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(this.stringUtil.toString(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()));
         stringBuffer.append(" Tracked: ");
         stringBuffer.append(this.stringUtil.toString(waypointBehaviorBase.getCurrentGeographicMapCellHistory().getTracked()));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processWaypoint");
     }
 
     public override function processWaypointTrackedVisit(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, geographicMapCellPosition : GeographicMapCellPosition) : Void {
@@ -155,11 +155,11 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Visited: ");
         stringBuffer.append(this.stringUtil.toString(geographicMapCellPosition));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processWaypoint");
     }
 
     public override function processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, reason : String) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(reason).toString(), this, "turnTo");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(reason)), this, "turnTo");
     }
 
     public override function wander(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
@@ -167,7 +167,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     }
 
     public override function targetDestroyed(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed").toString(), this, "selected: processTargeting");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed")), this, "selected: processTargeting");
     }
 
     public override function processTargeting(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, dx : Int, dy : Int) : Void {
@@ -179,7 +179,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.positionStrings.DY_LABEL);
         stringBuffer.appendint(dy);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processTargeting");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processTargeting");
     }
 
     public override function processTargetingNonWayPoint(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, dx : Int, dy : Int) : Void {
@@ -191,7 +191,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(this.positionStrings.DY_LABEL);
         stringBuffer.appendint(dy);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: processTargeting");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: processTargeting");
     }
 
     public override function removeWaypoint(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, unitWaypointBehavior2 : WaypointBehaviorBase, waypointLayer : PathFindingLayerInterface, reason : String) : Void {
@@ -203,7 +203,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(waypointLayer.getName());
         stringBuffer.append(" because: ");
         stringBuffer.append(reason);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: removeWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: removeWaypoint");
     }
 
     public override function removeWaypointList(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, unitWaypointBehavior2 : WaypointBehaviorBase, list : BasicArrayList) : Void {
@@ -213,15 +213,15 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
         stringBuffer.append(unitWaypointBehavior2.getName());
         stringBuffer.append(" Waypoints: ");
         stringBuffer.append(this.stringUtil.toString(list));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: removeWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: removeWaypoint");
     }
 
     public override function removeWaypointClear(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint").toString(), this, "selected: removeWaypoint");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint")), this, "selected: removeWaypoint");
     }
 
     public override function clearTarget(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target").toString(), this, "selected: clearTarget");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target")), this, "selected: clearTarget");
     }
 
     public override function addWaypointFromUser(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, advancedRTSGameLayer : PathFindingLayerInterface) : Void {
@@ -233,11 +233,11 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
             stringBuffer.append(" With Parent: ");
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName());
         }
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: onWaypointEvent");
     }
 
     public override function targetMovedSoRetarget(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting").toString(), this, "turnTo");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting")), this, "turnTo");
     }
 
     public function new() {

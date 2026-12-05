@@ -18,7 +18,7 @@ package org.allbinary.media.graphics.geography.map;
 
 interface GeographicMapCellPositionFactoryInterface {
     // throws Exception
-    function getInstance(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition;
+    function getInstanceFor(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition;
 
 }
 

@@ -30,7 +30,15 @@ class TopViewGameLayerBehavior extends GameLayerBehavior {
         this.maxGravityActionIndex = maxGravityActionIndex;
     }
 
-    public function gravity() : Void {
+    public function gravity(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.gravity_();
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: gravity");
+    }
+
+    public function gravity_() : Void {
         if (this.gravityActionIndex == 0) {
             this.gravityActionIndex++;
             this.isFallingWithoutJumpAttempt = true;

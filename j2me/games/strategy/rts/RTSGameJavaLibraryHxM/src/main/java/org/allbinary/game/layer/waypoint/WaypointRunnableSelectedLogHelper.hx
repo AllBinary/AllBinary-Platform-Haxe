@@ -29,11 +29,11 @@ class WaypointRunnableSelectedLogHelper extends WaypointRunnableLogHelper {
 
     private final commonStrings : CommonStrings = CommonStrings.getInstance();
     public override function start(pathFindingLayerInterface : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.START_RUNNABLE).toString(), this, this.commonStrings.RUN);
+        this.logUtil.putF(Std.string(new StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.START_RUNNABLE)), this, this.commonStrings.RUN);
     }
 
     public override function end(pathFindingLayerInterface : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.END_RUNNABLE).toString(), this, this.commonStrings.RUN);
+        this.logUtil.putF(Std.string(new StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.END_RUNNABLE)), this, this.commonStrings.RUN);
     }
 
     public function new() {

@@ -42,7 +42,7 @@ class Globals {
         stringBuffer.append("Setting Up AllBinary System Configuration Args: ");
         stringBuffer.append(pathString);
         stringBuffer.append(" ClassLoader: ");
-        stringBuffer.append(Type.getClassName(Type.getClass(classLoader)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(classLoader)));
         this.logUtil.putF(Std.string(stringBuffer), this, commonStrings.INIT);
         final stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
         if (stringValidationUtil.isEmpty(pathString)) {

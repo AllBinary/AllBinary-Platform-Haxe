@@ -49,7 +49,7 @@ class NumberStringHud extends BasicHud implements PaintableInterface {
 
     public override function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
-        this.offset = font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font);
+        this.offset = jre.lang.JavaNumber.toInt(font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font));
         super.updateMeasurement(graphics);
     }
 

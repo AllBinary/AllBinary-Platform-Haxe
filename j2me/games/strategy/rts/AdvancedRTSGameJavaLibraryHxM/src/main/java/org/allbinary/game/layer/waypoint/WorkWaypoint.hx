@@ -31,8 +31,16 @@ class WorkWaypoint extends Waypoint {
         super(ownerLayer, WorkSound.getInstance());
     }
 
+    public override function visit(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.visit_UnitLayer(args[0]);
+            return null;
+        }
+        return super.visit(...args);
+    }
+
     // throws Exception
-    public function visit(unitLayer : UnitLayer) : Void {
+    public function visit_UnitLayer(unitLayer : UnitLayer) : Void {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }
@@ -49,14 +57,14 @@ class WorkWaypoint extends Waypoint {
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource();
                 if (geologicalResource.getTotal() >= 1) {
                     outOfResources = false;
-                    final maxResourceLoad : Int = Std.int(unitLayer.getMaxResourceLoad());
+                    final maxResourceLoad : Int = jre.lang.JavaNumber.toInt(unitLayer.getMaxResourceLoad());
                     geologicalResource.remove(maxResourceLoad);
                     unitLayer.setLoad(maxResourceLoad);
                 }
                 }
             }
             final waypointInfoHudPaintable : WaypointInfoHudPaintable = (cast this.ownerLayer.getHudPaintable() : WaypointInfoHudPaintable);
-            if (this.ownerLayer == waypointInfoHudPaintable.getRtsLayer()) {
+            if (this.ownerLayer == (cast (waypointInfoHudPaintable.getRtsLayer()))) {
                 waypointInfoHudPaintable.updateSelectionInfo();
             }
             if (!outOfResources) {

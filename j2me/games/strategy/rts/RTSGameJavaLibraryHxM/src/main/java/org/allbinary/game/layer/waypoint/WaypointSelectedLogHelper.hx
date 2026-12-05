@@ -44,7 +44,7 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
             stringBuffer.append(" With Parent: ");
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName());
         }
-        this.logUtil.putF(stringBuffer.toString(), this, "onWaypointEvent");
+        this.logUtil.putF(Std.string(stringBuffer), this, "onWaypointEvent");
     }
 
     public override function addWaypointFromBuilding(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, advancedRTSGameLayer : PathFindingLayerInterface) : Void {
@@ -56,7 +56,7 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
             stringBuffer.append(" With Parent: ");
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName());
         }
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: onWaypointEvent");
     }
 
     public override function addWaypointFromBuildingList(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, advancedRTSGameLayer : PathFindingLayerInterface, list : BasicArrayList) : Void {
@@ -64,7 +64,7 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Waypoints: ");
         stringBuffer.append(this.stringUtil.toString(list));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: onWaypointEvent");
     }
 
     public override function insertWaypoint(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, index : Int, rtsLayer : CollidableDestroyableDamageableLayer, waypointName : String) : Void {
@@ -75,7 +75,7 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
         stringBuffer.append(" Insert: ");
         stringBuffer.append(rtsLayer.getName());
         stringBuffer.append(" for Waypoint: ");
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: insertWaypoint");
     }
 
     public override function insertWaypointList(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, index : Int, rtsLayer : CollidableDestroyableDamageableLayer, waypointName : String, list : BasicArrayList) : Void {
@@ -87,7 +87,7 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
         stringBuffer.append(rtsLayer.getName());
         stringBuffer.append(" Waypoints: ");
         stringBuffer.append(this.stringUtil.toString(list));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: insertWaypoint");
     }
 
     public override function setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, pathsList : BasicArrayList) : Void {
@@ -99,30 +99,30 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
         stringBuffer.appendint(size);
         stringBuffer.append(" -> ");
         stringBuffer.append(this.stringUtil.toString(pathsList));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: setRandomGeographicMapCellHistory");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: setRandomGeographicMapCellHistory");
     }
 
     public override function moveAwayFromBuilding(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").toString(), this, "selected: moveAwayFromBuilding");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building")), this, "selected: moveAwayFromBuilding");
     }
 
     public override function needToMove(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, unitWaypointBehavior : WaypointBehaviorBase) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).toString(), this, "needToMove");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString())), this, "needToMove");
     }
 
     public override function setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").toString(), this, "setRandomGeographicMapCellHistory");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null")), this, "setRandomGeographicMapCellHistory");
     }
 
     public override function setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition : GeographicMapCellPosition, currentPathGeographicMapCellPosition : GeographicMapCellPosition) : Void {
         if (existingCurrentPathGeographicMapCellPosition == null) {
-            this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(this.stringUtil.toString(currentPathGeographicMapCellPosition)).toString(), this, "setCurrentPathGeographicMapCellPosition");
+            this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(this.stringUtil.toString(currentPathGeographicMapCellPosition))), this, "setCurrentPathGeographicMapCellPosition");
         }
     }
 
     public override function setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition) : Void {
         if (existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-            this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).toString(), this, "setNextUnvisitedPathGeographicMapCellPosition");
+            this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition))), this, "setNextUnvisitedPathGeographicMapCellPosition");
         }
     }
 

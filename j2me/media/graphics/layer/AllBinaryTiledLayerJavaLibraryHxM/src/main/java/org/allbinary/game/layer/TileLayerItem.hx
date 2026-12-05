@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Screen;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Screen;
 import org.allbinary.graphics.form.item.ABCustomItem;
 import org.allbinary.graphics.form.item.ABCustomItemInterface;
 import org.allbinary.graphics.color.BasicColor;
@@ -61,6 +61,10 @@ class TileLayerItem extends ABCustomItem implements ABCustomItemInterface {
     }
 
     public override function paintUnselected(graphics : Graphics, x : Int, y : Int) : Void {
+    }
+
+    public override function getLabel() : String {
+        return super.getLabel();
     }
 
 }

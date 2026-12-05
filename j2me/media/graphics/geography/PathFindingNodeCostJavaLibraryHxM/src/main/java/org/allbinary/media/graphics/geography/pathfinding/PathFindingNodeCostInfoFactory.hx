@@ -27,12 +27,22 @@ class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase 
 
     // throws Exception
     public override function create(geographicMapInterface : BasicGeographicMap, goingToGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : Void {
-        this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
+        this.getInstanceFor(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
+    }
+
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            return this.getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition_long_long(args[0], args[1], args[2], args[3]);
+        }
+        if (args.length == 2) {
+            return this.getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
     }
 
     // throws Exception
-    public function getInstance(goingToGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : PathFindingNodeCostInfo {
-        var pathFindingNodeCostInfo : PathFindingNodeCostInfo = this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition);
+    public function getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition_long_long(goingToGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : PathFindingNodeCostInfo {
+        var pathFindingNodeCostInfo : PathFindingNodeCostInfo = this.getInstanceFor(goingToGeographicMapCellPosition, geographicMapCellPosition);
         if (pathFindingNodeCostInfo == null) {
             pathFindingNodeCostInfo = new PathFindingNodeCostInfo(costFromStart, costToEnd);
             pathFindingNodeCostInfo.setCalculatedTotalCost();
@@ -45,12 +55,12 @@ class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase 
         return pathFindingNodeCostInfo;
     }
 
-    public function getInstance(goingToFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : PathFindingNodeCostInfo {
+    public function getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition(goingToFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : PathFindingNodeCostInfo {
         return this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()];
     }
 
-    public override function getTotalCost(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
-        return this.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP;
+    public override function getTotalCost_BasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
+        return this.getInstanceFor(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP;
     }
 
 }

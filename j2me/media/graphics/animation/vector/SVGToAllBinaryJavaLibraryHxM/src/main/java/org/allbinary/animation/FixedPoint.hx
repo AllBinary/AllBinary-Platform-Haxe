@@ -9,11 +9,21 @@ class FixedPoint {
     }
 
     public final ONE : Int = 1 << 16;
-    public function toFixed(val : Float) : Int {
+    public function toFixed(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Float)) {
+            return this.toFixed_double(args[0]);
+        }
+        if (args.length == 1) {
+            return this.toFixed_float(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toFixed");
+    }
+
+    public function toFixed_double(val : Float) : Int {
         return Std.int((val * 65536.0));
     }
 
-    public function toFixed(val : Float) : Int {
+    public function toFixed_float(val : Float) : Int {
         return Std.int((val * 65536.0));
     }
 

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.item;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.form.item.ABCustomImageItem;
 import org.allbinary.animation.Animation;
 import org.allbinary.graphics.color.BasicColor;

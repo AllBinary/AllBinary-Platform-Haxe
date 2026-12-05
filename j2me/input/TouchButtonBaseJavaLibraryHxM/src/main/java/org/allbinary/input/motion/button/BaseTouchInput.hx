@@ -30,7 +30,7 @@ class BaseTouchInput {
     }
 
     public function toString() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
 }

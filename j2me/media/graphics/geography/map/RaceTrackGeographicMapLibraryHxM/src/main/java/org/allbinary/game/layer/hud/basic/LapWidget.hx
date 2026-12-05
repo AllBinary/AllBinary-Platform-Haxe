@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.hud.basic;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.game.graphics.hud.BasicHud;
@@ -36,10 +36,10 @@ class LapWidget extends BasicHud {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.delete(0, stringBuffer.length());
         stringBuffer.append(this.LAP_STR);
-        stringBuffer.appendint(Std.int(lapInfo.getCurrentLap()));
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(lapInfo.getCurrentLap()));
         stringBuffer.append(this.OF_STR);
-        stringBuffer.appendint(Std.int(lapInfo.getTotalLaps()));
-        this.string = stringBuffer.toString();
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(lapInfo.getTotalLaps()));
+        this.string = Std.string(stringBuffer);
     }
 
     public function paint(graphics : Graphics) : Void {

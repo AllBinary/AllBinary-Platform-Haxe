@@ -21,20 +21,20 @@ import org.allbinary.util.BasicArrayList;
 class PathFinderGraphVisitorBase {
     // throws Exception
     public function visit(graph : Any, startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function fixPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, pathList : BasicArrayList) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isValid(graphPath : Any) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getInvalidReason(graphPath : Any) : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

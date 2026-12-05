@@ -29,7 +29,7 @@ import org.allbinary.view.event.ViewPositionEventHandler;
 class RaceTrackPickupLayer extends PickupLayer {
     private static final NAME : String = "RaceTrackPickupLayer";
     public function new() {
-        super(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition());
+        super(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstanceFor(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition());
     }
 
     private final viewPositionEventHandler : ViewPositionEventHandler = ViewPositionEventHandler.getInstance();

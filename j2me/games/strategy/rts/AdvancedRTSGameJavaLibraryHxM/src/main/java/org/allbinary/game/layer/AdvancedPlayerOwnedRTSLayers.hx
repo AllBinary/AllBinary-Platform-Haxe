@@ -125,7 +125,7 @@ class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
         }
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(super.toString());
         stringBuffer.append(" Bases: ");
@@ -142,7 +142,7 @@ class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
         stringBuffer.appendint(this.getWaypointsList().size());
         stringBuffer.append(" Units: ");
         stringBuffer.appendint(this.getUnitsList().size());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function getBuildingList() : BasicArrayList {

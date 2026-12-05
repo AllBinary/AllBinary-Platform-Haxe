@@ -163,10 +163,11 @@
         </dependency>
 -->
 
+        <!-- Haxe s1 2026-12-04: the converted SWT of AllBinary-Platform-Integrationhaxe (Wren/Tcl precedent; 4.2.1 is the Display.hx stub) -->
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64Haxe</artifactId>
-            <version>4.2.1</version>
+            <version>4.4.2.0</version>
         </dependency>
 
 <!--    
@@ -177,6 +178,38 @@
         </dependency>
 -->
         
+        <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ProgressLazyJ2MEJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ImageCacheOpenGLESJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s5: fixer dry run wdeps_d3 (ChoiceGroupItem chain) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>MicroEmulatorCustomUIPreJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s5 (w11): a NoSWTJavaLibraryHaxe dependency for SWTProcessorUtil was removed again: its stub
+             org.eclipse.swt.widgets.Display overwrote the real SWT Display; SWTProcessorUtil is a winner below -->
+        <!-- Haxe s5: MIDPUtil (a dependency .hx) imports javax.microedition.media Manager/MediaException/Player: the integration provider (as SWTToJ2ME) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxHaxe</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -200,6 +233,41 @@
                             <includes>META-INF/haxe/**</includes>
                             <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
                             <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                    <!-- Haxe s5: written again last: J2SEForJ2ME TsUtil (the TempBase stub has no gc) and, for microemu-javase-swt
+                         BareMain, SWTProcessorUtil of SWTJavaLibraryHaxe alone (no imports; the whole NoSWT/SWT artifacts
+                         bring a stub SWT Display) -->
+                    <execution>
+                        <id>unpack-haxe-winners</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <markersDirectory>${project.build.directory}/haxe-winner-markers</markersDirectory>
+                            <overWriteReleases>true</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>J2SEForJ2MEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/TsUtil.hx</includes>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>SWTJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/emulator/swt/*.hx</includes>
+                                </artifactItem>
+                            </artifactItems>
                         </configuration>
                     </execution>
                 </executions>

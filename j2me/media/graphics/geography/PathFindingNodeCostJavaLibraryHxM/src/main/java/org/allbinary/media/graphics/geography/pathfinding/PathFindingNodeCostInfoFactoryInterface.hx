@@ -18,12 +18,16 @@ package org.allbinary.media.graphics.geography.pathfinding;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
 interface PathFindingNodeCostInfoFactoryInterface extends PathFindingNodeCostInfoFactoryBaseInterface {
+    function getInstanceFor(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function getInstance(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : PathFindingNodeCostInfo;
+    function getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition_long_long(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : PathFindingNodeCostInfo;
 
-    function getInstance(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : PathFindingNodeCostInfo;
+    function getInstanceFor_GeographicMapCellPosition_GeographicMapCellPosition(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : PathFindingNodeCostInfo;
 
-    function getTotalCost(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64;
+    function getTotalCost(...args : Dynamic) : Dynamic;
+
+    function getTotalCost_GeographicMapCellPosition_GeographicMapCellPosition(comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64;
 
 }
 

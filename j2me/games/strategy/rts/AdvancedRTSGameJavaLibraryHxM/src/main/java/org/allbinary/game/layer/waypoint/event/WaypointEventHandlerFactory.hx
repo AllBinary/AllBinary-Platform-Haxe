@@ -18,9 +18,10 @@ package org.allbinary.game.layer.waypoint.event;
 import org.allbinary.game.identification.Group;
 
 class WaypointEventHandlerFactory {
-    private static final eventHandlerArray : haxe.ds.Vector<WaypointEventHandler> = haxe.ds.Vector.fromArrayCopy([new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler()]);
+    private static final eventHandlerArray : haxe.ds.Vector<WaypointEventHandler> = haxe.ds.Vector.fromArrayCopy(([new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler()] : Array<WaypointEventHandler>));
     public static function getInstance(groupInterface : Group) : WaypointEventHandler {
-        return WaypointEventHandlerFactory.eventHandlerArray[Std.int(groupInterface.getGroupId())];
+        final groupId : Int = jre.lang.JavaNumber.toInt(groupInterface.getGroupId());
+        return WaypointEventHandlerFactory.eventHandlerArray[groupId];
     }
 
     public static function removeAll() : Void {

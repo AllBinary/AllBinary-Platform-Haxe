@@ -22,12 +22,19 @@ class PathFindingNodeCostInfoFactoryBase implements PathFindingNodeCostInfoFacto
     public static final NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE : PathFindingNodeCostInfoFactoryBase = new PathFindingNodeCostInfoFactoryBase();
     // throws Exception
     public function create(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
+    }
+
+    public function getTotalCost(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            return this.getTotalCost_BasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getTotalCost");
     }
 
     // throws Exception
-    public function getTotalCost(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
-        throw new haxe.Exception();
+    public function getTotalCost_BasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

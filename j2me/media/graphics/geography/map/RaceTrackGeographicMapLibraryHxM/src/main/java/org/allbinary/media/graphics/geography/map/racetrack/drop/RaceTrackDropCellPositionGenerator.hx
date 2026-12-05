@@ -113,7 +113,7 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
 
     // throws Exception
     public function drop(allBinaryLayerManager : AllBinaryLayerManager, index : Int) : Void {
-        throw new haxe.Exception(CommonStrings.getInstance().NOT_IMPLEMENTED);
+        throw new jre.lang.JavaException(CommonStrings.getInstance().NOT_IMPLEMENTED);
     }
 
 }

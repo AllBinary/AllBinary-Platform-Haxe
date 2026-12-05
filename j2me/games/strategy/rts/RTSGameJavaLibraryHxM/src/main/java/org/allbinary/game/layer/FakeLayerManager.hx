@@ -22,22 +22,22 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterfac
 
 class FakeLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface {
     private var geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap> = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    private var geographicMapCellTypeArray : haxe.ds.Vector<GeographicMapCellType> = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    private var cachedGeographicMapCellTypes : haxe.ds.Vector<GeographicMapCellType> = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
     public function new(gameInfo : GameInfo) {
         super(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo);
     }
 
-    public override function getGeographicMapInterface() : haxe.ds.Vector<BasicGeographicMap> {
+    public function getGeographicMapInterface() : haxe.ds.Vector<BasicGeographicMap> {
         return this.geographicMapInterfaceArray;
     }
 
-    public override function setGeographicMapInterface(geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>) : Void {
+    public function setGeographicMapInterface(geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>) : Void {
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
-        this.geographicMapCellTypeArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.geographicMapInterfaceArray.length) null]);
+        this.cachedGeographicMapCellTypes = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.geographicMapInterfaceArray.length) null]);
     }
 
-    public override function geographicMapCellTypeArray() : haxe.ds.Vector<GeographicMapCellType> {
-        return this.geographicMapCellTypeArray;
+    public function geographicMapCellTypeArray() : haxe.ds.Vector<GeographicMapCellType> {
+        return this.cachedGeographicMapCellTypes;
     }
 
 }

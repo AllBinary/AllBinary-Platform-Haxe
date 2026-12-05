@@ -30,7 +30,7 @@ class AdvancedRTSProperties {
     }
 
     public static function createProperties() : AdvancedRTSProperties {
-        return new AdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), Std.int(GameConfigurationCentral.getInstance().VIBRATION.getValue()) * 100, new WaypointBehaviorBase());
+        return new AdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), jre.lang.JavaObject.intValue(GameConfigurationCentral.getInstance().VIBRATION.getValue()) * 100, new WaypointBehaviorBase());
     }
 
     public final shakeListener : ShakeAnimationListener;

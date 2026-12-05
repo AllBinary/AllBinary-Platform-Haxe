@@ -41,8 +41,8 @@ class AssignWaypointsUtil {
             {
                 var index : Int = list.size() - 1;
                 while (index >= 0) {
-                var waypointLayer : RTSLayer = (cast list.get(index) : RTSLayer);
-                this.WAYPOINT_EVENT.setRtsLayer(waypointLayer);
+                var ownedWaypointLayer : RTSLayer = (cast list.get(index) : RTSLayer);
+                this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer);
                 unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT);
                     index--;
                 }

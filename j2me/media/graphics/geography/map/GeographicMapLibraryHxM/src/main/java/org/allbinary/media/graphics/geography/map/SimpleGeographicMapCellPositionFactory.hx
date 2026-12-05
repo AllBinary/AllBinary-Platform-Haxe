@@ -18,7 +18,7 @@ package org.allbinary.media.graphics.geography.map;
 
 class SimpleGeographicMapCellPositionFactory implements GeographicMapCellPositionFactoryInterface {
     public static final NULL_GEOGRAPHIC_MAP_CELL_POSITION : GeographicMapCellPosition = new GeographicMapCellPosition(-1, -1, -1, -1, -1, -1);
-    public function getInstance(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition {
+    public function getInstanceFor(geographicMapInterface : BasicGeographicMap, i_column : Int, i_row : Int, columns : Int, rows : Int, width : Int, height : Int) : GeographicMapCellPosition {
         return new GeographicMapCellPosition(i_column, i_row, columns, rows, width, height);
     }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.graphics.opengles.OpenGLFeatureFactory;
 import org.allbinary.image.opengles.OpenGLESImage;
@@ -39,7 +39,7 @@ class ImageRotationUtil {
         var originalImage2 : Image = originalImage;
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                final openGLESImage : OpenGLESImage = ((cast image : OpenGLESImage));
+                final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.openGLESImageProperties.angle = totalAngle;
                 return;
             } else {
@@ -55,7 +55,7 @@ class ImageRotationUtil {
             gc = swtImage.getGc();
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle);
         } else {
-            PreLogUtil.put("No rotation for: " + image.toString(), this, "rotateImage");
+            PreLogUtil.put("No rotation for: " + Std.string(image), this, "rotateImage");
         }
     }
 

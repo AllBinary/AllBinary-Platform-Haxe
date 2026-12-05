@@ -51,8 +51,8 @@ class LogUtil {
 
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
-            className = Type.getClassName(Type.getClass(anyType));
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+            className = jre.lang.JavaString.fromAny(std.Type.getClassName(std.Type.getClass(anyType)));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
         trace(this.LOG_SUCCESS);

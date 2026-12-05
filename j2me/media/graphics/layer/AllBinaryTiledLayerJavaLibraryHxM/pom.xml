@@ -79,10 +79,29 @@
         <dependency>
             <groupId>org.microemu</groupId>
             <artifactId>microemu-midpHaxe</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
+            <!-- Haxe s4: 2.0.4 like TS/JS and AssemblyScript s2 (root RunnableCanvas naming, media Player) -->
+            <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
 
+        <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    <!-- Haxe types its imports from source: a dependency imports this through an optional dependency -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+        <!-- Haxe s5: fixer dry run wdeps_d3 -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESFileConfigurationJavaLibraryHaxe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -105,6 +124,40 @@
                             <includes>META-INF/haxe/**</includes>
                             <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
                             <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                    <!-- Haxe s5: the copy with the most members is written again last (LogJ2ME AbPathData stub vs LogJ2SE,
+                         as in OpenGLESFileConfiguration) -->
+                    <execution>
+                        <id>unpack-haxe-winners</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <markersDirectory>${project.build.directory}/haxe-winner-markers</markersDirectory>
+                            <overWriteReleases>true</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>LogJ2SEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/logic/io/path/AbPathData.hx</includes>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.allbinary</groupId>
+                                    <artifactId>J2SEForJ2MEJavaLibraryHaxe</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/haxe-dependencies</outputDirectory>
+                                    <includes>META-INF/haxe/org/allbinary/TsUtil.hx</includes>
+                                </artifactItem>
+                            </artifactItems>
                         </configuration>
                     </execution>
                 </executions>

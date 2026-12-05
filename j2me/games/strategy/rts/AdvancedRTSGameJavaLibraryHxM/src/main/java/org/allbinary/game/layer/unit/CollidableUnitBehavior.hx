@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.unit;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.layer.SteeringVisitor;
 import org.allbinary.game.layer.AdvancedRTSGameLayer;
 import org.allbinary.game.layer.CollidableCompositeLayer;
@@ -34,10 +34,11 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterfac
 import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
 import org.allbinary.string.CommonStrings;
 
-class CollidableUnitBehavior extends CollidableRTSBehavior {
+@:allow(org.allbinary.game.layer.unit) class CollidableUnitBehavior extends CollidableRTSBehavior {
     private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
     public function new(collidable : Bool) {
         super(collidable);
+        this.simpleSteeringVisitor = new CUB_SimpleSteeringVisitor_0gflnl0(this);
     }
 
     // throws Exception
@@ -49,34 +50,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
         }
     }
 
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class SimpleSteeringVisitor extends SteeringVisitor {
-        public override function visit(anyType : Any) : Any {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            try {
-                final ownerLayer : CollidableCompositeLayer = (cast anyType : CollidableCompositeLayer);
-                if (this.getList().size() > 0) {
-                    final allbinaryLayer : CollidableCompositeLayer = (cast this.getList().get(0) : CollidableCompositeLayer);
-                    var clear : Bool = this.steer(ownerLayer, allbinaryLayer);
-                    if (clear) {
-                        this.getList().clear();
-                        return NullUtil.getInstance().NULL_OBJECT;
-                    }
-                    return BooleanFactory.getInstance().TRUE;
-                }
-                return NullUtil.getInstance().NULL_OBJECT;
-            } catch (e : haxe.Exception) {
-                final commonStrings : CommonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, "visit", e);
-                return NullUtil.getInstance().NULL_OBJECT;
-            }
-        }
-
-        public function new() {
-            super();
-        }
-    }
-    private final simpleSteeringVisitor : SimpleSteeringVisitor = new SimpleSteeringVisitor();
+    private final simpleSteeringVisitor : CUB_SimpleSteeringVisitor_0gflnl0;
     // throws Exception
     private function steer(ownerLayer : CollidableCompositeLayer, collidableInterfaceCompositeInterface : CollidableCompositeLayer) : Bool {
         final ownerUnitLayer : UnitLayer = (cast ownerLayer : UnitLayer);
@@ -90,7 +64,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
             ownerUnitLayer.getGameKeyEventList().add(GameKeyEventFactory.getInstance().getInstanceForKey(ownerUnitLayer, Canvas.RIGHT));
             return false;
         }
-        throw new haxe.Exception("Error");
+        throw new jre.lang.JavaException("Error");
     }
 
     // throws Exception

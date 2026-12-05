@@ -19,9 +19,17 @@ import org.allbinary.game.layer.resources.BasicGameResources;
 import org.allbinary.game.layer.resources.GameGraphicsResourceUtil;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.configuration.feature.GraphicsFeatureFactory;
+import org.allbinary.logic.NullUtil;
 
 class Unit2DecalGameResources extends BasicGameResources {
-    private static final instance : Unit2DecalGameResources = new Unit2DecalGameResources();
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    public static function getInstance() : BasicGameResources {
+        if (Unit2DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT) {
+            Unit2DecalGameResources.instance = new Unit2DecalGameResources();
+        }
+        return (cast Unit2DecalGameResources.instance : Unit2DecalGameResources);
+    }
+
     public function new() {
         super();
         final ROOT : String = "/unit_decal";
@@ -30,7 +38,7 @@ class Unit2DecalGameResources extends BasicGameResources {
         final SIZE_FOUR : String = SMALL;
         final SIZE_FIVE : String = SMALL;
         final SIZE_SIX : String = SMALL;
-        final SIZE : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]);
+        final SIZE : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX] : Array<String>));
         super.init(ROOT, SIZE);
     }
 
@@ -46,10 +54,6 @@ class Unit2DecalGameResources extends BasicGameResources {
         } else {
             return super.getString();
         }
-    }
-
-    public static function getInstance() : BasicGameResources {
-        return Unit2DecalGameResources.instance;
     }
 
 }

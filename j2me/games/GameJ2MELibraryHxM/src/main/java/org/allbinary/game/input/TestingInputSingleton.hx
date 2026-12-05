@@ -27,7 +27,7 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.view.ViewPosition;
 
-class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface {
+@:allow(org.allbinary.game.input) class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface {
     private static final instance : TestingInputSingleton = new TestingInputSingleton();
     public static function getInstance() : TestingInputSingleton {
         return TestingInputSingleton.instance;
@@ -46,48 +46,12 @@ class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInter
     public function initInputProcessorsForTestInput(aTestInputInterface : TestInputInterface) : Void {
         final testInputInterface : TestInputInterface = aTestInputInterface;
         this.testInputPaintable = testInputInterface;
-        this.inputProcessorArray[Canvas.UP] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.up();
-            }
-
-*/ new GameInputProcessor();
-        this.inputProcessorArray[Canvas.DOWN] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.down();
-            }
-
-*/ new GameInputProcessor();
-        this.inputProcessorArray[Canvas.LEFT] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.left();
-            }
-
-*/ new GameInputProcessor();
-        this.inputProcessorArray[Canvas.RIGHT] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.right();
-            }
-
-*/ new GameInputProcessor();
-        this.inputProcessorArray[Canvas.KEY_NUM7] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.strafeLeft();
-            }
-
-*/ new GameInputProcessor();
-        this.inputProcessorArray[Canvas.KEY_NUM9] = /* anonymous class body:
-            // throws Exception
-            public function processEvent(allbinaryLayerManager : AllBinaryLayerManager, gameKeyEvent : GameKeyEvent) : Void {
-                testInputInterface.strafeRight();
-            }
-
-*/ new GameInputProcessor();
+        this.inputProcessorArray[Canvas.UP] = new TIS_Anon_initInputProcessorsForT_1ng4bdq(testInputInterface);
+        this.inputProcessorArray[Canvas.DOWN] = new TIS_Anon_initInputProcessorsForT_0lzzig4(testInputInterface);
+        this.inputProcessorArray[Canvas.LEFT] = new TIS_Anon_initInputProcessorsForT_0fmfm42(testInputInterface);
+        this.inputProcessorArray[Canvas.RIGHT] = new TIS_Anon_initInputProcessorsForT_1a3rqj5(testInputInterface);
+        this.inputProcessorArray[Canvas.KEY_NUM7] = new TIS_Anon_initInputProcessorsForT_1m1ekxz(testInputInterface);
+        this.inputProcessorArray[Canvas.KEY_NUM9] = new TIS_Anon_initInputProcessorsForT_0k0m0cd(testInputInterface);
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
 

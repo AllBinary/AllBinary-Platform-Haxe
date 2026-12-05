@@ -57,26 +57,34 @@ class WaypointBase implements EventListenerInterface {
 
     // throws Exception
     public function getPathFindingInfo(geographicMapCellPosition : GeographicMapCellPosition) : PathFindingInfo {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getPathsList(geographicMapCellPosition : GeographicMapCellPosition, pathFindingInfo : PathFindingInfo, multipassState : MultipassState) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getPathsListRunnable(geographicMapCellPosition : GeographicMapCellPosition) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function getPathsListFromCacheOnly(geographicMapCellPosition : GeographicMapCellPosition) : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
+    }
+
+    public function visit(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.visit_PathFindingLayerInterface(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: visit");
     }
 
     // throws Exception
-    public function visit(unitLayer : PathFindingLayerInterface) : Void {
+    public function visit_PathFindingLayerInterface(unitLayer : PathFindingLayerInterface) : Void {
     }
 
     public function reset() : Void {

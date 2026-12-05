@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.opengles.OpenGLFeatureFactory;
@@ -79,7 +79,7 @@ class ImageModifierUtil {
     public function changeColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Void {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                final openGLESImage : OpenGLESImage = ((cast image : OpenGLESImage));
+                final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance();
                 openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent();
                 openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent();
@@ -96,9 +96,9 @@ class ImageModifierUtil {
             newBufferedImage = (cast swtImage.getImage() : org.eclipse.swt.graphics.Image);
         }
         final MAX : Float = 255.0;
-        final r : Float = (basicColor.red) / MAX;
-        final g : Float = (basicColor.green) / MAX;
-        final b : Float = (basicColor.blue) / MAX;
+        final r : Float = (jre.lang.JavaNumber.toFloat(basicColor.red)) / MAX;
+        final g : Float = (jre.lang.JavaNumber.toFloat(basicColor.green)) / MAX;
+        final b : Float = (jre.lang.JavaNumber.toFloat(basicColor.blue)) / MAX;
         var rx : Int = 0;
         var gx : Int = 0;
         var bx : Int = 0;
@@ -126,7 +126,7 @@ class ImageModifierUtil {
     public function setAlpha(unusedOriginalImage : Image, image : Image, imageIndex : Int, alphaInt : Int) : Void {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                final openGLESImage : OpenGLESImage = ((cast image : OpenGLESImage));
+                final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance();
                 openGLESImage.openGLESImageProperties.alphaf = (alphaInt) / 255.0;
                 return;

@@ -34,7 +34,7 @@ class WaypointBehaviorBase implements TickableInterface {
     }
 
     public function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     public function isRunning() : Bool {
@@ -62,35 +62,35 @@ class WaypointBehaviorBase implements TickableInterface {
     }
 
     public function getMovementLogicAsString() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isWaypointListEmptyOrOnlyTargets() : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isInSensorRange(layerInterface : CollidableDestroyableDamageableLayer, targetDistance : Int) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getCurrentTargetLayerInterface() : CollidableDestroyableDamageableLayer {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getCurrentTargetingStateString() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isTrackingWaypoint() : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getCurrentPathGeographicMapCellPosition() : GeographicMapCellPosition {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getCurrentGeographicMapCellHistory() : GeographicMapCellHistory {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isWaypointOverridesAttacking() : Bool {
@@ -98,34 +98,42 @@ class WaypointBehaviorBase implements TickableInterface {
     }
 
     public function getNextUnvisitedPathGeographicMapCellPosition() : GeographicMapCellPosition {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function needToMove() : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function setWaypointPathsList(waypointPathsList : BasicArrayList) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getWaypointPathsList() : BasicArrayList {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
+    }
+
+    public function setTarget(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.setTarget_PathFindingLayerInterface(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setTarget");
     }
 
     // throws Exception
-    public function setTarget(layerInterface : PathFindingLayerInterface) : Void {
-        throw new haxe.Exception();
+    public function setTarget_PathFindingLayerInterface(layerInterface : PathFindingLayerInterface) : Void {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function setTargetWithDistance(layerInterface : PathFindingLayerInterface, anotherTargetDistance : Int) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function clearTarget() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception

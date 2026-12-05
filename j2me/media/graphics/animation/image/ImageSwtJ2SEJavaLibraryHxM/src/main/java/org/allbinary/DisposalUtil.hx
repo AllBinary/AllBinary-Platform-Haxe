@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.string.CommonStrings;
 import org.eclipse.swt.graphics.Resource;
 import org.microemu.device.swt.SwtMutableImage;

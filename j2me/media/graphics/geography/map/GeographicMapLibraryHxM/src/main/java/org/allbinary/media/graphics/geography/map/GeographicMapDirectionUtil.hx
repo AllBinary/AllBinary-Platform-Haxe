@@ -48,7 +48,7 @@ class GeographicMapDirectionUtil {
         } else if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
             return directionFactory.NO_DIRECTION;
         } else if (fromRow == goRow && fromColumn == goColumn) {
-            throw new haxe.Exception(this.MESSAGE);
+            throw new jre.lang.JavaException(this.MESSAGE);
         }
         return directionFactory.NOT_BORDERED_WITH;
     }
@@ -87,7 +87,7 @@ class GeographicMapDirectionUtil {
         } else if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
             return directionFactory.NO_DIRECTION;
         } else if (fromRow == goRow && fromColumn == goColumn) {
-            throw new haxe.Exception(this.MESSAGE);
+            throw new jre.lang.JavaException(this.MESSAGE);
         }
         return directionFactory.NOT_BORDERED_WITH;
     }
@@ -109,9 +109,9 @@ class GeographicMapDirectionUtil {
             return directionFactory.DOWN;
         }
         final stringMaker : StringMaker = new StringMaker();
-        final string : String = stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)).toString();
+        final string : String = Std.string(stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)));
         stringMaker.delete(0, stringMaker.length());
-        throw new haxe.Exception(stringMaker.append("Error: ").append(string).toString());
+        throw new jre.lang.JavaException(Std.string(stringMaker.append("Error: ").append(string)));
     }
 
     private final ERROR : String = "Error: ";
@@ -153,7 +153,7 @@ class GeographicMapDirectionUtil {
         stringBuffer.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition));
         stringBuffer.append(this.EQUAL);
         stringBuffer.append(CellPosition.toStringCellPosition(toGeographicMapCellPosition));
-        throw new haxe.Exception(stringBuffer.toString());
+        throw new jre.lang.JavaException(Std.string(stringBuffer));
     }
 
 }

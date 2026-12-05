@@ -33,8 +33,16 @@ import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositio
 class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
     private final geographicMapBehavior : MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
     private final CLIFF : BasicTerrainInfo = new BasicTerrainInfo(AngleFactory.getInstance().DOWN);
+    public override function terrainEvent(...args : Dynamic) : Dynamic {
+        if (args.length == 7) {
+            this.terrainEvent_AllBinaryLayer_Direction_int_int_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+            return null;
+        }
+        return super.terrainEvent(...args);
+    }
+
     // throws Exception
-    public function terrainEvent(layer : AllBinaryLayer, direction : Direction, x : Int, y : Int, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellTypeArray : haxe.ds.Vector<GeographicMapCellType>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
+    public function terrainEvent_AllBinaryLayer_Direction_int_int_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(layer : AllBinaryLayer, direction : Direction, x : Int, y : Int, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellTypeArray : haxe.ds.Vector<GeographicMapCellType>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
         final maxColumns : Int = geographicMapInterfaceArray[0].getAllBinaryTiledLayer().getColumns();
         if (geographicMapCellPosition.getColumn() > 0 && geographicMapCellPosition.getColumn() < maxColumns) {
             var nextTerrainGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;

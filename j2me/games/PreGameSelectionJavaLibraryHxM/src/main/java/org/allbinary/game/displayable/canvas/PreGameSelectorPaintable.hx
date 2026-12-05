@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.displayable.canvas;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.color.BasicColorFactory;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 import org.allbinary.graphics.draw.CanvasDrawLineString;
@@ -33,13 +33,13 @@ class PreGameSelectorPaintable extends InitUpdatePaintable {
         this.preGameScrollSelectionForm = preGameScrollSelectionForm;
     }
 
-    public override function update() : Void {
+    public override function update_() : Void {
         var displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
         this.canvasDrawLineString = new CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0);
     }
 
     public override function paint(graphics : Graphics) : Void {
-        graphics.setColor(Std.int(BasicColorFactory.getInstance().WHITE));
+        graphics.setColor(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().WHITE));
         this.canvasDrawLineString.paint(graphics, title, 0);
         this.getPreGameSelectionForm().paint(graphics);
     }

@@ -34,7 +34,7 @@ class KeyValueDrawString implements UpdateMyFontInterface {
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {
-        final labelWidth : Int = graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length;
+        final labelWidth : Int = jre.lang.JavaNumber.toInt(graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length);
         this.valueX = labelWidth + this.labelX;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

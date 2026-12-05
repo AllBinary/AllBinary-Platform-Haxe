@@ -23,7 +23,7 @@ class DamageableBaseBehavior implements DamageableInterface {
     }
 
     public function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     // throws Exception

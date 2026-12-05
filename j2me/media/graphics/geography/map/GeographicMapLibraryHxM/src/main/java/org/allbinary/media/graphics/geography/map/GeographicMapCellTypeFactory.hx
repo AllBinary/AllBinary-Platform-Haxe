@@ -34,19 +34,19 @@ class GeographicMapCellTypeFactory {
     }
 
     public function getStartType() : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getEndType() : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getEmptyType() : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function isPath(cellType : GeographicMapCellType) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

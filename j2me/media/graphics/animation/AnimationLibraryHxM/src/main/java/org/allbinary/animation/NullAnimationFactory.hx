@@ -18,14 +18,10 @@ package org.allbinary.animation;
 import javax.microedition.lcdui.Graphics;
 import org.allbinary.media.ScaleProperties;
 
-class NullAnimationFactory implements AnimationInterfaceFactoryInterface implements ProceduralAnimationInterfaceFactoryInterface {
+@:allow(org.allbinary.animation) class NullAnimationFactory implements AnimationInterfaceFactoryInterface implements ProceduralAnimationInterfaceFactoryInterface {
     public static var NULL_NOT_FOR_USE_ANIMATION_FACTORY : NullAnimationFactory = new NullAnimationFactory();
     private static var NULL_ANIMATION_FACTORY : NullAnimationFactory = new NullAnimationFactory();
-    private final NULL_ANIMATION : Animation = /* anonymous class body:
-        public function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
-        }
-
-*/ new Animation();
+    private final NULL_ANIMATION : Animation = new NAF_Anon_NULL_ANIMATION_1_0nve2cb();
     public final EMPTY_ARRAY : haxe.ds.Vector<Animation> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
     public function new() {
     }

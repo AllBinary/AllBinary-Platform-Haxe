@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.hud.basic;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.game.graphics.hud.BasicHud;
@@ -56,7 +56,7 @@ class PositionWidget extends BasicHud {
         } else {
             stringBuffer.append("th");
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

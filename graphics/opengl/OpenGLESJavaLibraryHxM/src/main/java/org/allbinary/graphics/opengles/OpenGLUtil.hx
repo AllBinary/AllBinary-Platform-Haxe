@@ -1,8 +1,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles;
 
-//import javax.microedition.khronos.opengles.GL10;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.lcdui.Image;
 import org.allbinary.device.LoadTextures;
 import org.allbinary.device.OpenGLESGraphics;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas;
@@ -39,18 +39,30 @@ class OpenGLUtil {
     private final list : BasicArrayList = new BasicArrayListD();
     public final runnableList : BasicArrayList = new BasicArrayListD();
     private var created : Bool = false;
-    public function onSurfaceCreated(gl : GL10) : Void {
+    public function onSurfaceCreated(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.onSurfaceCreated_GL10(args[0]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.onSurfaceCreated_GL10_LoadTextures(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: onSurfaceCreated");
+    }
+
+    public function onSurfaceCreated_GL10(gl : GL10) : Void {
         try {
             if (!this.created) {
                 this.created = true;
-                PreLogUtil.put(CommonLabels.getInstance().START_LABEL + OpenGLCapabilities.getInstance().toString(), this, this.renderStrings.ON_SURFACE_CREATED);
+                PreLogUtil.put(CommonLabels.getInstance().START_LABEL + Std.string(OpenGLCapabilities.getInstance()), this, this.renderStrings.ON_SURFACE_CREATED);
             }
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e);
         }
     }
 
-    public function onSurfaceCreated(gl : GL10, loadTextures : LoadTextures) : Void {
+    public function onSurfaceCreated_GL10_LoadTextures(gl : GL10, loadTextures : LoadTextures) : Void {
         try {
             loadTextures.load(gl);
             OpenGLLogUtil.getInstance().logError(gl);
@@ -119,10 +131,10 @@ class OpenGLUtil {
     // throws Exception
     private function set(gl : GL10) : Void {
         final size : Int = this.list.size();
-        var image : Any = null;
+        var image : OpenGLESImage = null;
         for (index2 in 0...size) {
-            image = this.list.get(index2);
-            ((cast image : OpenGLESImage)).set(gl);
+            image = (cast this.list.get(index2) : OpenGLESImage);
+            image.set(gl);
         }
     }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles.shader;
 
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.graphics.opengles.OpenGLProcessor;
 import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory;
 
@@ -28,7 +28,7 @@ class ShaderComposite {
     public final modelViewProjection : ModelViewProjection;
     public final colorOpenGLProcessor : OpenGLProcessor;
     public final vertexOpenGLProcessor : OpenGLProcessor;
-    public var useProgramShaderOpenGLProcessor : OpenGLProcessor = null;
+    public var useProgramShaderOpenGLProcessor : OpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     public var shaderMatrixOpenGLProcessor : OpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     public var colorEnableVertexAttribArrayOpenGLProcessor : OpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     public var normalEnableVertexAttribArrayOpenGLProcessor : OpenGLProcessor = NullOpenGLProcessorFactory.getInstance();

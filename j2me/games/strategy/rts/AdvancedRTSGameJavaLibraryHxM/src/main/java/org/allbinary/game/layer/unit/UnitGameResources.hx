@@ -39,28 +39,28 @@ class UnitGameResources extends BasicGameResources {
     public override function append(ROOT : String, sizeString : String) : Void {
         super.append(ROOT, sizeString);
         var string : String = GameGraphicsResourceUtil.getInstance().getName();
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length());
+        BasicGameResources.stringBuffer.delete(0, jre.lang.JavaString.length(BasicGameResources.stringBuffer));
         BasicGameResources.stringBuffer.append(ROOT);
         BasicGameResources.stringBuffer.append(UnitGameResources.DESTROY);
         BasicGameResources.stringBuffer.append(string);
         BasicGameResources.stringBuffer.append(sizeString);
-        this.RESOURCE_DESTROY = BasicGameResources.stringBuffer.toString();
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length());
+        this.RESOURCE_DESTROY = Std.string(BasicGameResources.stringBuffer);
+        BasicGameResources.stringBuffer.delete(0, jre.lang.JavaString.length(BasicGameResources.stringBuffer));
         BasicGameResources.stringBuffer.append(UnitGameResources.ICON);
         BasicGameResources.stringBuffer.append(ROOT);
-        this.RESOURCE_ICON_ANIMATION = BasicGameResources.stringBuffer.toString();
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length());
+        this.RESOURCE_ICON_ANIMATION = Std.string(BasicGameResources.stringBuffer);
+        BasicGameResources.stringBuffer.delete(0, jre.lang.JavaString.length(BasicGameResources.stringBuffer));
         BasicGameResources.stringBuffer.append(ROOT);
         BasicGameResources.stringBuffer.append(UnitGameResources.ICON);
         BasicGameResources.stringBuffer.append(string);
         BasicGameResources.stringBuffer.append(this.ICON_SIZE);
-        this.RESOURCE_ICON = BasicGameResources.stringBuffer.toString();
-        BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length());
+        this.RESOURCE_ICON = Std.string(BasicGameResources.stringBuffer);
+        BasicGameResources.stringBuffer.delete(0, jre.lang.JavaString.length(BasicGameResources.stringBuffer));
         BasicGameResources.stringBuffer.append(ROOT);
         BasicGameResources.stringBuffer.append(UnitGameResources.ICON_BUILD);
         BasicGameResources.stringBuffer.append(string);
         BasicGameResources.stringBuffer.append(this.ICON_SIZE);
-        this.RESOURCE_ICON_BUILD = BasicGameResources.stringBuffer.toString();
+        this.RESOURCE_ICON_BUILD = Std.string(BasicGameResources.stringBuffer);
     }
 
     // throws Exception

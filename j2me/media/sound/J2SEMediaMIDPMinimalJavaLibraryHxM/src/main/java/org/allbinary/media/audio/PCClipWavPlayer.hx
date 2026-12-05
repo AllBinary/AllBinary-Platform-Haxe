@@ -16,24 +16,24 @@
 package org.allbinary.media.audio;
 
 import org.allbinary.thread.ARunnable;
-//import java.io.ByteArrayInputStream;
-//import java.io.InputStream;
-//import javax.microedition.media.Control;
-//import javax.microedition.media.MediaException;
-//import javax.microedition.media.PlayerListener;
-//import javax.sound.sampled.AudioInputStream;
-//import javax.sound.sampled.AudioSystem;
-//import javax.sound.sampled.Clip;
-//import javax.sound.sampled.FloatControl;
-//import javax.sound.sampled.LineEvent;
-//import javax.sound.sampled.LineListener;
+import jre.io.ByteArrayInputStream;
+import jre.io.InputStream;
+import javax.microedition.media.Control;
+import javax.microedition.media.MediaException;
+import javax.microedition.media.PlayerListener;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
+import javax.sound.sampled.LineEvent;
+import javax.sound.sampled.LineListener;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.thread.MusicThreadPool;
 
-class PCClipWavPlayer extends BasicPlayer implements LineListener {
+@:allow(org.allbinary.media.audio) class PCClipWavPlayer extends BasicPlayer implements LineListener {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final audioInputStream : AudioInputStream;
     private final clip : Clip;
@@ -45,8 +45,8 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
             audioInputStream = AudioSystem.getAudioInputStream(inputStream);
             clip = this.create(audioInputStream);
             if (clip == null) {
-                this.logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, new haxe.Exception());
-                throw new haxe.Exception();
+                this.logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, new jre.lang.JavaException());
+                throw new jre.lang.JavaException();
             }
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
@@ -56,16 +56,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     }
 
     public override function close() : Void {
-        MusicThreadPool.getInstance().runTask(/* anonymous class body:
-            public function run() : Void {
-                try {
-                    close2();
-                } catch (e : haxe.Exception) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
-                }
-            }
-
-*/ new ARunnable());
+        MusicThreadPool.getInstance().runTask(new PCClipWavPlayer_Anon_close_1(this));
     }
 
     // throws Exception
@@ -82,16 +73,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     // throws MediaException
     // synchronized
     public override function start() : Void {
-        MusicThreadPool.getInstance().runTask(/* anonymous class body:
-            public function run() : Void {
-                try {
-                    start2();
-                } catch (e : haxe.Exception) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
-                }
-            }
-
-*/ new ARunnable());
+        MusicThreadPool.getInstance().runTask(new PCClipWavPlayer_Anon_start_1(this));
     }
 
     // throws Exception
@@ -113,16 +95,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     // throws MediaException
     // synchronized
     public override function stop() : Void {
-        MusicThreadPool.getInstance().runTask(/* anonymous class body:
-            public function run() : Void {
-                try {
-                    stop2();
-                } catch (e : haxe.Exception) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
-                }
-            }
-
-*/ new ARunnable());
+        MusicThreadPool.getInstance().runTask(new PCClipWavPlayer_Anon_stop_1(this));
     }
 
     // throws Exception
@@ -145,7 +118,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     private function getVolume() : Float {
         final masterGainFloatControl : FloatControl = (cast clip.getControl(FloatControl.Type.MASTER_GAIN) : FloatControl);
-        return Math.pow(10.0, masterGainFloatControl.getValue() / 20.0);
+        return jre.lang.JavaNumber.toFloat(Math.pow(10.0, jre.lang.JavaNumber.toFloat(masterGainFloatControl.getValue()) /20.0));
     }
 
     private function setVolumeF(volume : Float) : Void {
@@ -153,19 +126,19 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
             throw new IllegalArgumentException("Volume: " + volume);
         }
         final masterGainFloatControl : FloatControl = (cast this.clip.getControl(FloatControl.Type.MASTER_GAIN) : FloatControl);
-        masterGainFloatControl.setValue(20.0 * Math.log10(volume));
+        masterGainFloatControl.setValue(20.0 * jre.lang.JavaNumber.toFloat((Math.log(volume) / 2.302585092994046)));
     }
 
     public override function getDuration() : haxe.Int64 {
-        return this.clip.getMicrosecondLength() / 1000;
+        return jre.lang.JavaNumber.divide(this.clip.getMicrosecondLength(), 1000);
     }
 
-    public override function update(event : LineEvent) : Void {
-        if (event.getType().equals(LineEvent.Type.STOP)) {
+    public function update(event : LineEvent) : Void {
+        if (jre.lang.JavaObject.equals(event.getType(), LineEvent.Type.STOP)) {
             final size : Int = this.listenersList.size();
             for (index in 0...size) {
                 var listener : PlayerListener = (cast this.listenersList.get(size) : PlayerListener);
-                listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
+                listener.playerUpdate(this, javax.microedition.media.PlayerListener.PlayerListenerFields.END_OF_MEDIA, null);
             }
         }
     }

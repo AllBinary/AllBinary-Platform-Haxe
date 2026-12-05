@@ -36,10 +36,10 @@ class LazyImageRotationAnimationFactory implements AnimationInterfaceFactoryInte
     }
 
     // throws Exception
-    public function getInstance(instanceId : Int) : Animation {
+    public function getInstanceFor(instanceId : Int) : Animation {
         if (this.animationInterfaceFactoryInterface.getImage().isReady()) {
             this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties);
-            return this.animationInterfaceFactoryInterface.getInstance(instanceId);
+            return this.animationInterfaceFactoryInterface.getInstanceFor(instanceId);
         } else {
             return new LazyImageRotationAnimation(this.layoutIndex, instanceId, this.scaleProperties, this.animationInterfaceFactoryInterface, this.animationInterfaceFactoryInterface.animationBehaviorFactory.getOrCreateInstance());
         }

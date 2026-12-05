@@ -23,6 +23,7 @@ class UnitWaypointStrings {
         return UnitWaypointStrings.instance;
     }
 
+    public final PATHING : String = "Pathing";
     public final WANDERING : String = "Order?";
     public final THINKING : String = "Thinking";
     public final THINKING_ABOUT_TARGET : String = "Hmmm";
@@ -36,6 +37,10 @@ class UnitWaypointStrings {
     public final ALREADY_THERE_SHORT : String = "Again?";
     public final ALREADY_THERE : String = "Already There";
     public final NEXT_PATH_NODE : String = CommonLabels.getInstance().NEXT + " Path Node";
+    public final _ALL_VISITED_SHORT : String = " Arrived";
+    public final _ALREADY_THERE_SHORT : String = " Again?";
+    public final VISITED_MOST_OF_THE_PATH : String = " visited most of the path";
+    public final RETURNING_AS_WAYPOINT_PATH_LIST : String = " returning as waypointPathsList was runningWaypointPathList";
     public function new() {
     }
 }

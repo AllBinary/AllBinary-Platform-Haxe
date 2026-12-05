@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.graphics.geography.map.racetrack;
 
-//import javax.microedition.lcdui.game.TiledLayer;
+import javax.microedition.lcdui.game.TiledLayer;
 
 class TiledLayerFactory {
-    public function getInstance(raceTrackData : RaceTrackData) : TiledLayer {
+    public function getInstanceFor(raceTrackData : RaceTrackData) : TiledLayer {
         final mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = raceTrackData.getMapArray();
         return new TiledLayer(mapArray[0].length, mapArray.length, raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
     }

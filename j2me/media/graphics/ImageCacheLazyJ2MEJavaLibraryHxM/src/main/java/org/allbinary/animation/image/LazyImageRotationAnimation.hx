@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.khronos.opengles.GL;
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.khronos.opengles.GL;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.animation.AnimationBehavior;
 import org.allbinary.animation.IndexedAnimation;
 import org.allbinary.animation.NullRotationAnimationFactory;
@@ -33,8 +33,8 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.media.ScaleProperties;
 import org.allbinary.util.CircularIndexUtil;
 
-class LazyImageRotationAnimation extends RotationAnimation {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+@:allow(org.allbinary.animation.image) class LazyImageRotationAnimation extends RotationAnimation {
+    public final logUtil_LazyImageRotationAnimation : LogUtil = LogUtil.getInstance();
     public final layoutIndex : Int;
     public final instanceId : Int;
     public final animationInterfaceFactoryInterface : BaseImageAnimationFactory;
@@ -49,46 +49,8 @@ class LazyImageRotationAnimation extends RotationAnimation {
         final imageCache : ImageCache = ImageCacheFactory.getInstance();
         imageCache.add(this);
         this.scaleProperties = scaleProperties;
-        this.NULL_INDEX_ANIMATION = (cast NullRotationAnimationFactory.getFactoryInstance().getInstance(0) : IndexedAnimation);
-        // Java inner class: Haxe does not nest classes so move this to its own module
-        class ActualRotationAnimation extends RotationAnimation {
-            private final lazyImageRotationAnimation : LazyImageRotationAnimation;
-            private var index : Int = 0;
-            public function new(lazyImageRotationAnimation : LazyImageRotationAnimation) {
-                super(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
-                this.lazyImageRotationAnimation = lazyImageRotationAnimation;
-            }
-
-            public override function setFrame(index : Int) : Void {
-                this.index = index;
-            }
-
-            public override function getFrame() : Int {
-                return this.index;
-            }
-
-            public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
-                try {
-                    ImageCacheFactory.getInstance().insertFirst(this);
-                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION;
-                } catch (e : haxe.Exception) {
-                    final logUtil : LogUtil = LogUtil.getInstance();
-                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-                }
-            }
-
-            public override function paintThreedXYZ(graphics : Graphics, x : Int, y : Int, z : Int) : Void {
-                try {
-                    ImageCacheFactory.getInstance().insertFirst(this);
-                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION;
-                } catch (e : haxe.Exception) {
-                    final logUtil : LogUtil = LogUtil.getInstance();
-                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-                }
-            }
-
-        }
-        this.animation = new ActualRotationAnimation(this);
+        this.NULL_INDEX_ANIMATION = (cast NullRotationAnimationFactory.getFactoryInstance().getInstanceFor(0) : IndexedAnimation);
+        this.animation = new LIRA_ActualRotationAnimation_1e0o64j(this, this, animationBehavior);
     }
 
     private static final SET_REAL_ANIMATION : String = "setRealAnimation";
@@ -96,10 +58,10 @@ class LazyImageRotationAnimation extends RotationAnimation {
         try {
             final animation : IndexedAnimation = this.animation;
             this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties);
-            this.animation = (cast this.animationInterfaceFactoryInterface.getInstance(this.instanceId) : IndexedAnimation);
+            this.animation = (cast this.animationInterfaceFactoryInterface.getInstanceFor(this.instanceId) : IndexedAnimation);
             this.animation.setState(animation);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e);
+            this.logUtil_LazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e);
         }
     }
 
@@ -244,7 +206,7 @@ class LazyImageRotationAnimation extends RotationAnimation {
         try {
             this.animation.paintXY(graphics, x, y);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+            this.logUtil_LazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
         }
     }
 
@@ -252,14 +214,14 @@ class LazyImageRotationAnimation extends RotationAnimation {
         try {
             this.animation.paintThreedXYZ(graphics, x, y, z);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+            this.logUtil_LazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
         }
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         final commonSeps : CommonSeps = CommonSeps.getInstance();
         final image : Image = this.animationInterfaceFactoryInterface.getImage();
-        return new StringMaker().append(super.toString()).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(Std.int(image.getWidth())).append(commonSeps.SPACE).appendint(Std.int(image.getHeight())).toString();
+        return Std.string(new StringMaker().append(super.toString()).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(jre.lang.JavaNumber.toInt(image.getWidth())).append(commonSeps.SPACE).appendint(jre.lang.JavaNumber.toInt(image.getHeight())));
     }
 
 }

@@ -30,12 +30,12 @@ class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase 
     }
 
     // throws Exception
-    public override function getTotalCost(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
+    public override function getTotalCost_BasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition) : haxe.Int64 {
         final geographicMapCellType : GeographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition);
         final geographicMapCellType2 : GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition);
         final raceTrackGeographicMapCellType : RaceTrackGeographicMapCellType = (cast geographicMapCellType : RaceTrackGeographicMapCellType);
         final raceTrackGeographicMapCellType2 : RaceTrackGeographicMapCellType = (cast geographicMapCellType2 : RaceTrackGeographicMapCellType);
-        return haxe.Int64.ofInt(raceTrackGeographicMapCellType.getTravelCost()) + raceTrackGeographicMapCellType2.getTravelCost();
+        return jre.lang.JavaNumber.toInt64(raceTrackGeographicMapCellType.getTravelCost()) + raceTrackGeographicMapCellType2.getTravelCost();
     }
 
 }

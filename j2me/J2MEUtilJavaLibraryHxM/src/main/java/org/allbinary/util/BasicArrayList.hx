@@ -230,7 +230,7 @@ class BasicArrayList {
 
     public function toArrayType(objectArray : haxe.ds.Vector<Any>) : haxe.ds.Vector<Any> {
         if (objectArray.length < this.currentIndex) {
-            return this.arrayUtil.copyOfType(this.objectArray, this.currentIndex, Type.getClass(objectArray));
+            return this.arrayUtil.copyOfType(this.objectArray, this.currentIndex, std.Type.getClass(objectArray));
         }
         haxe.ds.Vector.blit(this.objectArray, 0, objectArray, 0, this.currentIndex);
         if (objectArray.length > this.currentIndex) {

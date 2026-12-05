@@ -32,7 +32,7 @@ class GeographicMapCellType {
                 geographicMapCellTypeArray[type] = this;
             } else {
                 if (reset != -1) {
-                    throw new haxe.Exception();
+                    throw new jre.lang.JavaException();
                 }
             }
         }
@@ -43,7 +43,7 @@ class GeographicMapCellType {
     }
 
     public function toString() : String {
-        return SmallIntegerSingletonFactory.getInstance().getAt(this.type).toString();
+        return Std.string(SmallIntegerSingletonFactory.getInstance().getAt(this.type));
     }
 
 }

@@ -47,7 +47,7 @@ class PathCacheFactory {
     public function removeAll() : Void {
         this.hashtable.clear();
         if (this.hashtable.size() > 0) {
-            throw new haxe.Exception("Did not clear");
+            throw new jre.lang.JavaException("Did not clear");
         }
     }
 

@@ -23,7 +23,7 @@ class PaintableToImageUtil {
     private static final instance : PaintableToImageUtil = new PaintableToImageUtil();
     // throws Exception
     public static function getImage(paintableInterface : PaintableInterface, width : Int, height : Int) : Image {
-        var image : Image = GameFeatureImageCacheFactory.getInstance().get(Type.getClassName(Type.getClass(PaintableToImageUtil.instance)), width, height);
+        var image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(PaintableToImageUtil.instance)), width, height);
         var graphics : Graphics = image.getGraphics();
         paintableInterface.paint(graphics);
         return image;

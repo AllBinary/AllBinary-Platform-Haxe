@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil;
 import org.allbinary.logic.system.security.licensing.LockedUtil;
@@ -34,7 +34,7 @@ import org.allbinary.thread.ABRunnable;
 import org.allbinary.thread.ThreadObjectUtil;
 import org.allbinary.time.TimeDelayHelper;
 
-class MapSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface implements PlayerGameInputCompositeInterface {
+@:allow(org.allbinary.game.input) class MapSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface implements PlayerGameInputCompositeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final gameCanvas : AllBinaryGameCanvas;
     private final raceTrackGeographicMapInterfaceFactoryInterface : MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface;
@@ -42,28 +42,10 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     private final inputTimeHelper : TimeDelayHelper = new TimeDelayHelper(650);
     private final playerGameInput : PlayerGameInput;
     private final lockedIndex : Int;
-    private final abRunnable : ABRunnable = /* anonymous class body:
-        public function run() : Void {
-            try {
-                this.setRunning(true);
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
-                final track : Int = preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1;
-                final wave : Int = raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack(track);
-                gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave);
-                gameCanvas.buildGameInit(false);
-                GameKeyEventHandler.getInstance().removeListener(getPlayerGameInput());
-                this.setRunning(false);
-            } catch (e : haxe.Exception) {
-                this.setRunning(false);
-                final logUtil : LogUtil = LogUtil.getInstance();
-                final commonStrings : CommonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-*/ new ABRunnable();
+    private final abRunnable : ABRunnable;
     public function new(gameCanvas : AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface : MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable : PreGameSelectorPaintable, lockedIndex : Int) {
         super();
+        this.abRunnable = new MSGIP_MapSelectionRunnable_1wcqqr5(this, this);
         this.gameCanvas = gameCanvas;
         this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface;
         this.preGameSelectorPaintable = mapSelectorPaintable;
@@ -77,7 +59,7 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     }
 
     // throws Exception
-    public override function onInput(list : BasicArrayList) : Void {
+    public function onInput(list : BasicArrayList) : Void {
         var size : Int = list.size();
         for (index in 0...size) {
             var anyType : Any = list.get(index);
@@ -105,17 +87,17 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     }
 
     // throws Exception
-    public override function processInput(layerManager : AllBinaryLayerManager) : Void {
+    public function processInput(layerManager : AllBinaryLayerManager) : Void {
     }
 
-    public override function initInputProcessors() : Void {
+    public function initInputProcessors() : Void {
     }
 
-    public override function getName() : String {
-        return this.toString();
+    public function getName() : String {
+        return Std.string(this);
     }
 
-    public override function getPlayerGameInput() : PlayerGameInput {
+    public function getPlayerGameInput() : PlayerGameInput {
         return this.playerGameInput;
     }
 

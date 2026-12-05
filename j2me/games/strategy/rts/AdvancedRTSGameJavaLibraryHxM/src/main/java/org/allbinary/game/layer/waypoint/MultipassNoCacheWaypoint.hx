@@ -67,7 +67,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
             if (this.ownerLayer.shouldHandleStartSameAsEnd()) {
                 return PathFindingInfo.NULL_PATH_FINDING_INFO;
             } else {
-                throw new haxe.Exception("Start should not be End: " + endGeographicMapCellPosition);
+                throw new jre.lang.JavaException("Start should not be End: " + endGeographicMapCellPosition);
             }
         }
         final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
@@ -95,7 +95,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
             final list : BasicArrayList = PathGenerator.getInstance().createN(geographicMapInterface, pathFindingInfo, 2, multipassState);
             if (list != null && list != BasicArrayListUtil.getInstance().getImmutableInstance()) {
                 if (list.size() < 1) {
-                    throw new haxe.Exception("Path may have been cleared by clearing caching");
+                    throw new jre.lang.JavaException("Path may have been cleared by clearing caching");
                 }
                 return list;
             }
@@ -131,7 +131,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     }
 
     // throws Exception
-    public override function onBuildingEvent(event : RTSLayerEvent) : Void {
+    public function onBuildingEvent(event : RTSLayerEvent) : Void {
     }
 
     public override function reset() : Void {
@@ -139,7 +139,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     }
 
     // throws Exception
-    public override function visit(unitLayer : PathFindingLayerInterface) : Void {
+    public override function visit_PathFindingLayerInterface(unitLayer : PathFindingLayerInterface) : Void {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }

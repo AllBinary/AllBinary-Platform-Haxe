@@ -36,7 +36,7 @@ class CollidableBaseBehavior implements CollidableInterface {
     }
 
     public function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     public function setCollidable(collidable : Bool) : Void {
@@ -49,7 +49,7 @@ class CollidableBaseBehavior implements CollidableInterface {
 
     // throws Exception
     public function collide(ownerLayer : CollidableCompositeLayer, allbinaryCollidableLayer : CollidableCompositeLayer) : Void {
-        throw new jre.lang.JavaException(Std.string(new StringMaker().append(this.commonStrings.NOT_IMPLEMENTED).append(CommonLabels.getInstance().COLON_SEP).append(Type.getClassName(Type.getClass(this)))));
+        throw new jre.lang.JavaException(Std.string(new StringMaker().append(this.commonStrings.NOT_IMPLEMENTED).append(CommonLabels.getInstance().COLON_SEP).append(std.Type.getClassName(std.Type.getClass(this)))));
     }
 
     public function isCollision(ownerLayer : CollidableCompositeLayer, collisionLayer : CollidableCompositeLayer) : Bool {

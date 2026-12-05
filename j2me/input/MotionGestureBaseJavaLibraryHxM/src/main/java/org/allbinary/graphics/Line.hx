@@ -33,8 +33,8 @@ class Line {
     }
 
     private function update() : Void {
-        this.deltaX = this.getP1().getX() - this.getP2().getX();
-        this.deltaY = this.getP1().getY() - this.getP2().getY();
+        this.deltaX = jre.lang.JavaNumber.toFloat(this.getP1().getX())- jre.lang.JavaNumber.toFloat(this.getP2().getX());
+        this.deltaY = jre.lang.JavaNumber.toFloat(this.getP1().getY())- jre.lang.JavaNumber.toFloat(this.getP2().getY());
     }
 
     public function getDeltaX() : Float {

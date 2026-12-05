@@ -37,7 +37,7 @@ class GeographicMapCellPositionTracking {
 
     // throws Exception
     public function updateStart(gameCanvasInterface : AllBinaryGameCanvasInterface, layer : AllBinaryLayer) : Bool {
-        if (gameCanvasInterface != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if ((cast gameCanvasInterface : Dynamic) != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast gameCanvasInterface.getLayerManager() : GeographicMapCompositeInterface);
             final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
             this.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP() + layer.getHalfWidth(), layer.getYP() + layer.getHalfHeight());

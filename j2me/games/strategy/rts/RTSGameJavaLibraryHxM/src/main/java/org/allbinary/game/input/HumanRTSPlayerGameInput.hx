@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.input.form.RTSFormInput;
 import org.allbinary.game.layer.MultiSelectPaintable;
 import org.allbinary.game.layer.RTSGameStrings;
@@ -66,13 +66,15 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
     private final rectangleCollisionUtil : RectangleCollisionUtil = RectangleCollisionUtil.getInstance();
     private final touchMotionGestureFactory : TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
-    private final PRESSED : MotionGestureInput = this.touchMotionGestureFactory.PRESSED;
-    private final RELEASED : MotionGestureInput = this.touchMotionGestureFactory.RELEASED;
+    private final PRESSED : MotionGestureInput;
+    private final RELEASED : MotionGestureInput;
     private final touchButtonsBuilderFactory : TouchButtonsBuilderFactory;
     private final notYoursGameNotificationEvent : GameNotificationEvent;
     private var selectedRtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
     public function new(gameCanvas : AllBinaryGameCanvas, inputList : BasicArrayList, playerInputId : Int, towerInfoPaintable : RTSLayerInfoPaintable, rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerPositionFinderInterface : LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface : SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory : TouchButtonsBuilderFactory) {
         super(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface);
+        this.PRESSED = this.touchMotionGestureFactory.PRESSED;
+        this.RELEASED = this.touchMotionGestureFactory.RELEASED;
         this.touchButtonsBuilderFactory = touchButtonsBuilderFactory;
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
         this.notYoursGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().NOT_YOURS, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
@@ -147,7 +149,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         stringBuffer.appendint(rectX2);
         stringBuffer.append(this.SPACE);
         stringBuffer.appendint(rectY2);
-        this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
+        this.logUtil.putF(Std.string(stringBuffer), this, this.METHOD);
         var rtsLayer : RTSLayer = null;
         {
             var index : Int = rtsLayerList.size() - 1;
@@ -159,12 +161,12 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
             stringBuffer.append(rtsLayer.getName());
             stringBuffer.append(this.SPACE);
             stringBuffer.append(this.AT);
-            stringBuffer.appendint(Std.int((viewPosition.getX() + rtsLayer.getHalfWidth())));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt((viewPosition.getX() + rtsLayer.getHalfWidth())));
             stringBuffer.append(this.SPACE);
-            stringBuffer.appendint(Std.int((viewPosition.getY() + rtsLayer.getHalfHeight())));
-            this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt((viewPosition.getY() + rtsLayer.getHalfHeight())));
+            this.logUtil.putF(Std.string(stringBuffer), this, this.METHOD);
             if (this.rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight())) {
-                this.logUtil.putF(new StringMaker().append(this.ADDING).append(rtsLayer.getName()).toString(), this, this.METHOD);
+                this.logUtil.putF(Std.string(new StringMaker().append(this.ADDING).append(rtsLayer.getName())), this, this.METHOD);
                 rtsLayer.select();
                 this.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer);
             }
@@ -222,7 +224,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
 
     public override function setSelectedRtsFormInput(selectedRtsFormInput : RTSFormInput) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
-        this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().START).append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, "setSelectedRtsFormInput");
+        this.logUtil.putF(Std.string(new StringMaker().append(CommonLabels.getInstance().START).append(StringUtil.getInstance().toString(selectedRtsFormInput))), this, "setSelectedRtsFormInput");
         super.setSelectedRtsFormInput(selectedRtsFormInput);
         this.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance());
     }
@@ -267,7 +269,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
             } else {
                 final endLevelTouchButtonsBuilder : EndLevelTouchButtonsBuilder = new EndLevelTouchButtonsBuilder();
                 if (this.touchButtonsBuilderFactory != null) {
-                    endLevelTouchButtonsBuilder.add(this.touchButtonsBuilderFactory.getInstance());
+                    endLevelTouchButtonsBuilder.add(this.touchButtonsBuilderFactory.getInstanceFor());
                 }
                 gameCanvas.updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder);
             }
@@ -281,7 +283,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
             } else {
                 final endLevelNoBuildingSelectedTouchButtonsBuilder : EndLevelNoBuildingSelectedTouchButtonsBuilder = new EndLevelNoBuildingSelectedTouchButtonsBuilder();
                 if (this.touchButtonsBuilderFactory != null) {
-                    endLevelNoBuildingSelectedTouchButtonsBuilder.add(this.touchButtonsBuilderFactory.getInstance());
+                    endLevelNoBuildingSelectedTouchButtonsBuilder.add(this.touchButtonsBuilderFactory.getInstanceFor());
                 }
                 gameCanvas.updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder);
             }
@@ -311,7 +313,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     public override function paint(graphics : Graphics) : Void {
         super.paint(graphics);
         if (this.startPoint != PointFactory.getInstance().ZERO_ZERO && this.endPoint != PointFactory.getInstance().ZERO_ZERO) {
-            graphics.setColor(Std.int(BasicColorFactory.getInstance().RED));
+            graphics.setColor(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().RED));
             var rectX1 : Int = this.startPoint.getX();
             var rectY1 : Int = this.startPoint.getY();
             var rectX2 : Int = this.endPoint.getX();
@@ -328,11 +330,11 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         }
     }
 
-    public override function onMotionGestureEvent(motionGestureEvent : MotionGestureEvent) : Void {
+    public function onMotionGestureEvent(motionGestureEvent : MotionGestureEvent) : Void {
         this.getMotionGestureInputList().add(motionGestureEvent);
     }
 
-    public override function onScrolledMotionGestureEvent(motionGestureEvent : MotionGestureEvent) : Void {
+    public function onScrolledMotionGestureEvent(motionGestureEvent : MotionGestureEvent) : Void {
     }
 
     private function getSelectedRtsLayer() : CollidableDestroyableDamageableLayer {

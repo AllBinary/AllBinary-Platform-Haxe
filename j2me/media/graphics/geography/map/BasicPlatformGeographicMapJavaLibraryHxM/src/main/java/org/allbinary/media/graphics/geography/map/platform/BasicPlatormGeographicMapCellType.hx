@@ -36,7 +36,7 @@ class BasicPlatormGeographicMapCellType {
         var type : Int = 0;
         for (index in 0...size) {
             typeAsInteger = ((cast types.get(index) : Null<Int>));
-            type = Std.int(typeAsInteger);
+            type = jre.lang.JavaNumber.toInt(typeAsInteger);
             new GeographicMapCellType(type, 0);
             typeArray[index] = type;
         }

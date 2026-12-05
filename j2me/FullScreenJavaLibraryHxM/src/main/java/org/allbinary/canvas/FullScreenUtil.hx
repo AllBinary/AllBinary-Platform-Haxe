@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.canvas;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.configuration.feature.MainFeatureFactory;
-//import javax.microedition.lcdui.CommandListener;
+import javax.microedition.lcdui.CommandListener;
 
 class FullScreenUtil {
     private static final instance : FullScreenUtil = new FullScreenUtil();

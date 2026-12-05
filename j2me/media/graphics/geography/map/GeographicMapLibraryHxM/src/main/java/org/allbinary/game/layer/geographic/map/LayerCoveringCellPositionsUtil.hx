@@ -37,8 +37,8 @@ class LayerCoveringCellPositionsUtil {
     // throws Exception
     public function getAll(geographicMapInterface : BasicGeographicMap, topLeftGeographicMapCellPosition : GeographicMapCellPosition, layerInterface : AllBinaryLayer, reusableList : BasicArrayList) : BasicArrayList {
         reusableList.clear();
-        var columns : Int = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth();
-        var rows : Int = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight();
+        var columns : Int = jre.lang.JavaNumber.divide(layerInterface.getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getCellWidth());
+        var rows : Int = jre.lang.JavaNumber.divide(layerInterface.getHeight(), geographicMapInterface.getAllBinaryTiledLayer().getCellHeight());
         if (columns == 0) {
             columns = 1;
         }

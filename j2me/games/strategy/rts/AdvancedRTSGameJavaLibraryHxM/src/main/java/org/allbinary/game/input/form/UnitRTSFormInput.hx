@@ -74,14 +74,14 @@ class UnitRTSFormInput extends RTSFormInput {
         this.getHashtable().put(Layer.ID, associatedRtsLayer);
         this.getHashtable().put(UnitRTSFormInput.DECAL_ID, ((cast rtsPlayerLayerInterface : AdvancedRTSPlayerLayerInterface)).getDecalBasicColor());
         if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance()) {
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, item, geographicMapCellPosition);
+            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstanceFor(layerManager, item, geographicMapCellPosition);
         } else {
-            var cellPoint : GPoint = geographicMapCellPosition.getPoint();
-            final rtsLayer : RTSLayer = (cast this.newUnconstructedRTSLayerInterfaceArray[itemIndex] : RTSLayer);
-            rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer.getZP());
-            final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast rtsLayer.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
+            var selectedCellPoint : GPoint = geographicMapCellPosition.getPoint();
+            final positionedLayer : RTSLayer = (cast this.newUnconstructedRTSLayerInterfaceArray[itemIndex] : RTSLayer);
+            positionedLayer.setPosition(selectedCellPoint.getX(), selectedCellPoint.getY(), positionedLayer.getZP());
+            final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast positionedLayer.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
             final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-            rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
+            positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface);
         }
         final cellPoint : GPoint = geographicMapCellPosition.getMidPoint();
         final rtsLayer : RTSLayer = (cast this.newUnconstructedRTSLayerInterfaceArray[itemIndex] : RTSLayer);
@@ -99,8 +99,8 @@ class UnitRTSFormInput extends RTSFormInput {
         stringBuffer.append(" for: $");
         stringBuffer.appendint(cost);
         stringBuffer.append(" with ");
-        stringBuffer.appendint(Std.int(capital.getTotalMoney()));
-        this.logUtil.putF(stringBuffer.toString(), this, "attemptBuild");
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(capital.getTotalMoney()));
+        this.logUtil.putF(Std.string(stringBuffer), this, "attemptBuild");
         if (cost <= capital.getTotalMoney()) {
             layerInterface.construct(rtsPlayerLayerInterface);
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance();

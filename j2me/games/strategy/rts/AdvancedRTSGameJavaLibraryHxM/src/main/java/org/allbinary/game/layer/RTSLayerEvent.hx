@@ -27,8 +27,8 @@ class RTSLayerEvent extends AllBinaryEventObject {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("RTSLayerEvent: \n");
         stringBuffer.append("RTSLayer: ");
-        stringBuffer.append(this.getRtsLayer().toString());
-        return stringBuffer.toString();
+        stringBuffer.append(Std.string(this.getRtsLayer()));
+        return Std.string(stringBuffer);
     }
 
     public function getRtsLayer() : PathFindingLayerInterface {

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input.form;
 
-//import javax.microedition.lcdui.game.SimpleTiledLayer;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.game.SimpleTiledLayer;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.layer.RTSLayerEvent;
 import org.allbinary.game.layer.building.event.BuildingEventListenerInterface;
 import org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler;
@@ -40,10 +40,12 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface im
     private var visibleCellPositions : haxe.ds.Vector<haxe.ds.Vector<Int>> = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
     private var currentlyVisibleCellPositions : haxe.ds.Vector<haxe.ds.Vector<Int>> = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
     public final ALL_VISIBLE_TILEDLAYER : SimpleTiledLayer = new SimpleTiledLayer(0, 0, 0, 0);
-    private var simpleTiledLayer : SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
-    private var paintSimpleTiledLayer : SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    private var simpleTiledLayer : SimpleTiledLayer;
+    private var paintSimpleTiledLayer : SimpleTiledLayer;
     private var currentIndex : Int = 0;
     public function new() {
+        this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+        this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
         LocalPlayerBuildingEventHandler.getInstance().addListenerInterface(this);
         ScrollMapEventHandler.getInstance().addListenerInterface(this);
     }
@@ -152,7 +154,7 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface im
     }
 
     public function paint(graphics : Graphics) : Void {
-        this.paintSimpleTiledLayer.paint(graphics, this.currentlyVisibleCellPositions);
+        this.paintSimpleTiledLayer.paint_Graphics_shortArrayArray(graphics, this.currentlyVisibleCellPositions);
     }
 
     private function setSimpleTiledLayer(simpleTiledLayer : SimpleTiledLayer) : Void {

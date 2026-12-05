@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer.hud.basic;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.opengles.OpenGLFeatureUtil;
 import org.allbinary.game.graphics.hud.BasicHud;
 import org.allbinary.graphics.color.BasicColor;
@@ -26,8 +26,8 @@ import org.allbinary.logic.math.PrimitiveLongSingleton;
 import org.allbinary.logic.math.PrimitiveLongUtil;
 
 class VelocityWidget extends BasicHud {
-    private final KILOMETERS_PER_HOUR_STR : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([" ".code, "k".code, "m".code, "/".code, "h".code]);
-    private final totalChars : Int = this.KILOMETERS_PER_HOUR_STR.length;
+    private final KILOMETERS_PER_HOUR_STR : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([" ".code, "k".code, "m".code, "/".code, "h".code] : Array<Int>));
+    private final totalChars : Int;
     private var velocity : Int;
     private var maxVelocity : Int;
     private var string : haxe.ds.Vector<Int> = PrimitiveLongSingleton.getInstance().ZERO;
@@ -38,6 +38,7 @@ class VelocityWidget extends BasicHud {
     private var offset2 : Int = 0;
     public function new(powerOfTenVelocity : Int, location : Int, direction : Int, basicColor : BasicColor) {
         super(location, direction, 2, basicColor);
+        this.totalChars = this.KILOMETERS_PER_HOUR_STR.length;
         this.powerOfTenVelocity = powerOfTenVelocity;
         this.maxVelocity = powerOfTenVelocity;
         this.velocity = 0;

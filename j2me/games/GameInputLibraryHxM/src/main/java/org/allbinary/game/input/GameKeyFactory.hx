@@ -28,7 +28,7 @@ class GameKeyFactory {
         return (cast GameKeyFactory.instance : GameKeyFactory);
     }
 
-    public final NONE : GameKey = new GameKey(InputFactory.getInstance().MAX - 1, "None");
+    public final NONE : GameKey = new GameKey(cast (InputFactory.getInstance().MAX - 1), "None");
     public final UP : GameKey = new GameKey(Canvas.UP, CommonPhoneStrings.getInstance().UP);
     public final DOWN : GameKey = new GameKey(Canvas.DOWN, CommonPhoneStrings.getInstance().DOWN);
     public final LEFT : GameKey = new GameKey(Canvas.LEFT, CommonPhoneStrings.getInstance().LEFT);

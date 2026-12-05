@@ -118,7 +118,7 @@ class WaypointRTSFormInput extends RTSFormInput {
     private function processCellPosition(rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerManager : AllBinaryLayerManager, geographicMapCellPosition : GeographicMapCellPosition) : Void {
         var itemIndex : Int = this.getSelectedStickyItemIndex();
         if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance()) {
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, this.getSelectedStickyItem(), geographicMapCellPosition);
+            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstanceFor(layerManager, this.getSelectedStickyItem(), geographicMapCellPosition);
         } else {
             final cellPoint : GPoint = geographicMapCellPosition.getPoint();
             final rtsLayer : RTSLayer = (cast this.newUnconstructedRTSLayerInterfaceArray[itemIndex] : RTSLayer);
@@ -144,7 +144,7 @@ class WaypointRTSFormInput extends RTSFormInput {
     public function attemptBuild(rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerManager : AllBinaryLayerManager, layerInterface : RTSLayer, itemIndex : Int) : Bool {
         this.logUtil.putF("Layer: " + layerInterface, this, "attemptBuild");
         if (layerInterface == null) {
-            this.logUtil.put("Layer was null", this, "attemptBuild", new haxe.Exception());
+            this.logUtil.put("Layer was null", this, "attemptBuild", new jre.lang.JavaException());
             return false;
         }
         var geographicMapCellPositionArea : GeographicMapCellPositionAreaBase = layerInterface.geographicMapCellPositionAreaBase;
@@ -181,8 +181,8 @@ class WaypointRTSFormInput extends RTSFormInput {
         stringBuffer.append(" for: $");
         stringBuffer.appendint(cost);
         stringBuffer.append(" with ");
-        stringBuffer.appendint(Std.int(capital.getTotalMoney()));
-        this.logUtil.putF(stringBuffer.toString(), this, "attemptBuild");
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(capital.getTotalMoney()));
+        this.logUtil.putF(Std.string(stringBuffer), this, "attemptBuild");
         if (cost <= capital.getTotalMoney()) {
             layerInterface.construct(rtsPlayerLayerInterface);
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance();

@@ -26,12 +26,12 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     private final mathUtil : MathUtil = MathUtil.getInstance();
     private final geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory;
     private final geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface;
-    private final geographicMapCellTypeFactory : GeographicMapCellTypeFactory;
+    private final geographicMapCellTypeFactory_BasicGeographicMap : GeographicMapCellTypeFactory;
     public function new(id : Null<Int>, name : String, cellTypeIdToGeographicMapCellType : haxe.ds.Vector<Int>, tiledLayer : AllBinaryTiledLayer, foregroundBasicColor : BasicColor, backgroundBasicColor : BasicColor, geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory : GeographicMapCellTypeFactory) {
         super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
-        this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(this);
-        this.geographicMapCellTypeFactory = geographicMapCellTypeFactory;
+        this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstanceFor(this);
+        this.geographicMapCellTypeFactory_BasicGeographicMap = geographicMapCellTypeFactory;
     }
 
     // throws Exception
@@ -46,7 +46,7 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
             case switchValue if (switchValue == 3):
                 return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1);
             default:
-                throw new haxe.Exception("Only Four Directions");
+                throw new jre.lang.JavaException("Only Four Directions");
         }
     }
 
@@ -93,17 +93,17 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     }
 
     // throws Exception
-    public override function getCellPositionAtXY(x : Int, y : Int) : GeographicMapCellPosition {
+    public function getCellPositionAtXY(x : Int, y : Int) : GeographicMapCellPosition {
         final allBinaryTiledLayer : AllBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        final i_column : Int = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        final i_row : Int = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
+        final i_column : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(x, allBinaryTiledLayer.getCellHeight())));
+        final i_row : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(y, allBinaryTiledLayer.getCellWidth())));
         return this.geographicMapCellPositionFactory.getAt(i_column, i_row);
     }
 
-    public override function getCellPositionAtXYNoThrow(x : Int, y : Int) : GeographicMapCellPosition {
+    public function getCellPositionAtXYNoThrow(x : Int, y : Int) : GeographicMapCellPosition {
         final allBinaryTiledLayer : AllBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        final i_column : Int = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        final i_row : Int = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
+        final i_column : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(x, allBinaryTiledLayer.getCellHeight())));
+        final i_row : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(y, allBinaryTiledLayer.getCellWidth())));
         if (allBinaryTiledLayer.getColumns() > i_column && allBinaryTiledLayer.getRows() > i_row) {
             try {
                 return this.geographicMapCellPositionFactory.getAt(i_column, i_row);
@@ -131,10 +131,10 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     public function getCellPositionAtNoThrow(x : Int, y : Int, x2 : Int, y2 : Int, geographicMapCellPositionList : BasicArrayList) : BasicArrayList {
         geographicMapCellPositionList.clear();
         final allBinaryTiledLayer : AllBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        final i_columnMin : Int = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        final i_rowMin : Int = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
-        final i_columnMax : Int = this.mathUtil.abs(x2 / allBinaryTiledLayer.getCellHeight()) + 1;
-        final i_rowMax : Int = this.mathUtil.abs(y2 / allBinaryTiledLayer.getCellWidth()) + 1;
+        final i_columnMin : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(x, allBinaryTiledLayer.getCellHeight())));
+        final i_rowMin : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(y, allBinaryTiledLayer.getCellWidth())));
+        final i_columnMax : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(x2, allBinaryTiledLayer.getCellHeight())) + 1);
+        final i_rowMax : Int = jre.lang.JavaNumber.toInt(this.mathUtil.abs(jre.lang.JavaNumber.divide(y2, allBinaryTiledLayer.getCellWidth())) + 1);
         for (columnIndex in i_columnMin...i_columnMax) {
             for (rowIndex in i_rowMin...i_rowMax) {
                 if (allBinaryTiledLayer.getColumns() > columnIndex && allBinaryTiledLayer.getRows() > rowIndex) {
@@ -146,12 +146,12 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     }
 
     // throws Exception
-    public override function getCellPositionsAt(layer : Layer, currentCellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>, cellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>) : Bool {
+    public function getCellPositionsAt(layer : Layer, currentCellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>, cellPositionArray : haxe.ds.Vector<haxe.ds.Vector<GeographicMapCellPosition>>) : Bool {
         var hasChanged : Bool = false;
         final size : Int = cellPositionArray.length;
         final size2 : Int = cellPositionArray[0].length;
-        final xPortion : Int = layer.getXP() / (size - 1);
-        final yPortion : Int = layer.getYP() / (size - 1);
+        final xPortion : Int = jre.lang.JavaNumber.divide(layer.getXP(), (size - 1));
+        final yPortion : Int = jre.lang.JavaNumber.divide(layer.getYP(), (size - 1));
         for (index in 0...size) {
             for (index2 in 0...size2) {
                 final x : Int = xPortion * index;
@@ -166,21 +166,54 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     }
 
     // throws Exception
-    public override function getCellTypeAtXY(x : Int, y : Int) : GeographicMapCellType {
+    public function getCellTypeAtXY(x : Int, y : Int) : GeographicMapCellType {
         var cellPosition : GeographicMapCellPosition = this.getCellPositionAtXY(x, y);
         return this.getCellTypeAt(cellPosition);
     }
 
-    public override function getGeographicMapCellPositionFactory() : BasicGeographicMapCellPositionFactory {
+    public function getGeographicMapCellPositionFactory() : BasicGeographicMapCellPositionFactory {
         return this.geographicMapCellPositionFactory;
     }
 
-    public override function getGeographicMapCellPositionFactoryInterface() : GeographicMapCellPositionFactoryInterface {
+    public function getGeographicMapCellPositionFactoryInterface() : GeographicMapCellPositionFactoryInterface {
         return this.geographicMapCellPositionFactoryInterface;
     }
 
     public function getGeographicMapCellTypeFactory() : GeographicMapCellTypeFactory {
-        return this.geographicMapCellTypeFactory;
+        return this.geographicMapCellTypeFactory_BasicGeographicMap;
+    }
+
+    public override function getId() : Null<Int> {
+        return super.getId();
+    }
+
+    public override function getName() : String {
+        return super.getName();
+    }
+
+    public override function reset() : Void {
+        super.reset();
+    }
+
+    public override function getAllBinaryTiledLayer() : AllBinaryTiledLayer {
+        return super.getAllBinaryTiledLayer();
+    }
+
+    public override function getCellTypeFromMapCellTypeInt(cellTypeId : Int) : Int {
+        return super.getCellTypeFromMapCellTypeInt(cellTypeId);
+    }
+
+    // throws Exception
+    public override function getCellTypeAt(cellPosition : GeographicMapCellPosition) : GeographicMapCellType {
+        return super.getCellTypeAt(cellPosition);
+    }
+
+    public override function getForegroundBasicColor() : BasicColor {
+        return super.getForegroundBasicColor();
+    }
+
+    public override function getBackgroundBasicColor() : BasicColor {
+        return super.getBackgroundBasicColor();
     }
 
 }

@@ -53,7 +53,7 @@ class LapInfo {
         stringBuffer.appendint(this.getCurrentLap());
         stringBuffer.append(" Total Laps: ");
         stringBuffer.appendint(this.getTotalLaps());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

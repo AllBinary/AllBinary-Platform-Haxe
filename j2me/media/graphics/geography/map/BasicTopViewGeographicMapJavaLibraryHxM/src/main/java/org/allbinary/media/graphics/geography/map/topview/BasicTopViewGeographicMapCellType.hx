@@ -42,7 +42,7 @@ class BasicTopViewGeographicMapCellType {
         var type : Int = 0;
         for (index in 0...size) {
             typeAsInteger = ((cast types.get(index) : Null<Int>));
-            type = Std.int(typeAsInteger);
+            type = jre.lang.JavaNumber.toInt(typeAsInteger);
             if (GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type] == null) {
                 new RaceTrackGeographicMapCellType(name, type, cost, 0);
             } else {
@@ -78,7 +78,7 @@ class BasicTopViewGeographicMapCellType {
         for (index in 0...size) {
             stringMaker.appendint(this.types[index]).append(CommonSeps.getInstance().COMMA);
         }
-        return stringMaker.toString();
+        return Std.string(stringMaker);
     }
 
 }

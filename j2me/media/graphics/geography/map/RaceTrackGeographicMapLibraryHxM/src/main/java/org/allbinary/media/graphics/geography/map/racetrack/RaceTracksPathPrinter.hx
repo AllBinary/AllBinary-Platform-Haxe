@@ -25,14 +25,14 @@ class RaceTracksPathPrinter {
         final size : Int = list.size();
         for (index in 0...size) {
             var anyType : Any = list.get(index);
-            PreLogUtil.put(new StringMaker().append("pathList.add(cellPositionFactory.getInstance").append(anyType.toString()).append(");").toString(), this, "printPath");
+            PreLogUtil.put(Std.string(new StringMaker().append("pathList.add(cellPositionFactory.getInstance").append(Std.string(anyType)).append(");")), this, "printPath");
         }
     }
 
     public function printPaths(list : BasicArrayList) : Void {
         final size : Int = list.size();
         for (index in 0...size) {
-            trace(new StringMaker().append(" Path ").appendint(index).append(CommonLabels.getInstance().COLON_SEP).toString());
+            trace(Std.string(new StringMaker().append(" Path ").appendint(index).append(CommonLabels.getInstance().COLON_SEP)));
             this.printPath((cast list.get(index) : BasicArrayList));
         }
     }

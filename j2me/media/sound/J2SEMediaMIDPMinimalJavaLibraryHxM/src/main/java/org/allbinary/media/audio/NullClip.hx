@@ -15,25 +15,41 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.audio;
 
-//import java.io.IOException;
-//import javax.sound.sampled.AudioFormat;
-//import javax.sound.sampled.AudioInputStream;
-//import javax.sound.sampled.BooleanControl;
-//import javax.sound.sampled.Clip;
-//import javax.sound.sampled.Control;
-//import javax.sound.sampled.Control.Type;
-//import javax.sound.sampled.Line.Info;
-//import javax.sound.sampled.LineListener;
-//import javax.sound.sampled.LineUnavailableException;
+import jre.io.IOException;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.BooleanControl;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.Control;
+import javax.sound.sampled.Control.Type;
+import javax.sound.sampled.DataLine.Info;
+import javax.sound.sampled.LineListener;
+import javax.sound.sampled.LineUnavailableException;
 
 class NullClip implements Clip {
     public static final NULL_CONTROL : NullJ2SEControl = new NullJ2SEControl(BooleanControl.Type.MUTE);
+    public function open(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.open_AudioFormat_byteArray_int_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.open_AudioInputStream(args[0]);
+            return null;
+        }
+        if (args.length == 0) {
+            this.open_();
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: open");
+    }
+
     // throws LineUnavailableException
-    public function open(format : AudioFormat, data : haxe.ds.Vector<Int>, offset : Int, bufferSize : Int) : Void {
+    public function open_AudioFormat_byteArray_int_int(format : AudioFormat, data : haxe.ds.Vector<Int>, offset : Int, bufferSize : Int) : Void {
     }
 
     // throws LineUnavailableException, IOException
-    public function open(stream : AudioInputStream) : Void {
+    public function open_AudioInputStream(stream : AudioInputStream) : Void {
     }
 
     public function getFrameLength() : Int {
@@ -105,11 +121,11 @@ class NullClip implements Clip {
     }
 
     public function getLineInfo() : Info {
-        return new Info(Type.getClass(this), NullAudioFormat.NULL_AUDIO_FORMAT);
+        return new Info(std.Type.getClass(this), NullAudioFormat.NULL_AUDIO_FORMAT);
     }
 
     // throws LineUnavailableException
-    public function open() : Void {
+    public function open_() : Void {
     }
 
     public function close() : Void {

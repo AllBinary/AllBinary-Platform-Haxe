@@ -49,7 +49,15 @@ class GeographicMapEventHandler extends BasicEventHandler {
         super.removeListener(eventListenerInterface);
     }
 
-    public function fireEvent() : Void {
+    public override function fireEvent(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.fireEvent_();
+            return null;
+        }
+        return super.fireEvent(...args);
+    }
+
+    public function fireEvent_() : Void {
         {
             var index : Int = this.list.size();
             while (--index >= 0) {

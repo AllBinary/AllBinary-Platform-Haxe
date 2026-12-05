@@ -91,7 +91,7 @@ class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInter
             if (this.ownerLayer.shouldHandleStartSameAsEnd()) {
                 return BasicArrayListUtil.getInstance().getImmutableInstance();
             } else {
-                throw new haxe.Exception("Start should not be End: " + endGeographicMapCellPosition);
+                throw new jre.lang.JavaException("Start should not be End: " + endGeographicMapCellPosition);
             }
         }
         final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
@@ -106,7 +106,7 @@ class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInter
         final pathFindingInfo : PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
         final list : BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
         if (list.size() < 1) {
-            throw new haxe.Exception("Path may have been cleared by clearing caching");
+            throw new jre.lang.JavaException("Path may have been cleared by clearing caching");
         }
         return list;
     }
@@ -116,7 +116,7 @@ class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInter
     }
 
     // throws Exception
-    public override function onBuildingEvent(event : RTSLayerEvent) : Void {
+    public function onBuildingEvent(event : RTSLayerEvent) : Void {
     }
 
     public override function reset() : Void {
@@ -124,7 +124,7 @@ class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInter
     }
 
     // throws Exception
-    public override function visit(unitLayer : PathFindingLayerInterface) : Void {
+    public override function visit_PathFindingLayerInterface(unitLayer : PathFindingLayerInterface) : Void {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }

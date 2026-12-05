@@ -35,7 +35,7 @@ class KeyValueDrawCharArray implements UpdateMyFontInterface {
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {
-        var labelWidth : Int = graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length;
+        var labelWidth : Int = jre.lang.JavaNumber.toInt(graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length);
         this.valueX = labelWidth + this.labelX;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

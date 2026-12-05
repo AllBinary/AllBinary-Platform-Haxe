@@ -29,7 +29,7 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 class PlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
     public final logUtil : LogUtil = LogUtil.getInstance();
     // throws Exception
-    public override function terrainEvent(layer : AllBinaryLayer, direction : Direction, x : Int, y : Int, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
+    public override function terrainEvent_AllBinaryLayer_Direction_int_int_BasicGeographicMapArray_GeographicMapCellPosition(layer : AllBinaryLayer, direction : Direction, x : Int, y : Int, geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>, geographicMapCellPosition : GeographicMapCellPosition) : Void {
         TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer));
     }
 

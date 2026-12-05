@@ -68,7 +68,7 @@ class CellPositionsUtil {
         return reusableList;
     }
 
-    private final surroundArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([haxe.ds.Vector.fromArrayCopy([-1, -1]), haxe.ds.Vector.fromArrayCopy([0, -1]), haxe.ds.Vector.fromArrayCopy([1, -1]), haxe.ds.Vector.fromArrayCopy([-1, 1]), haxe.ds.Vector.fromArrayCopy([0, 1]), haxe.ds.Vector.fromArrayCopy([1, 1]), haxe.ds.Vector.fromArrayCopy([1, 0]), haxe.ds.Vector.fromArrayCopy([-1, 0])]);
+    private final surroundArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([haxe.ds.Vector.fromArrayCopy(([-1, -1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([0, -1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([1, -1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([-1, 1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([0, 1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([1, 1] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([1, 0] : Array<Int>)), haxe.ds.Vector.fromArrayCopy(([-1, 0] : Array<Int>))]);
     // throws Exception
     public function getAllSurroundingAt(geographicMapInterface : BasicGeographicMap, layerGeographicMapCellPosition : GeographicMapCellPosition, reusableSurroundingList : BasicArrayList) : BasicArrayList {
         reusableSurroundingList.clear();

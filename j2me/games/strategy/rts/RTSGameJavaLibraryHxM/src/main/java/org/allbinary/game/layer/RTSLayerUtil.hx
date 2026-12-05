@@ -45,7 +45,7 @@ class RTSLayerUtil {
         } else if (lastLevel < currentLevel) {
             reloadTime = reloadTime - 50;
         }
-        final newWeaponProperties : WeaponProperties = new WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
+        final newWeaponProperties : WeaponProperties = new WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), cast (jre.lang.JavaNumber.divide(weaponProperties.getDamage(), lastLevel) * currentLevel), weaponProperties.getDissipation());
         return newWeaponProperties;
     }
 
@@ -79,7 +79,7 @@ class RTSLayerUtil {
         rtsLayer.select();
     }
 
-    private final MAX_RELOAD_TIME : haxe.Int64 = haxe.Int64.ofInt(Integer.MAX_VALUE) / 100000;
+    private final MAX_RELOAD_TIME : haxe.Int64 = jre.lang.JavaNumber.toInt64(Integer.MAX_VALUE) / 100000;
     public function getCostExponential(cost : haxe.Int64) : haxe.Int64 {
         return ((cost * cost * cost) / (cost * 1000));
     }
@@ -128,7 +128,7 @@ class RTSLayerUtil {
             }
         }
         downgradeCost = Std.int(downgradeCost * 9 / 10);
-        this.logUtil.putF(new StringMaker().append("Total Cost: ").appendint(downgradeCost).toString(), this, "getDowngradeCost");
+        this.logUtil.putF(Std.string(new StringMaker().append("Total Cost: ").appendint(downgradeCost)), this, "getDowngradeCost");
         return downgradeCost;
     }
 
@@ -151,7 +151,7 @@ class RTSLayerUtil {
                 index--;
             }
         }
-        this.logUtil.putF(new StringMaker().append("Total Cost: ").appendint(upgradeCost).toString(), this, "getUpgradeCost");
+        this.logUtil.putF(Std.string(new StringMaker().append("Total Cost: ").appendint(upgradeCost)), this, "getUpgradeCost");
         return upgradeCost;
     }
 
@@ -172,7 +172,7 @@ class RTSLayerUtil {
     public function createFakeRTSLayerHashtable(baseRaceTrackGeographicMap : BaseRaceTrackGeographicMap) : ABHashtable<Any, Any> {
         final hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
         final layerManager : FakeLayerManager = new FakeLayerManager(GameInfo.NONE);
-        layerManager.setGeographicMapInterface(haxe.ds.Vector.fromArrayCopy([baseRaceTrackGeographicMap]));
+        layerManager.setGeographicMapInterface(haxe.ds.Vector.fromArrayCopy(([baseRaceTrackGeographicMap] : Array<BasicGeographicMap>)));
         hashtable.put(AllBinaryGameLayerManager.ID, layerManager);
         hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().LEFT);
         hashtable.put(this.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY);

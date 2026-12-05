@@ -41,8 +41,8 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
 class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEventListenerInterface {
-    private static final PATHING : String = "Pathing";
-    public var commonSeps : CommonSeps = CommonSeps.getInstance();
+    public final commonSeps : CommonSeps = CommonSeps.getInstance();
+    private final unitWaypointStrings : UnitWaypointStrings = UnitWaypointStrings.getInstance();
     private var longWeaponRange : Int = 0;
     private var sensorAction : SensorAction = SensorActionFactory.getInstance().ATTACK;
     private final completeTimeDelayHelper : TimeDelayHelper;
@@ -74,12 +74,12 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
         this.longWeaponRange = Std.int(weaponRange / 2);
     }
 
-    public override function onEvent(eventObject : AllBinaryEventObject) : Void {
+    public function onEvent(eventObject : AllBinaryEventObject) : Void {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
 
     // throws Exception
-    public override function onWaypointEvent(event : RTSLayerEvent) : Void {
+    public function onWaypointEvent(event : RTSLayerEvent) : Void {
         final advancedRTSGameLayer : AdvancedRTSGameLayer = (cast event.getRtsLayer() : AdvancedRTSGameLayer);
         this.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
         if (this.associatedAdvancedRTSGameLayer.isSelected()) {
@@ -99,7 +99,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
             if (!this.targetList.contains(advancedRTSGameLayer)) {
                 this.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
                 if (advancedRTSGameLayer.isDestroyed()) {
-                    throw new haxe.Exception("Trying to add a dead: " + advancedRTSGameLayer);
+                    throw new jre.lang.JavaException("Trying to add a dead: " + advancedRTSGameLayer);
                 }
                 this.targetList.add(advancedRTSGameLayer);
                 this.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, this.targetList);
@@ -116,7 +116,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
         if (this.canInsertWaypoint(index, rtsLayer)) {
             this.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName());
             if (rtsLayer.isDestroyed()) {
-                throw new haxe.Exception("Trying to add a dead: " + rtsLayer);
+                throw new jre.lang.JavaException("Trying to add a dead: " + rtsLayer);
             }
             this.targetList.addAt(index, rtsLayer);
             this.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetList);
@@ -148,7 +148,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
     public function setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
         this.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         if (this.associatedAdvancedRTSGameLayer.showMoreCaptionStates) {
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(UnitWaypointBehavior.PATHING, BasicColorFactory.getInstance().GREEN);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.PATHING, BasicColorFactory.getInstance().GREEN);
         }
         this.currentGeographicMapCellHistoryP.init();
         this.associatedAdvancedRTSGameLayer.init(this.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList);
@@ -209,9 +209,9 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
             stringBuffer.append(" Target Range: ");
             stringBuffer.appendint(this.getCurrentTargetDistance());
             stringBuffer.append(" >= ");
-            stringBuffer.appendint(Std.int(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight()));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight()));
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function isMovingFromStopped() : Bool {

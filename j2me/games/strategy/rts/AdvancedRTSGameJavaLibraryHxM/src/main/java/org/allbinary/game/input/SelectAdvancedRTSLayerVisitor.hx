@@ -32,7 +32,7 @@ class SelectAdvancedRTSLayerVisitor extends Visitor {
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput;
     }
 
-    public override function visit(anyType : Any) : Any {
+    public override function visit_Any(anyType : Any) : Any {
         final selectedLayer : CollidableDestroyableDamageableLayer = (cast anyType : CollidableDestroyableDamageableLayer);
         if (selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance() && selectedLayer.getType() == BuildingLayer.getStaticType()) {
             final rtsGameLayer : AdvancedRTSGameLayer = (cast selectedLayer : AdvancedRTSGameLayer);

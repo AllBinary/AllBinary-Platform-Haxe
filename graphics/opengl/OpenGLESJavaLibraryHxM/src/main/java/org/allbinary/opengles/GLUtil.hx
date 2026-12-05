@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.opengles;
 
-//import java.nio.Buffer;
-//import java.nio.ByteBuffer;
-//import java.nio.ByteOrder;
-//import java.nio.FloatBuffer;
+import jre.nio.Buffer;
+import jre.nio.ByteBuffer;
+import jre.nio.ByteOrder;
+import jre.nio.FloatBuffer;
 
 class GLUtil {
     private static final instance : GLUtil = new GLUtil();
@@ -27,6 +27,7 @@ class GLUtil {
     }
 
     private final BYTES_PER_FLOAT : Int = 4;
+    public final NULL_FLOAT_BUFFER : FloatBuffer = ByteBuffer.allocateDirect(0).asFloatBuffer();
     public function makeFloatBuffer3(p_a : Float, p_b : Float, p_c : Float) : FloatBuffer {
         final b : ByteBuffer = ByteBuffer.allocateDirect(3 * this.BYTES_PER_FLOAT);
         b.order(ByteOrder.nativeOrder());
@@ -51,13 +52,13 @@ class GLUtil {
     }
 
     public function makeFloatBuffer(byteBuffer : ByteBuffer) : FloatBuffer {
-        final b : ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() * this.BYTES_PER_FLOAT);
+        final b : ByteBuffer = ByteBuffer.allocateDirect(cast (byteBuffer.limit() * this.BYTES_PER_FLOAT));
         b.order(ByteOrder.nativeOrder());
         final buffer : FloatBuffer = b.asFloatBuffer();
         var unsigned : Int = 0;
         var v : Float = 0.0;
         while (byteBuffer.hasRemaining()) {
-            unsigned = byteBuffer.get() & 0xFF;
+            unsigned = (jre.lang.JavaNumber.toInt(byteBuffer.get())) & 0xFF;
             v = (unsigned) / 255.0;
             buffer.put(v);
         }

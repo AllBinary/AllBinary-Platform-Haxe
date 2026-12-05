@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.layer.RTSGameStrings;
 import org.allbinary.game.layer.RTSLayer;
 import org.allbinary.game.layer.RTSLayerInfoPaintable;
@@ -201,7 +201,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         if (selectedLayer != null) {
             stringBuffer.append(selectedLayer.getName());
         }
-        this.logUtil.putF(stringBuffer.toString(), this, "setSelectedRTSLayer");
+        this.logUtil.putF(Std.string(stringBuffer), this, "setSelectedRTSLayer");
         this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
         this.selectRTSLayerVisitorInterface.visit(selectedLayer);
         this.deselectAll();
@@ -210,7 +210,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
             final tempList : BasicArrayList = this.getPreSelectedRTSLayersList();
             this.preSelectedRTSLayersList = this.selectedRTSLayersList;
             this.selectedRTSLayersList = tempList;
-            this.logUtil.putF(new StringMaker().append("Preselected: ").append(this.preSelectedRTSLayersList.toString()).toString(), this, "setSelectedRTSLayer");
+            this.logUtil.putF(Std.string(new StringMaker().append("Preselected: ").append(Std.string(this.preSelectedRTSLayersList))), this, "setSelectedRTSLayer");
         }
         if (selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.selectedRTSLayersList.add(selectedLayer);
@@ -229,8 +229,8 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     public function selectAllPreselected() : Void {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("Select all Preselected: ");
-        stringBuffer.append(this.preSelectedRTSLayersList.toString());
-        this.logUtil.putF(stringBuffer.toString(), this, "selectAllPreselected");
+        stringBuffer.append(Std.string(this.preSelectedRTSLayersList));
+        this.logUtil.putF(Std.string(stringBuffer), this, "selectAllPreselected");
         {
             var index : Int = this.preSelectedRTSLayersList.size() - 1;
             while (index >= 0) {
@@ -244,8 +244,8 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     public function deselectAllPreselected() : Void {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("Deselect all Preselected: ");
-        stringBuffer.append(this.preSelectedRTSLayersList.toString());
-        this.logUtil.putF(stringBuffer.toString(), this, "deselectAllPreselected");
+        stringBuffer.append(Std.string(this.preSelectedRTSLayersList));
+        this.logUtil.putF(Std.string(stringBuffer), this, "deselectAllPreselected");
         {
             var index : Int = this.preSelectedRTSLayersList.size() - 1;
             while (index >= 0) {

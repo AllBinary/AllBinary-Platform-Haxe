@@ -67,7 +67,7 @@ class BasicGeographicMapCellPositionFactory {
             }
         } catch (e : haxe.Exception) {
             final commonSeps : CommonSeps = CommonSeps.getInstance();
-            this.logUtil.put(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e);
+            this.logUtil.put(Std.string(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE)), this, "visit", e);
             throw e;
         }
     }
@@ -78,7 +78,7 @@ class BasicGeographicMapCellPositionFactory {
     }
 
     // throws Exception
-    public function getInstance(anotherMapGeographicMapCellPosition : GeographicMapCellPosition) : GeographicMapCellPosition {
+    public function getInstanceFor(anotherMapGeographicMapCellPosition : GeographicMapCellPosition) : GeographicMapCellPosition {
         return this.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow());
     }
 
@@ -86,7 +86,7 @@ class BasicGeographicMapCellPositionFactory {
     public function createInstance(i_column : Int, i_row : Int, width : Int, height : Int) : GeographicMapCellPosition {
         var cellPositionCanBeNull : Any = this.geographicMapCellPositionArray[i_row][i_column];
         if (cellPositionCanBeNull == null) {
-            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
+            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstanceFor(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
             this.geographicMapCellPositionArray[i_row][i_column] = (cast cellPositionCanBeNull : GeographicMapCellPosition);
         }
         return (cast cellPositionCanBeNull : GeographicMapCellPosition);

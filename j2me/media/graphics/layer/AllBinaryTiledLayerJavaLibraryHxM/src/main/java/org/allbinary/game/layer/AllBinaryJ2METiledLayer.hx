@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.layer;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.game.TiledLayer;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.game.TiledLayer;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.logic.string.StringMaker;
 
@@ -70,7 +70,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
                 }
                 tile--;
                 stringMaker.delete(0, stringMaker.length());
-                graphics.drawString(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile).toString(), x + 5, y + 10, 0);
+                graphics.drawString(Std.string(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile)), x + 5, y + 10, 0);
                     columnIndex++;
                     x += tileWidth;
                 }

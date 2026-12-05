@@ -23,6 +23,9 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 
 class BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrackGeographicMapInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -36,24 +39,24 @@ class BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrack
         this.miniGeographicMap = miniGeographicMap;
         var miniTiledLayer : AllBinaryTiledLayer = this.miniGeographicMap.getAllBinaryTiledLayer();
         if (miniTiledLayer.getColumns() != this.getGeographicMapCellPositionFactory().getColumns()) {
-            final error : String = new StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(Std.int(miniTiledLayer.getColumns())).append(" != ").appendint(Std.int(this.getGeographicMapCellPositionFactory().getColumns())).toString();
+            final error : String = Std.string(new StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(jre.lang.JavaNumber.toInt(miniTiledLayer.getColumns())).append(" != ").appendint(jre.lang.JavaNumber.toInt(this.getGeographicMapCellPositionFactory().getColumns())));
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR);
-            throw new haxe.Exception(error);
+            throw new jre.lang.JavaException(error);
         }
         if (miniTiledLayer.getRows() != this.getGeographicMapCellPositionFactory().getRows()) {
             var error : String = "RaceTrackMap has incorrect Mini Map rows";
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR);
-            throw new haxe.Exception(error);
+            throw new jre.lang.JavaException(error);
         }
     }
 
-    public override function getRaceTrackInfo() : RaceTrackInfo {
+    public function getRaceTrackInfo() : RaceTrackInfo {
         return this.raceTrackInfo;
     }
 
-    public override function setRaceTrackInfo(aRaceTrackInfo : RaceTrackInfo) : Void {
+    public function setRaceTrackInfo(aRaceTrackInfo : RaceTrackInfo) : Void {
         this.raceTrackInfo = aRaceTrackInfo;
     }
 
@@ -65,12 +68,45 @@ class BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrack
         return this.miniGeographicMap;
     }
 
-    public override function getRaceTrackData() : RaceTrackData {
+    public function getRaceTrackData() : RaceTrackData {
         return this.raceTrackData;
     }
 
-    public override function setRaceTrackData(raceTrackData : RaceTrackData) : Void {
+    public function setRaceTrackData(raceTrackData : RaceTrackData) : Void {
         this.raceTrackData = raceTrackData;
+    }
+
+    public override function getId() : Null<Int> {
+        return super.getId();
+    }
+
+    public override function getName() : String {
+        return super.getName();
+    }
+
+    public override function reset() : Void {
+        super.reset();
+    }
+
+    public override function getAllBinaryTiledLayer() : AllBinaryTiledLayer {
+        return super.getAllBinaryTiledLayer();
+    }
+
+    public override function getCellTypeFromMapCellTypeInt(cellTypeId : Int) : Int {
+        return super.getCellTypeFromMapCellTypeInt(cellTypeId);
+    }
+
+    // throws Exception
+    public override function getCellTypeAt(cellPosition : GeographicMapCellPosition) : GeographicMapCellType {
+        return super.getCellTypeAt(cellPosition);
+    }
+
+    public override function getForegroundBasicColor() : BasicColor {
+        return super.getForegroundBasicColor();
+    }
+
+    public override function getBackgroundBasicColor() : BasicColor {
+        return super.getBackgroundBasicColor();
     }
 
 }

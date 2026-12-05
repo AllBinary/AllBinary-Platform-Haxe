@@ -45,7 +45,7 @@ class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
         stringBuffer.appendint(pathsList.size());
         stringBuffer.append(" -> ");
         stringBuffer.append(StringUtil.getInstance().toString(pathsList));
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: setClosestGeographicMapCellHistory");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: setClosestGeographicMapCellHistory");
     }
 
     public override function trackTo(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition, dx : Int, dy : Int, reason : String) : Void {
@@ -60,7 +60,7 @@ class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
         stringBuffer.appendint(dy);
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(reason);
-        this.logUtil.putF(stringBuffer.toString(), this, "selected: trackTo");
+        this.logUtil.putF(Std.string(stringBuffer), this, "selected: trackTo");
     }
 
     public override function turnTo(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, dx : Int, dy : Int, angleInfo : AngleInfo, angle : Int, movementAngle : NamedAngle, evading : Bool, targetAngle : Int) : Void {
@@ -77,7 +77,7 @@ class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
         stringBuffer.append(" movementAngle: ");
         stringBuffer.append(movementAngle.name);
         stringBuffer.append(this.commonSeps.FORWARD_SLASH);
-        stringBuffer.appendshort(Std.int(movementAngle.getValue()));
+        stringBuffer.appendshort(jre.lang.JavaNumber.toInt(movementAngle.getValue()));
         if (angleInfo != null) {
             final angleIncrement : Int = angleInfo.getAngleIncrementInfo().getAngleIncrement();
             stringBuffer.append(" angleIncrement: ");
@@ -85,60 +85,60 @@ class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
         }
         stringBuffer.append(" Evading: ");
         stringBuffer.appendboolean(evading);
-        this.logUtil.putF(stringBuffer.toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(stringBuffer), this, this.TRACKTO_TURNTO);
     }
 
     public override function doneMoving(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - done moving 0,0").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - done moving 0,0")), this, this.TRACKTO_TURNTO);
     }
 
     public override function closeEnough(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - close enough").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - close enough")), this, this.TRACKTO_TURNTO);
     }
 
     public override function movingLeft(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingLeft").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingLeft")), this, this.TRACKTO_TURNTO);
     }
 
     public override function movingRight(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingRight").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingRight")), this, this.TRACKTO_TURNTO);
     }
 
     public override function movingUp(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingUp").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingUp")), this, this.TRACKTO_TURNTO);
     }
 
     public override function movingDown(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingDown").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingDown")), this, this.TRACKTO_TURNTO);
     }
 
     public override function currentMoveEnded(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle")), this, this.TRACKTO_TURNTO);
     }
 
     public override function evade(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - evade").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - evade")), this, this.TRACKTO_TURNTO);
     }
 
     public override function rotateLeft(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating left").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating left")), this, this.TRACKTO_TURNTO);
     }
 
     public override function rotateRight(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right")), this, this.TRACKTO_TURNTO);
     }
 
     public override function handle(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, movementAngle : NamedAngle) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(this.commonSeps.FORWARD_SLASH).appendshort(Std.int(movementAngle.getValue())).toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(this.commonSeps.FORWARD_SLASH).appendshort(jre.lang.JavaNumber.toInt(movementAngle.getValue()))), this, this.TRACKTO_TURNTO);
     }
 
     public override function noRotation(associatedAdvancedRTSGameLayer : PathFindingLayerInterface) : Void {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate").toString(), this, this.TRACKTO_TURNTO);
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate")), this, this.TRACKTO_TURNTO);
     }
 
     public override function notOnPath(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, geographicMapCellHistory : GeographicMapCellHistory, currentGeographicMapCellPosition : GeographicMapCellPosition, pathList : BasicArrayList) : Void {
         final stringUtil : StringUtil = StringUtil.getInstance();
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().SPACE).appendint(Std.int(geographicMapCellHistory.getTotalVisited())).append(CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList)).toString(), this, "turnTo");
+        this.logUtil.putF(Std.string(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().SPACE).appendint(jre.lang.JavaNumber.toInt(geographicMapCellHistory.getTotalVisited())).append(CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList))), this, "turnTo");
     }
 
     public function new() {

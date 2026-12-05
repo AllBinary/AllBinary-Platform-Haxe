@@ -29,70 +29,70 @@ import org.allbinary.media.audio.Sound;
 class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterface {
     public static final NULL_RTS_LAYER : NullRTSLayer = new NullRTSLayer();
     public override function getName() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function processInput(layerManager : AllBinaryLayerManager) : Void {
-        throw new haxe.Exception();
+    public function processInput(layerManager : AllBinaryLayerManager) : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function initInputProcessors() : Void {
-        throw new haxe.Exception();
+    public function initInputProcessors() : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getGameNotificationHud() : GameNotificationHud {
-        throw new haxe.Exception();
+    public function getGameNotificationHud() : GameNotificationHud {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getCurrentScrollSelectionForm() : ScrollSelectionForm {
-        throw new haxe.Exception();
+    public function getCurrentScrollSelectionForm() : ScrollSelectionForm {
+        throw new jre.lang.JavaException();
     }
 
-    public override function setCurrentScrollSelectionForm(currentScrollSelectionForm : ScrollSelectionForm) : Void {
-        throw new haxe.Exception();
+    public function setCurrentScrollSelectionForm(currentScrollSelectionForm : ScrollSelectionForm) : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getBuildingScrollSelectionForm() : ScrollSelectionForm {
-        throw new haxe.Exception();
+    public function getBuildingScrollSelectionForm() : ScrollSelectionForm {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getPlayerGameInput() : PlayerGameInput {
-        throw new haxe.Exception();
+    public function getPlayerGameInput() : PlayerGameInput {
+        throw new jre.lang.JavaException();
     }
 
-    public override function onEvent(eventObject : AllBinaryEventObject) : Void {
-        throw new haxe.Exception();
-    }
-
-    // throws Exception
-    public override function onDestroyed(destroyedEvent : DestroyedEvent) : Void {
-        throw new haxe.Exception();
+    public function onEvent(eventObject : AllBinaryEventObject) : Void {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public override function processTick(allBinaryLayerManager : AllBinaryLayerManager) : Void {
-        throw new haxe.Exception();
+    public function onDestroyed(destroyedEvent : DestroyedEvent) : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getCapital() : Capital {
-        throw new haxe.Exception();
+    // throws Exception
+    public function processTick(allBinaryLayerManager : AllBinaryLayerManager) : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getRTSFormInput() : RTSFormInput {
+    public function getCapital() : Capital {
+        throw new jre.lang.JavaException();
+    }
+
+    public function getRTSFormInput() : RTSFormInput {
         return NullRTSFormInputFactory.getInstance();
     }
 
-    public override function add(sound : Sound) : Void {
-        throw new haxe.Exception();
+    public function add(sound : Sound) : Void {
+        throw new jre.lang.JavaException();
     }
 
-    public override function getPlayerOwnedRTSLayers() : PlayerOwnedRTSLayers {
-        throw new haxe.Exception();
+    public function getPlayerOwnedRTSLayers() : PlayerOwnedRTSLayers {
+        throw new jre.lang.JavaException();
     }
 
-    public override function implmentsArtificialIntelligenceCompositeInterface() : Bool {
-        throw new haxe.Exception();
+    public function implmentsArtificialIntelligenceCompositeInterface() : Bool {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

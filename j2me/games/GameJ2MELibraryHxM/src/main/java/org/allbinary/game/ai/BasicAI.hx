@@ -72,7 +72,7 @@ class BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterf
     }
 
     public function getName() : String {
-        return Type.getClassName(Type.getClass(this));
+        return std.Type.getClassName(std.Type.getClass(this));
     }
 
     public function toString() : String {

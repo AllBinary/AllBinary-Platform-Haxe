@@ -19,7 +19,7 @@ import org.allbinary.game.layer.RTSLayer;
 import org.allbinary.graphics.form.ScrollSelectionForm;
 
 interface RTSLayerFormFactoryInterface {
-    function getInstance(rtsLayer : RTSLayer) : ScrollSelectionForm;
+    function getInstanceFor(rtsLayer : RTSLayer) : ScrollSelectionForm;
 
 }
 

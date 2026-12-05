@@ -19,17 +19,13 @@ import javax.microedition.lcdui.Font;
 import javax.microedition.midlet.MIDlet;
 
 //SWTWithoutJOGL
-class SWTJOGLProcessor implements Runnable {
+@:allow(org.allbinary.graphics.threed) class SWTJOGLProcessor implements Runnable {
     private static final instance : SWTJOGLProcessor = new SWTJOGLProcessor();
     public static function getInstance() : SWTJOGLProcessor {
         return SWTJOGLProcessor.instance;
     }
 
-    public var glHolder : GLHolder = /* anonymous class body:
-        public function run(renderer : Any) : Void {
-        }
-
-*/ new GLHolder();
+    public var glHolder : GLHolder = new SWTJOGLProcessor_Anon_glHolder_1();
     public function init(display : Any, comp : Any) : Void {
     }
 

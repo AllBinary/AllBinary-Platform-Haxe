@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package min3d.core;
 
-//import javax.microedition.khronos.egl.EGLConfig;
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 
 interface Renderer {
     function onSurfaceCreated(gl : GL10, config : EGLConfig) : Void;

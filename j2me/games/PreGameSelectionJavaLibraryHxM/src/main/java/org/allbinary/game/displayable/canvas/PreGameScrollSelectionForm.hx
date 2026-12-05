@@ -27,8 +27,16 @@ class PreGameScrollSelectionForm extends ScrollCurrentSelectionForm {
         super(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor);
     }
 
+    public override function init(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.init_Rectangle(args[0]);
+            return null;
+        }
+        return super.init(...args);
+    }
+
     // throws Exception
-    public function init(rectangle : Rectangle) : Void {
+    public function init_Rectangle(rectangle : Rectangle) : Void {
         super.init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM);
     }
 

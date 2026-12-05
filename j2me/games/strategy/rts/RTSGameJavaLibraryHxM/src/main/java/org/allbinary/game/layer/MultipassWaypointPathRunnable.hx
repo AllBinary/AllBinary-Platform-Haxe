@@ -25,65 +25,25 @@ import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
-class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
+@:allow(org.allbinary.game.layer) class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
     private final multipassState : MultipassState = new MultipassState();
     private var done : Bool = false;
-    private var list : BasicArrayList = this.basicArrayListUtil.getImmutableInstance();
+    private var list : BasicArrayList;
     private var pathFindingInfo : Any = NullUtil.getInstance().NULL_OBJECT;
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class FirstRunnable extends ARunnable {
-        private final multipassWaypointPathRunnable : MultipassWaypointPathRunnable;
-        public function new(multipassWaypointPathRunnable : MultipassWaypointPathRunnable) {
-            super();
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override function run() : Void {
-            this.multipassWaypointPathRunnable.processFirstRunnable();
-        }
-
-    }
-    private final FIRST_RUNNABLE : Runnable = new FirstRunnable(this);
-    //    private boolean first = true;
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class SecondRunnable extends ARunnable {
-        private final multipassWaypointPathRunnable : MultipassWaypointPathRunnable;
-        public function new(multipassWaypointPathRunnable : MultipassWaypointPathRunnable) {
-            super();
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override function run() : Void {
-            this.multipassWaypointPathRunnable.processSecondRunnable();
-        }
-
-    }
-    private final SECOND_RUNNABLE : Runnable = new SecondRunnable(this);
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class EndRunnable extends ARunnable {
-        private final multipassWaypointPathRunnable : MultipassWaypointPathRunnable;
-        public function new(multipassWaypointPathRunnable : MultipassWaypointPathRunnable) {
-            super();
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override function run() : Void {
-            this.multipassWaypointPathRunnable.processEndRunnable();
-        }
-
-    }
-    private final END_RUNNABLE : Runnable = new EndRunnable(this);
-    private final ALREADY_ENDED_RUNNABLE : Runnable = /* anonymous class body:
-        public function run() : Void {
-            throw new haxe.Exception();
-        }
-
-*/ new ARunnable();
-    private var currentPassRunnable : Runnable = this.FIRST_RUNNABLE;
+    private final FIRST_RUNNABLE : Runnable;
+    private final SECOND_RUNNABLE : Runnable;
+    private final END_RUNNABLE : Runnable;
+    private final ALREADY_ENDED_RUNNABLE : Runnable = new MWPR_Anon_ALREADY_ENDED_RUNNABLE_1hvcudo();
+    private var currentPassRunnable : Runnable;
     public function new() {
         super();
+        this.list = this.basicArrayListUtil.getImmutableInstance();
+        this.FIRST_RUNNABLE = new MWPR_FirstRunnable_1xqo1ql(this, this);
+        this.SECOND_RUNNABLE = new MWPR_SecondRunnable_1v01psw(this, this);
+        this.END_RUNNABLE = new MWPR_EndRunnable_19k4vp6(this, this);
+        this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
 
     public override function setRunning(isRunning : Bool) : Void {
@@ -134,7 +94,7 @@ class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
             this.reset2();
             final geographicMapCellPosition : GeographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
-                throw new haxe.Exception("Should never be running here");
+                throw new jre.lang.JavaException("Should never be running here");
             }
             this.pathFindingInfo = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition);
             final localPathFindingInfo : PathFindingInfo = (cast this.pathFindingInfo : PathFindingInfo);
