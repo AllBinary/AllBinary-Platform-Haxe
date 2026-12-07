@@ -16,8 +16,35 @@
 package org.allbinary.game.ag.ai;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LastKeyAIVisitorFactory {
-    private static final instance : LastKeyAIVisitor = new LastKeyAIVisitor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LastKeyAIVisitor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LastKeyAIVisitor;
+    private static function get_instance() : LastKeyAIVisitor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LastKeyAIVisitor
+    #else
+    private static final instance : LastKeyAIVisitor = new LastKeyAIVisitor()
+    #end
+    ;
     public static function getInstance() : LastKeyAIVisitor {
         return LastKeyAIVisitorFactory.instance;
     }

@@ -18,8 +18,35 @@ package org.allbinary.view;
 import javax.microedition.lcdui.Displayable;
 import javax.microedition.midlet.MIDlet;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullEmulatorView implements EmulatorViewInterface {
-    public static final NULL_EMULATOR_VIEW : NullEmulatorView = new NullEmulatorView();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_EMULATOR_VIEW = new NullEmulatorView();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_EMULATOR_VIEW : NullEmulatorView;
+    private static function get_NULL_EMULATOR_VIEW() : NullEmulatorView { ensureJavaStaticFields(); return jvalue_NULL_EMULATOR_VIEW; }
+    public static var NULL_EMULATOR_VIEW(get, never) : NullEmulatorView
+    #else
+    public static final NULL_EMULATOR_VIEW : NullEmulatorView = new NullEmulatorView()
+    #end
+    ;
     public function setMidlet(midlet : MIDlet) : Void {
     }
 

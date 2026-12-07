@@ -31,10 +31,37 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HighScoreUtil implements HighScoresResultsListener {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SUBMIT_TEXTBOX_COMMAND = new Command("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
     private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public static final SUBMIT_TEXTBOX_COMMAND : Command = new Command("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    #if cpp
+    private static var jvalue_SUBMIT_TEXTBOX_COMMAND : Command;
+    private static function get_SUBMIT_TEXTBOX_COMMAND() : Command { ensureJavaStaticFields(); return jvalue_SUBMIT_TEXTBOX_COMMAND; }
+    public static var SUBMIT_TEXTBOX_COMMAND(get, never) : Command
+    #else
+    public static final SUBMIT_TEXTBOX_COMMAND : Command = new Command("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+    #end
+    ;
     private final highScoresFactoryInterface : HighScoresFactoryInterface;
     private var highScoresArray : haxe.ds.Vector<HighScores>;
     private final highScore : HighScore;

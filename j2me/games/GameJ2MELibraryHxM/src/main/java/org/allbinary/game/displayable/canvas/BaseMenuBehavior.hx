@@ -18,8 +18,35 @@ package org.allbinary.game.displayable.canvas;
 import org.allbinary.graphics.displayable.event.DisplayChangeEvent;
 import org.allbinary.graphics.paint.NullPaintable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BaseMenuBehavior {
-    private static final instance : BaseMenuBehavior = new BaseMenuBehavior();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BaseMenuBehavior();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BaseMenuBehavior;
+    private static function get_instance() : BaseMenuBehavior { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BaseMenuBehavior
+    #else
+    private static final instance : BaseMenuBehavior = new BaseMenuBehavior()
+    #end
+    ;
     public static function getInstance() : BaseMenuBehavior {
         return BaseMenuBehavior.instance;
     }

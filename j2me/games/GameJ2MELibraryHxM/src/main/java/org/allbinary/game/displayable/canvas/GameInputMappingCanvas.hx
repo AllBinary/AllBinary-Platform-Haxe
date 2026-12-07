@@ -37,11 +37,46 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingInterface {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_DISPLAY = new Command("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+            jvalue_DEFAULT = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     private final paintable : ProcessPaintable;
     public static final NAME : String = "GameInputMappingCanvas";
-    public static final DISPLAY : Command = new Command("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
-    public static final DEFAULT : Command = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+    #if cpp
+    private static var jvalue_DISPLAY : Command;
+    private static function get_DISPLAY() : Command { ensureJavaStaticFields(); return jvalue_DISPLAY; }
+    public static var DISPLAY(get, never) : Command
+    #else
+    public static final DISPLAY : Command = new Command("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+    #end
+    ;
+    #if cpp
+    private static var jvalue_DEFAULT : Command;
+    private static function get_DEFAULT() : Command { ensureJavaStaticFields(); return jvalue_DEFAULT; }
+    public static var DEFAULT(get, never) : Command
+    #else
+    public static final DEFAULT : Command = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+    #end
+    ;
     private final helpPaintable : InputMappingHelpPaintable;
     public final colorFillPaintable : ColorFillBasePaintable;
     private final inputMapping : PersistentInputMapping;

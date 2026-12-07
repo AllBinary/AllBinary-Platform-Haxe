@@ -16,8 +16,35 @@
 package org.allbinary.media.audio;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class EarlySoundsFactory extends BaseSoundsFactory {
-    private static final instance : EarlySoundsFactory = new EarlySoundsFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new EarlySoundsFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : EarlySoundsFactory;
+    private static function get_instance() : EarlySoundsFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : EarlySoundsFactory
+    #else
+    private static final instance : EarlySoundsFactory = new EarlySoundsFactory()
+    #end
+    ;
     // throws Exception
     public override function getSoundInterfaceArray() : haxe.ds.Vector<Sound> {
         var soundInterfaceArray : haxe.ds.Vector<Sound> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);

@@ -16,8 +16,35 @@
 package org.allbinary.game.midlet;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LicenseLoadingTypeFactory {
-    private static final instance : LicenseLoadingTypeFactory = new LicenseLoadingTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LicenseLoadingTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LicenseLoadingTypeFactory;
+    private static function get_instance() : LicenseLoadingTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LicenseLoadingTypeFactory
+    #else
+    private static final instance : LicenseLoadingTypeFactory = new LicenseLoadingTypeFactory()
+    #end
+    ;
     public static function getIntance() : LicenseLoadingTypeFactory {
         return LicenseLoadingTypeFactory.instance;
     }

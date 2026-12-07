@@ -16,8 +16,35 @@
 package org.allbinary.graphics;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CustomGPoint extends GPoint {
-    public static final NULL_CUSTOM_POINT : CustomGPoint = new CustomGPoint(0, 0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_CUSTOM_POINT = new CustomGPoint(0, 0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_CUSTOM_POINT : CustomGPoint;
+    private static function get_NULL_CUSTOM_POINT() : CustomGPoint { ensureJavaStaticFields(); return jvalue_NULL_CUSTOM_POINT; }
+    public static var NULL_CUSTOM_POINT(get, never) : CustomGPoint
+    #else
+    public static final NULL_CUSTOM_POINT : CustomGPoint = new CustomGPoint(0, 0, 0)
+    #end
+    ;
     public static function getInstance(point : GPoint) : CustomGPoint {
         return new CustomGPoint(point.getX(), point.getY(), point.getZ());
     }

@@ -42,7 +42,7 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
 
     // throws Exception
     public override function init_Rectangle_FormType(rectangle : Rectangle, formType : FormType) : Void {
-        super.init(rectangle, formType);
+        super.init_Rectangle_FormType(rectangle, formType);
         final formTypeFactory : FormTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.TEMP_HORIZONTAL_FORM) {
             this.processor = new TempHorizontalFormProcessor(this);

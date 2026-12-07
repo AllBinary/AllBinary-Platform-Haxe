@@ -17,8 +17,35 @@ package org.allbinary.content;
 
 import javax.microedition.lcdui.Command;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NotificationUtil {
-    private static final SINGLETON : NotificationUtil = new NotificationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NotificationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : NotificationUtil;
+    private static function get_SINGLETON() : NotificationUtil { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : NotificationUtil
+    #else
+    private static final SINGLETON : NotificationUtil = new NotificationUtil()
+    #end
+    ;
     public static function getInstance() : NotificationUtil {
         return NotificationUtil.SINGLETON;
     }

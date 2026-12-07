@@ -20,8 +20,35 @@ import org.allbinary.graphics.PointFactory;
 import org.allbinary.input.motion.gesture.observer.MotionEventCircularPool;
 import org.allbinary.input.motion.gesture.observer.MotionGestureEvent;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MirrorMotionGestureEventUtil {
-    private static final instance : MirrorMotionGestureEventUtil = new MirrorMotionGestureEventUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MirrorMotionGestureEventUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : MirrorMotionGestureEventUtil;
+    private static function get_instance() : MirrorMotionGestureEventUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MirrorMotionGestureEventUtil
+    #else
+    private static final instance : MirrorMotionGestureEventUtil = new MirrorMotionGestureEventUtil()
+    #end
+    ;
     private final motionEventCircularPool : MotionEventCircularPool;
     public function new() {
         this.motionEventCircularPool = MotionEventCircularPool.createPool(Integer.MAX_VALUE);

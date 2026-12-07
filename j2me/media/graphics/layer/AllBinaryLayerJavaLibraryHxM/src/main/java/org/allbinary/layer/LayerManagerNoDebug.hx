@@ -16,8 +16,35 @@
 package org.allbinary.layer;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerManagerNoDebug extends LayerManagerLoggingBase {
-    private static final instance : LayerManagerNoDebug = new LayerManagerNoDebug();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerManagerNoDebug();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerManagerNoDebug;
+    private static function get_instance() : LayerManagerNoDebug { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerManagerNoDebug
+    #else
+    private static final instance : LayerManagerNoDebug = new LayerManagerNoDebug()
+    #end
+    ;
     public static function getInstance() : LayerManagerNoDebug {
         return LayerManagerNoDebug.instance;
     }

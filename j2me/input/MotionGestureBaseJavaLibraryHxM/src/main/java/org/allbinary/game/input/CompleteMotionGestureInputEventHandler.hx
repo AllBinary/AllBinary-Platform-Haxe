@@ -22,8 +22,35 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
-    private static final SINGLETON : CompleteMotionGestureInputEventHandler = new CompleteMotionGestureInputEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new CompleteMotionGestureInputEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : CompleteMotionGestureInputEventHandler;
+    private static function get_SINGLETON() : CompleteMotionGestureInputEventHandler { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : CompleteMotionGestureInputEventHandler
+    #else
+    private static final SINGLETON : CompleteMotionGestureInputEventHandler = new CompleteMotionGestureInputEventHandler()
+    #end
+    ;
     public static function getInstance() : CompleteMotionGestureInputEventHandler {
         return CompleteMotionGestureInputEventHandler.SINGLETON;
     }
@@ -62,7 +89,7 @@ class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

@@ -16,8 +16,35 @@
 package org.allbinary.game.resource;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ResourceLoadingLevelFactory {
-    private static final instance : ResourceLoadingLevelFactory = new ResourceLoadingLevelFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ResourceLoadingLevelFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ResourceLoadingLevelFactory;
+    private static function get_instance() : ResourceLoadingLevelFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ResourceLoadingLevelFactory
+    #else
+    private static final instance : ResourceLoadingLevelFactory = new ResourceLoadingLevelFactory()
+    #end
+    ;
     public static function getInstance() : ResourceLoadingLevelFactory {
         return ResourceLoadingLevelFactory.instance;
     }

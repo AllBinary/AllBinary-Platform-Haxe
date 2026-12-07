@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Command;
 import javax.microedition.lcdui.CommandListener;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullAllBinaryGameCanvas implements AllBinaryGameCanvasInterface {
-    public static final NULL_ALLBINARY_GAME_CANVAS : NullAllBinaryGameCanvas = new NullAllBinaryGameCanvas();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_GAME_CANVAS = new NullAllBinaryGameCanvas();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_GAME_CANVAS : NullAllBinaryGameCanvas;
+    private static function get_NULL_ALLBINARY_GAME_CANVAS() : NullAllBinaryGameCanvas { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_GAME_CANVAS; }
+    public static var NULL_ALLBINARY_GAME_CANVAS(get, never) : NullAllBinaryGameCanvas
+    #else
+    public static final NULL_ALLBINARY_GAME_CANVAS : NullAllBinaryGameCanvas = new NullAllBinaryGameCanvas()
+    #end
+    ;
     public function getLayerManager() : AllBinaryGameLayerManager {
         throw new jre.lang.JavaException();
     }

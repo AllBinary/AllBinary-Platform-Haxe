@@ -33,9 +33,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CompleteMotionGestureInputToGameMotionGestureInput {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CompleteMotionGestureInputToGameMotionGestureInput();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : CompleteMotionGestureInputToGameMotionGestureInput = new CompleteMotionGestureInputToGameMotionGestureInput();
+    #if cpp
+    private static var jvalue_instance : CompleteMotionGestureInputToGameMotionGestureInput;
+    private static function get_instance() : CompleteMotionGestureInputToGameMotionGestureInput { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CompleteMotionGestureInputToGameMotionGestureInput
+    #else
+    private static final instance : CompleteMotionGestureInputToGameMotionGestureInput = new CompleteMotionGestureInputToGameMotionGestureInput()
+    #end
+    ;
     public static function getInstance() : CompleteMotionGestureInputToGameMotionGestureInput {
         return CompleteMotionGestureInputToGameMotionGestureInput.instance;
     }

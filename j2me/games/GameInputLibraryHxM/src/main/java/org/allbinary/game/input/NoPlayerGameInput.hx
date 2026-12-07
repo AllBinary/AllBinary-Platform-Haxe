@@ -18,8 +18,35 @@ package org.allbinary.game.input;
 import org.allbinary.game.input.event.GameKeyEvent;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoPlayerGameInput extends PlayerGameInput {
-    private static final SINGLETON : NoPlayerGameInput = new NoPlayerGameInput();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NoPlayerGameInput();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : NoPlayerGameInput;
+    private static function get_SINGLETON() : NoPlayerGameInput { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : NoPlayerGameInput
+    #else
+    private static final SINGLETON : NoPlayerGameInput = new NoPlayerGameInput()
+    #end
+    ;
     public static function getInstance() : NoPlayerGameInput {
         return NoPlayerGameInput.SINGLETON;
     }

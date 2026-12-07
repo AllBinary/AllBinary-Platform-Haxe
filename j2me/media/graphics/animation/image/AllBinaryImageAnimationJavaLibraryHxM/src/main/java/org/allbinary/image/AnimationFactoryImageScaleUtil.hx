@@ -25,8 +25,35 @@ import org.allbinary.media.image.ImageJ2MEScaleUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnimationFactoryImageScaleUtil {
-    private static final instance : AnimationFactoryImageScaleUtil = new AnimationFactoryImageScaleUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AnimationFactoryImageScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AnimationFactoryImageScaleUtil;
+    private static function get_instance() : AnimationFactoryImageScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AnimationFactoryImageScaleUtil
+    #else
+    private static final instance : AnimationFactoryImageScaleUtil = new AnimationFactoryImageScaleUtil()
+    #end
+    ;
     public static function getInstance() : AnimationFactoryImageScaleUtil {
         return AnimationFactoryImageScaleUtil.instance;
     }

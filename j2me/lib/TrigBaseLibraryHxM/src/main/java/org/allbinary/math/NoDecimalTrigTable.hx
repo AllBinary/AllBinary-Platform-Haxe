@@ -25,8 +25,35 @@ import org.allbinary.string.CommonSeps;
 //import jsinterop.annotations.JsConstructor;
 //import jsinterop.annotations.JsProperty;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoDecimalTrigTable {
-    private static final instance : NoDecimalTrigTable = new NoDecimalTrigTable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoDecimalTrigTable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NoDecimalTrigTable;
+    private static function get_instance() : NoDecimalTrigTable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NoDecimalTrigTable
+    #else
+    private static final instance : NoDecimalTrigTable = new NoDecimalTrigTable()
+    #end
+    ;
     public static function getInstance() : NoDecimalTrigTable {
         return NoDecimalTrigTable.instance;
     }

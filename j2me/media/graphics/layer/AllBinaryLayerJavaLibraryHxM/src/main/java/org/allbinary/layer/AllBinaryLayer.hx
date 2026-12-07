@@ -31,8 +31,35 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.view.ViewPositionBase;
 import org.allbinary.view.event.ViewPositionEvent;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryLayer extends Layer implements LayerInterface {
-    public static final NULL_ALLBINARY_LAYER : AllBinaryLayer = new AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_LAYER = new AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_LAYER : AllBinaryLayer;
+    private static function get_NULL_ALLBINARY_LAYER() : AllBinaryLayer { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_LAYER; }
+    public static var NULL_ALLBINARY_LAYER(get, never) : AllBinaryLayer
+    #else
+    public static final NULL_ALLBINARY_LAYER : AllBinaryLayer = new AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
+    #end
+    ;
     public final viewPositionEvent : ViewPositionEvent;
     private var halfWidth : Int = 0;
     private var halfHeight : Int = 0;

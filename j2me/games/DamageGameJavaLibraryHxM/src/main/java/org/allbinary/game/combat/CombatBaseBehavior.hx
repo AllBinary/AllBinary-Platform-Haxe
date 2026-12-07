@@ -18,8 +18,35 @@ package org.allbinary.game.combat;
 import org.allbinary.game.combat.damage.DamageableBaseBehavior;
 import org.allbinary.game.combat.destroy.DestroyableBaseBehavior;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CombatBaseBehavior {
-    public static final NULL_COMBAT_BEHAVIOR : CombatBaseBehavior = new CombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance());
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COMBAT_BEHAVIOR = new CombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance());
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COMBAT_BEHAVIOR : CombatBaseBehavior;
+    private static function get_NULL_COMBAT_BEHAVIOR() : CombatBaseBehavior { ensureJavaStaticFields(); return jvalue_NULL_COMBAT_BEHAVIOR; }
+    public static var NULL_COMBAT_BEHAVIOR(get, never) : CombatBaseBehavior
+    #else
+    public static final NULL_COMBAT_BEHAVIOR : CombatBaseBehavior = new CombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance())
+    #end
+    ;
     private final damageableBaseBehavior : DamageableBaseBehavior;
     private final destroyableBaseBehavior : DestroyableBaseBehavior;
     private var readyForExplosion : Bool = false;

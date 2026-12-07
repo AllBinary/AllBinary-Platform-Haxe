@@ -18,8 +18,35 @@ package org.allbinary.game.score;
 import javax.microedition.lcdui.Command;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HighScoreCommands {
-    private static final instance : HighScoreCommands = new HighScoreCommands();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HighScoreCommands();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HighScoreCommands;
+    private static function get_instance() : HighScoreCommands { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HighScoreCommands
+    #else
+    private static final instance : HighScoreCommands = new HighScoreCommands()
+    #end
+    ;
     public static function getInstance() : HighScoreCommands {
         return HighScoreCommands.instance;
     }

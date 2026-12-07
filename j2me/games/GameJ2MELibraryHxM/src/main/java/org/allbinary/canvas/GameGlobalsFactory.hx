@@ -18,8 +18,35 @@ package org.allbinary.canvas;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.PointFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameGlobalsFactory {
-    private static final instance : GameGlobalsFactory = new GameGlobalsFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameGlobalsFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameGlobalsFactory;
+    private static function get_instance() : GameGlobalsFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameGlobalsFactory
+    #else
+    private static final instance : GameGlobalsFactory = new GameGlobalsFactory()
+    #end
+    ;
     public static function getInstance() : GameGlobalsFactory {
         return GameGlobalsFactory.instance;
     }

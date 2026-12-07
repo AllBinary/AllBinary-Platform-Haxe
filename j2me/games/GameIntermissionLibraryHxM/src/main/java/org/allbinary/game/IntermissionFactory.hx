@@ -18,8 +18,35 @@ package org.allbinary.game;
 import org.allbinary.game.state.GameState;
 import org.allbinary.game.state.GameStateFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class IntermissionFactory {
-    private static final instance : IntermissionFactory = new IntermissionFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new IntermissionFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : IntermissionFactory;
+    private static function get_instance() : IntermissionFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : IntermissionFactory
+    #else
+    private static final instance : IntermissionFactory = new IntermissionFactory()
+    #end
+    ;
     public static function getInstance() : IntermissionFactory {
         return IntermissionFactory.instance;
     }

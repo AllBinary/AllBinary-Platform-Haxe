@@ -17,8 +17,35 @@ package org.allbinary.logic.system.hardware;
 
 import org.allbinary.logic.system.os.OperatingSystemInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HardwareFactory {
-    private static final instance : HardwareFactory = new HardwareFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HardwareFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HardwareFactory;
+    private static function get_instance() : HardwareFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HardwareFactory
+    #else
+    private static final instance : HardwareFactory = new HardwareFactory()
+    #end
+    ;
     public static function getInstance() : HardwareFactory {
         return HardwareFactory.instance;
     }

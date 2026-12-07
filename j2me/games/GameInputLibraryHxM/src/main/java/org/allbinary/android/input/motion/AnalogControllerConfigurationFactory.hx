@@ -19,8 +19,35 @@ import org.allbinary.android.input.motion.event.AnalogControllerConfigurationEve
 import org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler;
 import org.allbinary.logic.math.ScaleFactorFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnalogControllerConfigurationFactory {
-    private static final instance : AnalogControllerConfigurationFactory = new AnalogControllerConfigurationFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AnalogControllerConfigurationFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AnalogControllerConfigurationFactory;
+    private static function get_instance() : AnalogControllerConfigurationFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AnalogControllerConfigurationFactory
+    #else
+    private static final instance : AnalogControllerConfigurationFactory = new AnalogControllerConfigurationFactory()
+    #end
+    ;
     public static function getInstance() : AnalogControllerConfigurationFactory {
         return AnalogControllerConfigurationFactory.instance;
     }

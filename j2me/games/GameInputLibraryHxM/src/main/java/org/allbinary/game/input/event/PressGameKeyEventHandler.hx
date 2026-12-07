@@ -24,8 +24,35 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PressGameKeyEventHandler extends BasicEventHandler {
-    private static final instance : PressGameKeyEventHandler = new PressGameKeyEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PressGameKeyEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PressGameKeyEventHandler;
+    private static function get_instance() : PressGameKeyEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PressGameKeyEventHandler
+    #else
+    private static final instance : PressGameKeyEventHandler = new PressGameKeyEventHandler()
+    #end
+    ;
     public static function getInstance() : PressGameKeyEventHandler {
         return PressGameKeyEventHandler.instance;
     }
@@ -64,7 +91,7 @@ class PressGameKeyEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

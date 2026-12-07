@@ -21,9 +21,36 @@ import jre.io.InputStream;
 import org.allbinary.TsUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicCryptUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicCryptUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : BasicCryptUtil = new BasicCryptUtil();
+    #if cpp
+    private static var jvalue_instance : BasicCryptUtil;
+    private static function get_instance() : BasicCryptUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicCryptUtil
+    #else
+    private static final instance : BasicCryptUtil = new BasicCryptUtil()
+    #end
+    ;
     public static function getInstance() : BasicCryptUtil {
         return BasicCryptUtil.instance;
     }

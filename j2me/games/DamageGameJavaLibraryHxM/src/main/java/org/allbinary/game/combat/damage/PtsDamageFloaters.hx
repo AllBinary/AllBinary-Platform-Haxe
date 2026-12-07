@@ -28,7 +28,27 @@ import org.allbinary.util.CircularIndexUtil;
 import org.allbinary.view.ViewPosition;
 import org.allbinary.view.ViewPositionBase;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PtsDamageFloaters extends DamageFloaters {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_basicColorArrayIndexer = new BasicColorArrayIndexer(haxe.ds.Vector.fromArrayCopy(([BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE] : Array<BasicColor>)));
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
     private var layerInterface : AllBinaryLayer;
     private var lastDamage : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
@@ -36,7 +56,14 @@ class PtsDamageFloaters extends DamageFloaters {
     private var lastDamageStringSizeArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
     private var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(5);
     private final primitiveLongUtil : PrimitiveLongUtil;
-    private static final basicColorArrayIndexer : BasicColorArrayIndexer = new BasicColorArrayIndexer(haxe.ds.Vector.fromArrayCopy(([BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE] : Array<BasicColor>)));
+    #if cpp
+    private static var jvalue_basicColorArrayIndexer : BasicColorArrayIndexer;
+    private static function get_basicColorArrayIndexer() : BasicColorArrayIndexer { ensureJavaStaticFields(); return jvalue_basicColorArrayIndexer; }
+    private static var basicColorArrayIndexer(get, never) : BasicColorArrayIndexer
+    #else
+    private static final basicColorArrayIndexer : BasicColorArrayIndexer = new BasicColorArrayIndexer(haxe.ds.Vector.fromArrayCopy(([BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE] : Array<BasicColor>)))
+    #end
+    ;
     public function new(layerInterface : AllBinaryLayer) {
         super();
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(100000);

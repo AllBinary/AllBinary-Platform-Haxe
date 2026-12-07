@@ -18,8 +18,35 @@ package org.allbinary.game.input.event;
 import org.allbinary.game.input.LocalPlayerInputIdFactory;
 import org.allbinary.logic.util.event.EventListenerInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
-    private static final instance : DownGameKeyEventHandler = new DownGameKeyEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DownGameKeyEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DownGameKeyEventHandler;
+    private static function get_instance() : DownGameKeyEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DownGameKeyEventHandler
+    #else
+    private static final instance : DownGameKeyEventHandler = new DownGameKeyEventHandler()
+    #end
+    ;
     private static final instanceArray : haxe.ds.Vector<DownGameKeyEventHandlerBase> = haxe.ds.Vector.fromArrayCopy(([new DownGameKeyEventHandlerBase(), new DownGameKeyEventHandlerBase(), new DownGameKeyEventHandlerBase(), new DownGameKeyEventHandlerBase(), new DownGameKeyEventHandlerBase(), new DownGameKeyEventHandlerBase()] : Array<DownGameKeyEventHandlerBase>));
     public static function getInstance() : DownGameKeyEventHandler {
         return DownGameKeyEventHandler.instance;

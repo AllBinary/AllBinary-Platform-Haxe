@@ -3,8 +3,35 @@ package org.platform.opengl;
 
 import javax.microedition.khronos.opengles.GL10;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLGLU {
-    private static final instance : OpenGLGLU = new OpenGLGLU();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLGLU();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OpenGLGLU;
+    private static function get_instance() : OpenGLGLU { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLGLU
+    #else
+    private static final instance : OpenGLGLU = new OpenGLGLU()
+    #end
+    ;
     public static function getInstance() : OpenGLGLU {
         return OpenGLGLU.instance;
     }

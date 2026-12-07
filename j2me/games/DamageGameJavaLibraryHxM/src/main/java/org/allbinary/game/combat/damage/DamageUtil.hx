@@ -20,9 +20,36 @@ import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DamageUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DamageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : DamageUtil = new DamageUtil();
+    #if cpp
+    private static var jvalue_instance : DamageUtil;
+    private static function get_instance() : DamageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DamageUtil
+    #else
+    private static final instance : DamageUtil = new DamageUtil()
+    #end
+    ;
     public static function getInstance() : DamageUtil {
         return DamageUtil.instance;
     }

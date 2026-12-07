@@ -34,9 +34,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DisplayInfoSingleton {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new DisplayInfoSingleton();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : DisplayInfoSingleton = new DisplayInfoSingleton();
+    #if cpp
+    private static var jvalue_SINGLETON : DisplayInfoSingleton;
+    private static function get_SINGLETON() : DisplayInfoSingleton { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : DisplayInfoSingleton
+    #else
+    private static final SINGLETON : DisplayInfoSingleton = new DisplayInfoSingleton()
+    #end
+    ;
     public static function getInstance() : DisplayInfoSingleton {
         return DisplayInfoSingleton.SINGLETON;
     }

@@ -16,8 +16,35 @@
 package org.allbinary.graphics.paint;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullPaintable extends Paintable {
-    private static final SINGLETON : NullPaintable = new NullPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NullPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : NullPaintable;
+    private static function get_SINGLETON() : NullPaintable { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : NullPaintable
+    #else
+    private static final SINGLETON : NullPaintable = new NullPaintable()
+    #end
+    ;
     public function new() {
         super();
     }

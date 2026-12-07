@@ -21,8 +21,35 @@ import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.graphics.font.UpdateMyFontInterface;
 import org.allbinary.graphics.font.UpdateMyFontProcessor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CanvasDrawLineString implements UpdateMyFontInterface {
-    public static final NULL_CANVAS_DRAW_LINE_STRING : CanvasDrawLineString = new CanvasDrawLineString(0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_CANVAS_DRAW_LINE_STRING = new CanvasDrawLineString(0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_CANVAS_DRAW_LINE_STRING : CanvasDrawLineString;
+    private static function get_NULL_CANVAS_DRAW_LINE_STRING() : CanvasDrawLineString { ensureJavaStaticFields(); return jvalue_NULL_CANVAS_DRAW_LINE_STRING; }
+    public static var NULL_CANVAS_DRAW_LINE_STRING(get, never) : CanvasDrawLineString
+    #else
+    public static final NULL_CANVAS_DRAW_LINE_STRING : CanvasDrawLineString = new CanvasDrawLineString(0, 0)
+    #end
+    ;
     private final drawStringUtil : DrawStringUtil = DrawStringUtil.getInstance();
     private var myFontProcessor : MyFontProcessor;
     private var x : Int;

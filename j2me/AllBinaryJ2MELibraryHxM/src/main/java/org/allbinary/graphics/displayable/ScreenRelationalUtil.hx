@@ -3,8 +3,35 @@ package org.allbinary.graphics.displayable;
 
 import javax.microedition.lcdui.Image;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScreenRelationalUtil {
-    private static final instance : ScreenRelationalUtil = new ScreenRelationalUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ScreenRelationalUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ScreenRelationalUtil;
+    private static function get_instance() : ScreenRelationalUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ScreenRelationalUtil
+    #else
+    private static final instance : ScreenRelationalUtil = new ScreenRelationalUtil()
+    #end
+    ;
     public static function getInstance() : ScreenRelationalUtil {
         return ScreenRelationalUtil.instance;
     }

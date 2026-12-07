@@ -27,8 +27,36 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedResourceFactory {
-    private static var INSTANCE : FeaturedAnimationInterfaceFactoryInterfaceFactory = new FeaturedAnimationInterfaceFactoryInterfaceFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_INSTANCE = new FeaturedAnimationInterfaceFactoryInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_INSTANCE : FeaturedAnimationInterfaceFactoryInterfaceFactory;
+    private static function get_INSTANCE() : FeaturedAnimationInterfaceFactoryInterfaceFactory { ensureJavaStaticFields(); return jvalue_INSTANCE; }
+    private static function set_INSTANCE(v : FeaturedAnimationInterfaceFactoryInterfaceFactory) : FeaturedAnimationInterfaceFactoryInterfaceFactory { ensureJavaStaticFields(); return jvalue_INSTANCE = v; }
+    private static var INSTANCE(get, set) : FeaturedAnimationInterfaceFactoryInterfaceFactory
+    #else
+    private static var INSTANCE : FeaturedAnimationInterfaceFactoryInterfaceFactory = new FeaturedAnimationInterfaceFactoryInterfaceFactory()
+    #end
+    ;
     public function new() {
         super();
     }

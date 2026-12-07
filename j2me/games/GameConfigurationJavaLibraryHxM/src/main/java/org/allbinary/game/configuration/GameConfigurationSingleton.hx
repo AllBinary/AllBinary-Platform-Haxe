@@ -20,8 +20,36 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameConfigurationSingleton {
-    private static var SINGLETON : GameConfigurationSingleton = new GameConfigurationSingleton();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new GameConfigurationSingleton();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : GameConfigurationSingleton;
+    private static function get_SINGLETON() : GameConfigurationSingleton { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : GameConfigurationSingleton) : GameConfigurationSingleton { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : GameConfigurationSingleton
+    #else
+    private static var SINGLETON : GameConfigurationSingleton = new GameConfigurationSingleton()
+    #end
+    ;
     private var list : BasicArrayList;
     private var hashtable : ABHashtable<Any, Any>;
     public static function getInstance() : GameConfigurationSingleton {

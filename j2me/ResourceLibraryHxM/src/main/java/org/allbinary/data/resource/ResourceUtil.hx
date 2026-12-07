@@ -23,9 +23,45 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
 //J2SE - J2ME
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ResourceUtil {
-    private static var classLoader : Any = NullUtil.getInstance().NULL_OBJECT;
-    private static final instance : ResourceUtil = new ResourceUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_classLoader = NullUtil.getInstance().NULL_OBJECT;
+            jvalue_instance = new ResourceUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_classLoader : Any;
+    private static function get_classLoader() : Any { ensureJavaStaticFields(); return jvalue_classLoader; }
+    private static function set_classLoader(v : Any) : Any { ensureJavaStaticFields(); return jvalue_classLoader = v; }
+    private static var classLoader(get, set) : Any
+    #else
+    private static var classLoader : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
+    #if cpp
+    private static var jvalue_instance : ResourceUtil;
+    private static function get_instance() : ResourceUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ResourceUtil
+    #else
+    private static final instance : ResourceUtil = new ResourceUtil()
+    #end
+    ;
     public static function getInstance() : ResourceUtil {
         return ResourceUtil.instance;
     }

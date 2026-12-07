@@ -21,8 +21,35 @@ import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoCompleteMotionGestureInputEventListener extends CompleteMotionGestureInputEventListener {
-    private static final instance : NoCompleteMotionGestureInputEventListener = new NoCompleteMotionGestureInputEventListener();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoCompleteMotionGestureInputEventListener();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NoCompleteMotionGestureInputEventListener;
+    private static function get_instance() : NoCompleteMotionGestureInputEventListener { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NoCompleteMotionGestureInputEventListener
+    #else
+    private static final instance : NoCompleteMotionGestureInputEventListener = new NoCompleteMotionGestureInputEventListener()
+    #end
+    ;
     public function new() {
         super();
     }

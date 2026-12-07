@@ -22,8 +22,35 @@ import org.allbinary.string.CommonLabels;
 //import jsinterop.annotations.JsConstructor;
 //import jsinterop.annotations.JsProperty;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CircularIndexUtil {
-    public static final NULL_CIRCULAR_INDEX_UTIL : CircularIndexUtil = new CircularIndexUtil(0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_CIRCULAR_INDEX_UTIL = new CircularIndexUtil(0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_CIRCULAR_INDEX_UTIL : CircularIndexUtil;
+    private static function get_NULL_CIRCULAR_INDEX_UTIL() : CircularIndexUtil { ensureJavaStaticFields(); return jvalue_NULL_CIRCULAR_INDEX_UTIL; }
+    public static var NULL_CIRCULAR_INDEX_UTIL(get, never) : CircularIndexUtil
+    #else
+    public static final NULL_CIRCULAR_INDEX_UTIL : CircularIndexUtil = new CircularIndexUtil(0, 0)
+    #end
+    ;
     private var index : Int = 0;
     private var lastIndex : Int = 0;
     private var size : Int = 0;

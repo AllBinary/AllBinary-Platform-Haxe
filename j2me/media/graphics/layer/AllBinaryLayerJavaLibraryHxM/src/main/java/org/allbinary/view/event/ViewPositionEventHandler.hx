@@ -23,8 +23,36 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ViewPositionEventHandler extends BasicEventHandler {
-    private static var SINGLETON : ViewPositionEventHandler = new ViewPositionEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new ViewPositionEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : ViewPositionEventHandler;
+    private static function get_SINGLETON() : ViewPositionEventHandler { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : ViewPositionEventHandler) : ViewPositionEventHandler { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : ViewPositionEventHandler
+    #else
+    private static var SINGLETON : ViewPositionEventHandler = new ViewPositionEventHandler()
+    #end
+    ;
     public static function getInstance() : ViewPositionEventHandler {
         return ViewPositionEventHandler.SINGLETON;
     }
@@ -63,7 +91,7 @@ class ViewPositionEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

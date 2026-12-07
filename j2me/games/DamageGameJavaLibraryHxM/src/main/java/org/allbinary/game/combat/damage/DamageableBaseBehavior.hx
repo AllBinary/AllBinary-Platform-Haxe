@@ -16,8 +16,35 @@
 package org.allbinary.game.combat.damage;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DamageableBaseBehavior implements DamageableInterface {
-    private static final instance : DamageableBaseBehavior = new DamageableBaseBehavior();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DamageableBaseBehavior();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DamageableBaseBehavior;
+    private static function get_instance() : DamageableBaseBehavior { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DamageableBaseBehavior
+    #else
+    private static final instance : DamageableBaseBehavior = new DamageableBaseBehavior()
+    #end
+    ;
     public static function getInstance() : DamageableBaseBehavior {
         return DamageableBaseBehavior.instance;
     }

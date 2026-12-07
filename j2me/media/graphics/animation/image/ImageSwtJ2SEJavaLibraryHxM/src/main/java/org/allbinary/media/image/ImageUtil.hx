@@ -32,9 +32,36 @@ import org.eclipse.swt.widgets.Display;
 import org.microemu.app.BareMain;
 import org.eclipse.swt.graphics.Image;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.media.image) class ImageUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageUtil = new ImageUtil();
+    #if cpp
+    private static var jvalue_instance : ImageUtil;
+    private static function get_instance() : ImageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageUtil
+    #else
+    private static final instance : ImageUtil = new ImageUtil()
+    #end
+    ;
     public static function getInstance() : ImageUtil {
         return ImageUtil.instance;
     }

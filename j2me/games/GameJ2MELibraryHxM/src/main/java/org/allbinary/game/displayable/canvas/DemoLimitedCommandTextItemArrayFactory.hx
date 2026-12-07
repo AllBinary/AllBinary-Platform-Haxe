@@ -18,8 +18,35 @@ package org.allbinary.game.displayable.canvas;
 import org.allbinary.graphics.form.item.CommandTextItemArrayFactory;
 import org.allbinary.graphics.form.item.LimitCommandsVisitor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DemoLimitedCommandTextItemArrayFactory {
-    private static final instance : DemoLimitedCommandTextItemArrayFactory = new DemoLimitedCommandTextItemArrayFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DemoLimitedCommandTextItemArrayFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DemoLimitedCommandTextItemArrayFactory;
+    private static function get_instance() : DemoLimitedCommandTextItemArrayFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DemoLimitedCommandTextItemArrayFactory
+    #else
+    private static final instance : DemoLimitedCommandTextItemArrayFactory = new DemoLimitedCommandTextItemArrayFactory()
+    #end
+    ;
     private final commandTextItemArrayFactory : CommandTextItemArrayFactory = new CommandTextItemArrayFactory(new LimitCommandsVisitor());
     public static function getInstance() : DemoLimitedCommandTextItemArrayFactory {
         return DemoLimitedCommandTextItemArrayFactory.instance;

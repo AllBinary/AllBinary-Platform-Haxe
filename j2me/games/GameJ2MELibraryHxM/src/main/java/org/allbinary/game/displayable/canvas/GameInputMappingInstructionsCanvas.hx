@@ -25,9 +25,44 @@ import org.allbinary.graphics.Anchor;
 import org.allbinary.graphics.draw.DrawStringUtil;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInputMappingInstructionsCanvas extends GameCommandCanvas {
-    public static final DISPLAY : Command = new Command("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    public static final CLOSE : Command = new Command("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_DISPLAY = new Command("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            jvalue_CLOSE = new Command("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_DISPLAY : Command;
+    private static function get_DISPLAY() : Command { ensureJavaStaticFields(); return jvalue_DISPLAY; }
+    public static var DISPLAY(get, never) : Command
+    #else
+    public static final DISPLAY : Command = new Command("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+    #end
+    ;
+    #if cpp
+    private static var jvalue_CLOSE : Command;
+    private static function get_CLOSE() : Command { ensureJavaStaticFields(); return jvalue_CLOSE; }
+    public static var CLOSE(get, never) : Command
+    #else
+    public static final CLOSE : Command = new Command("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+    #end
+    ;
     public static final NAME : String = "GameInputMappingInstructionsCanvas";
     private final drawStringUtil : DrawStringUtil = DrawStringUtil.getInstance();
     public final TITLE : String = "Input Instructions";

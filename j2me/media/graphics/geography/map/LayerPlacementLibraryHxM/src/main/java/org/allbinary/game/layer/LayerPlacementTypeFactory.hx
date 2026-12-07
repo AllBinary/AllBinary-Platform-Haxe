@@ -17,8 +17,35 @@ package org.allbinary.game.layer;
 
 import org.allbinary.direction.DirectionFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerPlacementTypeFactory {
-    private static final instance : LayerPlacementTypeFactory = new LayerPlacementTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerPlacementTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerPlacementTypeFactory;
+    private static function get_instance() : LayerPlacementTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerPlacementTypeFactory
+    #else
+    private static final instance : LayerPlacementTypeFactory = new LayerPlacementTypeFactory()
+    #end
+    ;
     public static function getInstance() : LayerPlacementTypeFactory {
         return LayerPlacementTypeFactory.instance;
     }

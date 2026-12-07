@@ -17,8 +17,35 @@ package org.allbinary.game.configuration.feature;
 
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GraphicsFeatureFactory {
-    private static final instance : GraphicsFeatureFactory = new GraphicsFeatureFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GraphicsFeatureFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GraphicsFeatureFactory;
+    private static function get_instance() : GraphicsFeatureFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GraphicsFeatureFactory
+    #else
+    private static final instance : GraphicsFeatureFactory = new GraphicsFeatureFactory()
+    #end
+    ;
     public static function getInstance() : GraphicsFeatureFactory {
         return GraphicsFeatureFactory.instance;
     }

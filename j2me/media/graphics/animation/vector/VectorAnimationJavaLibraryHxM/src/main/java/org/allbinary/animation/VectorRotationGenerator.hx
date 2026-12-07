@@ -26,9 +26,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListS;
 import org.allbinary.vector.VectorInfo;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class VectorRotationGenerator {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new VectorRotationGenerator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : VectorRotationGenerator = new VectorRotationGenerator();
+    #if cpp
+    private static var jvalue_instance : VectorRotationGenerator;
+    private static function get_instance() : VectorRotationGenerator { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : VectorRotationGenerator
+    #else
+    private static final instance : VectorRotationGenerator = new VectorRotationGenerator()
+    #end
+    ;
     public static function getInstance() : VectorRotationGenerator {
         return VectorRotationGenerator.instance;
     }

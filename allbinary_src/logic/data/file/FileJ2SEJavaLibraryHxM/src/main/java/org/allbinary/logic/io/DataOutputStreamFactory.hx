@@ -17,8 +17,35 @@ package org.allbinary.logic.io;
 
 import org.allbinary.logic.io.file.AbFile;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DataOutputStreamFactory {
-    private static final instance : DataOutputStreamFactory = new DataOutputStreamFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DataOutputStreamFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DataOutputStreamFactory;
+    private static function get_instance() : DataOutputStreamFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DataOutputStreamFactory
+    #else
+    private static final instance : DataOutputStreamFactory = new DataOutputStreamFactory()
+    #end
+    ;
     public static function getInstance() : DataOutputStreamFactory {
         return DataOutputStreamFactory.instance;
     }

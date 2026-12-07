@@ -17,8 +17,35 @@ package org.allbinary.logic.communication.http;
 
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HttpData {
-    private static final instance : HttpData = new HttpData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HttpData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HttpData;
+    private static function get_instance() : HttpData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HttpData
+    #else
+    private static final instance : HttpData = new HttpData()
+    #end
+    ;
     public static function getInstance() : HttpData {
         return HttpData.instance;
     }

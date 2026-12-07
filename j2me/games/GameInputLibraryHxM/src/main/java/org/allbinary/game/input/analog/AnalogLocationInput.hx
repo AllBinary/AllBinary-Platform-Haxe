@@ -3,8 +3,35 @@ package org.allbinary.game.input.analog;
 
 import org.allbinary.graphics.CustomGPoint;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnalogLocationInput {
-    public static final NULL_ANALOG_LOCATION_INPUT : AnalogLocationInput = new AnalogLocationInput(-1);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ANALOG_LOCATION_INPUT = new AnalogLocationInput(-1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ANALOG_LOCATION_INPUT : AnalogLocationInput;
+    private static function get_NULL_ANALOG_LOCATION_INPUT() : AnalogLocationInput { ensureJavaStaticFields(); return jvalue_NULL_ANALOG_LOCATION_INPUT; }
+    public static var NULL_ANALOG_LOCATION_INPUT(get, never) : AnalogLocationInput
+    #else
+    public static final NULL_ANALOG_LOCATION_INPUT : AnalogLocationInput = new AnalogLocationInput(-1)
+    #end
+    ;
     private final playerId : Int;
     private final customGPoint : CustomGPoint;
     private var rz : Int = 0;

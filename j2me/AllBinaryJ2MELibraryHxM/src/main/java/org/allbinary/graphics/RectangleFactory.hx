@@ -16,8 +16,35 @@
 package org.allbinary.graphics;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RectangleFactory {
-    public static final SINGLETON : Rectangle = new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : Rectangle;
+    private static function get_SINGLETON() : Rectangle { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    public static var SINGLETON(get, never) : Rectangle
+    #else
+    public static final SINGLETON : Rectangle = new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)
+    #end
+    ;
     public static final ARRAY_OF_ARRAYS : haxe.ds.Vector<haxe.ds.Vector<Rectangle>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) null])]);
     public function new() {
     }

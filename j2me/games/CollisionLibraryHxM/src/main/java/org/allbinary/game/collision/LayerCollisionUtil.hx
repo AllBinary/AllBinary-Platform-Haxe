@@ -20,8 +20,35 @@ import org.allbinary.game.configuration.feature.GameFeatureFactory;
 import org.allbinary.graphics.opengles.OpenGLFeatureUtil;
 import org.allbinary.layer.AllBinaryLayer;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerCollisionUtil {
-    private static final instance : LayerCollisionUtil = new LayerCollisionUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerCollisionUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerCollisionUtil;
+    private static function get_instance() : LayerCollisionUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerCollisionUtil
+    #else
+    private static final instance : LayerCollisionUtil = new LayerCollisionUtil()
+    #end
+    ;
     public static function getInstance() : LayerCollisionUtil {
         return LayerCollisionUtil.instance;
     }

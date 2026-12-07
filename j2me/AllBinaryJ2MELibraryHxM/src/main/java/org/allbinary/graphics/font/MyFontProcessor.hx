@@ -18,7 +18,27 @@ package org.allbinary.graphics.font;
 import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MyFontProcessor {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MyFontProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static function defaultCharWidth(font : Font) : Int {
         return font.charWidth("C".code);
     }
@@ -27,7 +47,14 @@ class MyFontProcessor {
         return MyFontProcessor.defaultCharWidth(font) * size;
     }
 
-    private static final instance : MyFontProcessor = new MyFontProcessor();
+    #if cpp
+    private static var jvalue_instance : MyFontProcessor;
+    private static function get_instance() : MyFontProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MyFontProcessor
+    #else
+    private static final instance : MyFontProcessor = new MyFontProcessor()
+    #end
+    ;
     public static function getInstance() : MyFontProcessor {
         return MyFontProcessor.instance;
     }

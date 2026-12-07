@@ -24,8 +24,35 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.view.ViewPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class IconLayer extends AllBinaryLayer {
-    public static final NULL_ICON_LAYER : IconLayer = new IconLayer(NullAnimationFactory.getFactoryInstance().getInstanceFor(0), 0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ICON_LAYER = new IconLayer(NullAnimationFactory.getFactoryInstance().getInstanceFor(0), 0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ICON_LAYER : IconLayer;
+    private static function get_NULL_ICON_LAYER() : IconLayer { ensureJavaStaticFields(); return jvalue_NULL_ICON_LAYER; }
+    public static var NULL_ICON_LAYER(get, never) : IconLayer
+    #else
+    public static final NULL_ICON_LAYER : IconLayer = new IconLayer(NullAnimationFactory.getFactoryInstance().getInstanceFor(0), 0, 0)
+    #end
+    ;
     private var animationInterface : Animation;
     public function new(animationInterface : Animation, width : Int, height : Int) {
         super(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().ZERO_ZERO, width, height), ViewPosition.getInstanceD());

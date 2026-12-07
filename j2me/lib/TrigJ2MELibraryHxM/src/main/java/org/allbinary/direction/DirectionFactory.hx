@@ -19,8 +19,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonPhoneStrings;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DirectionFactory {
-    private static final instance : DirectionFactory = new DirectionFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DirectionFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DirectionFactory;
+    private static function get_instance() : DirectionFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DirectionFactory
+    #else
+    private static final instance : DirectionFactory = new DirectionFactory()
+    #end
+    ;
     public static function getInstance() : DirectionFactory {
         return DirectionFactory.instance;
     }

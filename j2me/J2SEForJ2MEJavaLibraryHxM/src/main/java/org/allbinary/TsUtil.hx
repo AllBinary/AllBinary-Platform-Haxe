@@ -24,8 +24,35 @@ import javax.microedition.rms.RecordStoreNotOpenException;
 import org.allbinary.logic.NullUtil;
 
 //J2SE
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TsUtil {
-    private static final instance : TsUtil = new TsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TsUtil;
+    private static function get_instance() : TsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TsUtil
+    #else
+    private static final instance : TsUtil = new TsUtil()
+    #end
+    ;
     public static function getInstance() : TsUtil {
         return TsUtil.instance;
     }

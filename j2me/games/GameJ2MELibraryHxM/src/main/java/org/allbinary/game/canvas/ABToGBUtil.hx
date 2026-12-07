@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Canvas;
 import javax.microedition.lcdui.NullCanvas;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ABToGBUtil {
-    private static final instance : ABToGBUtil = new ABToGBUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ABToGBUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ABToGBUtil;
+    private static function get_instance() : ABToGBUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ABToGBUtil
+    #else
+    private static final instance : ABToGBUtil = new ABToGBUtil()
+    #end
+    ;
     public static function getInstance() : ABToGBUtil {
         return ABToGBUtil.instance;
     }

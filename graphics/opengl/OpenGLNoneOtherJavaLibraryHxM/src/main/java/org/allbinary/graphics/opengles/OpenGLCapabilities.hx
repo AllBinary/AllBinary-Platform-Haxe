@@ -17,8 +17,35 @@ package org.allbinary.graphics.opengles;
 
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLCapabilities {
-    private static final instance : OpenGLCapabilities = new OpenGLCapabilities();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLCapabilities();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OpenGLCapabilities;
+    private static function get_instance() : OpenGLCapabilities { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLCapabilities
+    #else
+    private static final instance : OpenGLCapabilities = new OpenGLCapabilities()
+    #end
+    ;
     public static function getInstance() : OpenGLCapabilities {
         return OpenGLCapabilities.instance;
     }

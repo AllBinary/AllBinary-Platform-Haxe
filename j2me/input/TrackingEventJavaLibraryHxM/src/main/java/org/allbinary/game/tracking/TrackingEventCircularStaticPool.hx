@@ -18,8 +18,36 @@ package org.allbinary.game.tracking;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.util.event.AllBinaryEventCircularPool;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TrackingEventCircularStaticPool {
-    private static var instance : TrackingEventCircularStaticPool = new TrackingEventCircularStaticPool();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TrackingEventCircularStaticPool();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TrackingEventCircularStaticPool;
+    private static function get_instance() : TrackingEventCircularStaticPool { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : TrackingEventCircularStaticPool) : TrackingEventCircularStaticPool { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : TrackingEventCircularStaticPool
+    #else
+    private static var instance : TrackingEventCircularStaticPool = new TrackingEventCircularStaticPool()
+    #end
+    ;
     public static function getInstance() : TrackingEventCircularStaticPool {
         return TrackingEventCircularStaticPool.instance;
     }

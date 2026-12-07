@@ -20,8 +20,35 @@ import jre.util.Enumeration;
 //import jsinterop.annotations.JsMethod;
 
 //ArkTs does not have this.  So this is for the ArkTs build.
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class EnumerationUtil {
-    private static final instance : EnumerationUtil = new EnumerationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new EnumerationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : EnumerationUtil;
+    private static function get_instance() : EnumerationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : EnumerationUtil
+    #else
+    private static final instance : EnumerationUtil = new EnumerationUtil()
+    #end
+    ;
     public static function getInstance() : EnumerationUtil {
         return EnumerationUtil.instance;
     }

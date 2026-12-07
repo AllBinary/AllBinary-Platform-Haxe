@@ -22,8 +22,35 @@ import org.allbinary.graphics.opengles.CurrentDisplayableFactory;
 import org.allbinary.graphics.opengles.OpenGLFeatureFactory;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BaseGameBehavior extends DemoGameBehavior {
-    private static final instanceC : BaseGameBehavior = new BaseGameBehavior();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new BaseGameBehavior();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : BaseGameBehavior;
+    private static function get_instanceC() : BaseGameBehavior { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : BaseGameBehavior
+    #else
+    private static final instanceC : BaseGameBehavior = new BaseGameBehavior()
+    #end
+    ;
     public static function getInstance() : DemoGameBehavior {
         return BaseGameBehavior.instanceC;
     }

@@ -16,8 +16,35 @@
 package org.allbinary.logic.java.characters;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CharacterSetData {
-    private static final instance : CharacterSetData = new CharacterSetData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CharacterSetData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CharacterSetData;
+    private static function get_instance() : CharacterSetData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CharacterSetData
+    #else
+    private static final instance : CharacterSetData = new CharacterSetData()
+    #end
+    ;
     public static function getInstance() : CharacterSetData {
         return CharacterSetData.instance;
     }

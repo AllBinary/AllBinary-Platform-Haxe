@@ -20,8 +20,35 @@ import jre.nio.ByteBuffer;
 import jre.nio.ByteOrder;
 import jre.nio.FloatBuffer;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GLUtil {
-    private static final instance : GLUtil = new GLUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GLUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GLUtil;
+    private static function get_instance() : GLUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GLUtil
+    #else
+    private static final instance : GLUtil = new GLUtil()
+    #end
+    ;
     public static function getInstance() : GLUtil {
         return GLUtil.instance;
     }

@@ -20,8 +20,35 @@ import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.graphics.opengles.renderer.RendererStrings;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ShaderUpdater {
-    private static final instance : ShaderUpdater = new ShaderUpdater();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ShaderUpdater();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ShaderUpdater;
+    private static function get_instance() : ShaderUpdater { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ShaderUpdater
+    #else
+    private static final instance : ShaderUpdater = new ShaderUpdater()
+    #end
+    ;
     public static function getInstance() : ShaderUpdater {
         return ShaderUpdater.instance;
     }

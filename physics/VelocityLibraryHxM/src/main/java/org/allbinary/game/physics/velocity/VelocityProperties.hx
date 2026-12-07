@@ -16,8 +16,35 @@
 package org.allbinary.game.physics.velocity;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class VelocityProperties extends BasicVelocityProperties implements VelocityInterface {
-    public static final NULL_VELOCITY_PROPERTIES : VelocityProperties = new VelocityProperties(0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_VELOCITY_PROPERTIES = new VelocityProperties(0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_VELOCITY_PROPERTIES : VelocityProperties;
+    private static function get_NULL_VELOCITY_PROPERTIES() : VelocityProperties { ensureJavaStaticFields(); return jvalue_NULL_VELOCITY_PROPERTIES; }
+    public static var NULL_VELOCITY_PROPERTIES(get, never) : VelocityProperties
+    #else
+    public static final NULL_VELOCITY_PROPERTIES : VelocityProperties = new VelocityProperties(0, 0)
+    #end
+    ;
     private var maxForwardVelocity : Int = 0;
     private var maxReverseVelocity : Int = 0;
     public function new(maxForwardVelocity : Int, maxReverseVelocity : Int) {

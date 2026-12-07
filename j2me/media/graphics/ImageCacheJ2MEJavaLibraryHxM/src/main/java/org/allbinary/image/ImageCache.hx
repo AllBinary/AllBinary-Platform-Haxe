@@ -28,8 +28,35 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.system.Memory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCache extends ImageCacheBase {
-    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_IMAGE_CACHE = new ImageCache();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_IMAGE_CACHE : ImageCache;
+    private static function get_NULL_IMAGE_CACHE() : ImageCache { ensureJavaStaticFields(); return jvalue_NULL_IMAGE_CACHE; }
+    public static var NULL_IMAGE_CACHE(get, never) : ImageCache
+    #else
+    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache()
+    #end
+    ;
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     private final tsUtil : TsUtil = TsUtil.getInstance();
     public function new() {

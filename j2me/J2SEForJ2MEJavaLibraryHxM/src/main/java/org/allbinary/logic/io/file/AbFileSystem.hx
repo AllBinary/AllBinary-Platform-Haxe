@@ -24,8 +24,35 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
 //J2SEForJ2ME
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbFileSystem {
-    private static final instance : AbFileSystem = new AbFileSystem();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbFileSystem();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AbFileSystem;
+    private static function get_instance() : AbFileSystem { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbFileSystem
+    #else
+    private static final instance : AbFileSystem = new AbFileSystem()
+    #end
+    ;
     public static function getInstance() : AbFileSystem {
         return AbFileSystem.instance;
     }

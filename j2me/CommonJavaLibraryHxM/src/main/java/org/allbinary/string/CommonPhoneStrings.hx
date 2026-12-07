@@ -17,8 +17,35 @@ package org.allbinary.string;
 
 //import jsinterop.annotations.JsType;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CommonPhoneStrings {
-    private static final instance : CommonPhoneStrings = new CommonPhoneStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CommonPhoneStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CommonPhoneStrings;
+    private static function get_instance() : CommonPhoneStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CommonPhoneStrings
+    #else
+    private static final instance : CommonPhoneStrings = new CommonPhoneStrings()
+    #end
+    ;
     public static function getInstance() : CommonPhoneStrings {
         return CommonPhoneStrings.instance;
     }

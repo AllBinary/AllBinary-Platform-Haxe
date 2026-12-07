@@ -24,9 +24,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerInterfaceFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new LayerInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : LayerInterfaceFactory = new LayerInterfaceFactory();
+    #if cpp
+    private static var jvalue_SINGLETON : LayerInterfaceFactory;
+    private static function get_SINGLETON() : LayerInterfaceFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : LayerInterfaceFactory
+    #else
+    private static final SINGLETON : LayerInterfaceFactory = new LayerInterfaceFactory()
+    #end
+    ;
     private var list : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
     public static function getInstance() : LayerInterfaceFactory {
         return LayerInterfaceFactory.SINGLETON;

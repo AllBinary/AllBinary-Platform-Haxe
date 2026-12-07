@@ -16,8 +16,35 @@
 package org.allbinary.game.collision;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CollidableAlwaysPickupNeverCollideBehaviorFactory extends CollidableBaseBehaviorFactory {
-    private static final instanceC : CollidableAlwaysPickupNeverCollideBehaviorFactory = new CollidableAlwaysPickupNeverCollideBehaviorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new CollidableAlwaysPickupNeverCollideBehaviorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : CollidableAlwaysPickupNeverCollideBehaviorFactory;
+    private static function get_instanceC() : CollidableAlwaysPickupNeverCollideBehaviorFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : CollidableAlwaysPickupNeverCollideBehaviorFactory
+    #else
+    private static final instanceC : CollidableAlwaysPickupNeverCollideBehaviorFactory = new CollidableAlwaysPickupNeverCollideBehaviorFactory()
+    #end
+    ;
     public static function getInstance() : CollidableAlwaysPickupNeverCollideBehaviorFactory {
         return CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC;
     }

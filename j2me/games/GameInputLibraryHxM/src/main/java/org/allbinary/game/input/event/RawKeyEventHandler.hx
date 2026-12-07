@@ -22,9 +22,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RawKeyEventHandler {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RawKeyEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : RawKeyEventHandler = new RawKeyEventHandler();
+    #if cpp
+    private static var jvalue_instance : RawKeyEventHandler;
+    private static function get_instance() : RawKeyEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RawKeyEventHandler
+    #else
+    private static final instance : RawKeyEventHandler = new RawKeyEventHandler()
+    #end
+    ;
     public static function getInstance() : RawKeyEventHandler {
         return RawKeyEventHandler.instance;
     }

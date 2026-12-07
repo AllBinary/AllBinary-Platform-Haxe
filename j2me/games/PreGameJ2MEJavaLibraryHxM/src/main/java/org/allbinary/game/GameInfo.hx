@@ -23,8 +23,35 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInfo {
-    public static final NONE : GameInfo = new GameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NONE = new GameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NONE : GameInfo;
+    private static function get_NONE() : GameInfo { ensureJavaStaticFields(); return jvalue_NONE; }
+    public static var NONE(get, never) : GameInfo
+    #else
+    public static final NONE : GameInfo = new GameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1)
+    #end
+    ;
     public final logUtil : LogUtil = LogUtil.getInstance();
     public static final LEVEL_NAME : String = "LEVEL";
     private final gameInfoData : GameInfoData = GameInfoData.getInstance();

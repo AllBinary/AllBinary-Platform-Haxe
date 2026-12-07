@@ -16,8 +16,35 @@
 package org.allbinary.graphics;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ResizableListenerHandler {
-    private static final instance : ResizableListenerHandler = new ResizableListenerHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ResizableListenerHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ResizableListenerHandler;
+    private static function get_instance() : ResizableListenerHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ResizableListenerHandler
+    #else
+    private static final instance : ResizableListenerHandler = new ResizableListenerHandler()
+    #end
+    ;
     public static function getInstance() : ResizableListenerHandler {
         return ResizableListenerHandler.instance;
     }

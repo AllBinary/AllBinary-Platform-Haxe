@@ -16,8 +16,35 @@
 package org.allbinary.graphics.paint;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullLocationPaintable extends LocationPaintable {
-    private static final instanceC : NullLocationPaintable = new NullLocationPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new NullLocationPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : NullLocationPaintable;
+    private static function get_instanceC() : NullLocationPaintable { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : NullLocationPaintable
+    #else
+    private static final instanceC : NullLocationPaintable = new NullLocationPaintable()
+    #end
+    ;
     public static function getInstance() : NullLocationPaintable {
         return NullLocationPaintable.instanceC;
     }

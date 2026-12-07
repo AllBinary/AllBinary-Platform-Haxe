@@ -19,8 +19,35 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DisplayChangeEventHandler extends BasicEventHandler {
-    private static final SINGLETON : DisplayChangeEventHandler = new DisplayChangeEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new DisplayChangeEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : DisplayChangeEventHandler;
+    private static function get_SINGLETON() : DisplayChangeEventHandler { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : DisplayChangeEventHandler
+    #else
+    private static final SINGLETON : DisplayChangeEventHandler = new DisplayChangeEventHandler()
+    #end
+    ;
     public static function getInstance() : DisplayChangeEventHandler {
         return DisplayChangeEventHandler.SINGLETON;
     }

@@ -17,8 +17,35 @@ package org.allbinary.image.opengles;
 
 import javax.microedition.khronos.opengles.GL10;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLESImageProcessor {
-    private static final instance : OpenGLESImageProcessor = new OpenGLESImageProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLESImageProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OpenGLESImageProcessor;
+    private static function get_instance() : OpenGLESImageProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLESImageProcessor
+    #else
+    private static final instance : OpenGLESImageProcessor = new OpenGLESImageProcessor()
+    #end
+    ;
     public static function getInstance() : OpenGLESImageProcessor {
         return OpenGLESImageProcessor.instance;
     }

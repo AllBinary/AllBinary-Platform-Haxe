@@ -16,8 +16,35 @@
 package org.allbinary.game;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameStrings {
-    private static final instance : GameStrings = new GameStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameStrings;
+    private static function get_instance() : GameStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameStrings
+    #else
+    private static final instance : GameStrings = new GameStrings()
+    #end
+    ;
     public static function getInstance() : GameStrings {
         return GameStrings.instance;
     }

@@ -16,8 +16,35 @@
 package org.allbinary.graphics.opengles;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OrthogonalLightingOpenGLProcessorFactory {
-    private static final instance : OrthogonalLightingOpenGLProcessorFactory = new OrthogonalLightingOpenGLProcessorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OrthogonalLightingOpenGLProcessorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OrthogonalLightingOpenGLProcessorFactory;
+    private static function get_instance() : OrthogonalLightingOpenGLProcessorFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OrthogonalLightingOpenGLProcessorFactory
+    #else
+    private static final instance : OrthogonalLightingOpenGLProcessorFactory = new OrthogonalLightingOpenGLProcessorFactory()
+    #end
+    ;
     public static function getInstance() : OrthogonalLightingOpenGLProcessorFactory {
         return OrthogonalLightingOpenGLProcessorFactory.instance;
     }

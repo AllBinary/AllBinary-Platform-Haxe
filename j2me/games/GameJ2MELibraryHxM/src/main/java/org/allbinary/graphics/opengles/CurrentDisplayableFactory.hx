@@ -39,8 +39,35 @@ import org.allbinary.thread.NullRunnable;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CurrentDisplayableFactory {
-    private static final instance : CurrentDisplayableFactory = new CurrentDisplayableFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CurrentDisplayableFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CurrentDisplayableFactory;
+    private static function get_instance() : CurrentDisplayableFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CurrentDisplayableFactory
+    #else
+    private static final instance : CurrentDisplayableFactory = new CurrentDisplayableFactory()
+    #end
+    ;
     public static function getInstance() : CurrentDisplayableFactory {
         return CurrentDisplayableFactory.instance;
     }

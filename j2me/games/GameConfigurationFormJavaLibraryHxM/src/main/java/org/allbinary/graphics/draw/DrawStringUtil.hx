@@ -26,8 +26,35 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DrawStringUtil {
-    private static final instance : DrawStringUtil = new DrawStringUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DrawStringUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DrawStringUtil;
+    private static function get_instance() : DrawStringUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DrawStringUtil
+    #else
+    private static final instance : DrawStringUtil = new DrawStringUtil()
+    #end
+    ;
     public static function getInstance() : DrawStringUtil {
         return DrawStringUtil.instance;
     }

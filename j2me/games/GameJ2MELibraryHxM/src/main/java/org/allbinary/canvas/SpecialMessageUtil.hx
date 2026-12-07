@@ -21,8 +21,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.system.Memory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SpecialMessageUtil {
-    private static final SINGLETON : SpecialMessageUtil = new SpecialMessageUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new SpecialMessageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : SpecialMessageUtil;
+    private static function get_SINGLETON() : SpecialMessageUtil { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : SpecialMessageUtil
+    #else
+    private static final SINGLETON : SpecialMessageUtil = new SpecialMessageUtil()
+    #end
+    ;
     public static function getInstance() : SpecialMessageUtil {
         return SpecialMessageUtil.SINGLETON;
     }

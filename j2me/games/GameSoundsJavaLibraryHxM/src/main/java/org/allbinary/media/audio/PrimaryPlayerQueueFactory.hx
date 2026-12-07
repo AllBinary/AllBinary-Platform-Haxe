@@ -16,8 +16,35 @@
 package org.allbinary.media.audio;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PrimaryPlayerQueueFactory {
-    private static final SINGLETON : PlayerQueue = new PlayerQueue(4);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new PlayerQueue(4);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : PlayerQueue;
+    private static function get_SINGLETON() : PlayerQueue { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : PlayerQueue
+    #else
+    private static final SINGLETON : PlayerQueue = new PlayerQueue(4)
+    #end
+    ;
     public static function getInstance() : PlayerQueue {
         return PrimaryPlayerQueueFactory.SINGLETON;
     }

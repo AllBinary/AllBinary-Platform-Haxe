@@ -22,8 +22,36 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerManagerEventHandler extends BasicEventHandler {
-    private static var instance : LayerManagerEventHandler = new LayerManagerEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerManagerEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerManagerEventHandler;
+    private static function get_instance() : LayerManagerEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : LayerManagerEventHandler) : LayerManagerEventHandler { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : LayerManagerEventHandler
+    #else
+    private static var instance : LayerManagerEventHandler = new LayerManagerEventHandler()
+    #end
+    ;
     public static function getInstance() : LayerManagerEventHandler {
         return LayerManagerEventHandler.instance;
     }
@@ -62,7 +90,7 @@ class LayerManagerEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     public final CREATE : String = "Create";

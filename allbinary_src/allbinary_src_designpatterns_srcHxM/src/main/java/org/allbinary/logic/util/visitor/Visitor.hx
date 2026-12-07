@@ -17,8 +17,35 @@ package org.allbinary.logic.util.visitor;
 
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Visitor implements VisitorInterface {
-    private static final instance : Visitor = new Visitor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new Visitor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Visitor;
+    private static function get_instance() : Visitor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : Visitor
+    #else
+    private static final instance : Visitor = new Visitor()
+    #end
+    ;
     public final nullUtil : NullUtil = NullUtil.getInstance();
     public function visit(...args : Dynamic) : Dynamic {
         if (args.length == 1) {

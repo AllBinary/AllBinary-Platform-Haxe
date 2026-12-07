@@ -16,8 +16,35 @@
 package org.allbinary.game.ag.layer.hud.basic;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HudResources {
-    private static final instance : HudResources = new HudResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HudResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HudResources;
+    private static function get_instance() : HudResources { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HudResources
+    #else
+    private static final instance : HudResources = new HudResources()
+    #end
+    ;
     public static function getInstance() : HudResources {
         return HudResources.instance;
     }

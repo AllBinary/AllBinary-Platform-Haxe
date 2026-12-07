@@ -19,8 +19,35 @@ import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.util.event.AllBinaryEventCircularPool;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DestroyEventCircularStaticPool {
-    private static final instance : DestroyEventCircularStaticPool = new DestroyEventCircularStaticPool();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DestroyEventCircularStaticPool();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DestroyEventCircularStaticPool;
+    private static function get_instance() : DestroyEventCircularStaticPool { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DestroyEventCircularStaticPool
+    #else
+    private static final instance : DestroyEventCircularStaticPool = new DestroyEventCircularStaticPool()
+    #end
+    ;
     public static function getInstance() : DestroyEventCircularStaticPool {
         return DestroyEventCircularStaticPool.instance;
     }

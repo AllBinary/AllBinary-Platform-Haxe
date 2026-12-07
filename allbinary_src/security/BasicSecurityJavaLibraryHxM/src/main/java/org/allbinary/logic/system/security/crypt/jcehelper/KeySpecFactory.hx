@@ -22,8 +22,35 @@ import org.allbinary.TsUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class KeySpecFactory {
-    private static final instance : KeySpecFactory = new KeySpecFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new KeySpecFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : KeySpecFactory;
+    private static function get_instance() : KeySpecFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : KeySpecFactory
+    #else
+    private static final instance : KeySpecFactory = new KeySpecFactory()
+    #end
+    ;
     public static function getInstance() : KeySpecFactory {
         return KeySpecFactory.instance;
     }

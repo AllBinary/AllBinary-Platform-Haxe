@@ -18,8 +18,35 @@ package org.allbinary.game.input;
 import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullPlayerGameInputComposite implements PlayerGameInputCompositeInterface {
-    public static final NULL_PLAYER_GAME_INPUT_COMPOSITE : NullPlayerGameInputComposite = new NullPlayerGameInputComposite();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PLAYER_GAME_INPUT_COMPOSITE = new NullPlayerGameInputComposite();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PLAYER_GAME_INPUT_COMPOSITE : NullPlayerGameInputComposite;
+    private static function get_NULL_PLAYER_GAME_INPUT_COMPOSITE() : NullPlayerGameInputComposite { ensureJavaStaticFields(); return jvalue_NULL_PLAYER_GAME_INPUT_COMPOSITE; }
+    public static var NULL_PLAYER_GAME_INPUT_COMPOSITE(get, never) : NullPlayerGameInputComposite
+    #else
+    public static final NULL_PLAYER_GAME_INPUT_COMPOSITE : NullPlayerGameInputComposite = new NullPlayerGameInputComposite()
+    #end
+    ;
     public function getName() : String {
         return StringUtil.getInstance().EMPTY_STRING;
     }

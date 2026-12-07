@@ -16,8 +16,35 @@
 package org.allbinary.logic.math;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScaleFactorFactory {
-    private static final instance : ScaleFactorFactory = new ScaleFactorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ScaleFactorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ScaleFactorFactory;
+    private static function get_instance() : ScaleFactorFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ScaleFactorFactory
+    #else
+    private static final instance : ScaleFactorFactory = new ScaleFactorFactory()
+    #end
+    ;
     public static function getInstance() : ScaleFactorFactory {
         return ScaleFactorFactory.instance;
     }

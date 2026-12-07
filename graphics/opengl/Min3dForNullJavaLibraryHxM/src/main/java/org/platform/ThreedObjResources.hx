@@ -18,8 +18,35 @@ package org.platform;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ThreedObjResources {
-    private static final instance : ThreedObjResources = new ThreedObjResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ThreedObjResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ThreedObjResources;
+    private static function get_instance() : ThreedObjResources { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ThreedObjResources
+    #else
+    private static final instance : ThreedObjResources = new ThreedObjResources()
+    #end
+    ;
     public static function getInstance() : ThreedObjResources {
         return ThreedObjResources.instance;
     }

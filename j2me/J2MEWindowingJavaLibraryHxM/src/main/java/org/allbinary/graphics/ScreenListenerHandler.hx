@@ -16,8 +16,35 @@
 package org.allbinary.graphics;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScreenListenerHandler {
-    private static final instance : ScreenListenerHandler = new ScreenListenerHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ScreenListenerHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ScreenListenerHandler;
+    private static function get_instance() : ScreenListenerHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ScreenListenerHandler
+    #else
+    private static final instance : ScreenListenerHandler = new ScreenListenerHandler()
+    #end
+    ;
     public static function getInstance() : ScreenListenerHandler {
         return ScreenListenerHandler.instance;
     }

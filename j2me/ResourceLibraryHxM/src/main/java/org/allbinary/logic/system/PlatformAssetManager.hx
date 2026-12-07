@@ -18,8 +18,35 @@ package org.allbinary.logic.system;
 import jre.io.InputStream;
 import org.allbinary.data.resource.ResourceUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PlatformAssetManager {
-    private static final instance : PlatformAssetManager = new PlatformAssetManager();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PlatformAssetManager();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PlatformAssetManager;
+    private static function get_instance() : PlatformAssetManager { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PlatformAssetManager
+    #else
+    private static final instance : PlatformAssetManager = new PlatformAssetManager()
+    #end
+    ;
     public static function getInstance() : PlatformAssetManager {
         return PlatformAssetManager.instance;
     }

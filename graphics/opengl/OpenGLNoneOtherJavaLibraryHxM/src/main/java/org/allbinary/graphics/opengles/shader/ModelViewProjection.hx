@@ -17,8 +17,35 @@ package org.allbinary.graphics.opengles.shader;
 
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ModelViewProjection {
-    private static final instance : ModelViewProjection = new ModelViewProjection();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ModelViewProjection();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ModelViewProjection;
+    private static function get_instance() : ModelViewProjection { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ModelViewProjection
+    #else
+    private static final instance : ModelViewProjection = new ModelViewProjection()
+    #end
+    ;
     public static function getInstance() : ModelViewProjection {
         return ModelViewProjection.instance;
     }

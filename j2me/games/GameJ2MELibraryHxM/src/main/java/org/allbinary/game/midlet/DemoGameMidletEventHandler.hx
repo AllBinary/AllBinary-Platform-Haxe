@@ -19,8 +19,35 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DemoGameMidletEventHandler extends BasicEventHandler {
-    private static final gameKeyEventHandler : DemoGameMidletEventHandler = new DemoGameMidletEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_gameKeyEventHandler = new DemoGameMidletEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_gameKeyEventHandler : DemoGameMidletEventHandler;
+    private static function get_gameKeyEventHandler() : DemoGameMidletEventHandler { ensureJavaStaticFields(); return jvalue_gameKeyEventHandler; }
+    private static var gameKeyEventHandler(get, never) : DemoGameMidletEventHandler
+    #else
+    private static final gameKeyEventHandler : DemoGameMidletEventHandler = new DemoGameMidletEventHandler()
+    #end
+    ;
     public function new() {
         super();
     }

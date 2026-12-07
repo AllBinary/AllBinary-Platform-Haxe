@@ -4,8 +4,35 @@ package org.allbinary.business.advertisement;
 import org.allbinary.game.GameAdState;
 import org.allbinary.logic.system.SoftwareInformation;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameAdStateFactory implements GameAdStateFactoryInterface {
-    private static final instance : GameAdStateFactory = new GameAdStateFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameAdStateFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameAdStateFactory;
+    private static function get_instance() : GameAdStateFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameAdStateFactory
+    #else
+    private static final instance : GameAdStateFactory = new GameAdStateFactory()
+    #end
+    ;
     public static function getInstance() : GameAdStateFactory {
         return GameAdStateFactory.instance;
     }

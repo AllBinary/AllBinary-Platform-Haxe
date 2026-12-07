@@ -16,8 +16,35 @@
 package org.allbinary.logic.io.file;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileFactory {
-    private static final instance : FileFactory = new FileFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : FileFactory;
+    private static function get_instance() : FileFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileFactory
+    #else
+    private static final instance : FileFactory = new FileFactory()
+    #end
+    ;
     public static function getInstance() : FileFactory {
         return FileFactory.instance;
     }

@@ -16,8 +16,35 @@
 package org.allbinary.logic.java.byteutil;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ByteUtil {
-    private static final instance : ByteUtil = new ByteUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ByteUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ByteUtil;
+    private static function get_instance() : ByteUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ByteUtil
+    #else
+    private static final instance : ByteUtil = new ByteUtil()
+    #end
+    ;
     public static function getInstance() : ByteUtil {
         return ByteUtil.instance;
     }

@@ -20,8 +20,35 @@ import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.configuration.feature.MainFeatureFactory;
 import javax.microedition.lcdui.CommandListener;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FullScreenUtil {
-    private static final instance : FullScreenUtil = new FullScreenUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FullScreenUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : FullScreenUtil;
+    private static function get_instance() : FullScreenUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FullScreenUtil
+    #else
+    private static final instance : FullScreenUtil = new FullScreenUtil()
+    #end
+    ;
     public static function getInstance() : FullScreenUtil {
         return FullScreenUtil.instance;
     }

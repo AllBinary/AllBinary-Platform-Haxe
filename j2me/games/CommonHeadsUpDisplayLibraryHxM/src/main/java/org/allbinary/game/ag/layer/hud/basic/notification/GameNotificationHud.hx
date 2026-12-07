@@ -26,8 +26,35 @@ import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameNotificationHud extends BasicHud implements GameNotificationListenerInterface {
-    public static final NULL_GAME_NOTIFICATION : GameNotificationHud = new GameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GAME_NOTIFICATION = new GameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GAME_NOTIFICATION : GameNotificationHud;
+    private static function get_NULL_GAME_NOTIFICATION() : GameNotificationHud { ensureJavaStaticFields(); return jvalue_NULL_GAME_NOTIFICATION; }
+    public static var NULL_GAME_NOTIFICATION(get, never) : GameNotificationHud
+    #else
+    public static final NULL_GAME_NOTIFICATION : GameNotificationHud = new GameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED)
+    #end
+    ;
     public function new(location : Int, direction : Int, bufferZone : Int, basicColor : BasicColor) {
         super(location, direction, bufferZone, basicColor);
     }

@@ -19,8 +19,35 @@ package org.allbinary.math;
 //import jsinterop.annotations.JsMethod;
 //import jsinterop.annotations.JsConstructor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RectangleCollisionUtil {
-    private static final instance : RectangleCollisionUtil = new RectangleCollisionUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RectangleCollisionUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : RectangleCollisionUtil;
+    private static function get_instance() : RectangleCollisionUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RectangleCollisionUtil
+    #else
+    private static final instance : RectangleCollisionUtil = new RectangleCollisionUtil()
+    #end
+    ;
     public static function getInstance() : RectangleCollisionUtil {
         return RectangleCollisionUtil.instance;
     }

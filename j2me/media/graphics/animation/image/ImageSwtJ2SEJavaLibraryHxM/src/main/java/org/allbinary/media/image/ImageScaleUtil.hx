@@ -22,9 +22,36 @@ import org.allbinary.image.ImageCache;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageScaleUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageScaleUtil = new ImageScaleUtil();
+    #if cpp
+    private static var jvalue_instance : ImageScaleUtil;
+    private static function get_instance() : ImageScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageScaleUtil
+    #else
+    private static final instance : ImageScaleUtil = new ImageScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageScaleUtil {
         return ImageScaleUtil.instance;
     }

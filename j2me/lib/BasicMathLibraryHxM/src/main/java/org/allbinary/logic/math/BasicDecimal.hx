@@ -16,8 +16,35 @@
 package org.allbinary.logic.math;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicDecimal {
-    public static final ZERO_BIGDECIMAL : BasicDecimal = new BasicDecimal(0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_ZERO_BIGDECIMAL = new BasicDecimal(0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_ZERO_BIGDECIMAL : BasicDecimal;
+    private static function get_ZERO_BIGDECIMAL() : BasicDecimal { ensureJavaStaticFields(); return jvalue_ZERO_BIGDECIMAL; }
+    public static var ZERO_BIGDECIMAL(get, never) : BasicDecimal
+    #else
+    public static final ZERO_BIGDECIMAL : BasicDecimal = new BasicDecimal(0)
+    #end
+    ;
     public static function createBigDecimal(bigDecimal : BasicDecimal) : BasicDecimal {
         return new BasicDecimal(bigDecimal.getUnscaled());
     }

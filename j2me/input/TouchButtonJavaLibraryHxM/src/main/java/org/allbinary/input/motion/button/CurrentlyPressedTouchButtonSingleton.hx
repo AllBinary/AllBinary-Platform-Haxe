@@ -18,8 +18,35 @@ package org.allbinary.input.motion.button;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CurrentlyPressedTouchButtonSingleton {
-    private static final instance : CurrentlyPressedTouchButtonSingleton = new CurrentlyPressedTouchButtonSingleton();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CurrentlyPressedTouchButtonSingleton();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CurrentlyPressedTouchButtonSingleton;
+    private static function get_instance() : CurrentlyPressedTouchButtonSingleton { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CurrentlyPressedTouchButtonSingleton
+    #else
+    private static final instance : CurrentlyPressedTouchButtonSingleton = new CurrentlyPressedTouchButtonSingleton()
+    #end
+    ;
     public static function getInstance() : CurrentlyPressedTouchButtonSingleton {
         return CurrentlyPressedTouchButtonSingleton.instance;
     }

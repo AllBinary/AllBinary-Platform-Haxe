@@ -18,8 +18,35 @@ package org.allbinary.media.audio;
 import javax.microedition.media.Player;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PlayerStateUtil {
-    private static final instance : PlayerStateUtil = new PlayerStateUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PlayerStateUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PlayerStateUtil;
+    private static function get_instance() : PlayerStateUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PlayerStateUtil
+    #else
+    private static final instance : PlayerStateUtil = new PlayerStateUtil()
+    #end
+    ;
     public static function getInstance() : PlayerStateUtil {
         return PlayerStateUtil.instance;
     }

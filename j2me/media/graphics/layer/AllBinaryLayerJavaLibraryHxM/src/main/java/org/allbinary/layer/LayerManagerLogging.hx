@@ -21,9 +21,36 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerManagerLogging extends LayerManagerLoggingBase {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerManagerLogging();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : LayerManagerLogging = new LayerManagerLogging();
+    #if cpp
+    private static var jvalue_instance : LayerManagerLogging;
+    private static function get_instance() : LayerManagerLogging { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerManagerLogging
+    #else
+    private static final instance : LayerManagerLogging = new LayerManagerLogging()
+    #end
+    ;
     public static function getInstance() : LayerManagerLogging {
         return LayerManagerLogging.instance;
     }

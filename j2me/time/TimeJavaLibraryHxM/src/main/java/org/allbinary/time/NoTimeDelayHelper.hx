@@ -16,8 +16,35 @@
 package org.allbinary.time;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoTimeDelayHelper extends TimeDelayHelper {
-    public static final SINGLETON : NoTimeDelayHelper = new NoTimeDelayHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NoTimeDelayHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : NoTimeDelayHelper;
+    private static function get_SINGLETON() : NoTimeDelayHelper { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    public static var SINGLETON(get, never) : NoTimeDelayHelper
+    #else
+    public static final SINGLETON : NoTimeDelayHelper = new NoTimeDelayHelper()
+    #end
+    ;
     public function new() {
         super(0);
     }

@@ -24,8 +24,35 @@ import org.eclipse.swt.graphics.GC;
 import org.microemu.device.swt.SwtImmutableImage;
 import org.microemu.device.swt.SwtMutableImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageRotationUtil {
-    private static final instance : ImageRotationUtil = new ImageRotationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageRotationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageRotationUtil;
+    private static function get_instance() : ImageRotationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageRotationUtil
+    #else
+    private static final instance : ImageRotationUtil = new ImageRotationUtil()
+    #end
+    ;
     public static function getInstance() : ImageRotationUtil {
         return ImageRotationUtil.instance;
     }

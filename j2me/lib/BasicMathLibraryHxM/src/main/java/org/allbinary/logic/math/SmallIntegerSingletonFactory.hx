@@ -20,8 +20,35 @@ import org.allbinary.J2MEUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SmallIntegerSingletonFactory {
-    private static final instance : SmallIntegerSingletonFactory = new SmallIntegerSingletonFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SmallIntegerSingletonFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SmallIntegerSingletonFactory;
+    private static function get_instance() : SmallIntegerSingletonFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SmallIntegerSingletonFactory
+    #else
+    private static final instance : SmallIntegerSingletonFactory = new SmallIntegerSingletonFactory()
+    #end
+    ;
     public static function getInstance() : SmallIntegerSingletonFactory {
         return SmallIntegerSingletonFactory.instance;
     }

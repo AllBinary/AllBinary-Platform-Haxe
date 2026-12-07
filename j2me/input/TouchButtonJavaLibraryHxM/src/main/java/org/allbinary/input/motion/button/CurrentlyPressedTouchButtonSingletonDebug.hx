@@ -20,8 +20,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CurrentlyPressedTouchButtonSingletonDebug extends CurrentlyPressedTouchButtonSingleton {
-    private static final instanceC : CurrentlyPressedTouchButtonSingletonDebug = new CurrentlyPressedTouchButtonSingletonDebug();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new CurrentlyPressedTouchButtonSingletonDebug();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : CurrentlyPressedTouchButtonSingletonDebug;
+    private static function get_instanceC() : CurrentlyPressedTouchButtonSingletonDebug { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : CurrentlyPressedTouchButtonSingletonDebug
+    #else
+    private static final instanceC : CurrentlyPressedTouchButtonSingletonDebug = new CurrentlyPressedTouchButtonSingletonDebug()
+    #end
+    ;
     public static function getInstance() : CurrentlyPressedTouchButtonSingleton {
         return CurrentlyPressedTouchButtonSingletonDebug.instanceC;
     }

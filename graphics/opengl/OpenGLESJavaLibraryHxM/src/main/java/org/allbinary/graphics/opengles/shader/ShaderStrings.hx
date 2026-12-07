@@ -16,8 +16,35 @@
 package org.allbinary.graphics.opengles.shader;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ShaderStrings {
-    private static final instance : ShaderStrings = new ShaderStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ShaderStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ShaderStrings;
+    private static function get_instance() : ShaderStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ShaderStrings
+    #else
+    private static final instance : ShaderStrings = new ShaderStrings()
+    #end
+    ;
     public static function getInstance() : ShaderStrings {
         return ShaderStrings.instance;
     }

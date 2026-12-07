@@ -16,8 +16,36 @@
 package org.allbinary.input.motion.gesture.configuration;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MotionGestureConfigurationFactory {
-    private static var config : MotionGestureConfiguration = new MotionGestureConfiguration();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_config = new MotionGestureConfiguration();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_config : MotionGestureConfiguration;
+    private static function get_config() : MotionGestureConfiguration { ensureJavaStaticFields(); return jvalue_config; }
+    private static function set_config(v : MotionGestureConfiguration) : MotionGestureConfiguration { ensureJavaStaticFields(); return jvalue_config = v; }
+    private static var config(get, set) : MotionGestureConfiguration
+    #else
+    private static var config : MotionGestureConfiguration = new MotionGestureConfiguration()
+    #end
+    ;
     public function new() {
     }
 

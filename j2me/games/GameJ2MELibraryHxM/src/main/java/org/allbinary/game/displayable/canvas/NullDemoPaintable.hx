@@ -16,8 +16,35 @@
 package org.allbinary.game.displayable.canvas;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullDemoPaintable implements DemoPaintableInterface {
-    public static final NULL_DEMO_PAINTABLE : NullDemoPaintable = new NullDemoPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_DEMO_PAINTABLE = new NullDemoPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_DEMO_PAINTABLE : NullDemoPaintable;
+    private static function get_NULL_DEMO_PAINTABLE() : NullDemoPaintable { ensureJavaStaticFields(); return jvalue_NULL_DEMO_PAINTABLE; }
+    public static var NULL_DEMO_PAINTABLE(get, never) : NullDemoPaintable
+    #else
+    public static final NULL_DEMO_PAINTABLE : NullDemoPaintable = new NullDemoPaintable()
+    #end
+    ;
     public function showGamePaintable() : Void {
     }
 

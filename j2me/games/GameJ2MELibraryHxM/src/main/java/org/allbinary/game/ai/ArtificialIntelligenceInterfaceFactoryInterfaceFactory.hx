@@ -20,8 +20,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
-    private static var SINGLETON : ArtificialIntelligenceInterfaceFactoryInterfaceFactory = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : ArtificialIntelligenceInterfaceFactoryInterfaceFactory;
+    private static function get_SINGLETON() : ArtificialIntelligenceInterfaceFactoryInterfaceFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : ArtificialIntelligenceInterfaceFactoryInterfaceFactory) : ArtificialIntelligenceInterfaceFactoryInterfaceFactory { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : ArtificialIntelligenceInterfaceFactoryInterfaceFactory
+    #else
+    private static var SINGLETON : ArtificialIntelligenceInterfaceFactoryInterfaceFactory = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+    #end
+    ;
     private var list : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
     public function clear() : Void {
         this.list = new BasicArrayListD();

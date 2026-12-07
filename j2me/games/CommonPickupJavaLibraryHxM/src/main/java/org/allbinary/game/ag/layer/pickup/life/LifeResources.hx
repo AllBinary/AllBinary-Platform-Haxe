@@ -16,8 +16,35 @@
 package org.allbinary.game.ag.layer.pickup.life;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LifeResources {
-    private static final SINGLETON : LifeResources = new LifeResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new LifeResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : LifeResources;
+    private static function get_SINGLETON() : LifeResources { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : LifeResources
+    #else
+    private static final SINGLETON : LifeResources = new LifeResources()
+    #end
+    ;
     public var RESOURCE : String = "life_drop_20_by_20.png";
     public function new() {
     }

@@ -17,8 +17,35 @@ package org.allbinary.logic.system.hardware.components;
 
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ComponentFactory {
-    private static final instance : ComponentFactory = new ComponentFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ComponentFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ComponentFactory;
+    private static function get_instance() : ComponentFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ComponentFactory
+    #else
+    private static final instance : ComponentFactory = new ComponentFactory()
+    #end
+    ;
     public static function getInstance() : ComponentFactory {
         return ComponentFactory.instance;
     }

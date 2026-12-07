@@ -19,8 +19,35 @@ import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Health implements HealthInterface {
-    public static final NULL_HEALTH : Health = new Health(0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_HEALTH = new Health(0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_HEALTH : Health;
+    private static function get_NULL_HEALTH() : Health { ensureJavaStaticFields(); return jvalue_NULL_HEALTH; }
+    public static var NULL_HEALTH(get, never) : Health
+    #else
+    public static final NULL_HEALTH : Health = new Health(0)
+    #end
+    ;
     public static final NAME : String = "Health Resource";
     private var health : Int = 0;
     private var maxHealth : Int = 0;

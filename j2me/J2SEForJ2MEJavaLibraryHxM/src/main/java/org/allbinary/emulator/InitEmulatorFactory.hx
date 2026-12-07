@@ -16,8 +16,35 @@
 package org.allbinary.emulator;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InitEmulatorFactory {
-    private static final instance : InitEmulatorFactory = new InitEmulatorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InitEmulatorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InitEmulatorFactory;
+    private static function get_instance() : InitEmulatorFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InitEmulatorFactory
+    #else
+    private static final instance : InitEmulatorFactory = new InitEmulatorFactory()
+    #end
+    ;
     public static function getInstance() : InitEmulatorFactory {
         return InitEmulatorFactory.instance;
     }

@@ -19,8 +19,35 @@ package org.allbinary.string;
 //import jsinterop.annotations.JsMethod;
 //import jsinterop.annotations.JsProperty;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CommonStrings {
-    private static final instance : CommonStrings = new CommonStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CommonStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CommonStrings;
+    private static function get_instance() : CommonStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CommonStrings
+    #else
+    private static final instance : CommonStrings = new CommonStrings()
+    #end
+    ;
     public static function getInstance() : CommonStrings {
         return CommonStrings.instance;
     }

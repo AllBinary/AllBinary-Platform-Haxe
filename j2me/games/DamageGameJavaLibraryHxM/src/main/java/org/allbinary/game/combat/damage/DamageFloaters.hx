@@ -17,8 +17,35 @@ package org.allbinary.game.combat.damage;
 
 import org.allbinary.graphics.paint.Paintable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DamageFloaters extends Paintable {
-    private static final SINGLETON : DamageFloaters = new DamageFloaters();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new DamageFloaters();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : DamageFloaters;
+    private static function get_SINGLETON() : DamageFloaters { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : DamageFloaters
+    #else
+    private static final SINGLETON : DamageFloaters = new DamageFloaters()
+    #end
+    ;
     public static function getInstance() : DamageFloaters {
         return DamageFloaters.SINGLETON;
     }

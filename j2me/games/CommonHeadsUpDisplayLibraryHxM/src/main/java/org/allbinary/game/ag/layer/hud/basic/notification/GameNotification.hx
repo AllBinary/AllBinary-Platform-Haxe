@@ -24,8 +24,35 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameNotification {
-    public static final NULL_GAME_NOTIFICATION_EVENT : GameNotificationEvent = new GameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GAME_NOTIFICATION_EVENT = new GameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GAME_NOTIFICATION_EVENT : GameNotificationEvent;
+    private static function get_NULL_GAME_NOTIFICATION_EVENT() : GameNotificationEvent { ensureJavaStaticFields(); return jvalue_NULL_GAME_NOTIFICATION_EVENT; }
+    public static var NULL_GAME_NOTIFICATION_EVENT(get, never) : GameNotificationEvent
+    #else
+    public static final NULL_GAME_NOTIFICATION_EVENT : GameNotificationEvent = new GameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE)
+    #end
+    ;
     public final stringList : BasicArrayList = new BasicArrayListD();
     public final timeList : BasicArrayList = new BasicArrayListD();
     public final colorList : BasicArrayList = new BasicArrayListD();

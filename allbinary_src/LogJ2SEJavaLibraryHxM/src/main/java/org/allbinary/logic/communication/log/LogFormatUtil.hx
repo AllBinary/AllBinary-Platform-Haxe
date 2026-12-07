@@ -24,8 +24,35 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.time.TimeStampUtil;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogFormatUtil {
-    private static final instance : LogFormatUtil = new LogFormatUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogFormatUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogFormatUtil;
+    private static function get_instance() : LogFormatUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogFormatUtil
+    #else
+    private static final instance : LogFormatUtil = new LogFormatUtil()
+    #end
+    ;
     public static function getInstance() : LogFormatUtil {
         return LogFormatUtil.instance;
     }

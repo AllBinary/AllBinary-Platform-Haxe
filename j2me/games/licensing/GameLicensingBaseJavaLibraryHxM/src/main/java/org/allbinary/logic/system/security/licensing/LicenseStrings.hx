@@ -16,8 +16,35 @@
 package org.allbinary.logic.system.security.licensing;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LicenseStrings {
-    private static final instance : LicenseStrings = new LicenseStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LicenseStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LicenseStrings;
+    private static function get_instance() : LicenseStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LicenseStrings
+    #else
+    private static final instance : LicenseStrings = new LicenseStrings()
+    #end
+    ;
     public final LOCKED : String = "Demo Locked Feature";
     public static function getInstance() : LicenseStrings {
         return LicenseStrings.instance;

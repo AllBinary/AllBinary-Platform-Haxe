@@ -21,9 +21,36 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DemoGameBehavior {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DemoGameBehavior();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : DemoGameBehavior = new DemoGameBehavior();
+    #if cpp
+    private static var jvalue_instance : DemoGameBehavior;
+    private static function get_instance() : DemoGameBehavior { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DemoGameBehavior
+    #else
+    private static final instance : DemoGameBehavior = new DemoGameBehavior()
+    #end
+    ;
     public static function getInstance() : DemoGameBehavior {
         return DemoGameBehavior.instance;
     }

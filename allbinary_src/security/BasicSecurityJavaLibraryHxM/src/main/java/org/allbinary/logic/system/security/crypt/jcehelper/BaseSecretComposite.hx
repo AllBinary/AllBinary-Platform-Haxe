@@ -17,8 +17,35 @@ package org.allbinary.logic.system.security.crypt.jcehelper;
 
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BaseSecretComposite {
-    public static final NULL_SECRET_COMPOSITE : BaseSecretComposite = new BaseSecretComposite();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_SECRET_COMPOSITE = new BaseSecretComposite();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_SECRET_COMPOSITE : BaseSecretComposite;
+    private static function get_NULL_SECRET_COMPOSITE() : BaseSecretComposite { ensureJavaStaticFields(); return jvalue_NULL_SECRET_COMPOSITE; }
+    public static var NULL_SECRET_COMPOSITE(get, never) : BaseSecretComposite
+    #else
+    public static final NULL_SECRET_COMPOSITE : BaseSecretComposite = new BaseSecretComposite()
+    #end
+    ;
     // throws Exception
     public function encrypt(array : haxe.ds.Vector<Int>) : haxe.ds.Vector<Int> {
         return NullUtil.getInstance().NULL_BYTE_ARRAY;

@@ -22,8 +22,35 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ValidatorBase implements ValidatorBaseInterface {
-    private static final instance : ValidatorBase = new ValidatorBase();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ValidatorBase();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ValidatorBase;
+    private static function get_instance() : ValidatorBase { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ValidatorBase
+    #else
+    private static final instance : ValidatorBase = new ValidatorBase()
+    #end
+    ;
     public static function getInstance() : ValidatorBase {
         return ValidatorBase.instance;
     }

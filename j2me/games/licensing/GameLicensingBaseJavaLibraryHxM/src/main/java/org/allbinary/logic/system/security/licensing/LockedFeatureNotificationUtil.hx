@@ -24,8 +24,35 @@ import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.media.audio.ErrorSound;
 import org.allbinary.media.audio.PrimaryPlayerQueueFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LockedFeatureNotificationUtil {
-    private static final instance : LockedFeatureNotificationUtil = new LockedFeatureNotificationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LockedFeatureNotificationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LockedFeatureNotificationUtil;
+    private static function get_instance() : LockedFeatureNotificationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LockedFeatureNotificationUtil
+    #else
+    private static final instance : LockedFeatureNotificationUtil = new LockedFeatureNotificationUtil()
+    #end
+    ;
     public static function getInstance() : LockedFeatureNotificationUtil {
         return LockedFeatureNotificationUtil.instance;
     }

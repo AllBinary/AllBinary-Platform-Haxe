@@ -27,8 +27,35 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.view.ViewPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.game.input) class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface {
-    private static final instance : TestingInputSingleton = new TestingInputSingleton();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TestingInputSingleton();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TestingInputSingleton;
+    private static function get_instance() : TestingInputSingleton { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TestingInputSingleton
+    #else
+    private static final instance : TestingInputSingleton = new TestingInputSingleton()
+    #end
+    ;
     public static function getInstance() : TestingInputSingleton {
         return TestingInputSingleton.instance;
     }

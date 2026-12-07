@@ -17,10 +17,56 @@ package org.allbinary.game;
 
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameMode {
-    public static var NONE : GameMode = new GameMode(StringUtil.getInstance().NULL_STRING);
-    public static var SERVER : GameMode = new GameMode("Server");
-    public static var CLIENT : GameMode = new GameMode("Client");
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NONE = new GameMode(StringUtil.getInstance().NULL_STRING);
+            jvalue_SERVER = new GameMode("Server");
+            jvalue_CLIENT = new GameMode("Client");
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NONE : GameMode;
+    private static function get_NONE() : GameMode { ensureJavaStaticFields(); return jvalue_NONE; }
+    private static function set_NONE(v : GameMode) : GameMode { ensureJavaStaticFields(); return jvalue_NONE = v; }
+    public static var NONE(get, set) : GameMode
+    #else
+    public static var NONE : GameMode = new GameMode(StringUtil.getInstance().NULL_STRING)
+    #end
+    ;
+    #if cpp
+    private static var jvalue_SERVER : GameMode;
+    private static function get_SERVER() : GameMode { ensureJavaStaticFields(); return jvalue_SERVER; }
+    private static function set_SERVER(v : GameMode) : GameMode { ensureJavaStaticFields(); return jvalue_SERVER = v; }
+    public static var SERVER(get, set) : GameMode
+    #else
+    public static var SERVER : GameMode = new GameMode("Server")
+    #end
+    ;
+    #if cpp
+    private static var jvalue_CLIENT : GameMode;
+    private static function get_CLIENT() : GameMode { ensureJavaStaticFields(); return jvalue_CLIENT; }
+    private static function set_CLIENT(v : GameMode) : GameMode { ensureJavaStaticFields(); return jvalue_CLIENT = v; }
+    public static var CLIENT(get, set) : GameMode
+    #else
+    public static var CLIENT : GameMode = new GameMode("Client")
+    #end
+    ;
     private var name : String = StringUtil.getInstance().EMPTY_STRING;
     public function new(name : String) {
         this.setName(name);

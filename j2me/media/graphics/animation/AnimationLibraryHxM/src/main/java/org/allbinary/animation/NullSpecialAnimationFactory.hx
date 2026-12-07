@@ -18,8 +18,36 @@ package org.allbinary.animation;
 import org.allbinary.animation.special.SpecialAnimation;
 import org.allbinary.media.ScaleProperties;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullSpecialAnimationFactory implements AnimationInterfaceFactoryInterface implements ProceduralAnimationInterfaceFactoryInterface {
-    private static var NULL_SPECIAL_ANIMATION_FACTORY : NullSpecialAnimationFactory = new NullSpecialAnimationFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_SPECIAL_ANIMATION_FACTORY = new NullSpecialAnimationFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_SPECIAL_ANIMATION_FACTORY : NullSpecialAnimationFactory;
+    private static function get_NULL_SPECIAL_ANIMATION_FACTORY() : NullSpecialAnimationFactory { ensureJavaStaticFields(); return jvalue_NULL_SPECIAL_ANIMATION_FACTORY; }
+    private static function set_NULL_SPECIAL_ANIMATION_FACTORY(v : NullSpecialAnimationFactory) : NullSpecialAnimationFactory { ensureJavaStaticFields(); return jvalue_NULL_SPECIAL_ANIMATION_FACTORY = v; }
+    private static var NULL_SPECIAL_ANIMATION_FACTORY(get, set) : NullSpecialAnimationFactory
+    #else
+    private static var NULL_SPECIAL_ANIMATION_FACTORY : NullSpecialAnimationFactory = new NullSpecialAnimationFactory()
+    #end
+    ;
     public function new() {
     }
 

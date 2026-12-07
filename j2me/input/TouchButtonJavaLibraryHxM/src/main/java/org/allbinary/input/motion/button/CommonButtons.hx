@@ -19,8 +19,35 @@ import org.allbinary.graphics.PointFactory;
 import org.allbinary.graphics.Rectangle;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CommonButtons {
-    private static final instance : CommonButtons = new CommonButtons();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CommonButtons();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CommonButtons;
+    private static function get_instance() : CommonButtons { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CommonButtons
+    #else
+    private static final instance : CommonButtons = new CommonButtons()
+    #end
+    ;
     public static function getInstance() : CommonButtons {
         return CommonButtons.instance;
     }

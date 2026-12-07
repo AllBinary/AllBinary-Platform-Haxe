@@ -16,8 +16,35 @@
 package org.allbinary;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ThreedResources {
-    private static final threedResources : ThreedResources = new ThreedResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_threedResources = new ThreedResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_threedResources : ThreedResources;
+    private static function get_threedResources() : ThreedResources { ensureJavaStaticFields(); return jvalue_threedResources; }
+    private static var threedResources(get, never) : ThreedResources
+    #else
+    private static final threedResources : ThreedResources = new ThreedResources()
+    #end
+    ;
     public static function getThreedResources() : ThreedResources {
         return ThreedResources.threedResources;
     }

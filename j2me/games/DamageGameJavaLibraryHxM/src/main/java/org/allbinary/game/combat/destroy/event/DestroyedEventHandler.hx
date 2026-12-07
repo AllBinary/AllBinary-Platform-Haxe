@@ -23,8 +23,35 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DestroyedEventHandler extends BasicEventHandler {
-    private static final instance : DestroyedEventHandler = new DestroyedEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DestroyedEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DestroyedEventHandler;
+    private static function get_instance() : DestroyedEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DestroyedEventHandler
+    #else
+    private static final instance : DestroyedEventHandler = new DestroyedEventHandler()
+    #end
+    ;
     // synchronized
     public static function getInstance() : DestroyedEventHandler {
         return DestroyedEventHandler.instance;
@@ -66,7 +93,7 @@ class DestroyedEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

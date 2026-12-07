@@ -16,8 +16,35 @@
 package org.allbinary.logic.java.character;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CharArrayFactory {
-    private static final instance : CharArrayFactory = new CharArrayFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CharArrayFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CharArrayFactory;
+    private static function get_instance() : CharArrayFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CharArrayFactory
+    #else
+    private static final instance : CharArrayFactory = new CharArrayFactory()
+    #end
+    ;
     public static function getInstance() : CharArrayFactory {
         return CharArrayFactory.instance;
     }

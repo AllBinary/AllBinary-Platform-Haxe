@@ -24,8 +24,35 @@ import org.allbinary.game.resource.ResourceLoadingLevelFactory;
 import org.allbinary.graphics.displayable.MyCanvas;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInitializationUtil {
-    private static final instance : GameInitializationUtil = new GameInitializationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameInitializationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameInitializationUtil;
+    private static function get_instance() : GameInitializationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameInitializationUtil
+    #else
+    private static final instance : GameInitializationUtil = new GameInitializationUtil()
+    #end
+    ;
     public final EVENT : GameInitializedEvent;
     // throws Exception
     public function initDemo(abeClientInformation : AbeClientInformationInterface, canvas : MyCanvas, gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory) : Void {

@@ -16,8 +16,35 @@
 package org.allbinary.game.input;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class J2MEKeyFactory {
-    private static final instance : J2MEKeyFactory = new J2MEKeyFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new J2MEKeyFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : J2MEKeyFactory;
+    private static function get_instance() : J2MEKeyFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : J2MEKeyFactory
+    #else
+    private static final instance : J2MEKeyFactory = new J2MEKeyFactory()
+    #end
+    ;
     public static function getInstance() : J2MEKeyFactory {
         return J2MEKeyFactory.instance;
     }

@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Graphics;
 import org.allbinary.animation.Animation;
 import org.allbinary.graphics.color.BasicColor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CaptionAnimationHelperBase extends Animation {
-    public static final INSTANCE : CaptionAnimationHelperBase = new CaptionAnimationHelperBase();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_INSTANCE = new CaptionAnimationHelperBase();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_INSTANCE : CaptionAnimationHelperBase;
+    private static function get_INSTANCE() : CaptionAnimationHelperBase { ensureJavaStaticFields(); return jvalue_INSTANCE; }
+    public static var INSTANCE(get, never) : CaptionAnimationHelperBase
+    #else
+    public static final INSTANCE : CaptionAnimationHelperBase = new CaptionAnimationHelperBase()
+    #end
+    ;
     public function isShowing() : Bool {
         return false;
     }

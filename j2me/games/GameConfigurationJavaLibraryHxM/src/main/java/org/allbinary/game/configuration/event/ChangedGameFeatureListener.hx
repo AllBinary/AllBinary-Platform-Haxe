@@ -17,8 +17,35 @@ package org.allbinary.game.configuration.event;
 
 import org.allbinary.game.configuration.GameConfiguration;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ChangedGameFeatureListener extends BaseChangedGameFeatureListener {
-    private static final gameFeatureListener : ChangedGameFeatureListener = new ChangedGameFeatureListener();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_gameFeatureListener = new ChangedGameFeatureListener();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_gameFeatureListener : ChangedGameFeatureListener;
+    private static function get_gameFeatureListener() : ChangedGameFeatureListener { ensureJavaStaticFields(); return jvalue_gameFeatureListener; }
+    private static var gameFeatureListener(get, never) : ChangedGameFeatureListener
+    #else
+    private static final gameFeatureListener : ChangedGameFeatureListener = new ChangedGameFeatureListener()
+    #end
+    ;
     public static function getInstance() : ChangedGameFeatureListener {
         return ChangedGameFeatureListener.gameFeatureListener;
     }

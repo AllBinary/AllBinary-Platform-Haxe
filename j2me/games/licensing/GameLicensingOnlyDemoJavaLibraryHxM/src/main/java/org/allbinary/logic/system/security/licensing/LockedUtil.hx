@@ -16,8 +16,35 @@
 package org.allbinary.logic.system.security.licensing;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LockedUtil implements LockedUtilInterface {
-    private static final instance : LockedUtil = new LockedUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LockedUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LockedUtil;
+    private static function get_instance() : LockedUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LockedUtil
+    #else
+    private static final instance : LockedUtil = new LockedUtil()
+    #end
+    ;
     public static function getInstance() : LockedUtil {
         return LockedUtil.instance;
     }

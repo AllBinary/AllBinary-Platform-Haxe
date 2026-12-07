@@ -16,8 +16,35 @@
 package org.allbinary.animation;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnimationBehavior {
-    private static final instance : AnimationBehavior = new AnimationBehavior();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AnimationBehavior();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AnimationBehavior;
+    private static function get_instance() : AnimationBehavior { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AnimationBehavior
+    #else
+    private static final instance : AnimationBehavior = new AnimationBehavior()
+    #end
+    ;
     public static function getInstance() : AnimationBehavior {
         return AnimationBehavior.instance;
     }

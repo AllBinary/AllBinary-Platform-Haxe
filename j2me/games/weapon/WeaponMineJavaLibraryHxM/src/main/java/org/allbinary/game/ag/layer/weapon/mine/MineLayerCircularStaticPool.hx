@@ -18,8 +18,36 @@ package org.allbinary.game.ag.layer.weapon.mine;
 import org.allbinary.game.layer.weapon.WeaponLayerCircularPool;
 import org.allbinary.view.ViewPositionFactoryInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MineLayerCircularStaticPool {
-    private static var WEAPON_LAYER_CIRCULAR_STATIC_POOL : WeaponLayerCircularPool = new WeaponLayerCircularPool();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_WEAPON_LAYER_CIRCULAR_STATIC_POOL = new WeaponLayerCircularPool();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_WEAPON_LAYER_CIRCULAR_STATIC_POOL : WeaponLayerCircularPool;
+    private static function get_WEAPON_LAYER_CIRCULAR_STATIC_POOL() : WeaponLayerCircularPool { ensureJavaStaticFields(); return jvalue_WEAPON_LAYER_CIRCULAR_STATIC_POOL; }
+    private static function set_WEAPON_LAYER_CIRCULAR_STATIC_POOL(v : WeaponLayerCircularPool) : WeaponLayerCircularPool { ensureJavaStaticFields(); return jvalue_WEAPON_LAYER_CIRCULAR_STATIC_POOL = v; }
+    private static var WEAPON_LAYER_CIRCULAR_STATIC_POOL(get, set) : WeaponLayerCircularPool
+    #else
+    private static var WEAPON_LAYER_CIRCULAR_STATIC_POOL : WeaponLayerCircularPool = new WeaponLayerCircularPool()
+    #end
+    ;
     // throws Exception
     public static function init(viewPositionFactoryInterface : ViewPositionFactoryInterface) : Void {
         MineCountedPickedUpLayerInterfaceFactory.init();

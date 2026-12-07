@@ -34,8 +34,35 @@ import org.allbinary.input.motion.button.BasicTouchInputFactory;
 import org.allbinary.input.motion.button.CancelTouchButtonInputFactory;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BaseGameInitialization implements GameInitializationInterface {
-    public static final NULL_BASE_GAME_INITIALIZATION : BaseGameInitialization = new BaseGameInitialization(haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_BASE_GAME_INITIALIZATION = new BaseGameInitialization(haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_BASE_GAME_INITIALIZATION : BaseGameInitialization;
+    private static function get_NULL_BASE_GAME_INITIALIZATION() : BaseGameInitialization { ensureJavaStaticFields(); return jvalue_NULL_BASE_GAME_INITIALIZATION; }
+    public static var NULL_BASE_GAME_INITIALIZATION(get, never) : BaseGameInitialization
+    #else
+    public static final NULL_BASE_GAME_INITIALIZATION : BaseGameInitialization = new BaseGameInitialization(haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), 0)
+    #end
+    ;
     public final resourceInitializationArray : haxe.ds.Vector<ResourceInitialization>;
     private final portion : Int;
     private var initialized : Bool = false;

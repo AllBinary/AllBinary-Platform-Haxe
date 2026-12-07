@@ -18,8 +18,35 @@ package org.allbinary.globals;
 import org.allbinary.logic.string.StringUtil;
 
 //implements
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AppUrlGlobals extends UrlGlobalsInterface {
-    public static final NULL_APP_URL_GLOBALS : AppUrlGlobals = new AppUrlGlobals();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_APP_URL_GLOBALS = new AppUrlGlobals();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_APP_URL_GLOBALS : AppUrlGlobals;
+    private static function get_NULL_APP_URL_GLOBALS() : AppUrlGlobals { ensureJavaStaticFields(); return jvalue_NULL_APP_URL_GLOBALS; }
+    public static var NULL_APP_URL_GLOBALS(get, never) : AppUrlGlobals
+    #else
+    public static final NULL_APP_URL_GLOBALS : AppUrlGlobals = new AppUrlGlobals()
+    #end
+    ;
     private var path : String = StringUtil.getInstance().EMPTY_STRING;
     public override function isTestingMode() : Bool {
         return false;

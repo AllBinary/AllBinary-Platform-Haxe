@@ -16,8 +16,35 @@
 package org.allbinary.input;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoAllBinarySensor extends AllBinarySensor {
-    private static final instance : NoAllBinarySensor = new NoAllBinarySensor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoAllBinarySensor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NoAllBinarySensor;
+    private static function get_instance() : NoAllBinarySensor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NoAllBinarySensor
+    #else
+    private static final instance : NoAllBinarySensor = new NoAllBinarySensor()
+    #end
+    ;
     public static function getInstance() : NoAllBinarySensor {
         return NoAllBinarySensor.instance;
     }

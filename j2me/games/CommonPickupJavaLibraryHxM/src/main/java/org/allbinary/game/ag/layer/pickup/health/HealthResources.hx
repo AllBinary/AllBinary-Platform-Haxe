@@ -16,8 +16,35 @@
 package org.allbinary.game.ag.layer.pickup.health;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HealthResources {
-    private static final SINGLETON : HealthResources = new HealthResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new HealthResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : HealthResources;
+    private static function get_SINGLETON() : HealthResources { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : HealthResources
+    #else
+    private static final SINGLETON : HealthResources = new HealthResources()
+    #end
+    ;
     public var RESOURCE : String = "health_drop_20_by_20.png";
     public function new() {
     }

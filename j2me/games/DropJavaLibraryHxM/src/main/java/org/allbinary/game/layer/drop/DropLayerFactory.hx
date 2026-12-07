@@ -20,8 +20,35 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DropLayerFactory {
-    private static final DROP_LAYER_FACTORY : DropLayerFactory = new DropLayerFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_DROP_LAYER_FACTORY = new DropLayerFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_DROP_LAYER_FACTORY : DropLayerFactory;
+    private static function get_DROP_LAYER_FACTORY() : DropLayerFactory { ensureJavaStaticFields(); return jvalue_DROP_LAYER_FACTORY; }
+    private static var DROP_LAYER_FACTORY(get, never) : DropLayerFactory
+    #else
+    private static final DROP_LAYER_FACTORY : DropLayerFactory = new DropLayerFactory()
+    #end
+    ;
     private final list : BasicArrayList = new BasicArrayListD();
     public function new() {
     }

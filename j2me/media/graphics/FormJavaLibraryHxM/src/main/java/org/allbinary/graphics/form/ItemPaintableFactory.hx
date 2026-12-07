@@ -16,8 +16,35 @@
 package org.allbinary.graphics.form;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ItemPaintableFactory extends ItemPaintable {
-    private static final instance : ItemPaintableFactory = new ItemPaintableFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ItemPaintableFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ItemPaintableFactory;
+    private static function get_instance() : ItemPaintableFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ItemPaintableFactory
+    #else
+    private static final instance : ItemPaintableFactory = new ItemPaintableFactory()
+    #end
+    ;
     public static function getInstance() : ItemPaintableFactory {
         return ItemPaintableFactory.instance;
     }

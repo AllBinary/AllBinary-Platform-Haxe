@@ -18,8 +18,35 @@ package org.allbinary.logic.io;
 import jre.io.Closeable;
 import jre.io.IOException;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullCloseable implements Closeable {
-    public static final NULL_CLOSEABLE : NullCloseable = new NullCloseable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_CLOSEABLE = new NullCloseable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_CLOSEABLE : NullCloseable;
+    private static function get_NULL_CLOSEABLE() : NullCloseable { ensureJavaStaticFields(); return jvalue_NULL_CLOSEABLE; }
+    public static var NULL_CLOSEABLE(get, never) : NullCloseable
+    #else
+    public static final NULL_CLOSEABLE : NullCloseable = new NullCloseable()
+    #end
+    ;
     // throws IOException
     public function close() : Void {
     }

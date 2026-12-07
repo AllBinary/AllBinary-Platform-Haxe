@@ -18,8 +18,35 @@ package org.allbinary.emulator.swt;
 import org.allbinary.thread.NullRunnable;
 import org.eclipse.swt.widgets.Display;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SWTProcessor {
-    private static final instance : SWTProcessor = new SWTProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SWTProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SWTProcessor;
+    private static function get_instance() : SWTProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SWTProcessor
+    #else
+    private static final instance : SWTProcessor = new SWTProcessor()
+    #end
+    ;
     public static function getInstance() : SWTProcessor {
         return SWTProcessor.instance;
     }

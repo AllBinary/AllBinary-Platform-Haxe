@@ -20,9 +20,36 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TouchScreenFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new TouchScreenFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : TouchScreenFactory = new TouchScreenFactory();
+    #if cpp
+    private static var jvalue_SINGLETON : TouchScreenFactory;
+    private static function get_SINGLETON() : TouchScreenFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : TouchScreenFactory
+    #else
+    private static final SINGLETON : TouchScreenFactory = new TouchScreenFactory()
+    #end
+    ;
     private var touch : Bool = false;
     private var multiTouch : Bool = false;
     private var multiTouchDistinct : Bool = false;

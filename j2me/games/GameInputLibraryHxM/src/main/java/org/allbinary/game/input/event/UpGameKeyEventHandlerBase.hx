@@ -65,7 +65,7 @@ class UpGameKeyEventHandlerBase extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

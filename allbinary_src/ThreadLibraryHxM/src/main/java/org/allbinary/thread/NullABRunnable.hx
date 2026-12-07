@@ -16,8 +16,35 @@
 package org.allbinary.thread;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullABRunnable extends ABRunnable {
-    private static final instance : NullABRunnable = new NullABRunnable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NullABRunnable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NullABRunnable;
+    private static function get_instance() : NullABRunnable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NullABRunnable
+    #else
+    private static final instance : NullABRunnable = new NullABRunnable()
+    #end
+    ;
     public static function getInstance() : NullABRunnable {
         return NullABRunnable.instance;
     }

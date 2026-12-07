@@ -17,9 +17,46 @@ package org.allbinary.logic.math;
 
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Orientation {
-    public static var NONE : Orientation = new Orientation(0, 0, 0);
-    private static var SINGLETON : Orientation = new Orientation(0, 0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NONE = new Orientation(0, 0, 0);
+            jvalue_SINGLETON = new Orientation(0, 0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NONE : Orientation;
+    private static function get_NONE() : Orientation { ensureJavaStaticFields(); return jvalue_NONE; }
+    private static function set_NONE(v : Orientation) : Orientation { ensureJavaStaticFields(); return jvalue_NONE = v; }
+    public static var NONE(get, set) : Orientation
+    #else
+    public static var NONE : Orientation = new Orientation(0, 0, 0)
+    #end
+    ;
+    #if cpp
+    private static var jvalue_SINGLETON : Orientation;
+    private static function get_SINGLETON() : Orientation { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : Orientation) : Orientation { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : Orientation
+    #else
+    private static var SINGLETON : Orientation = new Orientation(0, 0, 0)
+    #end
+    ;
     public var yaw : BasicDecimal = new BasicDecimal(0);
     public var pitch : BasicDecimal = new BasicDecimal(0);
     public var roll : BasicDecimal = new BasicDecimal(0);

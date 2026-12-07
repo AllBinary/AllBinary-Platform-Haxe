@@ -17,8 +17,35 @@ package org.allbinary.game.configuration.persistance;
 
 import javax.microedition.rms.RecordComparator;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullRecordComparator implements RecordComparator {
-    public static final NULL_RECORD_COMPARATOR : NullRecordComparator = new NullRecordComparator();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_RECORD_COMPARATOR = new NullRecordComparator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_RECORD_COMPARATOR : NullRecordComparator;
+    private static function get_NULL_RECORD_COMPARATOR() : NullRecordComparator { ensureJavaStaticFields(); return jvalue_NULL_RECORD_COMPARATOR; }
+    public static var NULL_RECORD_COMPARATOR(get, never) : NullRecordComparator
+    #else
+    public static final NULL_RECORD_COMPARATOR : NullRecordComparator = new NullRecordComparator()
+    #end
+    ;
     public function compare(rec1 : haxe.ds.Vector<Int>, rec2 : haxe.ds.Vector<Int>) : Int {
         return 0;
     }

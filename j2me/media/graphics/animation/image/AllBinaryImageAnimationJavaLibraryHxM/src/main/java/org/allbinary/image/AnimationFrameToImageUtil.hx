@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 import org.allbinary.animation.Animation;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnimationFrameToImageUtil {
-    private static final instance : AnimationFrameToImageUtil = new AnimationFrameToImageUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AnimationFrameToImageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AnimationFrameToImageUtil;
+    private static function get_instance() : AnimationFrameToImageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AnimationFrameToImageUtil
+    #else
+    private static final instance : AnimationFrameToImageUtil = new AnimationFrameToImageUtil()
+    #end
+    ;
     public static function getInstance() : AnimationFrameToImageUtil {
         return AnimationFrameToImageUtil.instance;
     }

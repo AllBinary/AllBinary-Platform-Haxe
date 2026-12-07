@@ -23,8 +23,35 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.EnumerationUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LevelLayersFinder {
-    private static final instance : LevelLayersFinder = new LevelLayersFinder();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LevelLayersFinder();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LevelLayersFinder;
+    private static function get_instance() : LevelLayersFinder { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LevelLayersFinder
+    #else
+    private static final instance : LevelLayersFinder = new LevelLayersFinder()
+    #end
+    ;
     public static function getInstance() : LevelLayersFinder {
         return LevelLayersFinder.instance;
     }

@@ -19,9 +19,37 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CellPositionFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new CellPositionFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static var SINGLETON : CellPositionFactory = new CellPositionFactory();
+    #if cpp
+    private static var jvalue_SINGLETON : CellPositionFactory;
+    private static function get_SINGLETON() : CellPositionFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : CellPositionFactory) : CellPositionFactory { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : CellPositionFactory
+    #else
+    private static var SINGLETON : CellPositionFactory = new CellPositionFactory()
+    #end
+    ;
     public final NONE : CellPosition = new CellPosition(-1, -1, -1, -1);
     private var cellPositionArray : haxe.ds.Vector<haxe.ds.Vector<CellPosition>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) null])]);
     private var columns : Int = 0;

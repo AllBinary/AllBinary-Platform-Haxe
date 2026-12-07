@@ -16,8 +16,35 @@
 package org.allbinary.business.error;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ErrorData {
-    private static final instance : ErrorData = new ErrorData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ErrorData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ErrorData;
+    private static function get_instance() : ErrorData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ErrorData
+    #else
+    private static final instance : ErrorData = new ErrorData()
+    #end
+    ;
     public static function getInstance() : ErrorData {
         return ErrorData.instance;
     }

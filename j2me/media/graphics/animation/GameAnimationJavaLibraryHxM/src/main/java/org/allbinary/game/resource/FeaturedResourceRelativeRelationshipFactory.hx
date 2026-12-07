@@ -24,8 +24,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourceFactory {
-    private static var INSTANCE : FeaturedResourceRelativeRelationshipFactory = new FeaturedResourceRelativeRelationshipFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_INSTANCE = new FeaturedResourceRelativeRelationshipFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_INSTANCE : FeaturedResourceRelativeRelationshipFactory;
+    private static function get_INSTANCE() : FeaturedResourceRelativeRelationshipFactory { ensureJavaStaticFields(); return jvalue_INSTANCE; }
+    private static function set_INSTANCE(v : FeaturedResourceRelativeRelationshipFactory) : FeaturedResourceRelativeRelationshipFactory { ensureJavaStaticFields(); return jvalue_INSTANCE = v; }
+    private static var INSTANCE(get, set) : FeaturedResourceRelativeRelationshipFactory
+    #else
+    private static var INSTANCE : FeaturedResourceRelativeRelationshipFactory = new FeaturedResourceRelativeRelationshipFactory()
+    #end
+    ;
     public function new() {
         super();
     }

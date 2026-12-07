@@ -24,9 +24,36 @@ import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.ImageData;
 import org.eclipse.swt.graphics.Image;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageSwtRotationUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageSwtRotationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageSwtRotationUtil = new ImageSwtRotationUtil();
+    #if cpp
+    private static var jvalue_instance : ImageSwtRotationUtil;
+    private static function get_instance() : ImageSwtRotationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageSwtRotationUtil
+    #else
+    private static final instance : ImageSwtRotationUtil = new ImageSwtRotationUtil()
+    #end
+    ;
     public static function getInstance() : ImageSwtRotationUtil {
         return ImageSwtRotationUtil.instance;
     }

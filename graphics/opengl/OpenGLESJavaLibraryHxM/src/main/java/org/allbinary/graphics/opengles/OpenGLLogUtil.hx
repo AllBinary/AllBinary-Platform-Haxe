@@ -8,8 +8,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLLogUtil {
-    private static final instance : OpenGLLogUtil = new OpenGLLogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLLogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OpenGLLogUtil;
+    private static function get_instance() : OpenGLLogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLLogUtil
+    #else
+    private static final instance : OpenGLLogUtil = new OpenGLLogUtil()
+    #end
+    ;
     public static function getInstance() : OpenGLLogUtil {
         return OpenGLLogUtil.instance;
     }

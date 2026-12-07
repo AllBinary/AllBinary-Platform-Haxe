@@ -20,8 +20,36 @@ import org.allbinary.game.collision.CollidableInterfaceCompositeInterface;
 import org.allbinary.game.layer.CollidableCompositeLayer;
 import org.allbinary.layer.LayerManager;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryCollisionManager {
-    private static var allBinaryCollisionManager : AllBinaryCollisionManager = new AllBinaryCollisionManager();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_allBinaryCollisionManager = new AllBinaryCollisionManager();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_allBinaryCollisionManager : AllBinaryCollisionManager;
+    private static function get_allBinaryCollisionManager() : AllBinaryCollisionManager { ensureJavaStaticFields(); return jvalue_allBinaryCollisionManager; }
+    private static function set_allBinaryCollisionManager(v : AllBinaryCollisionManager) : AllBinaryCollisionManager { ensureJavaStaticFields(); return jvalue_allBinaryCollisionManager = v; }
+    private static var allBinaryCollisionManager(get, set) : AllBinaryCollisionManager
+    #else
+    private static var allBinaryCollisionManager : AllBinaryCollisionManager = new AllBinaryCollisionManager()
+    #end
+    ;
     public function new() {
     }
 

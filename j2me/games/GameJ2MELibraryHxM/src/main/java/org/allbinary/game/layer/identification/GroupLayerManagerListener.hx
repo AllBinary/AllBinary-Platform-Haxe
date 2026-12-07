@@ -31,8 +31,36 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GroupLayerManagerListener extends LayerManagerEventListener {
-    private static var SINGLETON : GroupLayerManagerListener = new GroupLayerManagerListener();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new GroupLayerManagerListener();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : GroupLayerManagerListener;
+    private static function get_SINGLETON() : GroupLayerManagerListener { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : GroupLayerManagerListener) : GroupLayerManagerListener { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : GroupLayerManagerListener
+    #else
+    private static var SINGLETON : GroupLayerManagerListener = new GroupLayerManagerListener()
+    #end
+    ;
     public static function getInstance() : GroupLayerManagerListener {
         return GroupLayerManagerListener.SINGLETON;
     }

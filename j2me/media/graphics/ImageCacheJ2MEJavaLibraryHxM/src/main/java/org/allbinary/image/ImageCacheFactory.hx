@@ -16,8 +16,35 @@
 package org.allbinary.image;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCacheFactory {
-    private static final IMAGE_CACHE : ImageCache = new ImageCache();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_IMAGE_CACHE = new ImageCache();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_IMAGE_CACHE : ImageCache;
+    private static function get_IMAGE_CACHE() : ImageCache { ensureJavaStaticFields(); return jvalue_IMAGE_CACHE; }
+    private static var IMAGE_CACHE(get, never) : ImageCache
+    #else
+    private static final IMAGE_CACHE : ImageCache = new ImageCache()
+    #end
+    ;
     public static function getInstance() : ImageCache {
         return ImageCacheFactory.IMAGE_CACHE;
     }

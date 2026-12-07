@@ -18,8 +18,35 @@ package org.allbinary.util;
 import jre.util.Enumeration;
 //import jsinterop.annotations.JsType;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HashtableUtil {
-    private static final instance : HashtableUtil = new HashtableUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HashtableUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HashtableUtil;
+    private static function get_instance() : HashtableUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HashtableUtil
+    #else
+    private static final instance : HashtableUtil = new HashtableUtil()
+    #end
+    ;
     public static function getInstance() : HashtableUtil {
         return HashtableUtil.instance;
     }

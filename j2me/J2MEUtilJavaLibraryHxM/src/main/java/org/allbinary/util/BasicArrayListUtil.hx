@@ -23,8 +23,35 @@ import org.allbinary.string.CommonPhoneStrings;
 //import jsinterop.annotations.JsMethod;
 //import jsinterop.annotations.JsProperty;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicArrayListUtil {
-    private static final instance : BasicArrayListUtil = new BasicArrayListUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicArrayListUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BasicArrayListUtil;
+    private static function get_instance() : BasicArrayListUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicArrayListUtil
+    #else
+    private static final instance : BasicArrayListUtil = new BasicArrayListUtil()
+    #end
+    ;
     public static function getInstance() : BasicArrayListUtil {
         return BasicArrayListUtil.instance;
     }

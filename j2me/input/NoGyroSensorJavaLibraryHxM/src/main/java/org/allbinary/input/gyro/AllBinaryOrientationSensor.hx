@@ -20,8 +20,35 @@ import org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventL
 import org.allbinary.input.AllBinarySensor;
 import org.allbinary.logic.math.Orientation;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryOrientationSensor extends AllBinarySensor {
-    public static final NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR = new AllBinaryOrientationSensor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor;
+    private static function get_NULL_ALLBINARY_ORIENTATION_SENSOR() : AllBinaryOrientationSensor { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR; }
+    public static var NULL_ALLBINARY_ORIENTATION_SENSOR(get, never) : AllBinaryOrientationSensor
+    #else
+    public static final NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor()
+    #end
+    ;
     private var listener : CompleteMotionGestureInputEventListenerInterface = NoCompleteMotionGestureInputEventListener.getInstance();
     public function setListener(completeMotionGestureInputEventListenerInterface : CompleteMotionGestureInputEventListenerInterface) : Void {
         this.listener = completeMotionGestureInputEventListenerInterface;

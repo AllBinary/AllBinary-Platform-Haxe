@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Font;
 import javax.microedition.midlet.MIDlet;
 
 //SWTWithoutJOGL
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.graphics.threed) class SWTJOGLProcessor implements Runnable {
-    private static final instance : SWTJOGLProcessor = new SWTJOGLProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SWTJOGLProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SWTJOGLProcessor;
+    private static function get_instance() : SWTJOGLProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SWTJOGLProcessor
+    #else
+    private static final instance : SWTJOGLProcessor = new SWTJOGLProcessor()
+    #end
+    ;
     public static function getInstance() : SWTJOGLProcessor {
         return SWTJOGLProcessor.instance;
     }

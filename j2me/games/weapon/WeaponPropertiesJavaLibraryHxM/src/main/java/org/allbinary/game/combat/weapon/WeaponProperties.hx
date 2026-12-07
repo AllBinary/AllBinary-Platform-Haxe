@@ -21,8 +21,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WeaponProperties extends SimpleWeaponProperties {
-    public static final NULL_WEAPON_PROPERTIES : WeaponProperties = new WeaponProperties(haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), 0, 0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_WEAPON_PROPERTIES = new WeaponProperties(haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), 0, 0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_WEAPON_PROPERTIES : WeaponProperties;
+    private static function get_NULL_WEAPON_PROPERTIES() : WeaponProperties { ensureJavaStaticFields(); return jvalue_NULL_WEAPON_PROPERTIES; }
+    public static var NULL_WEAPON_PROPERTIES(get, never) : WeaponProperties
+    #else
+    public static final NULL_WEAPON_PROPERTIES : WeaponProperties = new WeaponProperties(haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), haxe.Int64.ofInt(0), 0, 0)
+    #end
+    ;
     private var reloadTime : haxe.Int64 = haxe.Int64.ofInt(0);
     private var targetingTime : haxe.Int64 = haxe.Int64.ofInt(0);
     private var speed : BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;

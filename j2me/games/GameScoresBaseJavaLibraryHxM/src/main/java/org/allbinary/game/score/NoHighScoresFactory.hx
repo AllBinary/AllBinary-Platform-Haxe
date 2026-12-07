@@ -18,9 +18,36 @@ package org.allbinary.game.score;
 import org.allbinary.game.GameInfo;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoHighScoresFactory extends HighScoresBase {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoHighScoresFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : NoHighScoresFactory = new NoHighScoresFactory();
+    #if cpp
+    private static var jvalue_instance : NoHighScoresFactory;
+    private static function get_instance() : NoHighScoresFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NoHighScoresFactory
+    #else
+    private static final instance : NoHighScoresFactory = new NoHighScoresFactory()
+    #end
+    ;
     public static function getInstance() : NoHighScoresFactory {
         return NoHighScoresFactory.instance;
     }

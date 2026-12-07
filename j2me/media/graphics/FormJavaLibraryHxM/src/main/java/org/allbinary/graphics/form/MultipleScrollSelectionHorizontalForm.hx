@@ -46,7 +46,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
 
     // throws Exception
     public override function init_Rectangle_FormType(rectangle : Rectangle, formType : FormType) : Void {
-        super.init(rectangle, formType);
+        super.init_Rectangle_FormType(rectangle, formType);
         final formTypeFactory : FormTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.HORIZONTAL_FORM) {
             this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = new MultipleScrollSelectionFormHorizontalPaintable(this);

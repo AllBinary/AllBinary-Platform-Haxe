@@ -20,8 +20,35 @@ import org.allbinary.game.input.event.GameKeyEvent;
 import org.allbinary.input.motion.gesture.observer.MotionGestureEvent;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoMenuInputProcessor extends BasicMenuInputProcessor {
-    private static final SINGLETON : NoMenuInputProcessor = new NoMenuInputProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NoMenuInputProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : NoMenuInputProcessor;
+    private static function get_SINGLETON() : NoMenuInputProcessor { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : NoMenuInputProcessor
+    #else
+    private static final SINGLETON : NoMenuInputProcessor = new NoMenuInputProcessor()
+    #end
+    ;
     public static function getInstance() : NoMenuInputProcessor {
         return NoMenuInputProcessor.SINGLETON;
     }

@@ -6,8 +6,35 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PlacedLayerFactory {
-    private static final instance : PlacedLayerFactory = new PlacedLayerFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PlacedLayerFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PlacedLayerFactory;
+    private static function get_instance() : PlacedLayerFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PlacedLayerFactory
+    #else
+    private static final instance : PlacedLayerFactory = new PlacedLayerFactory()
+    #end
+    ;
     private final list : BasicArrayList = new BasicArrayListD();
     public function new() {
     }

@@ -21,8 +21,35 @@ import org.allbinary.logic.util.event.NullEventListener;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameNotificationEventHandler extends BasicEventHandler {
-    private static final instance : GameNotificationEventHandler = new GameNotificationEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameNotificationEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameNotificationEventHandler;
+    private static function get_instance() : GameNotificationEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameNotificationEventHandler
+    #else
+    private static final instance : GameNotificationEventHandler = new GameNotificationEventHandler()
+    #end
+    ;
     public function new() {
         super();
     }

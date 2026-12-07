@@ -24,8 +24,35 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
-    public static final NULL_GAME_CANVAS_RUNNABLE : NullGameCanvasRunnable = new NullGameCanvasRunnable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GAME_CANVAS_RUNNABLE = new NullGameCanvasRunnable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GAME_CANVAS_RUNNABLE : NullGameCanvasRunnable;
+    private static function get_NULL_GAME_CANVAS_RUNNABLE() : NullGameCanvasRunnable { ensureJavaStaticFields(); return jvalue_NULL_GAME_CANVAS_RUNNABLE; }
+    public static var NULL_GAME_CANVAS_RUNNABLE(get, never) : NullGameCanvasRunnable
+    #else
+    public static final NULL_GAME_CANVAS_RUNNABLE : NullGameCanvasRunnable = new NullGameCanvasRunnable()
+    #end
+    ;
     public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
     public function getTitle() : String {
         return StringUtil.getInstance().EMPTY_STRING;

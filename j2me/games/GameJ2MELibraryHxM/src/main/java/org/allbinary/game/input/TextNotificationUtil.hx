@@ -24,8 +24,35 @@ import org.allbinary.media.audio.ErrorSound;
 import org.allbinary.media.audio.PrimaryPlayerQueueFactory;
 import org.allbinary.media.audio.SelectSound;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TextNotificationUtil {
-    private static final instance : TextNotificationUtil = new TextNotificationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TextNotificationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TextNotificationUtil;
+    private static function get_instance() : TextNotificationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TextNotificationUtil
+    #else
+    private static final instance : TextNotificationUtil = new TextNotificationUtil()
+    #end
+    ;
     public static function getInstance() : TextNotificationUtil {
         return TextNotificationUtil.instance;
     }

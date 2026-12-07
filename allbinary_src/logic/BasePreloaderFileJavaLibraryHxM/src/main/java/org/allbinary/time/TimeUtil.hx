@@ -17,8 +17,36 @@ package org.allbinary.time;
 
 import jre.util.Calendar;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TimeUtil {
-    private static final instance : TimeUtil = new TimeUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TimeUtil();
+            jvalue_calendar = Calendar.getInstance();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TimeUtil;
+    private static function get_instance() : TimeUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TimeUtil
+    #else
+    private static final instance : TimeUtil = new TimeUtil()
+    #end
+    ;
     public static function getInstance() : TimeUtil {
         return TimeUtil.instance;
     }
@@ -51,7 +79,14 @@ class TimeUtil {
         calendar.set(year, month, day, hour, minute, second);
     }
 
-    private static final calendar : Calendar = Calendar.getInstance();
+    #if cpp
+    private static var jvalue_calendar : Calendar;
+    private static function get_calendar() : Calendar { ensureJavaStaticFields(); return jvalue_calendar; }
+    private static var calendar(get, never) : Calendar
+    #else
+    private static final calendar : Calendar = Calendar.getInstance()
+    #end
+    ;
     public function getTotalTime(yearString : String, monthString : String, dayString : String, hourString : String, minuteString : String, secondString : String) : haxe.Int64 {
         var time : haxe.Int64 = TimeUtil.calendar.getTimeInMillis();
         this.setExpirationCalendar(TimeUtil.calendar, yearString, monthString, dayString, hourString, minuteString, secondString);

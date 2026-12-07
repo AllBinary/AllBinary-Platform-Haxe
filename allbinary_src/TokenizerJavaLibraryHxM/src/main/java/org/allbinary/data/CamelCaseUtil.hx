@@ -23,8 +23,35 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CamelCaseUtil {
-    private static final instance : CamelCaseUtil = new CamelCaseUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CamelCaseUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CamelCaseUtil;
+    private static function get_instance() : CamelCaseUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CamelCaseUtil
+    #else
+    private static final instance : CamelCaseUtil = new CamelCaseUtil()
+    #end
+    ;
     public static function getInstance() : CamelCaseUtil {
         return CamelCaseUtil.instance;
     }

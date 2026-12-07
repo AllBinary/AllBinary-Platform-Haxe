@@ -31,7 +31,28 @@ import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScrollSelectionForm extends PaintableForm {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_SCROLL_SELECTION_FORM = NullUtil.getInstance().NULL_OBJECT;
+            jvalue_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     private static function createForm(title : String, items : haxe.ds.Vector<ABCustomItem>, formPaintableFactory : ItemPaintableFactory, border : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) : PaintableForm {
         try {
             if (formPaintableFactory == ItemPaintableFactory.getInstance()) {
@@ -50,7 +71,15 @@ class ScrollSelectionForm extends PaintableForm {
         }
     }
 
-    private static var NULL_SCROLL_SELECTION_FORM : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jvalue_NULL_SCROLL_SELECTION_FORM : Any;
+    private static function get_NULL_SCROLL_SELECTION_FORM() : Any { ensureJavaStaticFields(); return jvalue_NULL_SCROLL_SELECTION_FORM; }
+    private static function set_NULL_SCROLL_SELECTION_FORM(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_SCROLL_SELECTION_FORM = v; }
+    private static var NULL_SCROLL_SELECTION_FORM(get, set) : Any
+    #else
+    private static var NULL_SCROLL_SELECTION_FORM : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullScrollSelectionForm() : ScrollSelectionForm {
         if (ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM == NullUtil.getInstance().NULL_OBJECT) {
             ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm.createForm(StringUtil.getInstance().EMPTY_STRING, haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), ItemPaintableFactory.getInstance(), 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE);
@@ -58,7 +87,15 @@ class ScrollSelectionForm extends PaintableForm {
         return (cast ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM : ScrollSelectionForm);
     }
 
-    private static var NULL_SCROLL_SELECTION_HORIZONTAL_FORM : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jvalue_NULL_SCROLL_SELECTION_HORIZONTAL_FORM : Any;
+    private static function get_NULL_SCROLL_SELECTION_HORIZONTAL_FORM() : Any { ensureJavaStaticFields(); return jvalue_NULL_SCROLL_SELECTION_HORIZONTAL_FORM; }
+    private static function set_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = v; }
+    private static var NULL_SCROLL_SELECTION_HORIZONTAL_FORM(get, set) : Any
+    #else
+    private static var NULL_SCROLL_SELECTION_HORIZONTAL_FORM : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullScrollSelectionFormHorizontal() : ScrollSelectionForm {
         if (ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM == NullUtil.getInstance().NULL_OBJECT) {
             ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm.createForm(StringUtil.getInstance().EMPTY_STRING, haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), ItemPaintableFactory.getInstance(), 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE);
@@ -87,7 +124,7 @@ class ScrollSelectionForm extends PaintableForm {
 
     // throws Exception
     public override function init_Rectangle_FormType(rectangle : Rectangle, formType : FormType) : Void {
-        super.init(rectangle, formType);
+        super.init_Rectangle_FormType(rectangle, formType);
         final formTypeFactory : FormTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.HORIZONTAL_FORM) {
             this.scrollSelectionFormFormTypeItemIndexPaintable = new ScrollSelectionFormHorizontalPaintable(this);

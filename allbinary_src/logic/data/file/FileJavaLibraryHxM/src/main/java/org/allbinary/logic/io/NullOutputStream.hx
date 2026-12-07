@@ -18,8 +18,35 @@ package org.allbinary.logic.io;
 import jre.io.IOException;
 import jre.io.OutputStream;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullOutputStream extends OutputStream {
-    public static final NULL_OUTPUT_STREAM : NullOutputStream = new NullOutputStream();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_OUTPUT_STREAM = new NullOutputStream();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_OUTPUT_STREAM : NullOutputStream;
+    private static function get_NULL_OUTPUT_STREAM() : NullOutputStream { ensureJavaStaticFields(); return jvalue_NULL_OUTPUT_STREAM; }
+    public static var NULL_OUTPUT_STREAM(get, never) : NullOutputStream
+    #else
+    public static final NULL_OUTPUT_STREAM : NullOutputStream = new NullOutputStream()
+    #end
+    ;
     public override function write(...args : Dynamic) : Dynamic {
         if (args.length == 1) {
             this.write_int(args[0]);

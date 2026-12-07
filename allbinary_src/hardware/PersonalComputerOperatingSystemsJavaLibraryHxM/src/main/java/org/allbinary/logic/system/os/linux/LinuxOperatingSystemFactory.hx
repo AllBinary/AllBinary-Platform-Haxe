@@ -24,9 +24,36 @@ import org.allbinary.logic.system.os.OperatingSystems;
 import org.allbinary.logic.system.os.SystemProperties;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LinuxOperatingSystemFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LinuxOperatingSystemFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : LinuxOperatingSystemFactory = new LinuxOperatingSystemFactory();
+    #if cpp
+    private static var jvalue_instance : LinuxOperatingSystemFactory;
+    private static function get_instance() : LinuxOperatingSystemFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LinuxOperatingSystemFactory
+    #else
+    private static final instance : LinuxOperatingSystemFactory = new LinuxOperatingSystemFactory()
+    #end
+    ;
     public static function getInstance() : LinuxOperatingSystemFactory {
         return LinuxOperatingSystemFactory.instance;
     }

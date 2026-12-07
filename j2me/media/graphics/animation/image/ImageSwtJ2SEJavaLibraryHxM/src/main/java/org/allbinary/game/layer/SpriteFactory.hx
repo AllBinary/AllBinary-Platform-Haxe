@@ -22,9 +22,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SpriteFactory implements SpriteFactoryInterface {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SpriteFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : SpriteFactory = new SpriteFactory();
+    #if cpp
+    private static var jvalue_instance : SpriteFactory;
+    private static function get_instance() : SpriteFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SpriteFactory
+    #else
+    private static final instance : SpriteFactory = new SpriteFactory()
+    #end
+    ;
     public static function getInstance() : SpriteFactory {
         return SpriteFactory.instance;
     }

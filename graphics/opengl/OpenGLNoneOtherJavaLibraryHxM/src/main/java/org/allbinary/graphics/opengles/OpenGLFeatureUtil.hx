@@ -16,8 +16,35 @@
 package org.allbinary.graphics.opengles;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLFeatureUtil {
-    private static final instance : OpenGLFeatureUtil = new OpenGLFeatureUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLFeatureUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OpenGLFeatureUtil;
+    private static function get_instance() : OpenGLFeatureUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLFeatureUtil
+    #else
+    private static final instance : OpenGLFeatureUtil = new OpenGLFeatureUtil()
+    #end
+    ;
     public static function getInstance() : OpenGLFeatureUtil {
         return OpenGLFeatureUtil.instance;
     }

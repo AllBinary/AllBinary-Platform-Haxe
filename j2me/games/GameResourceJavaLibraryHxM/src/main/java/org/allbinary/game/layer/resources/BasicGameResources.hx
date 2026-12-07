@@ -21,9 +21,36 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicGameResources {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_stringBuffer = new StringMaker();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    public static final stringBuffer : StringMaker = new StringMaker();
+    #if cpp
+    private static var jvalue_stringBuffer : StringMaker;
+    private static function get_stringBuffer() : StringMaker { ensureJavaStaticFields(); return jvalue_stringBuffer; }
+    public static var stringBuffer(get, never) : StringMaker
+    #else
+    public static final stringBuffer : StringMaker = new StringMaker()
+    #end
+    ;
     public var RESOURCE : String = StringUtil.getInstance().EMPTY_STRING;
     public var RESOURCE_DESTROY : String = StringUtil.getInstance().EMPTY_STRING;
     public function new() {

@@ -22,8 +22,35 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
-    private static final instance : AnalogControllerConfigurationEventHandler = new AnalogControllerConfigurationEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AnalogControllerConfigurationEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AnalogControllerConfigurationEventHandler;
+    private static function get_instance() : AnalogControllerConfigurationEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AnalogControllerConfigurationEventHandler
+    #else
+    private static final instance : AnalogControllerConfigurationEventHandler = new AnalogControllerConfigurationEventHandler()
+    #end
+    ;
     public static function getInstance() : AnalogControllerConfigurationEventHandler {
         return AnalogControllerConfigurationEventHandler.instance;
     }
@@ -62,7 +89,7 @@ class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

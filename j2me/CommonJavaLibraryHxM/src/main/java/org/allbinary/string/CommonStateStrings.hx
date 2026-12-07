@@ -16,8 +16,35 @@
 package org.allbinary.string;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CommonStateStrings {
-    private static final instance : CommonStateStrings = new CommonStateStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CommonStateStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CommonStateStrings;
+    private static function get_instance() : CommonStateStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CommonStateStrings
+    #else
+    private static final instance : CommonStateStrings = new CommonStateStrings()
+    #end
+    ;
     public static function getInstance() : CommonStateStrings {
         return CommonStateStrings.instance;
     }

@@ -16,8 +16,35 @@
 package org.allbinary.graphics.color;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicColorUtil {
-    private static final instance : BasicColorUtil = new BasicColorUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicColorUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BasicColorUtil;
+    private static function get_instance() : BasicColorUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicColorUtil
+    #else
+    private static final instance : BasicColorUtil = new BasicColorUtil()
+    #end
+    ;
     public static function getInstance() : BasicColorUtil {
         return BasicColorUtil.instance;
     }

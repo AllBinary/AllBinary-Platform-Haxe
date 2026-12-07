@@ -16,8 +16,35 @@
 package org.allbinary.game.gd.resource;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GDResources {
-    private static final instance : GDResources = new GDResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GDResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GDResources;
+    private static function get_instance() : GDResources { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GDResources
+    #else
+    private static final instance : GDResources = new GDResources()
+    #end
+    ;
     public static function getInstance() : GDResources {
         return GDResources.instance;
     }

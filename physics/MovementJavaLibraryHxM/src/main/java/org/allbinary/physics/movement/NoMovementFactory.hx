@@ -16,8 +16,35 @@
 package org.allbinary.physics.movement;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoMovementFactory {
-    private static final instance : NoMovementFactory = new NoMovementFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoMovementFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NoMovementFactory;
+    private static function get_instance() : NoMovementFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NoMovementFactory
+    #else
+    private static final instance : NoMovementFactory = new NoMovementFactory()
+    #end
+    ;
     public static function getInstance() : NoMovementFactory {
         return NoMovementFactory.instance;
     }

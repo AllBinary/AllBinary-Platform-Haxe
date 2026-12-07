@@ -18,8 +18,35 @@ package org.allbinary.logic.io;
 import jre.io.IOException;
 import jre.io.Reader;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullReader extends Reader {
-    public static final NULL_READER : NullReader = new NullReader();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_READER = new NullReader();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_READER : NullReader;
+    private static function get_NULL_READER() : NullReader { ensureJavaStaticFields(); return jvalue_NULL_READER; }
+    public static var NULL_READER(get, never) : NullReader
+    #else
+    public static final NULL_READER : NullReader = new NullReader()
+    #end
+    ;
     public override function read(...args : Dynamic) : Dynamic {
         if (args.length == 0) {
             return this.read_();

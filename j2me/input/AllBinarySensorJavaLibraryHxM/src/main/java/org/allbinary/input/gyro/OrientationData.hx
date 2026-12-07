@@ -16,8 +16,35 @@
 package org.allbinary.input.gyro;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OrientationData {
-    private static final SINGLETON : OrientationData = new OrientationData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new OrientationData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : OrientationData;
+    private static function get_SINGLETON() : OrientationData { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : OrientationData
+    #else
+    private static final SINGLETON : OrientationData = new OrientationData()
+    #end
+    ;
     public function new() {
     }
 

@@ -17,8 +17,35 @@ package org.allbinary.logic;
 
 //import jsinterop.annotations.JsType;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ABSystemWrapper {
-    private static final instance : ABSystemWrapper = new ABSystemWrapper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ABSystemWrapper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ABSystemWrapper;
+    private static function get_instance() : ABSystemWrapper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ABSystemWrapper
+    #else
+    private static final instance : ABSystemWrapper = new ABSystemWrapper()
+    #end
+    ;
     public static function getInstance() : ABSystemWrapper {
         return ABSystemWrapper.instance;
     }

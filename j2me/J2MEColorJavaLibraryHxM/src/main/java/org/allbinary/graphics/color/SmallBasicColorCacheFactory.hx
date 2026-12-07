@@ -17,8 +17,35 @@ package org.allbinary.graphics.color;
 
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SmallBasicColorCacheFactory {
-    private static final instance : SmallBasicColorCacheFactory = new SmallBasicColorCacheFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SmallBasicColorCacheFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SmallBasicColorCacheFactory;
+    private static function get_instance() : SmallBasicColorCacheFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SmallBasicColorCacheFactory
+    #else
+    private static final instance : SmallBasicColorCacheFactory = new SmallBasicColorCacheFactory()
+    #end
+    ;
     public static function getInstance() : SmallBasicColorCacheFactory {
         return SmallBasicColorCacheFactory.instance;
     }

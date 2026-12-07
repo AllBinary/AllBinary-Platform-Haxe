@@ -19,9 +19,36 @@ import org.allbinary.game.input.analog.AnalogLocationInputFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LocalPlayerInputIdFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LocalPlayerInputIdFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : LocalPlayerInputIdFactory = new LocalPlayerInputIdFactory();
+    #if cpp
+    private static var jvalue_instance : LocalPlayerInputIdFactory;
+    private static function get_instance() : LocalPlayerInputIdFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LocalPlayerInputIdFactory
+    #else
+    private static final instance : LocalPlayerInputIdFactory = new LocalPlayerInputIdFactory()
+    #end
+    ;
     public final MAX_NUMBER_OF_PLAYERS : Int = 6;
     private final MAX_FAST_DEVICEID : Int = 65;
     private final deviceIdToplayerId : haxe.ds.Vector<Int>;

@@ -16,8 +16,35 @@
 package org.allbinary.business.user.role;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicUserRoleFactory {
-    private static final instance : BasicUserRoleFactory = new BasicUserRoleFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicUserRoleFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BasicUserRoleFactory;
+    private static function get_instance() : BasicUserRoleFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicUserRoleFactory
+    #else
+    private static final instance : BasicUserRoleFactory = new BasicUserRoleFactory()
+    #end
+    ;
     public static function getInstance() : BasicUserRoleFactory {
         return BasicUserRoleFactory.instance;
     }

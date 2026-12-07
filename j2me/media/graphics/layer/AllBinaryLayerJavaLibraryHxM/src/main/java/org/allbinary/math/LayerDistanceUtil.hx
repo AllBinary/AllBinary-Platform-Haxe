@@ -19,8 +19,35 @@ import org.allbinary.graphics.GPoint;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.math.MathUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerDistanceUtil {
-    private static final instance : LayerDistanceUtil = new LayerDistanceUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerDistanceUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerDistanceUtil;
+    private static function get_instance() : LayerDistanceUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerDistanceUtil
+    #else
+    private static final instance : LayerDistanceUtil = new LayerDistanceUtil()
+    #end
+    ;
     public static function getInstance() : LayerDistanceUtil {
         return LayerDistanceUtil.instance;
     }

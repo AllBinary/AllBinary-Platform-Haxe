@@ -28,8 +28,35 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.math.PrimitiveLongUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CountedLayerInterfaceFactoryPart implements PartInterface implements UpdateMyFontInterface {
-    public static final NULL_COUNTED_LAYER_INTERFACE_FACTORY : CountedLayerInterfaceFactoryPart = new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COUNTED_LAYER_INTERFACE_FACTORY = new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COUNTED_LAYER_INTERFACE_FACTORY : CountedLayerInterfaceFactoryPart;
+    private static function get_NULL_COUNTED_LAYER_INTERFACE_FACTORY() : CountedLayerInterfaceFactoryPart { ensureJavaStaticFields(); return jvalue_NULL_COUNTED_LAYER_INTERFACE_FACTORY; }
+    public static var NULL_COUNTED_LAYER_INTERFACE_FACTORY(get, never) : CountedLayerInterfaceFactoryPart
+    #else
+    public static final NULL_COUNTED_LAYER_INTERFACE_FACTORY : CountedLayerInterfaceFactoryPart = new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY)
+    #end
+    ;
     private final updateMyFontProcessor : MyFontProcessor;
     private var myFontProcessor : MyFontProcessor;
     private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);

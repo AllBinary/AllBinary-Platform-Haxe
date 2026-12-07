@@ -16,8 +16,35 @@
 package org.allbinary.game.ag.ai;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ThrustAIVisitorFactory {
-    private static final instance : ThrustAIVisitor = new ThrustAIVisitor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ThrustAIVisitor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ThrustAIVisitor;
+    private static function get_instance() : ThrustAIVisitor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ThrustAIVisitor
+    #else
+    private static final instance : ThrustAIVisitor = new ThrustAIVisitor()
+    #end
+    ;
     public static function getInstance() : ThrustAIVisitor {
         return ThrustAIVisitorFactory.instance;
     }

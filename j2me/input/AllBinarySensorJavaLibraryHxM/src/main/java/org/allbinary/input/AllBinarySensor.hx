@@ -19,8 +19,35 @@ import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinarySensor implements AllBinarySensorListener {
-    public static final NULL_ALLBINARY_SENSOR : AllBinarySensor = new AllBinarySensor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_SENSOR = new AllBinarySensor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_SENSOR : AllBinarySensor;
+    private static function get_NULL_ALLBINARY_SENSOR() : AllBinarySensor { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_SENSOR; }
+    public static var NULL_ALLBINARY_SENSOR(get, never) : AllBinarySensor
+    #else
+    public static final NULL_ALLBINARY_SENSOR : AllBinarySensor = new AllBinarySensor()
+    #end
+    ;
     public final logUtil : LogUtil = LogUtil.getInstance();
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     private static var max : Int = 100;

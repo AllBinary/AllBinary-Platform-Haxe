@@ -18,8 +18,35 @@ package org.allbinary.direction;
 import org.allbinary.math.Angle;
 import org.allbinary.math.AngleFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DirectionUtil {
-    private static final instance : DirectionUtil = new DirectionUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DirectionUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : DirectionUtil;
+    private static function get_instance() : DirectionUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DirectionUtil
+    #else
+    private static final instance : DirectionUtil = new DirectionUtil()
+    #end
+    ;
     public static function getInstance() : DirectionUtil {
         return DirectionUtil.instance;
     }

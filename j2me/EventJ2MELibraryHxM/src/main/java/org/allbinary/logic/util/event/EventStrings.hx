@@ -16,8 +16,35 @@
 package org.allbinary.logic.util.event;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class EventStrings {
-    private static final instance : EventStrings = new EventStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new EventStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : EventStrings;
+    private static function get_instance() : EventStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : EventStrings
+    #else
+    private static final instance : EventStrings = new EventStrings()
+    #end
+    ;
     public static function getInstance() : EventStrings {
         return EventStrings.instance;
     }

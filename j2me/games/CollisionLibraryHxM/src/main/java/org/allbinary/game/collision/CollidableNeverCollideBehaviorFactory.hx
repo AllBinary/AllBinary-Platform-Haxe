@@ -16,8 +16,35 @@
 package org.allbinary.game.collision;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CollidableNeverCollideBehaviorFactory extends CollidableBaseBehaviorFactory {
-    private static final instanceC : CollidableNeverCollideBehaviorFactory = new CollidableNeverCollideBehaviorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new CollidableNeverCollideBehaviorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : CollidableNeverCollideBehaviorFactory;
+    private static function get_instanceC() : CollidableNeverCollideBehaviorFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : CollidableNeverCollideBehaviorFactory
+    #else
+    private static final instanceC : CollidableNeverCollideBehaviorFactory = new CollidableNeverCollideBehaviorFactory()
+    #end
+    ;
     public static function getInstance() : CollidableNeverCollideBehaviorFactory {
         return CollidableNeverCollideBehaviorFactory.instanceC;
     }

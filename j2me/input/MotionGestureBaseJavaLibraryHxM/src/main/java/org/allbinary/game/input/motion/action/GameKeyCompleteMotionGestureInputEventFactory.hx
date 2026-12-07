@@ -21,9 +21,36 @@ import org.allbinary.string.CommonLabels;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameKeyCompleteMotionGestureInputEventFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new GameKeyCompleteMotionGestureInputEventFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : GameKeyCompleteMotionGestureInputEventFactory = new GameKeyCompleteMotionGestureInputEventFactory();
+    #if cpp
+    private static var jvalue_SINGLETON : GameKeyCompleteMotionGestureInputEventFactory;
+    private static function get_SINGLETON() : GameKeyCompleteMotionGestureInputEventFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : GameKeyCompleteMotionGestureInputEventFactory
+    #else
+    private static final SINGLETON : GameKeyCompleteMotionGestureInputEventFactory = new GameKeyCompleteMotionGestureInputEventFactory()
+    #end
+    ;
     private final eventList : BasicArrayList = new BasicArrayListD();
     public static function getInstance() : GameKeyCompleteMotionGestureInputEventFactory {
         return GameKeyCompleteMotionGestureInputEventFactory.SINGLETON;

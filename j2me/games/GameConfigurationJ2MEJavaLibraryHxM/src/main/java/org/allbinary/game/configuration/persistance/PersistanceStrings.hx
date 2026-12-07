@@ -16,8 +16,35 @@
 package org.allbinary.game.configuration.persistance;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PersistanceStrings {
-    private static final instance : PersistanceStrings = new PersistanceStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PersistanceStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PersistanceStrings;
+    private static function get_instance() : PersistanceStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PersistanceStrings
+    #else
+    private static final instance : PersistanceStrings = new PersistanceStrings()
+    #end
+    ;
     public static function getInstance() : PersistanceStrings {
         return PersistanceStrings.instance;
     }

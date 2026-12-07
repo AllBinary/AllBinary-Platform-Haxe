@@ -40,8 +40,36 @@ import org.allbinary.math.PositionStrings;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.view.ViewPositionBase;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CollidableDestroyableDamageableLayer extends CollidableCompositeLayer implements DestroyableInterface implements DamageableInterface implements PickupCompositeInterface implements SpecialGameInputInterface {
-    private static var NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER : Any;
+    private static function get_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER; }
+    private static function set_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = v; }
+    private static var NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(get, set) : Any
+    #else
+    private static var NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : CollidableDestroyableDamageableLayer {
         if (CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == NullUtil.getInstance().NULL_OBJECT) {
             CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = new CollidableDestroyableDamageableLayer(BasicGroupFactory.getInstance().NONE_ARRAY, StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
@@ -56,14 +84,19 @@ class CollidableDestroyableDamageableLayer extends CollidableCompositeLayer impl
     private var initX : Int = 0;
     private var initY : Int = 0;
     private var initZ : Int = 0;
-    public var partInterfaceArrayP : haxe.ds.Vector<PartInterface> = PartInterfaceUtil.getZeroArray();
+    public var partInterfaceArrayP : haxe.ds.Vector<PartInterface>;
     private var pickupBehavior : PickupBehavior;
-    public var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance();
-    public var isDraggable : Bool = false;
-    public var isDragged : Bool = false;
-    public var isDropped : Bool = false;
+    public var allBinaryGameLayerManagerP : AllBinaryGameLayerManager;
+    public var isDraggable : Bool;
+    public var isDragged : Bool;
+    public var isDropped : Bool;
     public function new(groupInterface : haxe.ds.Vector<Group>, name : String, layerInfo : Rectangle, viewPosition : ViewPositionBase) {
         super(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance());
+        this.partInterfaceArrayP = PartInterfaceUtil.getZeroArray();
+        this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
+        this.isDraggable = false;
+        this.isDragged = false;
+        this.isDropped = false;
         this.initWidth = layerInfo.getWidth();
         this.initHeight = layerInfo.getHeight();
         this.groupInterface = groupInterface;

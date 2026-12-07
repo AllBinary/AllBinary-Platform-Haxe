@@ -18,8 +18,35 @@ package org.allbinary.game.input.event;
 import org.allbinary.game.input.LocalPlayerInputIdFactory;
 import org.allbinary.logic.util.event.EventListenerInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
-    private static final instance : UpGameKeyEventHandler = new UpGameKeyEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new UpGameKeyEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : UpGameKeyEventHandler;
+    private static function get_instance() : UpGameKeyEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : UpGameKeyEventHandler
+    #else
+    private static final instance : UpGameKeyEventHandler = new UpGameKeyEventHandler()
+    #end
+    ;
     private static final instanceArray : haxe.ds.Vector<UpGameKeyEventHandlerBase> = haxe.ds.Vector.fromArrayCopy(([new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase()] : Array<UpGameKeyEventHandlerBase>));
     public static function getInstance() : UpGameKeyEventHandler {
         return UpGameKeyEventHandler.instance;

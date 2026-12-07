@@ -18,8 +18,35 @@ package org.allbinary.graphics.form;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FormTypeFactory {
-    private static final instance : FormTypeFactory = new FormTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FormTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : FormTypeFactory;
+    private static function get_instance() : FormTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FormTypeFactory
+    #else
+    private static final instance : FormTypeFactory = new FormTypeFactory()
+    #end
+    ;
     public static function getInstance() : FormTypeFactory {
         return FormTypeFactory.instance;
     }

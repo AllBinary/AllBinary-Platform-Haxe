@@ -17,9 +17,36 @@ package org.allbinary.ai;
 
 import org.allbinary.layer.AllBinaryLayerManager;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ArtificialIntelligence implements ArtificialIntelligenceInterface {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ArtificialIntelligence();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static final AI_ID : Int = 2;
-    private static final instance : ArtificialIntelligence = new ArtificialIntelligence();
+    #if cpp
+    private static var jvalue_instance : ArtificialIntelligence;
+    private static function get_instance() : ArtificialIntelligence { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ArtificialIntelligence
+    #else
+    private static final instance : ArtificialIntelligence = new ArtificialIntelligence()
+    #end
+    ;
     public static function getInstance() : ArtificialIntelligence {
         return ArtificialIntelligence.instance;
     }

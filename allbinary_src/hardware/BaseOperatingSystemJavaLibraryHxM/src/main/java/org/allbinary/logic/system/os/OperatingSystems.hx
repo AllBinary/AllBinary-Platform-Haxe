@@ -16,8 +16,35 @@
 package org.allbinary.logic.system.os;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OperatingSystems {
-    private static final instance : OperatingSystems = new OperatingSystems();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OperatingSystems();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OperatingSystems;
+    private static function get_instance() : OperatingSystems { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OperatingSystems
+    #else
+    private static final instance : OperatingSystems = new OperatingSystems()
+    #end
+    ;
     public final LINUX : String = "Linux";
     public final WINDOWS : String = "Windows";
     public final SOLARIS : String = "Solaris";

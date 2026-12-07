@@ -16,8 +16,35 @@
 package org.allbinary.vector;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PointsUtil {
-    private static final instance : PointsUtil = new PointsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PointsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PointsUtil;
+    private static function get_instance() : PointsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PointsUtil
+    #else
+    private static final instance : PointsUtil = new PointsUtil()
+    #end
+    ;
     public static function getInstance() : PointsUtil {
         return PointsUtil.instance;
     }

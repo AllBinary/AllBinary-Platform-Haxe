@@ -26,9 +26,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.EnumerationUtil;
 import org.allbinary.util.HashtableUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameFeatureUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameFeatureUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : GameFeatureUtil = new GameFeatureUtil();
+    #if cpp
+    private static var jvalue_instance : GameFeatureUtil;
+    private static function get_instance() : GameFeatureUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameFeatureUtil
+    #else
+    private static final instance : GameFeatureUtil = new GameFeatureUtil()
+    #end
+    ;
     public static function getInstance() : GameFeatureUtil {
         return GameFeatureUtil.instance;
     }

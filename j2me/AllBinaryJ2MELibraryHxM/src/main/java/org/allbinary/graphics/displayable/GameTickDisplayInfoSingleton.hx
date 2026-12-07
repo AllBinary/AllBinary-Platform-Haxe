@@ -16,8 +16,35 @@
 package org.allbinary.graphics.displayable;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameTickDisplayInfoSingleton {
-    private static final instance : GameTickDisplayInfoSingleton = new GameTickDisplayInfoSingleton();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameTickDisplayInfoSingleton();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameTickDisplayInfoSingleton;
+    private static function get_instance() : GameTickDisplayInfoSingleton { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameTickDisplayInfoSingleton
+    #else
+    private static final instance : GameTickDisplayInfoSingleton = new GameTickDisplayInfoSingleton()
+    #end
+    ;
     public static function getInstance() : GameTickDisplayInfoSingleton {
         return GameTickDisplayInfoSingleton.instance;
     }

@@ -19,8 +19,35 @@ import org.allbinary.game.rand.MyRandomFactory;
 import org.allbinary.math.AngleFactory;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RandomRotationFactory {
-    private static final instance : RandomRotationFactory = new RandomRotationFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RandomRotationFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : RandomRotationFactory;
+    private static function get_instance() : RandomRotationFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RandomRotationFactory
+    #else
+    private static final instance : RandomRotationFactory = new RandomRotationFactory()
+    #end
+    ;
     public static function getInstance() : RandomRotationFactory {
         return RandomRotationFactory.instance;
     }

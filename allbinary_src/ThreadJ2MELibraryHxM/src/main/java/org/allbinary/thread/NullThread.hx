@@ -16,8 +16,35 @@
 package org.allbinary.thread;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullThread {
-    public static final NULL_THREAD : Thread = new Thread();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_THREAD = new Thread();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_THREAD : Thread;
+    private static function get_NULL_THREAD() : Thread { ensureJavaStaticFields(); return jvalue_NULL_THREAD; }
+    public static var NULL_THREAD(get, never) : Thread
+    #else
+    public static final NULL_THREAD : Thread = new Thread()
+    #end
+    ;
     public function new() {
     }
 }
