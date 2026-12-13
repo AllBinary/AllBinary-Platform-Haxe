@@ -72,7 +72,7 @@ class AllBinaryMediaManager {
             return AllBinaryMediaManager.createPlayerFromInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName());
         } else if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             try {
-                final inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(resource);
+                final inputStream : InputStream = ResourceUtil.getInstance().getResourceAsStream(resource);
                 final bufferedInputStream : BufferedInputStream = new BufferedInputStream(inputStream);
                 return new PCClipWavPlayer(bufferedInputStream);
             } catch (e : haxe.Exception) {
