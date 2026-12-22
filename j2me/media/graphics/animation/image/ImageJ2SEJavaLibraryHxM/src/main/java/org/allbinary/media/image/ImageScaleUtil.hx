@@ -21,8 +21,35 @@ package org.allbinary.media.image;
 import javax.microedition.lcdui.Image;
 import org.allbinary.image.ImageCache;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageScaleUtil {
-    private static final instance : ImageScaleUtil = new ImageScaleUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageScaleUtil;
+    private static function get_instance() : ImageScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageScaleUtil
+    #else
+    private static final instance : ImageScaleUtil = new ImageScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageScaleUtil {
         return ImageScaleUtil.instance;
     }
@@ -46,9 +73,9 @@ class ImageScaleUtil {
         final scaleY : Float = scaleNominatorY / scaleDenominatorY;
         var image : Image = null;
         if (cached) {
-            image = imageCache.get(Type.getClassName(Type.getClass(this)), Std.int((width * scaleX)), Std.int((height * scaleY)));
+            image = imageCache.get(std.Type.getClassName(std.Type.getClass(this)), jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
         } else {
-            image = imageCache.get("createImage", Std.int((width * scaleX)), Std.int((height * scaleY)));
+            image = imageCache.get("createImage", jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
         }
         this.scale(originalImage, image, scaleX, scaleY, true);
         return image;
@@ -56,7 +83,7 @@ class ImageScaleUtil {
 
     // throws Exception
     public function scale2(originalImage : Image, originalImageArray : haxe.ds.Vector<Image>, ximageToShowArray : haxe.ds.Vector<Image>, unused : Int, scaleX : Float, scaleY : Float, maxScaleX : Float, maxScaleY : Float) : Void {
-        if (maxScaleX * originalImage.getWidth() > originalImageArray[0].getWidth() || maxScaleY * originalImage.getHeight() > originalImageArray[0].getHeight()) {
+        if (maxScaleX* jre.lang.JavaNumber.toFloat(originalImage.getWidth()) > originalImageArray[0].getWidth() || maxScaleY* jre.lang.JavaNumber.toFloat(originalImage.getHeight()) > originalImageArray[0].getHeight()) {
             originalImageArray[0] = this.imageCreationUtil.createImage(originalImage.getWidth(), originalImage.getHeight(), maxScaleX, maxScaleY);
         }
         this.scale(originalImage, originalImageArray[0], scaleX, scaleY, false);

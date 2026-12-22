@@ -30,7 +30,7 @@ class ProfileActionScriptInputFactory {
         } else if (DomSearchHelper.getNodeNoThrow(MouseActionScriptInputData.NAME, node.getChildNodes()) != null) {
             profileActionScriptInputInterface = new MouseActionScriptInput(node);
         } else {
-            throw new haxe.Exception("No Such ActionScript Input");
+            throw new jre.lang.JavaException("No Such ActionScript Input");
         }
         return profileActionScriptInputInterface;
     }

@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.order;
 
-//import java.util.Date;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.Date;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.business.entry.EntryData;
 import org.allbinary.business.user.UserData;
@@ -50,13 +50,31 @@ class OrderHistory extends Order implements OrderHistoryInterface {
     private var shippingCost : Money;
     private var taxes : Money;
     private var total : Money;
-    public function new(basketInterface : BasketInterface) {
-        super(basketInterface);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(OrderHistory);
+        if (args.length == 1) {
+            final basketInterface : BasketInterface = args[0];
+            super(basketInterface);
+            this._newOrderHistory0(basketInterface);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "BasketInterface" : Std.isOfType(args[0], BasketInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "OrderHistory" : Std.isOfType(args[1], OrderHistory))) {
+            final basketInterface : BasketInterface = args[0];
+            final orderHistory : OrderHistory = args[1];
+            super(orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod());
+            this._newOrderHistory1(basketInterface, orderHistory);
+        }
+        else if (args.length == 2) {
+            final basketInterface : BasketInterface = args[0];
+            final orderHistoryHashMap : HashMap<Dynamic, Dynamic> = args[1];
+            super((cast orderHistoryHashMap.get(StoreFrontData.getInstance().NAME) : String), basketInterface, (cast orderHistoryHashMap.get(OrderData.ID) : String), (cast orderHistoryHashMap.get(ShippingMethodData.NAME) : String), (cast orderHistoryHashMap.get(EntryData.getInstance().SPECIAL) : String), (cast orderHistoryHashMap.get(PaymentData.METHOD) : String));
+            this._newOrderHistory2(basketInterface, orderHistoryHashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(basketInterface : BasketInterface, orderHistory : OrderHistory) {
-        super(orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod());
+    private function _newOrderHistory0(basketInterface : BasketInterface) : Void {
+    }
+
+    private function _newOrderHistory1(basketInterface : BasketInterface, orderHistory : OrderHistory) : Void {
         this.userName = orderHistory.getUserName();
         this.shippingAddress = orderHistory.getShippingAddress();
         this.billingAddress = orderHistory.getBillingAddress();
@@ -76,9 +94,7 @@ class OrderHistory extends Order implements OrderHistoryInterface {
         super.setStoreCancelComments((cast orderHistory.getStoreCancelComments() : String));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(basketInterface : BasketInterface, orderHistoryHashMap : HashMap) {
-        super((cast orderHistoryHashMap.get(StoreFrontData.getInstance().NAME) : String), basketInterface, (cast orderHistoryHashMap.get(OrderData.ID) : String), (cast orderHistoryHashMap.get(ShippingMethodData.NAME) : String), (cast orderHistoryHashMap.get(EntryData.getInstance().SPECIAL) : String), (cast orderHistoryHashMap.get(PaymentData.METHOD) : String));
+    private function _newOrderHistory2(basketInterface : BasketInterface, orderHistoryHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.shippingAddress = new StreetAddress((cast orderHistoryHashMap.get(ShippingAddressData.NAME) : String), (cast orderHistoryHashMap.get(ShippingAddressData.STREET) : String), (cast orderHistoryHashMap.get(ShippingAddressData.CITY) : String), (cast orderHistoryHashMap.get(ShippingAddressData.STATE) : String), (cast orderHistoryHashMap.get(ShippingAddressData.CODE) : String), (cast orderHistoryHashMap.get(ShippingAddressData.COUNTRY) : String));
         this.billingAddress = new StreetAddress((cast orderHistoryHashMap.get(BillingAddressData.NAME) : String), (cast orderHistoryHashMap.get(BillingAddressData.STREET) : String), (cast orderHistoryHashMap.get(BillingAddressData.CITY) : String), (cast orderHistoryHashMap.get(BillingAddressData.STATE) : String), (cast orderHistoryHashMap.get(BillingAddressData.CODE) : String), (cast orderHistoryHashMap.get(BillingAddressData.COUNTRY) : String));
         this.payment = new Payment(orderHistoryHashMap);
@@ -202,17 +218,17 @@ class OrderHistory extends Order implements OrderHistoryInterface {
         return this.total;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(UserData.USERNAME, this.userName);
         hashMap.put(OrderHistoryData.ORDERDATE, this.orderDate);
         hashMap.put(OrderHistoryData.SHIPPEDDATE, this.shipDate);
         hashMap.put(OrderHistoryData.TRANSDATE, this.transDate);
         hashMap.put(OrderHistoryData.CANCELDATE, this.cancelDate);
-        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, Std.string(new Date(haxe.Int64.ofInt(this.orderDate))));
-        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, Std.string(new Date(haxe.Int64.ofInt(this.shipDate))));
-        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, Std.string(new Date(haxe.Int64.ofInt(this.transDate))));
-        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, Std.string(new Date(haxe.Int64.ofInt(this.cancelDate))));
+        hashMap.put(OrderHistoryData.ORDERDATEFORMATTED, Std.string(new Date(jre.lang.JavaObject.longValue(this.orderDate))));
+        hashMap.put(OrderHistoryData.SHIPPEDDATEFORMATTED, Std.string(new Date(jre.lang.JavaObject.longValue(this.shipDate))));
+        hashMap.put(OrderHistoryData.TRANSDATEFORMATTED, Std.string(new Date(jre.lang.JavaObject.longValue(this.transDate))));
+        hashMap.put(OrderHistoryData.CANCELDATEFORMATTED, Std.string(new Date(jre.lang.JavaObject.longValue(this.cancelDate))));
         hashMap.put(OrderHistoryData.STATUS, this.status);
         hashMap.put(OrderHistoryData.SUBTOTAL, Std.string(this.subTotal));
         hashMap.put(OrderHistoryData.TOTAL, Std.string(this.total));
@@ -222,9 +238,9 @@ class OrderHistory extends Order implements OrderHistoryInterface {
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
-        var keySet : Set = hashMap.keySet();
+    public override function toXmlNode(document : Document) : Node {
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var keyArray : haxe.ds.Vector<Any> = keySet.toArray();
         var size : Int = keyArray.length;
         var node : Node = document.createElement(OrderHistoryData.ORDERHISTORY);

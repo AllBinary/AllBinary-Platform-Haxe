@@ -24,12 +24,40 @@ import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TimedFireAI extends BasicAI {
-    public static final TIME : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(1);
-    public final maxFireDelayTimeHelper : TimeDelayHelper = new TimeDelayHelper(0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_TIME = SmallIntegerSingletonFactory.getInstance().getAt(1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_TIME : Null<Int>;
+    private static function get_TIME() : Null<Int> { ensureJavaStaticFields(); return jvalue_TIME; }
+    public static var TIME(get, never) : Null<Int>
+    #else
+    public static final TIME : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(1)
+    #end
+    ;
+    public final maxFireDelayTimeHelper : TimeDelayHelper;
     private final delay : Int;
     public function new(delay : Int, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.maxFireDelayTimeHelper = new TimeDelayHelper(0);
         this.delay = delay;
     }
 

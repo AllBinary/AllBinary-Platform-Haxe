@@ -33,7 +33,7 @@ class InputImageIOInterfaceFactory {
         } else if (imageType == InputImageType.MOTION) {
             return new MotionRectanglesImageInputOutput();
         } else {
-            throw new haxe.Exception("No ImageIOInterface for: " + imageType.toString());
+            throw new jre.lang.JavaException("No ImageIOInterface for: " + Std.string(imageType));
         }
     }
 

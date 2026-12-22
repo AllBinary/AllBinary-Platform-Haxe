@@ -21,8 +21,35 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.CellPositionsUtil;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerCoveringCellPositionsUtil {
-    private static final instance : LayerCoveringCellPositionsUtil = new LayerCoveringCellPositionsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerCoveringCellPositionsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerCoveringCellPositionsUtil;
+    private static function get_instance() : LayerCoveringCellPositionsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerCoveringCellPositionsUtil
+    #else
+    private static final instance : LayerCoveringCellPositionsUtil = new LayerCoveringCellPositionsUtil()
+    #end
+    ;
     public static function getInstance() : LayerCoveringCellPositionsUtil {
         return LayerCoveringCellPositionsUtil.instance;
     }

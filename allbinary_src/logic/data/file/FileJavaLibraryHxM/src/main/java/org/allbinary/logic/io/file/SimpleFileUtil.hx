@@ -109,11 +109,11 @@ class SimpleFileUtil {
         var returnLine : Int = 0;
         while (index < size) {
             startIndex = index;
-            while (index < size - 1 && byteArray[index] != "\n".code) {
+            while (index < size - 1 && byteArray[index] != ((("\n".code) << 24) >> 24)) {
                 index++;
             }
             if (includeReturnLine == 0) {
-                if (index > 0 && byteArray[index - 1] == "\r".code) {
+                if (index > 0 && byteArray[index - 1] == ((("\r".code) << 24) >> 24)) {
                     returnLine = 1;
                 } else {
                     returnLine = 0;

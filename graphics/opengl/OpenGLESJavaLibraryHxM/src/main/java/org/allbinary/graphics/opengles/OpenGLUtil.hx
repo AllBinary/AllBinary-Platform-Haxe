@@ -22,9 +22,36 @@ import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : OpenGLUtil = new OpenGLUtil();
+    #if cpp
+    private static var jvalue_instance : OpenGLUtil;
+    private static function get_instance() : OpenGLUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLUtil
+    #else
+    private static final instance : OpenGLUtil = new OpenGLUtil()
+    #end
+    ;
     public static function getInstance() : OpenGLUtil {
         return OpenGLUtil.instance;
     }
@@ -89,8 +116,11 @@ class OpenGLUtil {
     public function addImage(image : Image) : Image {
         final encapsulateImage : Image = this.preResourceImageUtil.encapsulate(image);
         if (encapsulateImage != image) {
-            // synchronized (this.anyType)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67866 = jre.lang.JavaMonitor.enter(this.anyType);
+        untyped __cpp__('struct JScopeN67866 { ::jre::lang::JavaMonitor lock; ~JScopeN67866() { lock->leave(); } } jscopeN67866{ {0} }', jmonitorN67866);
+        #end
                 this.list.add(encapsulateImage);
             }
             return encapsulateImage;
@@ -99,15 +129,21 @@ class OpenGLUtil {
     }
 
     public function clear() : Void {
-        // synchronized (this.anyType)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68014 = jre.lang.JavaMonitor.enter(this.anyType);
+        untyped __cpp__('struct JScopeN68014 { ::jre::lang::JavaMonitor lock; ~JScopeN68014() { lock->leave(); } } jscopeN68014{ {0} }', jmonitorN68014);
+        #end
             this.list.clear();
         }
     }
 
     public function addRunnable(runnable : Runnable) : Void {
-        // synchronized (this.lockObject)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68088 = jre.lang.JavaMonitor.enter(this.lockObject);
+        untyped __cpp__('struct JScopeN68088 { ::jre::lang::JavaMonitor lock; ~JScopeN68088() { lock->leave(); } } jscopeN68088{ {0} }', jmonitorN68088);
+        #end
             if (!this.runnableList.contains(runnable)) {
                 this.runnableList.add(runnable);
                 this.displayInfoSingleton.add(this.canvasStrings.SCALED_IMAGES);
@@ -116,8 +152,11 @@ class OpenGLUtil {
     }
 
     private function processRunnables() : Void {
-        // synchronized (this.lockObject)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68295 = jre.lang.JavaMonitor.enter(this.lockObject);
+        untyped __cpp__('struct JScopeN68295 { ::jre::lang::JavaMonitor lock; ~JScopeN68295() { lock->leave(); } } jscopeN68295{ {0} }', jmonitorN68295);
+        #end
             var runnable : Runnable = null;
             final size : Int = this.runnableList.size();
             for (index in 0...size) {

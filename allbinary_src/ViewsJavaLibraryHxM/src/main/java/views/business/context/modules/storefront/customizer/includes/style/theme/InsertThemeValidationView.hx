@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.business.context.modules.storefront.customizer.includes.style.theme;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.logic.communication.http.request.NameSpaceRequestParams;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -27,31 +27,41 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.customizer.CustomizerUtil;
 import views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InsertThemeValidationView extends ThemeCustomizerView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var requestHashMap : HashMap;
+    public final logUtil_InsertThemeValidationView : LogUtil;
+    private var requestHashMap : HashMap<Dynamic, Dynamic>;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "started");
+        this.logUtil_InsertThemeValidationView = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_InsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "started");
         }
         this.requestHashMap = new NameSpaceRequestParams(this.getPageContext()).toHashMap();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "begin loading theme");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_InsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "begin loading theme");
         }
     }
 
     // throws Exception
-    public function toXmlDoc() : Document {
+    public override function toXmlDoc() : Document {
         return null;
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var isValid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Started Validation", this, this.commonStrings.IS_VALID);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_InsertThemeValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID);
             }
             var themeValidation : ThemeValidation = new ThemeValidation(this.getTransformInfoInterface(), this.requestHashMap);
             if (themeValidation.isValid() == false) {
@@ -64,20 +74,27 @@ class InsertThemeValidationView extends ThemeCustomizerView implements Validatio
             }
             return isValid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_InsertThemeValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_InsertThemeValidationView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Getting Validation Info";
         }
@@ -92,12 +109,12 @@ class InsertThemeValidationView extends ThemeCustomizerView implements Validatio
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_InsertThemeValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

@@ -24,9 +24,10 @@ class BasicGameDemoPaintable extends StatePaintable {
     private final mainDemoStatePaintable : Paintable;
     private final ownershipPaintable : Paintable;
     private final helpPaintableInterface : Paintable;
-    private var currentStatePaintable : Paintable = NullPaintable.getInstance();
+    private var currentStatePaintable : Paintable;
     public function new(mainDemoStatePaintable : Paintable, ownershipPaintable : Paintable, helpPaintableInterface : Paintable) {
         super();
+        this.currentStatePaintable = NullPaintable.getInstance();
         this.mainDemoStatePaintable = mainDemoStatePaintable;
         this.setCurrentStatePaintable(NullPaintable.getInstance());
         this.ownershipPaintable = ownershipPaintable;

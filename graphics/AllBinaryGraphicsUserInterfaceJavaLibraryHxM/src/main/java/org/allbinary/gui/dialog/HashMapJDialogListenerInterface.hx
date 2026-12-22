@@ -15,11 +15,11 @@
 // Generated Code Do Not Modify
 package org.allbinary.gui.dialog;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 
 interface HashMapJDialogListenerInterface {
     // throws Exception
-    function onHashMap(hashMap : HashMap) : Void;
+    function onHashMap(hashMap : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

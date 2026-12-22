@@ -40,12 +40,12 @@ class MeteredGameObject implements MeteredGameObjectInterface {
             var nominator : Float = GraphicsAnalysisUtil.getNominator(bufferedImage[index], this.getMinX(), this.getMaxX(), this.getY());
             this.getRatios()[index] = nominator / this.getSize();
         }
-        if (this.getRatios()[bufferedImage.length - 1] > 0.93) {
+        if (jre.lang.JavaObject.doubleValue(this.getRatios()[bufferedImage.length - 1]) > 0.93) {
             this.setGood(true);
         } else {
             this.setGood(false);
         }
-        if (this.getRatios()[bufferedImage.length - 1] < this.getRatios()[0]) {
+        if (jre.lang.JavaObject.doubleValue(this.getRatios()[bufferedImage.length - 1]) < jre.lang.JavaObject.doubleValue(this.getRatios()[0])) {
             this.setDropping(true);
         } else {
             this.setDropping(false);
@@ -78,7 +78,7 @@ class MeteredGameObject implements MeteredGameObjectInterface {
         stringBuffer.append(commonSeps.NEW_LINE);
         stringBuffer.append(this.RATIOS_LABEL);
         for (index in 0...this.getRatios().length) {
-            stringBuffer.append(this.getRatios()[index].toString());
+            stringBuffer.append(Std.string(this.getRatios()[index]));
             if (index < this.getRatios().length - 1) {
                 stringBuffer.append(commonSeps.COMMA_SEP);
             }
@@ -89,7 +89,7 @@ class MeteredGameObject implements MeteredGameObjectInterface {
         stringBuffer.append(commonSeps.NEW_LINE);
         stringBuffer.append(this.IS_DROPPPING_LABEL);
         stringBuffer.appendboolean(this.isDropping());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function setRatios(ratios : haxe.ds.Vector<Null<Float>>) : Void {

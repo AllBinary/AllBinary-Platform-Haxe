@@ -25,7 +25,7 @@ class ViewCustomizersTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             this.setName("Add Validation Customizers View");
             this.setObjectFile("views.admin.customizers.CustomizersValidationView");

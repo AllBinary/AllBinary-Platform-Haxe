@@ -17,6 +17,7 @@ package org.allbinary.logic.communication.log;
 
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogFormatUtil;
+import android.util.Log;
 
 //ActualPlatform
 class PreLogUtil {
@@ -30,12 +31,12 @@ class PreLogUtil {
     private static final LABEL : String = "org.allbinary";
     public static function putOE(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = PreLogUtil.LABEL;
-        var actualClassName : String = Type.getClassName(Type.getClass(anyType));
+        var actualClassName : String = std.Type.getClassName(std.Type.getClass(anyType));
         if (actualClassName != null) {
             className = actualClassName;
         }
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        android.util.Log.i(PreLogUtil.LABEL, message);
+        Log.i(PreLogUtil.LABEL, message);
     }
 
     public static function putS(specialMessage : String, className : String, functionName : String) : Void {
@@ -44,7 +45,7 @@ class PreLogUtil {
 
     public static function putSE(specialMessage : String, className : String, functionName : String, exception : Any) : Void {
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        android.util.Log.i(className, message);
+        Log.i(className, message);
     }
 
 }

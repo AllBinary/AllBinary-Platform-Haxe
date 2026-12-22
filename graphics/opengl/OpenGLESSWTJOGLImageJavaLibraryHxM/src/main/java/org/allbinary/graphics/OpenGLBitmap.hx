@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.DisposalUtil;
 import org.allbinary.platform.graphics.PlatformBitmapBase;
 import org.microemu.device.swt.SwtImmutableImage;
@@ -14,7 +14,7 @@ class OpenGLBitmap extends PlatformBitmapBase {
         this.image = (cast bitmap : Image);
     }
 
-    public function getImage() : Image {
+    public override function getImage() : Image {
         return this.image;
     }
 

@@ -23,9 +23,10 @@ import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.util.ABHashtable;
 
 class RandomPatrolAI extends BasePatrolAI {
-    private var changedDirection : Bool = true;
+    private var changedDirection : Bool;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(hashtable, ownerLayerInterface, gameInput);
+        this.changedDirection = true;
         this.updateRandomDistance();
     }
 

@@ -26,10 +26,10 @@ import org.allbinary.graphics.font.UpdateMyFontProcessor;
 import org.allbinary.graphics.paint.InitUpdatePaintable;
 
 class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
-    private final halfHeight : Int = DisplayInfoSingleton.getInstance().getLastHalfHeight();
+    private final halfHeight : Int;
     private final yArray : haxe.ds.Vector<Int>;
     private var myFontProcessor : MyFontProcessor;
-    private var baseRefreshHelperCharArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) 0])]);
+    private var baseRefreshHelperCharArray : haxe.ds.Vector<haxe.ds.Vector<Int>>;
     private var defaultStringWidth : Int = 0;
     public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
@@ -44,7 +44,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
         this.baseRefreshHelperCharArray = GameStatisticsFactory.getInstance().to2DCharArray();
     }
 
-    private final RED : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().RED);
+    private final RED : Int;
     public override function paint(graphics : Graphics) : Void {
         this.myFontProcessor.process(graphics);
         graphics.setColor(this.RED);
@@ -69,8 +69,11 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
 
     public function new() {
         super();
+        this.halfHeight = DisplayInfoSingleton.getInstance().getLastHalfHeight();
         this.yArray = haxe.ds.Vector.fromArrayCopy(([this.halfHeight + 30, this.halfHeight + 30, this.halfHeight + 30 + 15, this.halfHeight + 30 + 15, this.halfHeight + 30 + 30, this.halfHeight + 30 + 30, this.halfHeight + 30 + 45, this.halfHeight + 30 + 45] : Array<Int>));
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.baseRefreshHelperCharArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) 0])]);
+        this.RED = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().RED);
     }
 }
 

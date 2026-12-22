@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.configuration;
 
-//import java.io.File;
-//import java.io.FileInputStream;
-//import java.util.List;
+import jre.io.File;
+import jre.io.FileInputStream;
+import jre.util.List;
 //import javax.xml.bind.JAXBContext;
 //import javax.xml.bind.JAXBElement;
 //import javax.xml.bind.Unmarshaller;
@@ -27,8 +27,35 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputAutomationConfigurationFactory {
-    private static final instance : InputAutomationConfigurationFactory = new InputAutomationConfigurationFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InputAutomationConfigurationFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InputAutomationConfigurationFactory;
+    private static function get_instance() : InputAutomationConfigurationFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InputAutomationConfigurationFactory
+    #else
+    private static final instance : InputAutomationConfigurationFactory = new InputAutomationConfigurationFactory()
+    #end
+    ;
     public static function getInstance() : InputAutomationConfigurationFactory {
         return InputAutomationConfigurationFactory.instance;
     }

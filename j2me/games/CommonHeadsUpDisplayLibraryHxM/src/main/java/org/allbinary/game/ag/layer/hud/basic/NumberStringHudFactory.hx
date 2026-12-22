@@ -22,8 +22,36 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NumberStringHudFactory {
-    private static var instance : Any = NullUtil.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = NullUtil.getInstance();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Any;
+    private static function get_instance() : Any { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : Any
+    #else
+    private static var instance : Any = NullUtil.getInstance()
+    #end
+    ;
     public static function getInstance() : NumberStringHudFactory {
         if (NumberStringHudFactory.instance == NullUtil.getInstance()) {
             NumberStringHudFactory.instance = new NumberStringHudFactory();

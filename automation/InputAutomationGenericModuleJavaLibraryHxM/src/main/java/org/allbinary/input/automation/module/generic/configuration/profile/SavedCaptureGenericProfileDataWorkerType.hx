@@ -17,8 +17,36 @@ package org.allbinary.input.automation.module.generic.configuration.profile;
 
 import org.allbinary.input.media.image.InputImageType;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SavedCaptureGenericProfileDataWorkerType extends GenericProfileDataWorkerType {
-    public static var SAVED_CAPTURE : SavedCaptureGenericProfileDataWorkerType = new SavedCaptureGenericProfileDataWorkerType("Saved " + InputImageType.CAPTURE.getName(), "c:\\share\\captures\\2\\", 100);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SAVED_CAPTURE = new SavedCaptureGenericProfileDataWorkerType("Saved " + InputImageType.CAPTURE.getName(), "c:\\share\\captures\\2\\", 100);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SAVED_CAPTURE : SavedCaptureGenericProfileDataWorkerType;
+    private static function get_SAVED_CAPTURE() : SavedCaptureGenericProfileDataWorkerType { ensureJavaStaticFields(); return jvalue_SAVED_CAPTURE; }
+    private static function set_SAVED_CAPTURE(v : SavedCaptureGenericProfileDataWorkerType) : SavedCaptureGenericProfileDataWorkerType { ensureJavaStaticFields(); return jvalue_SAVED_CAPTURE = v; }
+    public static var SAVED_CAPTURE(get, set) : SavedCaptureGenericProfileDataWorkerType
+    #else
+    public static var SAVED_CAPTURE : SavedCaptureGenericProfileDataWorkerType = new SavedCaptureGenericProfileDataWorkerType("Saved " + InputImageType.CAPTURE.getName(), "c:\\share\\captures\\2\\", 100)
+    #end
+    ;
     private var path : String = null;
     private var lastFrame : Int = 0;
     public function new(name : String, path : String, lastFrame : Int) {

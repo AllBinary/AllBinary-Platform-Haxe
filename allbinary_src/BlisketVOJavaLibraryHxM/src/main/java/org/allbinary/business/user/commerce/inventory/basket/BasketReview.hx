@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.basket;
 
-//import java.util.HashSet;
-//import java.util.Set;
+import jre.util.HashSet;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.commerce.inventory.item.Item;
@@ -47,7 +47,7 @@ class BasketReview {
         final size : Int = itemArray.length;
         for (index in 0...size) {
             var item : Item = (cast itemArray[index] : Item);
-            if (item.getId().compareTo(id) == 0) {
+            if (jre.lang.JavaObject.compareTo(item.getId(), id) == 0) {
                 this.items.remove(item);
             }
         }
@@ -58,7 +58,7 @@ class BasketReview {
         final size : Int = itemArray.length;
         for (index in 0...size) {
             var item : Item = (cast itemArray[index] : Item);
-            if (item.getId().compareTo(id) == 0) {
+            if (jre.lang.JavaObject.compareTo(item.getId(), id) == 0) {
                 item.setNumber(num);
             }
         }
@@ -70,7 +70,7 @@ class BasketReview {
         final size : Int = itemArray.length;
         for (index in 0...size) {
             var item : Item = (cast itemArray[index] : Item);
-            weightFloat += item.getWeight();
+            weightFloat += jre.lang.JavaObject.floatValue(item.getWeight());
         }
         return Std.string(weightFloat);
     }
@@ -79,15 +79,15 @@ class BasketReview {
         return this.items.size();
     }
 
-    public function getIds() : Set {
-        var idSet : HashSet = new HashSet();
+    public function getIds() : Set<Dynamic> {
+        var idSet : HashSet<Dynamic> = new HashSet();
         final itemArray : haxe.ds.Vector<Any> = this.items.toArray();
         final size : Int = itemArray.length;
         for (index in 0...size) {
             var item : Item = (cast itemArray[index] : Item);
             idSet.add(item.getId());
         }
-        return (cast idSet : Set);
+        return (cast idSet : Set<Dynamic>);
     }
 
     public function getNumberOf(id : String) : Null<Int> {
@@ -95,7 +95,7 @@ class BasketReview {
         final size : Int = itemArray.length;
         for (index in 0...size) {
             var item : Item = (cast itemArray[index] : Item);
-            if (item.getId().compareTo(id) == 0) {
+            if (jre.lang.JavaObject.compareTo(item.getId(), id) == 0) {
                 return item.getNumber();
             }
         }

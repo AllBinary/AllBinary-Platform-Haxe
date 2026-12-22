@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import javax.swing.*;
+//import javax.swing.DefaultComboBoxModel;
+//import javax.swing.KeyStroke;
 import abbot.tester.KeyStrokeMap;
 import org.allbinary.input.KeySingletonFactory;
 
@@ -28,7 +29,7 @@ class KeyCharDefaultComboBoxModelFactory {
         var keyArray : haxe.ds.Vector<Null<Int>> = KeySingletonFactory.getArray();
         for (index in 0...keyArray.length) {
             var nextKey : Null<Int> = keyArray[index];
-            var keyStroke : KeyStroke = KeyStroke.getKeyStroke(Std.int(nextKey), 0);
+            var keyStroke : KeyStroke = KeyStroke.getKeyStroke(jre.lang.JavaNumber.toInt(nextKey), 0);
             var keyChar : Int = KeyStrokeMap.getChar(keyStroke);
             defaultComboBoxModel.addElement(Std.string(keyChar));
         }

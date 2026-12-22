@@ -53,7 +53,7 @@ class InitializeCloud {
                 stringBuffer.append(path.toFileSystemString());
                 stringBuffer.append(" BasicArrayList: ");
                 stringBuffer.appendint(size);
-                final portion : Int = Std.int(size / total) + 1;
+                final portion : Int = jre.lang.JavaMath.idiv(size, total) + 1;
                 final start : Int = portion * current;
                 var end : Int = start + portion;
                 if (end > size) {

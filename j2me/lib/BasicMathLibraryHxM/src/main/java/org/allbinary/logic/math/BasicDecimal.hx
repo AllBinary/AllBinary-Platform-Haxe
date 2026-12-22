@@ -116,17 +116,17 @@ class BasicDecimal {
     }
 
     public function divideint(value : Int) : Void {
-        this.units = this.units / haxe.Int64.ofInt(value);
+        this.units = jre.lang.JavaMath.ldiv(this.units, haxe.Int64.ofInt(value));
         this.updateScaled();
     }
 
     public function dividelong(value : haxe.Int64) : Void {
-        this.units = this.units / value;
+        this.units = jre.lang.JavaMath.ldiv(this.units, value);
         this.updateScaled();
     }
 
     public function divide(bigDecimal : BasicDecimal) : Void {
-        this.units = this.units / bigDecimal.getUnscaled();
+        this.units = jre.lang.JavaMath.ldiv(this.units, bigDecimal.getUnscaled());
         this.updateScaled();
     }
 
@@ -136,7 +136,7 @@ class BasicDecimal {
 
     private var scaled : Int = 0;
     private function updateScaled() : Void {
-        this.scaled = haxe.Int64.toInt((this.units / haxe.Int64.ofInt(this.factorValue)));
+        this.scaled = ((jre.lang.JavaMath.ldiv(this.units, haxe.Int64.ofInt(this.factorValue)))).low;
     }
 
     public function getScaled() : Int {

@@ -17,8 +17,35 @@ package org.allbinary.business.context.configuration;
 
 import org.allbinary.logic.io.file.CommonDataFileStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ContextConfigurationData {
-    private static final instance : ContextConfigurationData = new ContextConfigurationData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ContextConfigurationData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ContextConfigurationData;
+    private static function get_instance() : ContextConfigurationData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ContextConfigurationData
+    #else
+    private static final instance : ContextConfigurationData = new ContextConfigurationData()
+    #end
+    ;
     public static function getInstance() : ContextConfigurationData {
         return ContextConfigurationData.instance;
     }

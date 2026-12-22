@@ -24,13 +24,15 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_ScreenCaptureImagesWorker : LogUtil;
+    public final commonStrings_ScreenCaptureImagesWorker : CommonStrings;
     private static var index : haxe.Int64;
     private var running : Bool = false;
     private var screenScavangerRobot : ScreenScavangerRobot;
     public function new() {
         super();
+        this.logUtil_ScreenCaptureImagesWorker = LogUtil.getInstance();
+        this.commonStrings_ScreenCaptureImagesWorker = CommonStrings.getInstance();
         screenScavangerRobot = new ScreenScavangerRobot();
         ScreenCaptureImagesWorker.index = ProcessingFrameIndexFactory.next();
     }
@@ -51,7 +53,7 @@ class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWork
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_ScreenCaptureImagesWorker.putF(this.commonStrings_ScreenCaptureImagesWorker.START, this, this.commonStrings_ScreenCaptureImagesWorker.RUN);
             this.setRunning(true);
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             while (isRunning()) {
@@ -62,12 +64,12 @@ class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWork
                 CapturedBufferedImagesCacheSingleton.getInstance().add(new BufferedImageFrameCacheable(bufferedImage, frame));
                 var capturedImageEvent : CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);
                 fireEvent(capturedImageEvent);
-                this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);
+                this.logUtil_ScreenCaptureImagesWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_ScreenCaptureImagesWorker.RUN);
                 this.setRunning(false);
             }
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_ScreenCaptureImagesWorker.putF(this.commonStrings_ScreenCaptureImagesWorker.END, this, this.commonStrings_ScreenCaptureImagesWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_ScreenCaptureImagesWorker.put(this.commonStrings_ScreenCaptureImagesWorker.EXCEPTION, this, this.commonStrings_ScreenCaptureImagesWorker.RUN, e);
         }
     }
 

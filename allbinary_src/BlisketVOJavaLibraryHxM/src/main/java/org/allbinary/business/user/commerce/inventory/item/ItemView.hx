@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.address.StreetAddressData;
@@ -35,8 +35,8 @@ class ItemView {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.itemInterface.toHashMap();
-        var keySet : Set = hashMap.keySet();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.itemInterface.toHashMap();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var node : Node = document.createElement(ItemData.ITEM);
         var basicItemView : BasicItemView = new BasicItemView(this.itemInterface, this.vector);
         node.appendChild(basicItemView.toXmlNode(document));

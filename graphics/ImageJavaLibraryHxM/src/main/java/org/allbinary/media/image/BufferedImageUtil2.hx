@@ -1,11 +1,38 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import java.awt.*;
+//import java.awt.Graphics2D;
 //import java.awt.image.BufferedImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BufferedImageUtil2 {
-    private static final instance : BufferedImageUtil2 = new BufferedImageUtil2();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BufferedImageUtil2();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BufferedImageUtil2;
+    private static function get_instance() : BufferedImageUtil2 { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BufferedImageUtil2
+    #else
+    private static final instance : BufferedImageUtil2 = new BufferedImageUtil2()
+    #end
+    ;
     public static function getInstance() : BufferedImageUtil2 {
         return BufferedImageUtil2.instance;
     }
@@ -18,8 +45,8 @@ class BufferedImageUtil2 {
         if (bufferedImageArray.length < columns) {
             columns = bufferedImageArray.length;
         }
-        rows = (Std.int(bufferedImageArray.length / columns));
-        if (bufferedImageArray.length % columns != 0) {
+        rows = (jre.lang.JavaMath.idiv(bufferedImageArray.length, columns));
+        if (jre.lang.JavaMath.irem(bufferedImageArray.length, columns) != 0) {
             rows++;
         }
         var bufferedImage : BufferedImage = this.imageUtil.create(bufferedImageArray[0].getWidth(null) * columns, bufferedImageArray[0].getHeight(null) * rows);
@@ -27,7 +54,7 @@ class BufferedImageUtil2 {
         var columnIndex : Int = 0;
         var rowIndex : Int = 0;
         for (index in 0...bufferedImageArray.length) {
-            if (Std.int(index / max) != 0 && index % max == 0) {
+            if (jre.lang.JavaMath.idiv(index, max) != 0 && jre.lang.JavaMath.irem(index, max) == 0) {
                 rowIndex++;
                 columnIndex = 0;
             }

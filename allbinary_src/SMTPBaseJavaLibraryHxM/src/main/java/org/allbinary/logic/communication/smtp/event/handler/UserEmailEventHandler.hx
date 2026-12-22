@@ -39,8 +39,20 @@ class UserEmailEventHandler {
         this.fireEmailEvent();
     }
 
+    public function addListener(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+            this.addListener_BasicArrayList(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.addListener_UserEmailEventListenerInterface(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: addListener");
+    }
+
     // synchronized
-    public function addListener(vector : BasicArrayList) : Void {
+    public function addListener_BasicArrayList(vector : BasicArrayList) : Void {
         final size : Int = vector.size();
         for (index in 0...size) {
             var userEmailEventListenerInterface : UserEmailEventListenerInterface = (cast vector.get(index) : UserEmailEventListenerInterface);
@@ -49,7 +61,7 @@ class UserEmailEventHandler {
     }
 
     // synchronized
-    public function addListener(emailEventListenerInterface : UserEmailEventListenerInterface) : Void {
+    public function addListener_UserEmailEventListenerInterface(emailEventListenerInterface : UserEmailEventListenerInterface) : Void {
         this.emailVector.add(emailEventListenerInterface);
     }
 

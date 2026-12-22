@@ -20,6 +20,8 @@ import jre.io.FileOutputStream;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.file.AbFileSystem;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class SmallInsert {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -38,7 +40,7 @@ class SmallInsert {
             idOutData.writeBytes(text + this.string);
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtBeginning", e);
             }
             return false;
@@ -62,7 +64,7 @@ class SmallInsert {
             idFile.close();
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "after", e);
             }
             return false;
@@ -76,7 +78,7 @@ class SmallInsert {
             idOutData.writeBytes(this.string + text);
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtEnd", e);
             }
             return false;

@@ -30,12 +30,17 @@ import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositio
 import org.allbinary.util.BasicArrayList;
 
 class PathAnimation extends Animation {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final linePathAnimation : LinePathAnimation;
     private final pathFindingLayer : PathFindingLayerInterface;
-    public var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance();
+    public var allBinaryGameLayerManagerP : AllBinaryGameLayerManager;
     public function new(pathFindingLayer : PathFindingLayerInterface, linePathAnimation : LinePathAnimation) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
+        this.startColor = BasicColorFactory.getInstance().RED;
+        this.middleColor = BasicColorFactory.getInstance().BLUE;
+        this.endColor = BasicColorFactory.getInstance().GREEN;
         this.pathFindingLayer = pathFindingLayer;
         this.linePathAnimation = linePathAnimation;
     }
@@ -49,9 +54,9 @@ class PathAnimation extends Animation {
     public override function nextFrame() : Void {
     }
 
-    private final startColor : BasicColor = BasicColorFactory.getInstance().RED;
-    private final middleColor : BasicColor = BasicColorFactory.getInstance().BLUE;
-    private final endColor : BasicColor = BasicColorFactory.getInstance().GREEN;
+    private final startColor : BasicColor;
+    private final middleColor : BasicColor;
+    private final endColor : BasicColor;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         try {
             final waypointBehaviorBase : WaypointBehaviorBase = this.pathFindingLayer.getWaypointBehavior();

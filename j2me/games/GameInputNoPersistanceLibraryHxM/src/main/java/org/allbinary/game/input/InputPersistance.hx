@@ -32,9 +32,10 @@ import org.allbinary.util.ABHashtable;
 
 //GameInputNoPersistanceLibrary
 class InputPersistance extends BasicPersitance {
-    private final hashtableUtil : HashtableUtil = HashtableUtil.getInstance();
+    private final hashtableUtil : HashtableUtil;
     public function new(name : String) {
         super(name);
+        this.hashtableUtil = HashtableUtil.getInstance();
     }
 
     // throws Exception

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.context.module.storefronts;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -29,9 +29,11 @@ interface StoreFrontsEntityInterface extends BasicDataTableInterface {
 
     function delete(value : String) : Void;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert(...args : Dynamic) : Dynamic;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

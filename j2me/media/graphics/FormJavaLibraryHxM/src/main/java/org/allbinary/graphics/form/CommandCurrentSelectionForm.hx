@@ -29,10 +29,26 @@ import org.allbinary.graphics.form.item.CommandTextItem;
 import org.allbinary.graphics.form.item.ABCustomItem;
 
 class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface {
-    public final selectedAnimationArray : haxe.ds.Vector<Animation> = haxe.ds.Vector.fromArrayCopy([for (index in 0...16) null]);
-    public final unSelectedAnimationArray : haxe.ds.Vector<Animation> = haxe.ds.Vector.fromArrayCopy([for (index in 0...16) null]);
+    private static final BUTTON_GAP : Int = 3;
+    private function centeredLeft(width : Int) : Int {
+        return jre.lang.JavaNumber.divide((this.rectangle.getMaxX() - width), 2);
+    }
+
+    public override function getXVerticalForm(index : Int, item : ABCustomItem, dx : Int, dy : Int) : Int {
+        final buttonWidth : Int = item.getMinimumWidth() + this.border - CommandCurrentSelectionForm.BUTTON_GAP;
+        return this.centeredLeft(buttonWidth) - dx + this.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP;
+    }
+
+    public override function getSelectedIndexForPointVerticalDx(index : Int, item : ABCustomItem, dx : Int, dy : Int) : Int {
+        return this.centeredLeft(item.getMinimumWidth() + this.border);
+    }
+
+    public final selectedAnimationArray : haxe.ds.Vector<Animation>;
+    public final unSelectedAnimationArray : haxe.ds.Vector<Animation>;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, border : Int, moveForSmallScreen : Bool, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, items, ItemPaintableFactory.getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+        this.selectedAnimationArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...16) null]);
+        this.unSelectedAnimationArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...16) null]);
         this.initAnimations();
         this.addAll(items);
     }
@@ -73,7 +89,7 @@ class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements 
         final selectedButtonColor : BasicColor = basicColorFactory.TRANSPARENT_RED;
         var width : Int = item.getMinimumWidth();
         var height : Int = item.getMinimumHeight();
-        var adjustedBorder : Int = 3;
+        var adjustedBorder : Int = CommandCurrentSelectionForm.BUTTON_GAP;
         final offset : Int = -(this.halfBorder + adjustedBorder);
         final rectWidth : Int = width + this.border - adjustedBorder;
         final rectHeight : Int = height + this.border - adjustedBorder;
@@ -106,7 +122,7 @@ class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements 
         final selectedButtonColor : BasicColor = basicColorFactory.TRANSPARENT_RED;
         final width : Int = item.getMinimumWidth();
         final height : Int = item.getMinimumHeight();
-        var adjustedBorder : Int = 3;
+        var adjustedBorder : Int = CommandCurrentSelectionForm.BUTTON_GAP;
         final offset : Int = -(this.halfBorder + adjustedBorder);
         final rectWidth : Int = width + this.border - adjustedBorder;
         final rectHeight : Int = height + this.border - adjustedBorder;

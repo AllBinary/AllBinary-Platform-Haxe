@@ -21,9 +21,13 @@ import org.w3c.dom.Document;
 interface CategoryLoaderInterface extends CategoryModifierTreeInterface {
     function getDoc(categoryInterface : CategoryInterface) : Document;
 
-    function get(categoryInterface : CategoryInterface) : CategoryInterface;
+    function get(...args : Dynamic) : Dynamic;
 
-    function getAll(categoryInterface : CategoryInterface) : CategoryInterface;
+    function get_CategoryInterface(categoryInterface : CategoryInterface) : CategoryInterface;
+
+    function getAll(...args : Dynamic) : Dynamic;
+
+    function getAll_CategoryInterface(categoryInterface : CategoryInterface) : CategoryInterface;
 
 }
 

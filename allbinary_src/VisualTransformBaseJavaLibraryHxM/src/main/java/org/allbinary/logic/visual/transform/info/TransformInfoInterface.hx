@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tables.TableMappingInterface;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface;
@@ -25,13 +25,17 @@ interface TransformInfoInterface extends TableMappingInterface {
     function log() : String;
 
     // throws Exception
-    function override_(hashMap : HashMap) : Void;
+    function override_(hashMap : HashMap<Dynamic, Dynamic>) : Void;
 
     function getName() : String;
 
-    function setStoreName(value : String) : Void;
+    function setStoreName(...args : Dynamic) : Dynamic;
 
-    function getStoreName() : String;
+    function setStoreName_String(value : String) : Void;
+
+    function getStoreName(...args : Dynamic) : Dynamic;
+
+    function getStoreName_() : String;
 
     function getObjectFile() : String;
 

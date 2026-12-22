@@ -21,8 +21,35 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AdvancedRTSGameLayerPositionFinder implements LayerPositionFinderInterface {
-    private static final instance : AdvancedRTSGameLayerPositionFinder = new AdvancedRTSGameLayerPositionFinder();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AdvancedRTSGameLayerPositionFinder();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AdvancedRTSGameLayerPositionFinder;
+    private static function get_instance() : AdvancedRTSGameLayerPositionFinder { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AdvancedRTSGameLayerPositionFinder
+    #else
+    private static final instance : AdvancedRTSGameLayerPositionFinder = new AdvancedRTSGameLayerPositionFinder()
+    #end
+    ;
     public static function getInstance() : AdvancedRTSGameLayerPositionFinder {
         return AdvancedRTSGameLayerPositionFinder.instance;
     }

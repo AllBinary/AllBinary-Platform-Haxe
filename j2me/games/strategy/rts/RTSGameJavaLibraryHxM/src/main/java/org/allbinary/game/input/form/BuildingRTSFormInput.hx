@@ -61,9 +61,10 @@ class BuildingRTSFormInput extends RTSFormInput {
     private final structureToCloseCollisionGameNotificationEvent : GameNotificationEvent;
     private final buildingGameNotificationEvent : GameNotificationEvent;
     private final mapEdgeGameNotificationEvent : GameNotificationEvent;
-    private final dropCellPositionHistory : DropCellPositionHistory = DropCellPositionHistory.getInstance();
+    private final dropCellPositionHistory : DropCellPositionHistory;
     public function new(groupInterface : haxe.ds.Vector<Group>, isUnitProducer : Bool) {
         super(groupInterface);
+        this.dropCellPositionHistory = DropCellPositionHistory.getInstance();
         this.isUnitProducer = isUnitProducer;
         final smallIntegerSingletonFactory : SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();

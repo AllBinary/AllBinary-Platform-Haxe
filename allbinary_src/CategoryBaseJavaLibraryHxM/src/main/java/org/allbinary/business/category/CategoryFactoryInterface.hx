@@ -15,22 +15,26 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.io.path.AbPath;
 import org.w3c.dom.Node;
 
 interface CategoryFactoryInterface {
-    function getRootInstance() : CategoryInterface;
+    function getRootInstance(...args : Dynamic) : Dynamic;
 
-    function getRootInstance(categoryPath : AbPath) : CategoryInterface;
+    function getRootInstance_() : CategoryInterface;
+
+    function getRootInstance_AbPath(categoryPath : AbPath) : CategoryInterface;
 
     function getRootInstanceFromNode(node : Node) : CategoryInterface;
 
-    function getInstance(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, name : String) : CategoryInterface;
+    function getInstanceFor(...args : Dynamic) : Dynamic;
 
-    function getInstance(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, node : Node) : CategoryInterface;
+    function getInstanceFor_CategoryInterface_CategoryInterface_String(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, name : String) : CategoryInterface;
 
-    function getInstance(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesHashMap : HashMap) : CategoryInterface;
+    function getInstanceFor_CategoryInterface_CategoryInterface_Node(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, node : Node) : CategoryInterface;
+
+    function getInstanceFor_CategoryInterface_CategoryInterface_HashMap(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : CategoryInterface;
 
 }
 

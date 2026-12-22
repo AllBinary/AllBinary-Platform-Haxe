@@ -20,8 +20,35 @@ import org.allbinary.graphics.paint.NullPaintable;
 import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AboutPaintableFactory {
-    private static final instance : AboutPaintableFactory = new AboutPaintableFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AboutPaintableFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AboutPaintableFactory;
+    private static function get_instance() : AboutPaintableFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AboutPaintableFactory
+    #else
+    private static final instance : AboutPaintableFactory = new AboutPaintableFactory()
+    #end
+    ;
     public static function getInstance() : AboutPaintableFactory {
         return AboutPaintableFactory.instance;
     }

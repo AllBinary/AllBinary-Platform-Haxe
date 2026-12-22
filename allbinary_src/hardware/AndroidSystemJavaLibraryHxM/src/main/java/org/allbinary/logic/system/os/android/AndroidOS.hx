@@ -21,12 +21,13 @@ import org.allbinary.logic.system.os.GenericOperatingSystem;
 import org.allbinary.string.CommonSeps;
 
 class AndroidOS extends GenericOperatingSystem {
-    private var stringBuffer : StringMaker = new StringMaker();
+    private var stringBuffer : StringMaker;
     private final DEVICE_ID : String = "DeviceId";
     private final DEVICE_SOFTWARE_VERSION : String = "DeviceSoftwareVersion";
     private final LINE_1_NUMBER : String = "Line1Number";
     public function new() {
         super();
+        this.stringBuffer = new StringMaker();
         final SDK_VERSION : Int = AndroidInfoFactory.getInstance().getVersion();
         if (SDK_VERSION > 10) {
             this.scalable = true;

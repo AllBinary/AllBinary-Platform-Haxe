@@ -23,55 +23,69 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import taghelpers.ViewHelperFactory;
 import tags.transform.info.TransformInfoTag;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformTag extends TransformInfoTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new() {
-        super(new ViewHelperFactory());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+    public var logUtil_TransformTag : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransformTag);
+        if (args.length == 0) {
+            super(new ViewHelperFactory());
+        this.logUtil_TransformTag = LogUtil.getInstance();
+            this._newTransformTag0();
+        }
+        else if (args.length == 1) {
+            final tagHelperFactoryInterface : TagHelperFactoryInterface = args[0];
+            super(tagHelperFactoryInterface);
+        this.logUtil_TransformTag = LogUtil.getInstance();
+            this._newTransformTag1(tagHelperFactoryInterface);
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(tagHelperFactoryInterface : TagHelperFactoryInterface) {
-        super(tagHelperFactoryInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+    private function _newTransformTag0() : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        }
+    }
+
+    private function _newTransformTag1(tagHelperFactoryInterface : TagHelperFactoryInterface) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     // throws Exception
     public function view() : String {
         try {
-            var result : String = (cast Type.getClass(this.getHelper()).getMethod("view", null).invoke(this.getHelper(), null) : String);
+            var result : String = (cast jre.lang.JavaClass.getMethod(std.Type.getClass(this.getHelper()), "view").invoke(this.getHelper(), null) : String);
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                this.logUtil_TransformTag.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF("Creating with: \n" + Std.string(this.getPropertiesHashMap()), this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_TransformTag.putF("Creating with: \n" + Std.string(this.getPropertiesHashMap()), this, tagStrings.DO_START_TAG);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("ViewTag Start For: ");
                 stringBuffer.append(this.getName());
                 stringBuffer.append("\nViewFile: ");
                 stringBuffer.append(this.getObjectFile());
-                this.logUtil.putF(Std.string(stringBuffer), this, tagStrings.DO_START_TAG);
+                this.logUtil_TransformTag.putF(Std.string(stringBuffer), this, tagStrings.DO_START_TAG);
             }
             this.setHelper();
             pageContext.getOut().print(this.view());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF("Tag End", this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_TransformTag.putF("Tag End", this, tagStrings.DO_START_TAG);
             }
             return SKIP_BODY;
         } catch (e : LicensingException) {

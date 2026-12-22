@@ -39,7 +39,7 @@ class GenericProfileCaptureWorkerFactory {
                 return new SavedCaptureImagesWorker((cast genericProfileDataWorkerType : SavedCaptureGenericProfileDataWorkerType));
             }
         }
-        throw new haxe.Exception("No CaptureWorkerInterface specified in GenericProfile");
+        throw new jre.lang.JavaException("No CaptureWorkerInterface specified in GenericProfile");
     }
 
 }

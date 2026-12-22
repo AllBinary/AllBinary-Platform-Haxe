@@ -15,15 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.Anchor;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import org.microemu.android.device.AndroidImageInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageRotationUtil {
-    private static final instance : ImageRotationUtil = new ImageRotationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageRotationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageRotationUtil;
+    private static function get_instance() : ImageRotationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageRotationUtil
+    #else
+    private static final instance : ImageRotationUtil = new ImageRotationUtil()
+    #end
+    ;
     public static function getInstance() : ImageRotationUtil {
         return ImageRotationUtil.instance;
     }
@@ -46,7 +73,7 @@ class ImageRotationUtil {
             image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
-            throw new haxe.Exception("Not Mutable");
+            throw new jre.lang.JavaException("Not Mutable");
         }
     }
 

@@ -20,45 +20,73 @@ import org.allbinary.logic.control.validate.ValidationInterface;
 import org.allbinary.logic.string.StringMaker;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class FontFamilyValidation extends FontFamilyView implements ValidationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new() {
-        super();
+    public var logUtil : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(FontFamilyValidation);
+        if (args.length == 0) {
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newFontFamilyValidation0();
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            super(node);
+        this.logUtil = LogUtil.getInstance();
+            this._newFontFamilyValidation1(node);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
-        super(node);
+    private function _newFontFamilyValidation0() : Void {
+    }
+
+    private function _newFontFamilyValidation1(node : Node) : Void {
+    }
+
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
     }
 
     // throws Exception
-    public function isValid() : Null<Bool> {
+    public function isValid_() : Null<Bool> {
         try {
             var valid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("FontFamilyValidation", this, this.commonStrings.IS_VALID);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("CssValidation: " + valid, this, this.commonStrings.IS_VALID);
             }
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Failed to validate data", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Css Font Family Property Validation Error");
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Failed to generate validation info error", this, "validationInfo()", e);
             }
             return "Error Validating Data";

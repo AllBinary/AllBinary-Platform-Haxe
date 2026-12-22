@@ -17,13 +17,26 @@ package org.allbinary.input.automation.actions.script.condition;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import jre.awt.Dimension;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import javax.swing.DefaultComboBoxModel;
+//import javax.swing.GroupLayout;
+//import javax.swing.JButton;
+//import javax.swing.JComboBox;
+//import javax.swing.JDialog;
+//import javax.swing.JLabel;
+//import javax.swing.JPanel;
+//import javax.swing.LayoutStyle;
 
-class AlwaysActionScriptConditionJPanel extends javax.swing.JPanel {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+@:allow(org.allbinary.input.automation.actions.script.condition) class AlwaysActionScriptConditionJPanel extends JPanel {
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private var alwaysActionScriptConditionInterface : AlwaysActionScriptConditionInterface;
     public function new(alwaysActionScriptConditionInterface : AlwaysActionScriptConditionInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.initComponents();
         this.alwaysActionScriptConditionInterface = alwaysActionScriptConditionInterface;
@@ -48,67 +61,57 @@ class AlwaysActionScriptConditionJPanel extends javax.swing.JPanel {
         this.alwaysActionScriptConditionInterface.log();
     }
 
-    public function getAlwaysActionJDialog() : javax.swing.JDialog {
+    public function getAlwaysActionJDialog() : JDialog {
         return this.alwaysActionJDialog;
     }
 
-    public function setAlwaysActionJDialog(alwaysActionJDialog : javax.swing.JDialog) : Void {
+    public function setAlwaysActionJDialog(alwaysActionJDialog : JDialog) : Void {
         this.alwaysActionJDialog = alwaysActionJDialog;
     }
 
     private function initComponents() : Void {
-        this.alwaysActionJDialog = new javax.swing.JDialog();
-        this.titleJLabel = new javax.swing.JLabel();
-        this.okJButton = new javax.swing.JButton();
-        this.jLabel2 = new javax.swing.JLabel();
-        this.alwaysJComboBox = new javax.swing.JComboBox();
-        this.alwaysActionJButton = new javax.swing.JButton();
-        this.jLabel1 = new javax.swing.JLabel();
-        this.alwaysActionJDialog.setMinimumSize(new java.awt.Dimension(250, 150));
+        this.alwaysActionJDialog = new JDialog();
+        this.titleJLabel = new JLabel();
+        this.okJButton = new JButton();
+        this.jLabel2 = new JLabel();
+        this.alwaysJComboBox = new JComboBox();
+        this.alwaysActionJButton = new JButton();
+        this.jLabel1 = new JLabel();
+        this.alwaysActionJDialog.setMinimumSize(new Dimension(250, 150));
         this.titleJLabel.setText("Always Condition Options");
         this.okJButton.setText("OK");
-        this.okJButton.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                okJButtonActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.okJButton.addActionListener(new AASCJP_Anon_initComponents_1_0kfh2gu(this));
         this.jLabel2.setText("On:");
-        this.alwaysJComboBox.setModel(new javax.swing.DefaultComboBoxModel(haxe.ds.Vector.fromArrayCopy(["true", "false"])));
-        var alwaysActionJDialogLayout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this.alwaysActionJDialog.getContentPane());
+        this.alwaysJComboBox.setModel(new DefaultComboBoxModel(haxe.ds.Vector.fromArrayCopy((["true", "false"] : Array<String>))));
+        var alwaysActionJDialogLayout : GroupLayout = new GroupLayout(this.alwaysActionJDialog.getContentPane());
         this.alwaysActionJDialog.getContentPane().setLayout(alwaysActionJDialogLayout);
-        alwaysActionJDialogLayout.setHorizontalGroup(alwaysActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGroup(alwaysActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(47, 47, 47).addGroup(alwaysActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false).addGroup(javax.swing.GroupLayout.Alignment.TRAILING, alwaysActionJDialogLayout.createSequentialGroup().addComponent(jLabel2).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(alwaysJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)).addComponent(titleJLabel))).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(79, 79, 79).addComponent(okJButton))).addContainerGap(45, Short.MAX_VALUE)));
-        alwaysActionJDialogLayout.setVerticalGroup(alwaysActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(titleJLabel).addGap(20, 20, 20).addGroup(alwaysActionJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(alwaysJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(jLabel2)).addGap(15, 15, 15).addComponent(okJButton).addContainerGap()));
-        setMinimumSize(new java.awt.Dimension(100, 0));
+        alwaysActionJDialogLayout.setHorizontalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(47, 47, 47).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, false).addGroup(GroupLayout.Alignment.TRAILING, alwaysActionJDialogLayout.createSequentialGroup().addComponent(jLabel2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addComponent(titleJLabel))).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addGap(79, 79, 79).addComponent(okJButton))).addContainerGap(45, Short.MAX_VALUE)));
+        alwaysActionJDialogLayout.setVerticalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(titleJLabel).addGap(20, 20, 20).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(alwaysJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(jLabel2)).addGap(15, 15, 15).addComponent(okJButton).addContainerGap()));
+        setMinimumSize(new Dimension(100, 0));
         this.alwaysActionJButton.setText("Edit");
-        this.alwaysActionJButton.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                alwaysActionJButtonActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.alwaysActionJButton.addActionListener(new AASCJP_Anon_initComponents_2_1lw7tac(this));
         this.jLabel1.setText("Always:");
-        var layout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this);
+        var layout : GroupLayout = new GroupLayout(this);
         this.setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE).addComponent(alwaysActionJButton)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(alwaysActionJButton)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE).addComponent(alwaysActionJButton)));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(alwaysActionJButton)));
     }
 
-    private function okJButtonActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function okJButtonActionPerformed(evt : ActionEvent) : Void {
         this.update();
         this.getAlwaysActionJDialog().setVisible(false);
     }
 
-    private function alwaysActionJButtonActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function alwaysActionJButtonActionPerformed(evt : ActionEvent) : Void {
         this.getAlwaysActionJDialog().setVisible(true);
     }
 
-    private var alwaysActionJButton : javax.swing.JButton = null;
-    private var alwaysActionJDialog : javax.swing.JDialog = null;
-    private var alwaysJComboBox : javax.swing.JComboBox = null;
-    private var jLabel1 : javax.swing.JLabel = null;
-    private var jLabel2 : javax.swing.JLabel = null;
-    private var okJButton : javax.swing.JButton = null;
-    private var titleJLabel : javax.swing.JLabel = null;
+    private var alwaysActionJButton : JButton = null;
+    private var alwaysActionJDialog : JDialog = null;
+    private var alwaysJComboBox : JComboBox = null;
+    private var jLabel1 : JLabel = null;
+    private var jLabel2 : JLabel = null;
+    private var okJButton : JButton = null;
+    private var titleJLabel : JLabel = null;
 }
 

@@ -35,9 +35,10 @@ import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
 import org.allbinary.string.CommonStrings;
 
 @:allow(org.allbinary.game.layer.unit) class CollidableUnitBehavior extends CollidableRTSBehavior {
-    private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
+    private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil;
     public function new(collidable : Bool) {
         super(collidable);
+        this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
         this.simpleSteeringVisitor = new CUB_SimpleSteeringVisitor_0gflnl0(this);
     }
 

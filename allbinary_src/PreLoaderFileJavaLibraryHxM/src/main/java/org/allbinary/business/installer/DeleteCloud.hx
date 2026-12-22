@@ -46,7 +46,7 @@ class DeleteCloud {
                 stringBuffer.append(path.toFileSystemString());
                 stringBuffer.append(" BasicArrayList: ");
                 stringBuffer.appendint(size);
-                var portion : Int = Std.int(size / total) + 1;
+                var portion : Int = jre.lang.JavaMath.idiv(size, total) + 1;
                 var start : Int = portion * current;
                 var end : Int = start + portion;
                 if (end > size) {

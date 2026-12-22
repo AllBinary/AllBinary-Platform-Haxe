@@ -18,15 +18,18 @@ package tags.generic;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.InputOutputTypeData;
 import tags.TransformTag;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class GenericViewTag extends TransformTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_GenericViewTag : LogUtil;
     private var output : String = null;
     private var file : String = null;
     public function new() {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_GenericViewTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_GenericViewTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 

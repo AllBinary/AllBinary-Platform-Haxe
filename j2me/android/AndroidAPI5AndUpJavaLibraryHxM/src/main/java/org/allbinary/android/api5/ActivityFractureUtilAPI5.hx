@@ -22,8 +22,35 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.android.api1.ActivityFractureUtilAPI1;
 import org.allbinary.input.motion.button.TouchScreenFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ActivityFractureUtilAPI5 extends ActivityFractureUtilAPI1 {
-    private static final instance5 : ActivityFractureUtilAPI5 = new ActivityFractureUtilAPI5();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance5 = new ActivityFractureUtilAPI5();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance5 : ActivityFractureUtilAPI5;
+    private static function get_instance5() : ActivityFractureUtilAPI5 { ensureJavaStaticFields(); return jvalue_instance5; }
+    private static var instance5(get, never) : ActivityFractureUtilAPI5
+    #else
+    private static final instance5 : ActivityFractureUtilAPI5 = new ActivityFractureUtilAPI5()
+    #end
+    ;
     public static function getInstance() : ActivityFractureUtilAPI5 {
         return ActivityFractureUtilAPI5.instance5;
     }
@@ -39,7 +66,7 @@ class ActivityFractureUtilAPI5 extends ActivityFractureUtilAPI1 {
         touchScreenFactory.setMultiTouchDistinct(this.isMultiTouchDistinct(activity));
         touchScreenTypeFactory.update(activity);
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        PreLogUtil.put(touchScreenFactory.toString(), this, commonStrings.PROCESS);
+        PreLogUtil.put(Std.string(touchScreenFactory), this, commonStrings.PROCESS);
     }
 
     private function isTouch(activity : Activity) : Bool {

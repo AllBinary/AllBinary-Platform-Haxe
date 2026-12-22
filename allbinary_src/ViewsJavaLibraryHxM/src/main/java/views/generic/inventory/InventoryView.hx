@@ -31,18 +31,21 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventoryView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_InventoryView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_InventoryView = LogUtil.getInstance();
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Starting", this, "toXmlNode");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_InventoryView.putF("Starting", this, "toXmlNode");
             }
             var inventoryEntityInterface : InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance();
             var inventoryNode : Node = document.createElement(InventoryData.INVENTORY);
@@ -55,13 +58,13 @@ class InventoryView extends HttpStoreComponentView implements DomNodeInterface {
                     var node : Node = new BasicItemView(itemInterface, new BasicArrayListD()).toXmlNode(document);
                     inventoryNode.appendChild(node);
                 } else {
-                    this.logUtil.putF("Inventory", this, "toXmlNode");
+                    this.logUtil_InventoryView.putF("Inventory", this, "toXmlNode");
                 }
             }
             return inventoryNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_InventoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             throw e;
         }
@@ -71,14 +74,14 @@ class InventoryView extends HttpStoreComponentView implements DomNodeInterface {
         this.addDomNodeInterface((cast this : DomNodeInterface));
     }
 
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view Inventory";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_InventoryView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             return error;
         }

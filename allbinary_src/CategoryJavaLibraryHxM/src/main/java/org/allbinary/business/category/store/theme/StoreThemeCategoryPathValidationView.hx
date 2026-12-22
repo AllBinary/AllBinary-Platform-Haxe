@@ -24,8 +24,15 @@ class StoreThemeCategoryPathValidationView extends StoreThemeCategoryPathView im
         super((cast categoryInterface : StoreThemeCategoryInterface));
     }
 
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
     // throws Exception
-    public function isValid() : Null<Bool> {
+    public function isValid_() : Null<Bool> {
         return true;
     }
 
@@ -39,8 +46,15 @@ class StoreThemeCategoryPathValidationView extends StoreThemeCategoryPathView im
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         return "Error";
     }
 

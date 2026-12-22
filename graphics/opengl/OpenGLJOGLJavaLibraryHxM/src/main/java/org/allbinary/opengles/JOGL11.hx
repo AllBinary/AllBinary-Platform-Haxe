@@ -17,33 +17,38 @@ package org.allbinary.opengles;
 
 import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GL2;
+import jre.nio.Buffer;
+import jre.nio.FloatBuffer;
+import jre.nio.IntBuffer;
+import javax.microedition.khronos.opengles.GL11;
 
 //JOGLEToKhronosGL11
-class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 {
+class JOGL11 extends JOGL10 implements GL11 {
     private var gl11 : GL2;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(JOGL11);
         if (args.length == 1) {
             final gl : GL = args[0];
             {
                 final gl : GL = gl;
-                final gl2 : com.jogamp.opengl.GL2 = (cast gl : com.jogamp.opengl.GL2);
+                final gl2 : GL2 = (cast gl : GL2);
                 super(gl, gl2);
             }
             this._newJOGL110(gl);
         }
         else if (args.length == 2) {
             final gl : GL = args[0];
-            final gl2 : com.jogamp.opengl.GL2 = args[1];
+            final gl2 : GL2 = args[1];
             super(gl, gl2);
             this._newJOGL111(gl, gl2);
         }
     }
 
     private function _newJOGL110(gl : GL) : Void {
-        this._newJOGL111(gl, (cast gl : com.jogamp.opengl.GL2));
+        this._newJOGL111(gl, (cast gl : GL2));
     }
 
-    private function _newJOGL111(gl : GL, gl2 : com.jogamp.opengl.GL2) : Void {
+    private function _newJOGL111(gl : GL, gl2 : GL2) : Void {
         this.gl11 = getJOGLGL();
     }
 
@@ -51,11 +56,11 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glBindBuffer(target, buffer);
     }
 
-    public function glBufferData(target : Int, size : Int, data : jre.nio.Buffer, usage : Int) : Void {
+    public function glBufferData(target : Int, size : Int, data : Buffer, usage : Int) : Void {
         this.gl11.glBufferData(target, size, data, usage);
     }
 
-    public function glBufferSubData(target : Int, offset : Int, size : Int, data : jre.nio.Buffer) : Void {
+    public function glBufferSubData(target : Int, offset : Int, size : Int, data : Buffer) : Void {
         this.gl11.glBufferSubData(target, offset, size, data);
     }
 
@@ -75,7 +80,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glClipPlanef(plane, equation, offset);
     }
 
-    public function glClipPlanef_int_FloatBuffer(plane : Int, equation : jre.nio.FloatBuffer) : Void {
+    public function glClipPlanef_int_FloatBuffer(plane : Int, equation : FloatBuffer) : Void {
         this.gl11.glClipPlanef(plane, equation);
     }
 
@@ -83,7 +88,15 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glColor4ub(red, green, blue, alpha);
     }
 
-    public override function glColorPointer(size : Int, type : Int, stride : Int, offset : Int) : Void {
+    public override function glColorPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int)) {
+            this.glColorPointer_int_int_int_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        return super.glColorPointer(...args);
+    }
+
+    public function glColorPointer_int_int_int_int(size : Int, type : Int, stride : Int, offset : Int) : Void {
         this.gl11.glColorPointer(size, type, stride, offset);
     }
 
@@ -103,11 +116,19 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glDeleteBuffers(n, buffers, offset);
     }
 
-    public function glDeleteBuffers_int_IntBuffer(n : Int, buffers : jre.nio.IntBuffer) : Void {
+    public function glDeleteBuffers_int_IntBuffer(n : Int, buffers : IntBuffer) : Void {
         this.gl11.glDeleteBuffers(n, buffers);
     }
 
-    public override function glDrawElements(mode : Int, count : Int, type : Int, offset : Int) : Void {
+    public override function glDrawElements(...args : Dynamic) : Dynamic {
+        if (args.length == 4 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int)) {
+            this.glDrawElements_int_int_int_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        return super.glDrawElements(...args);
+    }
+
+    public function glDrawElements_int_int_int_int(mode : Int, count : Int, type : Int, offset : Int) : Void {
         this.gl11.glDrawElements(mode, count, type, offset);
     }
 
@@ -127,7 +148,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGenBuffers(n, buffers, offset);
     }
 
-    public function glGenBuffers_int_IntBuffer(n : Int, buffers : jre.nio.IntBuffer) : Void {
+    public function glGenBuffers_int_IntBuffer(n : Int, buffers : IntBuffer) : Void {
         this.gl11.glGenBuffers(n, buffers);
     }
 
@@ -147,7 +168,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetBufferParameteriv(target, pname, params, offset);
     }
 
-    public function glGetBufferParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glGetBufferParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : IntBuffer) : Void {
         this.gl11.glGetBufferParameteriv(target, pname, params);
     }
 
@@ -167,7 +188,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetClipPlanef(pname, eqn, offset);
     }
 
-    public function glGetClipPlanef_int_FloatBuffer(pname : Int, eqn : jre.nio.FloatBuffer) : Void {
+    public function glGetClipPlanef_int_FloatBuffer(pname : Int, eqn : FloatBuffer) : Void {
         this.gl11.glGetClipPlanef(pname, eqn);
     }
 
@@ -187,7 +208,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetFloatv(pname, params, offset);
     }
 
-    public function glGetFloatv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glGetFloatv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         this.gl11.glGetFloatv(pname, params);
     }
 
@@ -207,7 +228,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetLightfv(light, pname, params, offset);
     }
 
-    public function glGetLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glGetLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl11.glGetLightfv(light, pname, params);
     }
 
@@ -227,7 +248,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetMaterialfv(face, pname, params, offset);
     }
 
-    public function glGetMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glGetMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl11.glGetMaterialfv(face, pname, params);
     }
 
@@ -247,7 +268,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetTexEnviv(env, pname, params, offset);
     }
 
-    public function glGetTexEnviv_int_int_IntBuffer(env : Int, pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glGetTexEnviv_int_int_IntBuffer(env : Int, pname : Int, params : IntBuffer) : Void {
         this.gl11.glGetTexEnviv(env, pname, params);
     }
 
@@ -267,7 +288,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetTexParameterfv(target, pname, params, offset);
     }
 
-    public function glGetTexParameterfv_int_int_FloatBuffer(target : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glGetTexParameterfv_int_int_FloatBuffer(target : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl11.glGetTexParameterfv(target, pname, params);
     }
 
@@ -287,7 +308,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glGetTexParameteriv(target, pname, params, offset);
     }
 
-    public function glGetTexParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glGetTexParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : IntBuffer) : Void {
         this.gl11.glGetTexParameteriv(target, pname, params);
     }
 
@@ -303,7 +324,15 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         return this.gl11.glIsTexture(texture);
     }
 
-    public override function glNormalPointer(type : Int, stride : Int, offset : Int) : Void {
+    public override function glNormalPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 3 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+            this.glNormalPointer_int_int_int(args[0], args[1], args[2]);
+            return null;
+        }
+        return super.glNormalPointer(...args);
+    }
+
+    public function glNormalPointer_int_int_int(type : Int, stride : Int, offset : Int) : Void {
         this.gl11.glNormalPointer(type, stride, offset);
     }
 
@@ -327,11 +356,19 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glPointParameterfv(pname, params, offset);
     }
 
-    public function glPointParameterfv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glPointParameterfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         this.gl11.glPointParameterfv(pname, params);
     }
 
-    public override function glTexCoordPointer(size : Int, type : Int, stride : Int, offset : Int) : Void {
+    public override function glTexCoordPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int)) {
+            this.glTexCoordPointer_int_int_int_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        return super.glTexCoordPointer(...args);
+    }
+
+    public function glTexCoordPointer_int_int_int_int(size : Int, type : Int, stride : Int, offset : Int) : Void {
         this.gl11.glTexCoordPointer(size, type, stride, offset);
     }
 
@@ -355,7 +392,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glTexEnviv(target, pname, params, offset);
     }
 
-    public function glTexEnviv_int_int_IntBuffer(target : Int, pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glTexEnviv_int_int_IntBuffer(target : Int, pname : Int, params : IntBuffer) : Void {
         this.gl11.glTexEnviv(target, pname, params);
     }
 
@@ -375,11 +412,11 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glTexParameterfv(target, pname, params, offset);
     }
 
-    public function glTexParameterfv_int_int_FloatBuffer(target : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glTexParameterfv_int_int_FloatBuffer(target : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl11.glTexParameterfv(target, pname, params);
     }
 
-    public override function glTexParameteri(target : Int, pname : Int, param : Int) : Void {
+    public override function glTexParameteri_int_int_int(target : Int, pname : Int, param : Int) : Void {
         this.gl11.glTexParameteri(target, pname, param);
     }
 
@@ -399,7 +436,7 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glTexParameteriv(target, pname, params, offset);
     }
 
-    public function glTexParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glTexParameteriv_int_int_IntBuffer(target : Int, pname : Int, params : IntBuffer) : Void {
         this.gl11.glTexParameteriv(target, pname, params);
     }
 
@@ -407,7 +444,15 @@ class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 
         this.gl11.glTexParameteriv(target, pname, params, offset);
     }
 
-    public override function glVertexPointer(size : Int, type : Int, stride : Int, offset : Int) : Void {
+    public override function glVertexPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int)) {
+            this.glVertexPointer_int_int_int_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        return super.glVertexPointer(...args);
+    }
+
+    public function glVertexPointer_int_int_int_int(size : Int, type : Int, stride : Int, offset : Int) : Void {
         this.gl11.glVertexPointer(size, type, stride, offset);
     }
 

@@ -26,10 +26,11 @@ import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil;
 import org.allbinary.logic.math.PrimitiveIntUtil;
 
 class ColorCompositeSpriteIndexedAnimationFactory extends BaseImageAnimationFactory implements ProceduralAnimationInterfaceFactoryInterface {
-    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
+    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil;
     private final basicColorArray : haxe.ds.Vector<BasicColor>;
     public function new(image : Image, basicColorArray : haxe.ds.Vector<BasicColor>, width : Int, height : Int, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+        this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
         this.basicColorArray = basicColorArray;
     }
 

@@ -23,10 +23,11 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.layer.AllBinaryLayerManager;
 
 class LurchAI extends BasicAI {
-    public var currentRelativeAngle : Int = 0;
+    public var currentRelativeAngle : Int;
     private var currentSpeed : Int = 0;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.currentRelativeAngle = 0;
     }
 
     // throws Exception

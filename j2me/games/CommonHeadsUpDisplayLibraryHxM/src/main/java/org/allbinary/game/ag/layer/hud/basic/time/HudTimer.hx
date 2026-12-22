@@ -56,7 +56,7 @@ class HudTimer {
                 this.hundrethsString = this.MAX;
             }
         } else if (lastLowerTime != this.hundredthTime) {
-            this.hundrethsString = this.primitiveLongUtil.getCharArray(haxe.Int64.toInt(this.hundredthTime));
+            this.hundrethsString = this.primitiveLongUtil.getCharArray((this.hundredthTime).low);
             this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
         }
     }

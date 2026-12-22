@@ -17,8 +17,35 @@ package org.allbinary.logic.communication.http.request;
 
 import org.allbinary.logic.io.path.AbPathData;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HttpRequestUtil {
-    private static final instance : HttpRequestUtil = new HttpRequestUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HttpRequestUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HttpRequestUtil;
+    private static function get_instance() : HttpRequestUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HttpRequestUtil
+    #else
+    private static final instance : HttpRequestUtil = new HttpRequestUtil()
+    #end
+    ;
     public static function getInstance() : HttpRequestUtil {
         return HttpRequestUtil.instance;
     }
@@ -27,7 +54,7 @@ class HttpRequestUtil {
     }
 
     public function getLastSeparatorIndex(requestPath : String) : Int {
-        var beginIndex : Int = requestPath.lastIndexOf(AbPathData.getInstance().SEPARATOR);
+        var beginIndex : Int = requestPath.lastIndexOf(jre.lang.JavaString.text(AbPathData.getInstance().SEPARATOR));
         if (beginIndex < 0) {
             beginIndex = requestPath.lastIndexOf("\\");
         }

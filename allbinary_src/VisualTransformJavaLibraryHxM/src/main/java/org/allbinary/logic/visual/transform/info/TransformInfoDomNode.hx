@@ -23,13 +23,37 @@ import org.w3c.dom.Attr;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformInfoDomNode {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var transformInfoInterface : TransformInfoInterface;
     private var mappedName : String;
-    public function new(node : Node) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoDomNode);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newTransformInfoDomNode0(node);
+        }
+        else if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            this._newTransformInfoDomNode1(transformInfoInterface);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final mappedName : String = args[1];
+            this._newTransformInfoDomNode2(transformInfoInterface, mappedName);
+        }
+        else if (args.length == 2) {
+            final name : String = args[0];
+            final mappedName : String = args[1];
+            this._newTransformInfoDomNode3(name, mappedName);
+        }
+    }
+
+    private function _newTransformInfoDomNode0(node : Node) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + node.getNodeName(), this, "TransformInfoDomNode(Node node)");
         }
         var transformInfoData : TransformInfoData = TransformInfoData.getInstance();
@@ -38,12 +62,12 @@ class TransformInfoDomNode {
         var name : String = attrNode.getValue();
         var nodeList : NodeList = node.getChildNodes();
         if (nodeList.getLength() > 1) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Constructing Complete TransformInfo Node For: ");
                 stringBuffer.append(name);
                 stringBuffer.append(" with ");
-                stringBuffer.appendint(Std.int(nodeList.getLength()));
+                stringBuffer.appendint(jre.lang.JavaNumber.toInt(nodeList.getLength()));
                 stringBuffer.append(" children");
                 this.logUtil.putF(Std.string(stringBuffer), this, "TransformInfoObjectConfigComponent(Node node)");
             }
@@ -57,12 +81,12 @@ class TransformInfoDomNode {
             var dataFileName : String = DomNodeHelper.getTextNodeValue(dataFileNameNode);
             this.transformInfoInterface = (cast new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName) : TransformInfoInterface);
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Constructing Partial TransformInfo Node For: ");
                 stringBuffer.append(name);
                 stringBuffer.append(" with ");
-                stringBuffer.appendint(Std.int(nodeList.getLength()));
+                stringBuffer.appendint(jre.lang.JavaNumber.toInt(nodeList.getLength()));
                 stringBuffer.append(" children");
                 this.logUtil.putF(Std.string(stringBuffer), this, "TransformInfoObjectConfigComponent(Node node)");
             }
@@ -76,20 +100,17 @@ class TransformInfoDomNode {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface) {
+    private function _newTransformInfoDomNode1(transformInfoInterface : TransformInfoInterface) : Void {
         this.transformInfoInterface = transformInfoInterface;
         this.mappedName = transformInfoInterface.getName();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, mappedName : String) {
+    private function _newTransformInfoDomNode2(transformInfoInterface : TransformInfoInterface, mappedName : String) : Void {
         this.transformInfoInterface = transformInfoInterface;
         this.mappedName = mappedName;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String, mappedName : String) {
+    private function _newTransformInfoDomNode3(name : String, mappedName : String) : Void {
         this.transformInfoInterface = new TransformInfo(name);
         this.mappedName = mappedName;
     }
@@ -108,7 +129,7 @@ class TransformInfoDomNode {
         stringBuffer.append("body");
         stringBuffer.append("\"/>");
         var key : String = Std.string(stringBuffer);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Component Key: " + key, this, "getReplaceKey()");
         }
         return key;

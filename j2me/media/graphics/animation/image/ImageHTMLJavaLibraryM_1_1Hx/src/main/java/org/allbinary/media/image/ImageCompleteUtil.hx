@@ -15,14 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 import org.microemu.device.playn.PlaynImage;
+import playn.core.CoreImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCompleteUtil {
-    private static final instance : ImageCompleteUtil = new ImageCompleteUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageCompleteUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageCompleteUtil;
+    private static function get_instance() : ImageCompleteUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageCompleteUtil
+    #else
+    private static final instance : ImageCompleteUtil = new ImageCompleteUtil()
+    #end
+    ;
     public static function getInstance() : ImageCompleteUtil {
         return ImageCompleteUtil.instance;
     }
@@ -36,7 +64,7 @@ class ImageCompleteUtil {
     // throws Exception
     public function isReady(image : Image, name : String, timeDelayHelper : TimeDelayHelper) : Bool {
         final playnImage : PlaynImage = (cast image : PlaynImage);
-        final playnCoreImage : playn.core.Image = (cast playnImage.getImage() : playn.core.Image);
+        final playnCoreImage : CoreImage = (cast playnImage.getImage() : CoreImage);
         if (!playnCoreImage.isReady() || playnCoreImage.width() + playnCoreImage.height() <= 0) {
             this.handleTimeout(name);
             return false;

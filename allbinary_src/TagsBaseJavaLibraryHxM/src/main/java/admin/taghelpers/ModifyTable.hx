@@ -23,17 +23,17 @@ class ModifyTable implements ModifyTableInterface {
     public final tagStrings : TagStrings = TagStrings.getInstance();
     // throws Exception
     public function insert() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function delete() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function update() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

@@ -15,11 +15,38 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.media.image.ImageModifierUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AlphaProcessor extends AlphaBaseProcessor {
-    private static final instanceC : AlphaProcessor = new AlphaProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new AlphaProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : AlphaProcessor;
+    private static function get_instanceC() : AlphaProcessor { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : AlphaProcessor
+    #else
+    private static final instanceC : AlphaProcessor = new AlphaProcessor()
+    #end
+    ;
     public static function getInstance() : AlphaProcessor {
         return AlphaProcessor.instanceC;
     }

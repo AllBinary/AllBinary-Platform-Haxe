@@ -29,6 +29,7 @@ class ImageBaseRotationAnimation extends RotationAnimation {
     private final image : Image;
     public function new(image : Image, angleInfo : AngleInfo, totalAngle : Int, animationBehavior : AnimationBehavior) {
         super(angleInfo, CircularIndexUtil.createInstance(jre.lang.JavaNumber.divide(totalAngle, angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        this.anchor = Anchor.TOP_LEFT;
         this.image = image;
     }
 
@@ -44,7 +45,7 @@ class ImageBaseRotationAnimation extends RotationAnimation {
         return PrimitiveIntUtil.getArrayInstance();
     }
 
-    public var anchor : Int = Anchor.TOP_LEFT;
+    public var anchor : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawImage(this.image, x, y, this.anchor);
     }

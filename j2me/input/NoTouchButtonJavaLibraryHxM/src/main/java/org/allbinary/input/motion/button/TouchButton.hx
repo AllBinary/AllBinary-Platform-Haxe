@@ -30,19 +30,22 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
 class TouchButton extends Paintable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private final touchButtonInput : TouchButtonInput;
     private final animationInterface : Animation;
     public final rawRectangle : Rectangle;
     public final xBorder : Int;
     public final yBorder : Int;
-    public var rectangle : Rectangle = RectangleFactory.SINGLETON;
+    public var rectangle : Rectangle;
     public final cellPosition : CellPosition;
     public var animationX : Int = 0;
     public var animationY : Int = 0;
     public function new(touchButtonInput : TouchButtonInput, animationInterface : AnimationInterface, rawRectangle : Rectangle, cellPosition : CellPosition, xBorder : Int, yBorder : Int) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.rectangle = RectangleFactory.SINGLETON;
         this.touchButtonInput = touchButtonInput;
         this.animationInterface = (cast animationInterface : Animation);
         this.rawRectangle = rawRectangle;

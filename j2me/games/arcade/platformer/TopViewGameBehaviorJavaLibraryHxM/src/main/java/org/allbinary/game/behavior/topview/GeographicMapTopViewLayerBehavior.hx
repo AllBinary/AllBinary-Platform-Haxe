@@ -45,7 +45,7 @@ class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior {
     }
 
     public override function gravity(...args : Dynamic) : Dynamic {
-        if (args.length == 4) {
+        if (args.length == 4 && Std.isOfType(args[0], VelocityProperties) && (args[1] == null || jre.lang.JavaObject.isArray(args[1])) && (args[2] == null || jre.lang.JavaObject.isArray(args[2])) && Std.isOfType(args[3], GeographicMapCellPosition)) {
             this.gravity_VelocityProperties_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(args[0], args[1], args[2], args[3]);
             return null;
         }

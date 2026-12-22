@@ -17,10 +17,39 @@ package org.allbinary.data.tables.category;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CategoryEntityFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CategoryEntityFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : CategoryEntityFactory = new CategoryEntityFactory();
+    #if cpp
+    private static var jvalue_instance : CategoryEntityFactory;
+    private static function get_instance() : CategoryEntityFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CategoryEntityFactory
+    #else
+    private static final instance : CategoryEntityFactory = new CategoryEntityFactory()
+    #end
+    ;
     public static function getInstance() : CategoryEntityFactory {
         return CategoryEntityFactory.instance;
     }
@@ -30,10 +59,10 @@ class CategoryEntityFactory {
 
     public function getCategoryEntityInstance() : CategoryEntity {
         try {
-            return new org.allbinary.data.tables.category.CategoryEntity();
+            return new CategoryEntity();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "getCategoryEntityInstance()", e);
             }
             return null;

@@ -32,12 +32,13 @@ class LevelHudWidget extends BasicHud implements PaintableInterface {
     private var level : Int;
     private var maxlevel : Int;
     private final levelString : haxe.ds.Vector<Int>;
-    private var levelNumberCharArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_CHAR_ARRAY;
+    private var levelNumberCharArray : haxe.ds.Vector<Int>;
     private var levelNumberTotalDigits : Int = 0;
     private var offset : Int = 0;
     private final primitiveLongUtil : PrimitiveLongUtil;
     public function new(maxlevel : Int, location : Int, direction : Int) {
         super(location, direction, 2, BasicColorFactory.getInstance().GREY);
+        this.levelNumberCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(1000);
         final LEVEL : String = "Lv ";
         this.levelString = haxe.ds.Vector.fromArrayCopy([for (index in 0...LEVEL.length) LEVEL.charCodeAt(index)]);

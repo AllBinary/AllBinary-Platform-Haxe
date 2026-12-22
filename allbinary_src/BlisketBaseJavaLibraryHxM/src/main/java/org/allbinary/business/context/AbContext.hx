@@ -15,20 +15,22 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AbContext {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var propertiesHashMap : HashMap;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic>;
     private var pageContext : PageContext;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Properties HashMap: " + Std.string(propertiesHashMap), this, this.commonStrings.CONSTRUCTOR);
         }
         this.propertiesHashMap = propertiesHashMap;
@@ -43,7 +45,7 @@ class AbContext {
         return this.pageContext;
     }
 
-    public function getPropertiesHashMap() : HashMap {
+    public function getPropertiesHashMap() : HashMap<Dynamic, Dynamic> {
         return this.propertiesHashMap;
     }
 

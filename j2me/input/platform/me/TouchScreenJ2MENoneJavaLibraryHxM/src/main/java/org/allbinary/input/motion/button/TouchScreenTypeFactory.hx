@@ -16,8 +16,35 @@
 package org.allbinary.input.motion.button;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TouchScreenTypeFactory {
-    private static final instance : TouchScreenTypeFactory = new TouchScreenTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TouchScreenTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TouchScreenTypeFactory;
+    private static function get_instance() : TouchScreenTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TouchScreenTypeFactory
+    #else
+    private static final instance : TouchScreenTypeFactory = new TouchScreenTypeFactory()
+    #end
+    ;
     public static function getInstance() : TouchScreenTypeFactory {
         return TouchScreenTypeFactory.instance;
     }

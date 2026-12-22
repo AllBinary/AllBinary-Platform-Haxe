@@ -15,13 +15,15 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 
 interface TagHelperFactoryInterface {
+    function getInstanceFor(...args : Dynamic) : Dynamic;
+
     // throws Exception, LicensingException
-    function getInstance(hashMap : HashMap, pageContext : PageContext) : Any;
+    function getInstanceFor_HashMap_PageContext(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Any;
 
 }
 

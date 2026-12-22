@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 //import javax.servlet.http.HttpServletRequest;
@@ -26,13 +26,23 @@ class AuthenticationHelperFactory implements TagHelperFactoryInterface {
     public function new() {
     }
 
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], HashMap) && Std.isOfType(args[1], PageContext)) {
+            return this.getInstanceFor_HashMap_PageContext(args[0], args[1]);
+        }
+        if (args.length == 2) {
+            return this.getInstanceFor_HashMap_HttpServletRequest(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws LicensingException
-    public function getInstance(hashMap : HashMap, pageContext : PageContext) : Any {
+    public function getInstanceFor_HashMap_PageContext(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Any {
         return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);
     }
 
     // throws LicensingException
-    public function getInstance(hashMap : HashMap, httpServletRequest : HttpServletRequest) : Any {
+    public function getInstanceFor_HashMap_HttpServletRequest(hashMap : HashMap<Dynamic, Dynamic>, httpServletRequest : HttpServletRequest) : Any {
         return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, httpServletRequest);
     }
 

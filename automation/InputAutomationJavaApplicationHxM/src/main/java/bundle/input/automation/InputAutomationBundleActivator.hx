@@ -41,7 +41,7 @@ class InputAutomationBundleActivator implements BundleActivator implements Input
     public function start(bundleContext : BundleContext) : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START);
-            this.bundleContext = bundleContext;
+            InputAutomationBundleActivator.bundleContext = bundleContext;
             InputAutomationBundleActivator.moduleManagementThread = new Thread(new InputAutomationNewBundleRunnable(this));
             InputAutomationBundleActivator.moduleManagementThread.start();
             InputAutomationJFrame.create(this);
@@ -53,8 +53,8 @@ class InputAutomationBundleActivator implements BundleActivator implements Input
 
     // throws Exception
     public function registerAsService() : Void {
-        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationConfigurationModuleChangeListener.getName());
-        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationRobotChangeListener.getName());
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), std.Type.getClassName(InputAutomationConfigurationModuleChangeListener));
+        OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), std.Type.getClassName(InputAutomationRobotChangeListener));
     }
 
     // throws Exception

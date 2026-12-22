@@ -25,8 +25,35 @@ import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
 
 //like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MIDPUtil {
-    private static final instance : MIDPUtil = new MIDPUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MIDPUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : MIDPUtil;
+    private static function get_instance() : MIDPUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MIDPUtil
+    #else
+    private static final instance : MIDPUtil = new MIDPUtil()
+    #end
+    ;
     public static function getInstance() : MIDPUtil {
         return MIDPUtil.instance;
     }

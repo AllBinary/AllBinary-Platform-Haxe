@@ -36,7 +36,18 @@ class AdvertisementAreaConstraints implements AdvertisementAreaConstraintsInterf
         this.displayInBrowserContraintsInterface = displayInBrowserContraintsInterface;
     }
 
-    public function getTwoDimensionContraints(twoDimensionConstraintsInterface : TwoDimensionalConstraintInterface) : Void {
+    public function getTwoDimensionContraints(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.getTwoDimensionContraints_TwoDimensionalConstraintInterface(args[0]);
+            return null;
+        }
+        if (args.length == 0) {
+            return this.getTwoDimensionContraints_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getTwoDimensionContraints");
+    }
+
+    public function getTwoDimensionContraints_TwoDimensionalConstraintInterface(twoDimensionConstraintsInterface : TwoDimensionalConstraintInterface) : Void {
         this.twoDimensionConstraintsInterface = twoDimensionConstraintsInterface;
     }
 
@@ -44,7 +55,7 @@ class AdvertisementAreaConstraints implements AdvertisementAreaConstraintsInterf
         return this.displayInBrowserContraintsInterface;
     }
 
-    public function getTwoDimensionContraints() : TwoDimensionalConstraintInterface {
+    public function getTwoDimensionContraints_() : TwoDimensionalConstraintInterface {
         return this.twoDimensionConstraintsInterface;
     }
 

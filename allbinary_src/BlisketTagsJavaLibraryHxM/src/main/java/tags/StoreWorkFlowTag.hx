@@ -15,23 +15,26 @@
 // Generated Code Do Not Modify
 package tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
 import taghelpers.StoreTagWorkFlowHelperFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //and hidden field removal
 class StoreWorkFlowTag extends HelperTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StoreWorkFlowTag : LogUtil;
     private var viewName : String = null;
     private var viewFile : String = null;
     public function new() {
         super(new StoreTagWorkFlowHelperFactory());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_StoreWorkFlowTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
@@ -43,16 +46,16 @@ class StoreWorkFlowTag extends HelperTag {
     // throws Exception
     private function process() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
             }
-            var helperClass : Class<Dynamic> = Type.getClass(this.getHelper());
-            var method : Method = helperClass.getMethod(commonStrings.PROCESS, null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.getHelper());
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.PROCESS);
             var result : Null<Int> = (cast method.invoke(this.getHelper(), null) : Null<Int>);
-            return Std.int(result);
+            return jre.lang.JavaNumber.toInt(result);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StoreWorkFlowTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
             }
             throw e;
         }
@@ -61,8 +64,8 @@ class StoreWorkFlowTag extends HelperTag {
     // throws JspTagException
     public function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG);
             }
             this.setHelper();
             return this.process();

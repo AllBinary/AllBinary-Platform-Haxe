@@ -20,8 +20,35 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.graphics.CellPosition;
 import org.allbinary.layer.AllBinaryLayer;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WaypointCellPositionHistory {
-    private static final SINGLETON : WaypointCellPositionHistory = new WaypointCellPositionHistory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new WaypointCellPositionHistory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : WaypointCellPositionHistory;
+    private static function get_SINGLETON() : WaypointCellPositionHistory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : WaypointCellPositionHistory
+    #else
+    private static final SINGLETON : WaypointCellPositionHistory = new WaypointCellPositionHistory()
+    #end
+    ;
     public static function getInstance() : WaypointCellPositionHistory {
         return WaypointCellPositionHistory.SINGLETON;
     }

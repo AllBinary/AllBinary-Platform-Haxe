@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.store.theme;
 
-//import java.util.Arrays;
+import jre.util.Arrays;
 import org.allbinary.business.category.CategoryView;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.logic.visual.theme.ThemeValidation;
@@ -28,7 +28,7 @@ class StoreThemeCategoryView extends CategoryView implements DomNodeInterface {
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         final node : Node = super.toXmlNode(document);
         final storeThemeCategoryInterface : StoreThemeCategoryInterface = (cast this.getCategoryInterface() : StoreThemeCategoryInterface);
         final themeValidationArray : haxe.ds.Vector<ThemeValidation> = (cast storeThemeCategoryInterface.getThemes().toArray() : haxe.ds.Vector<ThemeValidation>);

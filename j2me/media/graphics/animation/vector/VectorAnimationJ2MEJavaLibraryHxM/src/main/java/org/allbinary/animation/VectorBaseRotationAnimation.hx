@@ -23,9 +23,10 @@ import org.allbinary.math.AngleInfo;
 import org.allbinary.util.CircularIndexUtil;
 
 class VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface {
-    private var currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>> = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY;
+    private var currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>;
     public function new(angleInfo : AngleInfo, currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>, basicColor : BasicColor, animationBehavior : AnimationBehavior) {
         super(angleInfo, CircularIndexUtil.createInstance(jre.lang.JavaNumber.divide(360, angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        this.currentPoints = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY;
         this.setPoints(currentPoints);
         this.setBasicColorP(basicColor);
     }

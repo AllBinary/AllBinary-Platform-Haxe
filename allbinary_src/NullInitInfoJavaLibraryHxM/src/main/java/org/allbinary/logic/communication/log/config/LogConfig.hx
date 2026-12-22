@@ -24,12 +24,13 @@ import org.allbinary.util.BasicArrayListD;
 import org.w3c.dom.Node;
 
 class LogConfig {
-    private var isEnabled : Bool;
+    private var isEnabledField : Bool;
     private var name : String;
     private var description : String;
     private var path : String;
     private var fileName : String;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(LogConfig);
         if (args.length == 4) {
             final aName : String = args[0];
             final aDescription : String = args[1];
@@ -44,7 +45,7 @@ class LogConfig {
     }
 
     private function _newLogConfig0(aName : String, aDescription : String, aPath : String, aFileName : String) : Void {
-        this.isEnabled = false;
+        this.isEnabledField = false;
         this.name = aName;
         this.description = aDescription;
         this.path = aPath;
@@ -54,7 +55,7 @@ class LogConfig {
     private function _newLogConfig1(node : Node) : Void {
         var enabledValueNode : Node = DomSearchHelper.getNode(EntryData.getInstance().ENABLE, node.getChildNodes());
         var isEnabledString : String = DomNodeHelper.getTextNodeValue(enabledValueNode);
-        this.isEnabled = BooleanUtil.getInstance().getFromString(isEnabledString);
+        this.isEnabledField = BooleanUtil.getInstance().getFromString(isEnabledString);
         var logConfigData : LogConfigData = LogConfigData.getInstance();
         var nameValueNode : Node = DomSearchHelper.getNode(logConfigData.NAME, node.getChildNodes());
         this.name = DomNodeHelper.getTextNodeValue(nameValueNode);
@@ -69,15 +70,15 @@ class LogConfig {
     }
 
     public function isEnabled() : Bool {
-        return this.isEnabled;
+        return this.isEnabledField;
     }
 
     public function enable() : Void {
-        this.isEnabled = true;
+        this.isEnabledField = true;
     }
 
     public function disable() : Void {
-        this.isEnabled = false;
+        this.isEnabledField = false;
     }
 
     public function getDescription() : String {

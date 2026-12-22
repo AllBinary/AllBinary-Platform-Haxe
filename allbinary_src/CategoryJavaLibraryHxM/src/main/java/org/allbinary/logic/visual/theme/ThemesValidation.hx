@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.theme;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -26,34 +26,47 @@ import org.w3c.dom.Node;
 
 class ThemesValidation extends Validation implements DomNodeInterface {
     private var themeVector : BasicArrayList;
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ThemesValidation);
+        if (args.length == 0) {
+            super();
+            this._newThemesValidation0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            super();
+            this._newThemesValidation1(node);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super();
+            this._newThemesValidation2(hashMap);
+        }
+    }
+
+    private function _newThemesValidation0() : Void {
         this.themeVector = new BasicArrayListD();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
-        super();
+    private function _newThemesValidation1(node : Node) : Void {
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        super();
+    private function _newThemesValidation2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
     }
 
-    public function isValid() : Null<Bool> {
+    public override function isValid_() : Null<Bool> {
         return true;
     }
 
-    public function validationInfo() : String {
+    public override function validationInfo_() : String {
         return null;
     }
 
-    public function toValidationInfoDoc() : Document {
+    public override function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : Document) : Node {
+    public override function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 

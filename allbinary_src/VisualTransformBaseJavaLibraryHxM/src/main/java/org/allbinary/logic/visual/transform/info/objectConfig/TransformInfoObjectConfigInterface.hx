@@ -29,8 +29,10 @@ interface TransformInfoObjectConfigInterface extends DomDocumentMappingInterface
     // throws Exception
     function getTransformsGroup(group : String) : BasicArrayList;
 
+    function getTransforms(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function getTransforms() : BasicArrayList;
+    function getTransforms_() : BasicArrayList;
 
     // throws Exception
     function getParentTransforms() : BasicArrayList;

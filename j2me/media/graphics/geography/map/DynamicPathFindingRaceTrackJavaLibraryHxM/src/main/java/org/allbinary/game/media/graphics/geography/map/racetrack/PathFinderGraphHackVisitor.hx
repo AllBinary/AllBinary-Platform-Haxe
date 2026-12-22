@@ -30,13 +30,14 @@ import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicM
 import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
 
 class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor<V, E> {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new(geographicMapInterface : BasicGeographicMap, edgeMinimum : Int, minPathWeight : Int, maxPathWeight : Int) {
         super(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight);
+        this.logUtil = LogUtil.getInstance();
     }
 
     // throws Exception
-    public function visit(graph : SimpleWeightedGraph, startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList) : Void {
+    public function visit_SimpleWeightedGraph_BasicArrayList_BasicArrayList(graph : SimpleWeightedGraph, startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList) : Void {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
         this.fixOverPassEdges(graph);
@@ -109,7 +110,7 @@ class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor<V, E> 
     }
 
     // throws Exception
-    public function fixPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, pathList : BasicArrayList) : Void {
+    public override function fixPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, pathList : BasicArrayList) : Void {
         {
             var index : Int = startPathFindingNodeList.size() - 1;
             while (index >= 0) {
@@ -146,7 +147,7 @@ class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor<V, E> 
         }
     }
 
-    public function isValid(graphPath : GraphPath) : Bool {
+    public function isValid_GraphPath(graphPath : GraphPath) : Bool {
         if (graphPath.getEdgeList().size() > edgeMinimum && graphPath.getWeight() < maxPathWeight && graphPath.getWeight() > minPathWeight) {
             return true;
         } else {

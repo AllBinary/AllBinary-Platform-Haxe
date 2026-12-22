@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.category;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.category.Category;
@@ -26,34 +26,60 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "categories";
-    public function new(categoryFactoryInterface : CategoryFactoryInterface) {
-        super(new InventoryDbInitInfo());
-        this.setTableName(this.tableName);
+    public var logUtil_CategoryEntity : LogUtil;
+    public var tableName_CategoryEntity : String = "categories";
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CategoryEntity);
+        if (args.length == 1) {
+            final categoryFactoryInterface : CategoryFactoryInterface = args[0];
+            super(new InventoryDbInitInfo());
+        this.logUtil_CategoryEntity = LogUtil.getInstance();
+            this._newCategoryEntity0(categoryFactoryInterface);
+        }
+        else if (args.length == 0) {
+            super(new InventoryDbInitInfo());
+        this.logUtil_CategoryEntity = LogUtil.getInstance();
+            this._newCategoryEntity1();
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super(new InventoryDbInitInfo());
-        this.setTableName(this.tableName);
+    private function _newCategoryEntity0(categoryFactoryInterface : CategoryFactoryInterface) : Void {
+        this.setTableName(this.tableName_CategoryEntity);
     }
 
-    public function insert(category : Category) : Void {
+    private function _newCategoryEntity1() : Void {
+        this.setTableName(this.tableName_CategoryEntity);
+    }
+
+    public override function insert(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Category)) {
+            this.insert_Category(args[0]);
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+            this.insert_BasicArrayList(args[0]);
+            return null;
+        }
+        return super.insert(...args);
+    }
+
+    public function insert_Category(category : Category) : Void {
         try {
             var categoryVector : BasicArrayList = category.toVector();
             var values : BasicArrayList = new BasicArrayListD();
             values.add(categoryVector.get(0));
             values.add(categoryVector.get(1));
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
@@ -61,12 +87,12 @@ class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(CategoryData.getInstance().NAME, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
@@ -74,7 +100,7 @@ class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
     public function createTableStatement() : String {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.sqlStrings.CREATE_TABLE);
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_CategoryEntity);
         stringBuffer.append(this.sqlStrings.START);
         stringBuffer.append(CategoryData.getInstance().NAME);
         stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
@@ -86,20 +112,27 @@ class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(CategoryData.getInstance().NAME, (cast updatedValues.get(CategoryData.getInstance().NAME) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
 }

@@ -20,9 +20,10 @@ import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
 class TimedVectorAnimation extends VectorAnimation {
-    private var timeElapsedHelper : TimeDelayHelper = new TimeDelayHelper(200);
+    private var timeElapsedHelper : TimeDelayHelper;
     public function new(currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>, basicColor : BasicColor, animationBehavior : AnimationBehavior) {
         super(currentPoints, basicColor, animationBehavior);
+        this.timeElapsedHelper = new TimeDelayHelper(200);
     }
 
     public override function nextFrame() : Void {

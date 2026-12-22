@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway.transaction;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.tokens.Tokenizer;
@@ -26,11 +26,23 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class TransactionResult implements TransactionResultInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var keyValuePairs : HashMap;
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var keyValuePairs : HashMap<Dynamic, Dynamic>;
     private var result : String;
-    public function new(result : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransactionResult);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final result : String = args[0];
+            this._newTransactionResult0(result);
+        }
+        else if (args.length == 1) {
+            final keyValuePairs : HashMap<Dynamic, Dynamic> = args[0];
+            this._newTransactionResult1(keyValuePairs);
+        }
+    }
+
+    private function _newTransactionResult0(result : String) : Void {
         try {
             this.result = result;
             var tokenizer : Tokenizer = new Tokenizer(CommonSeps.getInstance().AMPERSAND);
@@ -44,9 +56,8 @@ class TransactionResult implements TransactionResultInterface {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(keyValuePairs : HashMap) {
-        keyValuePairs = keyValuePairs;
+    private function _newTransactionResult1(keyValuePairs : HashMap<Dynamic, Dynamic>) : Void {
+        // keyValuePairs = keyValuePairs; (assigns the value to itself)
         this.result = "Needs to have the hashmap converted to string for other constructor";
     }
 
@@ -54,7 +65,7 @@ class TransactionResult implements TransactionResultInterface {
         return this.result;
     }
 
-    public function toHashMap() : HashMap {
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
         return this.keyValuePairs;
     }
 

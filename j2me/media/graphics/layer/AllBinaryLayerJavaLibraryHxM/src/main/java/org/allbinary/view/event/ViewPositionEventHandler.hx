@@ -57,9 +57,10 @@ class ViewPositionEventHandler extends BasicEventHandler {
         return ViewPositionEventHandler.SINGLETON;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(layerInterface : AllBinaryLayer) : Void {

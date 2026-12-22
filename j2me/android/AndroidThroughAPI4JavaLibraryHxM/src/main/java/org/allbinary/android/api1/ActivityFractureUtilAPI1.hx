@@ -19,8 +19,35 @@ import org.allbinary.android.ActivityFractureUtil;
 import android.app.Activity;
 import android.view.WindowManager;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ActivityFractureUtilAPI1 extends ActivityFractureUtil {
-    private static final instance : ActivityFractureUtilAPI1 = new ActivityFractureUtilAPI1();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ActivityFractureUtilAPI1();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ActivityFractureUtilAPI1;
+    private static function get_instance() : ActivityFractureUtilAPI1 { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ActivityFractureUtilAPI1
+    #else
+    private static final instance : ActivityFractureUtilAPI1 = new ActivityFractureUtilAPI1()
+    #end
+    ;
     public static function getInstance() : ActivityFractureUtilAPI1 {
         return ActivityFractureUtilAPI1.instance;
     }

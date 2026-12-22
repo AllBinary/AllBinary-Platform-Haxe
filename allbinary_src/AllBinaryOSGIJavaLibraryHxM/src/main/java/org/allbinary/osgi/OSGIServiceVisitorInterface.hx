@@ -18,7 +18,9 @@ package org.allbinary.osgi;
 import org.allbinary.logic.util.visitor.VisitorInterface;
 
 interface OSGIServiceVisitorInterface extends VisitorInterface {
-    function visit(osgiServiceInterface : OSGIServiceInterface) : Null<Bool>;
+    function visit(...args : Dynamic) : Dynamic;
+
+    function visit_OSGIServiceInterface(osgiServiceInterface : OSGIServiceInterface) : Null<Bool>;
 
 }
 

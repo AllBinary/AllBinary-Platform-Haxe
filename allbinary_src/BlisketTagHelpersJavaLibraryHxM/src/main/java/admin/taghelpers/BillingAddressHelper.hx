@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.installer.Portion;
@@ -29,17 +29,21 @@ import org.allbinary.logic.communication.http.request.session.WeblisketSessionDa
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlTableUtil;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BillingAddressHelper extends Table {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final stringUtil : StringUtil = StringUtil.getInstance();
+    public final logUtil : LogUtil;
+    public final stringUtil : StringUtil;
     private var weblisketSession : WeblisketSession;
     private var request : HttpServletRequest;
     private var userName : String = null;
     private var streetAddress : StreetAddress = null;
     private final portion : Portion;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.stringUtil = StringUtil.getInstance();
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.weblisketSession = new WeblisketSession(hashMap, pageContext);
         this.portion = new Portion(hashMap);
@@ -54,101 +58,101 @@ class BillingAddressHelper extends Table {
         this.streetAddress = new StreetAddress(this.request);
     }
 
-    public function drop() : String {
+    public override function drop() : String {
         try {
             var success : String = new BillingAddressesEntity(this.stringUtil.EMPTY_STRING).drop();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to drop Admin table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
             }
             return error;
         }
     }
 
-    public function create() : String {
+    public override function create() : String {
         try {
             var success : String = new BillingAddressesEntity(this.stringUtil.EMPTY_STRING).createTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to create user table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e);
             }
             return error;
         }
     }
 
-    public function restore() : String {
+    public override function restore() : String {
         try {
             final success : String = "Restore Successful";
             final billingAddressesEntity : BillingAddressesEntity = new BillingAddressesEntity(StringUtil.getInstance().EMPTY_STRING);
             final result : String = AbSqlTableUtil.getInstance().restoreTable(billingAddressesEntity, this.portion);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to restore backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e);
             }
             return error;
         }
     }
 
-    public function backup() : String {
+    public override function backup() : String {
         try {
             final success : String = "Backup Successful";
             final result : String = AbSqlTableUtil.getInstance().backupTable(new BillingAddressesEntity(StringUtil.getInstance().EMPTY_STRING));
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to make backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e);
             }
             return error;
         }
     }
 
-    public function insert() : String {
+    public override function insert() : String {
         try {
             var success : String = "Successfully Added Billing Address";
-            BillingAddressesEntityFactory.getInstance().getInstance(this.weblisketSession.getUserName()).add(this.streetAddress);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            BillingAddressesEntityFactory.getInstance().getInstanceFor(this.weblisketSession.getUserName()).add(this.streetAddress);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add Billing Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e);
             }
             return error;
         }
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
             var success : String = "Successfully Updated Billing Address";
-            BillingAddressesEntityFactory.getInstance().getInstance(this.weblisketSession.getUserName()).update(this.streetAddress);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            BillingAddressesEntityFactory.getInstance().getInstanceFor(this.weblisketSession.getUserName()).update(this.streetAddress);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfull update of a user Billing Address table", this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed update of a User Billing Address Table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
@@ -158,33 +162,33 @@ class BillingAddressHelper extends Table {
     private function setToShippingAddress() : String {
         try {
             var shippingAddressesEntityFactory : ShippingAddressesEntityFactory = ShippingAddressesEntityFactory.getInstance();
-            var streetAddress : StreetAddress = shippingAddressesEntityFactory.getInstance(this.weblisketSession.getUserName()).getDefault();
+            var streetAddress : StreetAddress = shippingAddressesEntityFactory.getInstanceFor(this.weblisketSession.getUserName()).getDefault();
             if (streetAddress != null) {
-                shippingAddressesEntityFactory.getInstance(this.weblisketSession.getUserName()).add(streetAddress);
+                shippingAddressesEntityFactory.getInstanceFor(this.weblisketSession.getUserName()).add(streetAddress);
             } else {
                 return "No Shipping Address";
             }
             return StringUtil.getInstance().EMPTY_STRING;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to Set Billing address to Shipping Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setToShippingAddress()", e);
             }
             return error;
         }
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         try {
             var success : String = "Successfully Removed Billing Address";
-            BillingAddressesEntityFactory.getInstance().getInstance(this.weblisketSession.getUserName()).remove(this.streetAddress.getId());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            BillingAddressesEntityFactory.getInstance().getInstanceFor(this.weblisketSession.getUserName()).remove(this.streetAddress.getId());
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to remove Billing Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;
@@ -194,14 +198,14 @@ class BillingAddressHelper extends Table {
     public function set() : String {
         try {
             var success : String = "Successfully Set Billing Address";
-            BillingAddressesEntityFactory.getInstance().getInstance(this.weblisketSession.getUserName()).setDefault(this.streetAddress.getId());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            BillingAddressesEntityFactory.getInstance().getInstanceFor(this.weblisketSession.getUserName()).setDefault(this.streetAddress.getId());
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "set()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set billing Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "set()", e);
             }
             return error;

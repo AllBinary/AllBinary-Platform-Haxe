@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -43,9 +43,11 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class User implements UserInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var userName : String = null;
     private var prefixName : String = null;
     private var firstName : String = null;
@@ -66,28 +68,41 @@ class User implements UserInterface {
     private var encryption : String = null;
     private var secret : String = null;
     private var password : Password;
-    private var enable : String = null;
+    private var enableField : String = null;
     private var permissions : String = null;
     private var userConfigurationInterface : UserConfigurationInterface;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(User);
+        if (args.length == 0) {
+            this._newUser0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+            this._newUser1(request);
+        }
+        else if (args.length == 1) {
+            final userHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newUser2(userHashMap);
+        }
+    }
+
+    private function _newUser0() : Void {
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance();
         this.password = new Password(StringUtil.getInstance().EMPTY_STRING);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : HttpServletRequest) {
+    private function _newUser1(request : HttpServletRequest) : Void {
         this.getFormData(new RequestParams(request).toHashMap());
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole());
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userHashMap : HashMap) {
+    private function _newUser2(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.getFormData(userHashMap);
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole());
     }
 
     // throws Exception
-    public function getFormData(userHashMap : HashMap) : Void {
+    public function getFormData(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.userName = new UserName(userHashMap).get();
         final stringUtil : StringUtil = StringUtil.getInstance();
         var passwordString : String = stringUtil.getNonNull((cast userHashMap.get(UserData.PASSWORD) : String));
@@ -121,16 +136,23 @@ class User implements UserInterface {
         } else if (this.permissions == null) {
             this.permissions = "No Permissions";
         }
-        this.enable = stringUtil.getNonNull((cast userHashMap.get(EntryData.getInstance().ENABLE) : String));
+        this.enableField = stringUtil.getNonNull((cast userHashMap.get(EntryData.getInstance().ENABLE) : String));
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var valid : Null<Bool> = true;
-            if (!UserName.getInstance().isValid(this.userName)) {
+            if (!jre.lang.JavaObject.booleanValue(UserName.getInstance().isValid(this.userName))) {
                 valid = false;
             }
-            if (!this.password.isValid()) {
+            if (!jre.lang.JavaObject.booleanValue(this.password.isValid())) {
                 valid = false;
             }
             final stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
@@ -145,7 +167,7 @@ class User implements UserInterface {
             }
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put("Failed to validate form", this, commonStrings.IS_VALID, e);
             }
@@ -153,7 +175,14 @@ class User implements UserInterface {
         }
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             final stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             final stringBuffer : StringMaker = new StringMaker();
@@ -170,7 +199,7 @@ class User implements UserInterface {
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
@@ -270,7 +299,7 @@ class User implements UserInterface {
     }
 
     public function setEnable(enable : String) : Void {
-        this.enable = enable;
+        this.enableField = enable;
     }
 
     public function getUserName() : String {
@@ -357,8 +386,15 @@ class User implements UserInterface {
         return this.password.get();
     }
 
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
     // throws Exception
-    public function toVector() : BasicArrayList {
+    public function toVector_() : BasicArrayList {
         var values : BasicArrayList = new BasicArrayListD();
         values.add(this.userName);
         values.add(this.prefixName);
@@ -381,17 +417,24 @@ class User implements UserInterface {
         values.add(userConfigurationDomDocumentMapping.toDomDocumentString());
         values.add(this.permissions);
         values.addAllList(this.password.toVector(this.secret));
-        values.add(this.enable);
+        values.add(this.enableField);
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.add(time);
         values.add(time);
         return values;
     }
 
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
     // throws Exception
-    public function toHashMap() : HashMap {
-        var values : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var values : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         values.put(UserData.USERNAME, userName);
         values.put(UserData.PREFIXNAME, prefixName);
         values.put(UserData.FIRSTNAME, firstName);
@@ -415,14 +458,14 @@ class User implements UserInterface {
         values.put(UserData.CONFIGURATION, userConfigurationDomDocumentMapping.toDomDocumentString());
         values.put(UserData.PERMISSIONS, this.permissions);
         values.putAll(this.password.toHashMap(this.secret));
-        values.put(EntryData.getInstance().ENABLE, this.enable);
+        values.put(EntryData.getInstance().ENABLE, this.enableField);
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.put(EntryData.getInstance().LASTMODIFIED, time);
         return values;
     }
 
-    public function toPasswordHashMap() : HashMap {
+    public function toPasswordHashMap() : HashMap<Dynamic, Dynamic> {
         return this.password.toHashMap(this.secret);
     }
 

@@ -22,13 +22,16 @@ import org.allbinary.graphics.font.FontDebugFactory;
 import org.allbinary.logic.string.StringUtil;
 
 class CustomTextAnimation extends TextAnimation implements TextInterface {
-    public final fontDebugFactory : FontDebugFactory = FontDebugFactory.getInstance();
+    public final fontDebugFactory : FontDebugFactory;
     public final fontSize : Int;
     public var font : Font;
-    private var lastText : String = StringUtil.getInstance().INIT_STRING;
-    public var hasChanged : Bool = true;
+    private var lastText : String;
+    public var hasChanged : Bool;
     public function new(text : String, fontSize : Int, animationBehavior : AnimationBehavior) {
         super(text, animationBehavior);
+        this.fontDebugFactory = FontDebugFactory.getInstance();
+        this.lastText = StringUtil.getInstance().INIT_STRING;
+        this.hasChanged = true;
         this.fontSize = fontSize;
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize);
     }
@@ -46,7 +49,7 @@ class CustomTextAnimation extends TextAnimation implements TextInterface {
             throw new jre.lang.JavaException();
         }
         this.hasChanged = true;
-        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Std.int((this.fontSize * scaleX)));
+        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jre.lang.JavaMath.d2i((this.fontSize * scaleX)));
     }
 
     public override function setTextWithOnMeasure(text : String, textChangeListener : TextChangeListener) : Void {

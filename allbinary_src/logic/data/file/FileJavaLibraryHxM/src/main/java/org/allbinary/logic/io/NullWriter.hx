@@ -52,15 +52,15 @@ class NullWriter extends Writer {
             this.write_int(args[0]);
             return null;
         }
-        if (args.length == 3 && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+        if (args.length == 3 && (args[0] == null || jre.lang.JavaObject.isArray(args[0])) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
             this.write_charArray_int_int(args[0], args[1], args[2]);
             return null;
         }
-        if (args.length == 1) {
+        if (args.length == 1 && Std.isOfType(args[0], String)) {
             this.write_String(args[0]);
             return null;
         }
-        if (args.length == 3) {
+        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
             this.write_String_int_int(args[0], args[1], args[2]);
             return null;
         }

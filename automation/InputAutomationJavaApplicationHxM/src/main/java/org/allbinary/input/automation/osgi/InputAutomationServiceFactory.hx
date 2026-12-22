@@ -22,10 +22,37 @@ import org.allbinary.input.automation.InputAutomationJFrame;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputAutomationServiceFactory implements ServiceFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_inputAutomationServiceFactory = new InputAutomationServiceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private static final inputAutomationServiceFactory : InputAutomationServiceFactory = new InputAutomationServiceFactory();
+    #if cpp
+    private static var jvalue_inputAutomationServiceFactory : InputAutomationServiceFactory;
+    private static function get_inputAutomationServiceFactory() : InputAutomationServiceFactory { ensureJavaStaticFields(); return jvalue_inputAutomationServiceFactory; }
+    private static var inputAutomationServiceFactory(get, never) : InputAutomationServiceFactory
+    #else
+    private static final inputAutomationServiceFactory : InputAutomationServiceFactory = new InputAutomationServiceFactory()
+    #end
+    ;
     public function new() {
     }
 

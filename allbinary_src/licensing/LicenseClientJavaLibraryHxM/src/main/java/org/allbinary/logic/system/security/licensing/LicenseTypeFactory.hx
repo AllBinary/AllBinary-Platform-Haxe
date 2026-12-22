@@ -17,8 +17,35 @@ package org.allbinary.logic.system.security.licensing;
 
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LicenseTypeFactory {
-    private static final instance : LicenseTypeFactory = new LicenseTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LicenseTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LicenseTypeFactory;
+    private static function get_instance() : LicenseTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LicenseTypeFactory
+    #else
+    private static final instance : LicenseTypeFactory = new LicenseTypeFactory()
+    #end
+    ;
     public static function getInstance() : LicenseTypeFactory {
         return LicenseTypeFactory.instance;
     }
@@ -27,9 +54,9 @@ class LicenseTypeFactory {
     public final DEMO : LicenseType = new LicenseType("Demo");
     public final NORMAL : LicenseType = new LicenseType("Normal");
     public function getInstanceFor(name : String) : LicenseType {
-        if (this.DEMO.getName().compareTo(name) == 0) {
+        if (jre.lang.JavaObject.compareTo(this.DEMO.getName(), name) == 0) {
             return this.DEMO;
-        } else if (this.NORMAL.getName().compareTo(name) == 0) {
+        } else if (jre.lang.JavaObject.compareTo(this.NORMAL.getName(), name) == 0) {
             return this.NORMAL;
         }
         return this.UNKNOWN;

@@ -15,17 +15,44 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.io.file;
 
-//import java.io.File;
-//import java.io.FileFilter;
-//import java.io.FilenameFilter;
-//import java.io.IOException;
-//import java.net.URI;
+import jre.io.File;
+import jre.io.FileFilter;
+import jre.io.FilenameFilter;
+import jre.io.IOException;
+import jre.net.URI;
 import org.allbinary.TsUtil;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbFile implements AbFileInterface {
-    public static final NULL_FILE : AbFile = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_FILE = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_FILE : AbFile;
+    private static function get_NULL_FILE() : AbFile { ensureJavaStaticFields(); return jvalue_NULL_FILE; }
+    public static var NULL_FILE(get, never) : AbFile
+    #else
+    public static final NULL_FILE : AbFile = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)
+    #end
+    ;
     // throws Exception
     public static function createAbFileWithChild(file : AbFile, childPathName : String) : AbFile {
         return new AbFile(new File(file.getFile(), childPathName));
@@ -129,7 +156,7 @@ class AbFile implements AbFileInterface {
     }
 
     public function length() : haxe.Int64 {
-        return haxe.Int64.ofInt(this.file.length());
+        return jre.lang.JavaNumber.toInt64(this.file.length());
     }
 
     // throws IOException
@@ -195,11 +222,11 @@ class AbFile implements AbFileInterface {
     }
 
     public function hashCode() : Int {
-        return this.file.hashCode();
+        return jre.lang.JavaObject.hashCode(this.file);
     }
 
     public function toString() : String {
-        return this.file.toString();
+        return Std.string(this.file);
     }
 
 }

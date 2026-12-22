@@ -36,34 +36,65 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class InputAutomationModuleConfiguration {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var className : String = null;
     private var name : String = null;
     private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = null;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InputAutomationModuleConfiguration);
+        if (args.length == 0) {
+            this._newInputAutomationModuleConfiguration0();
+        }
+        else if (args.length == 2) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final node : Node = args[1];
+            this._newInputAutomationModuleConfiguration1(abeClientInformation, node);
+        }
+        else if (args.length == 3) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final name : String = args[1];
+            final className : String = args[2];
+            this._newInputAutomationModuleConfiguration2(abeClientInformation, name, className);
+        }
+        else if (args.length == 1) {
+            final inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = args[0];
+            this._newInputAutomationModuleConfiguration3(inputAutomationModuleInterface);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(abeClientInformation : AbeClientInformationInterface, node : Node) {
+    private function _newInputAutomationModuleConfiguration0() : Void {
+    }
+
+    private function _newInputAutomationModuleConfiguration1(abeClientInformation : AbeClientInformationInterface, node : Node) : Void {
         this.init(abeClientInformation, node);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(abeClientInformation : AbeClientInformationInterface, name : String, className : String) {
+    private function _newInputAutomationModuleConfiguration2(abeClientInformation : AbeClientInformationInterface, name : String, className : String) : Void {
         this.setName(name);
         this.setClassName(className);
         this.init(abeClientInformation);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(inputAutomationModuleInterface : InputAutomationModuleFactoryInterface) {
+    private function _newInputAutomationModuleConfiguration3(inputAutomationModuleInterface : InputAutomationModuleFactoryInterface) : Void {
         this.setInputAutomationModuleInterface(inputAutomationModuleInterface);
-        this.setClassName(Type.getClassName(Type.getClass(this.inputAutomationModuleInterface)));
+        this.setClassName(std.Type.getClassName(std.Type.getClass(this.inputAutomationModuleInterface)));
+    }
+
+    public function init(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.init_AbeClientInformationInterface_Node(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.init_AbeClientInformationInterface(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: init");
     }
 
     // throws Exception
-    public function init(abeClientInformation : AbeClientInformationInterface, node : Node) : Void {
+    public function init_AbeClientInformationInterface_Node(abeClientInformation : AbeClientInformationInterface, node : Node) : Void {
         var nodeList : NodeList = node.getChildNodes();
         if (nodeList != null) {
             var classNameNode : Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList);
@@ -78,14 +109,14 @@ class InputAutomationModuleConfiguration {
         }
     }
 
-    public function init(abeClientInformation : AbeClientInformationInterface) : Void {
+    public function init_AbeClientInformationInterface(abeClientInformation : AbeClientInformationInterface) : Void {
         try {
             this.logUtil.putF("Name: " + getName(), this, this.commonStrings.INIT);
             this.logUtil.putF("ClassName: " + className, this, this.commonStrings.INIT);
-            this.setInputAutomationModuleInterface((cast AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, getClassName()) : InputAutomationModuleFactoryInterface));
+            this.setInputAutomationModuleInterface((cast AbeFactory.getInstance().getInstanceFor().getInstanceFor(abeClientInformation, getClassName()) : InputAutomationModuleFactoryInterface));
         } catch (e : haxe.Exception) {
             this.logUtil.put(commonStrings.EXCEPTION, this, this.commonStrings.INIT, e);
-            throw new haxe.Exception();
+            throw new jre.lang.JavaException();
         }
     }
 

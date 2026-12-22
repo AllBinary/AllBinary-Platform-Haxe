@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.CategoryHelperFactory;
 import admin.taghelpers.CategoryRequestHelperFactory;
@@ -24,12 +24,15 @@ import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryTag extends TableTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_CategoryTag : LogUtil;
     private var xsl : String = null;
     public function new() {
         super();
+        this.logUtil_CategoryTag = LogUtil.getInstance();
         this.setTagHelperFactory(new CategoryHelperFactory());
         this.setTagRequestHelperFactory(new CategoryRequestHelperFactory());
     }
@@ -41,17 +44,17 @@ class CategoryTag extends TableTag {
     // throws LicensingException
     private function viewCategory() : String {
         try {
-            var anyType : Any = new CategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod("viewCategory", null);
+            var anyType : Any = new CategoryRequestHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "viewCategory");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view a Category";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_CategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e);
             }
             return error;
         }
@@ -60,36 +63,36 @@ class CategoryTag extends TableTag {
     // throws LicensingException
     private function viewCategories() : String {
         try {
-            var anyType : Any = new CategoryRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod("viewCategories", null);
+            var anyType : Any = new CategoryRequestHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "viewCategories");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view a Categories";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_CategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e);
             }
             return error;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
                     this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xsl);
-                    if (this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), CategoryData.getInstance().VIEW) == 0) {
                         var output : String = this.viewCategory();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             pageContext.getOut().print(output);
                         }
-                    } else if (this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), CategoryData.getInstance().VIEW) == 0) {
                         var output : String = this.viewCategories();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             pageContext.getOut().print(output);
                         }
                     } else {

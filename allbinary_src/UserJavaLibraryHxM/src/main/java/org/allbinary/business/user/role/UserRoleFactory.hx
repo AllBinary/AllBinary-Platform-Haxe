@@ -32,8 +32,35 @@ import org.allbinary.business.user.modules.admin.store.web.workflow.editor.Workf
 import org.allbinary.business.user.modules.customer.subscriber.SubscriberUserFactory;
 import org.allbinary.business.user.modules.customer.wholesale.WholesaleUserFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UserRoleFactory {
-    private static final instance : UserRoleFactory = new UserRoleFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new UserRoleFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : UserRoleFactory;
+    private static function get_instance() : UserRoleFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : UserRoleFactory
+    #else
+    private static final instance : UserRoleFactory = new UserRoleFactory()
+    #end
+    ;
     public static function getInstance() : UserRoleFactory {
         return UserRoleFactory.instance;
     }

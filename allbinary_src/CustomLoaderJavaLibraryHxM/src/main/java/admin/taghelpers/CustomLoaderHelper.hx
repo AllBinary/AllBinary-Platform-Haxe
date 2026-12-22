@@ -15,27 +15,40 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.globals.AppUrlGlobals;
 import org.allbinary.globals.URLGLOBALS;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CustomLoaderHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CustomLoaderHelper);
+        if (args.length == 2) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final pageContext : PageContext = args[1];
+            this._newCustomLoaderHelper0(hashMap, pageContext);
+        }
+        else if (args.length == 0) {
+            this._newCustomLoaderHelper1();
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
+    private function _newCustomLoaderHelper0(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
+    }
+
+    private function _newCustomLoaderHelper1() : Void {
     }
 
     // throws Exception
     public function getWebappPath() : String {
         try {
-            return org.allbinary.globals.URLGLOBALS.getWebappPath();
+            return URLGLOBALS.getWebappPath();
         } catch (e : haxe.Exception) {
             return null;
         }
@@ -48,7 +61,7 @@ class CustomLoaderHelper {
             urlGlobals.setWebappPath(path);
             URLGLOBALS.init(urlGlobals);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setWebappPath()", e);
             }
         }

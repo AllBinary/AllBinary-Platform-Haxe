@@ -21,8 +21,35 @@ import org.allbinary.globals.URLGLOBALS;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.system.loader.WebappClassLoaderInfo;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BlisketServletUtil {
-    private static final instance : BlisketServletUtil = new BlisketServletUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BlisketServletUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BlisketServletUtil;
+    private static function get_instance() : BlisketServletUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BlisketServletUtil
+    #else
+    private static final instance : BlisketServletUtil = new BlisketServletUtil()
+    #end
+    ;
     public static function getInstance() : BlisketServletUtil {
         return BlisketServletUtil.instance;
     }
@@ -31,7 +58,7 @@ class BlisketServletUtil {
         var urlGlobals : AppUrlGlobals = new AppUrlGlobals();
         urlGlobals.setWebappPath(request.getServletContext().getRealPath(AbPathData.getInstance().SEPARATOR));
         URLGLOBALS.init(urlGlobals);
-        WebappClassLoaderInfo.setLoader(getClass().getClassLoader());
+        WebappClassLoaderInfo.setLoader(jre.lang.ClassLoader.getSystemClassLoader());
     }
 
     public function new() {

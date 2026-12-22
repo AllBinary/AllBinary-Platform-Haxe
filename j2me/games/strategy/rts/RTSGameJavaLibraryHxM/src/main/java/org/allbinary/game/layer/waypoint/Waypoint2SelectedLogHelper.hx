@@ -26,16 +26,43 @@ import org.allbinary.math.PositionStrings;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instanceC : Waypoint2SelectedLogHelper = new Waypoint2SelectedLogHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new Waypoint2SelectedLogHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instanceC : Waypoint2SelectedLogHelper;
+    private static function get_instanceC() : Waypoint2SelectedLogHelper { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : Waypoint2SelectedLogHelper
+    #else
+    private static final instanceC : Waypoint2SelectedLogHelper = new Waypoint2SelectedLogHelper()
+    #end
+    ;
     public static function getInstance() : Waypoint2LogHelper {
         return Waypoint2SelectedLogHelper.instanceC;
     }
 
-    private final commonSeps : CommonSeps = CommonSeps.getInstance();
-    private final positionStrings : PositionStrings = PositionStrings.getInstance();
-    private final stringUtil : StringUtil = StringUtil.getInstance();
+    private final commonSeps : CommonSeps;
+    private final positionStrings : PositionStrings;
+    private final stringUtil : StringUtil;
     private final ENEMY_POSSIBLE_TARGET : String = " Enemy Possible Target: ";
     private final CLOSE_RANGE : String = "closeRange: ";
     private final SENSOR_RANGE : String = " sensorRange: ";
@@ -242,6 +269,10 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonSeps = CommonSeps.getInstance();
+        this.positionStrings = PositionStrings.getInstance();
+        this.stringUtil = StringUtil.getInstance();
     }
 }
 

@@ -15,27 +15,30 @@
 // Generated Code Do Not Modify
 package tags;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PropertiesTag extends CommandTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var propertiesHashMap : HashMap;
+    public final logUtil : LogUtil;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic>;
     public function new() {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        this.logUtil = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
         this.propertiesHashMap = StdUtil.getInstance().createHashMap();
     }
 
-    public function getPropertiesHashMap() : HashMap {
+    public function getPropertiesHashMap() : HashMap<Dynamic, Dynamic> {
         return this.propertiesHashMap;
     }
 
     public function doEndTag() : Int {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil.putF("Tag Ended", this, "doEndTag");
         }
         this.propertiesHashMap = StdUtil.getInstance().createHashMap();

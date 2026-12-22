@@ -27,11 +27,14 @@ import org.allbinary.logic.string.StringUtil;
 
 class CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEventListener implements UpdateMyFontInterface implements TextInterface {
     private final customTextBox : CustomTextBox;
-    private var lastText : String = StringUtil.getInstance().INIT_STRING;
-    public var hasChanged : Bool = true;
-    private var textChangeListener : TextChangeListener = TextChangeListener.getInstance();
+    private var lastText : String;
+    public var hasChanged : Bool;
+    private var textChangeListener : TextChangeListener;
     public function new(customTextBox : CustomTextBox) {
         super(AnimationBehavior.getInstance());
+        this.lastText = StringUtil.getInstance().INIT_STRING;
+        this.hasChanged = true;
+        this.textChangeListener = TextChangeListener.getInstance();
         this.customTextBox = customTextBox;
     }
 

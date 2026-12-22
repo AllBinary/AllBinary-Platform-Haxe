@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.generator;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.BasicDataTableInterface;
@@ -24,11 +24,17 @@ interface IdGeneratorEntityInterface extends BasicDataTableInterface {
     // throws Exception
     function get(name : String) : Null<haxe.Int64>;
 
-    function deleteWhere(key : String, value : String) : Void;
+    function deleteWhere(...args : Dynamic) : Dynamic;
 
-    function insert(values : BasicArrayList) : Void;
+    function deleteWhere_String_String(key : String, value : String) : Void;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert(...args : Dynamic) : Dynamic;
+
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(...args : Dynamic) : Dynamic;
+
+    function update_HashMap(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

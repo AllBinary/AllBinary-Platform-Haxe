@@ -31,9 +31,10 @@ class MineLayer extends SimpleWeaponLayer {
     private static final NAME : String = "MineLayer";
     public function new(viewPosition : ViewPositionBase) {
         super(MineLayer.NAME, RemoteInfo.REMOTE_INFO, -1, NoMovementFactory.getInstance().getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(MineWeaponResources.getInstance().RESOURCE).getInstanceFor(0), SimpleWeaponLayer.createDestroyed(), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 10, 10), viewPosition);
+        this.viewPositionEventHandler = ViewPositionEventHandler.getInstance();
     }
 
-    private final viewPositionEventHandler : ViewPositionEventHandler = ViewPositionEventHandler.getInstance();
+    private final viewPositionEventHandler : ViewPositionEventHandler;
     public override function initXYZ(x : Int, y : Int, z : Int) : Void {
         this.setPosition(x + 5, y + 5, z);
         this.viewPositionEventHandler.addListener((cast this : AllBinaryLayer));

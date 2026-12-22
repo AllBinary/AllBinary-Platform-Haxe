@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.order;
 
-//import java.io.Serializable;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.io.Serializable;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
 import org.allbinary.business.entry.EntryData;
@@ -32,7 +32,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class Order implements OrderInterface implements Serializable {
-    private final basket : BasketInterface;
+    private var basket : BasketInterface;
     private var paymentMethod : String;
     private var shippingType : String;
     private var storeName : String;
@@ -42,14 +42,30 @@ class Order implements OrderInterface implements Serializable {
     private var userCancelComment : String = null;
     private var storeComment : String = null;
     private var storeCancelComment : String = null;
-    public function new(basket : BasketInterface) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Order);
+        if (args.length == 1) {
+            final basket : BasketInterface = args[0];
+            this._newOrder0(basket);
+        }
+        else if (args.length == 6) {
+            final storeName : String = args[0];
+            final basket : BasketInterface = args[1];
+            final id : String = args[2];
+            final shippingType : String = args[3];
+            final special : String = args[4];
+            final paymentMethod : String = args[5];
+            this._newOrder1(storeName, basket, id, shippingType, special, paymentMethod);
+        }
+    }
+
+    private function _newOrder0(basket : BasketInterface) : Void {
         this.basket = basket;
         this.id = null;
         this.shippingType = StringUtil.getInstance().EMPTY_STRING;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(storeName : String, basket : BasketInterface, id : String, shippingType : String, special : String, paymentMethod : String) {
+    private function _newOrder1(storeName : String, basket : BasketInterface, id : String, shippingType : String, special : String, paymentMethod : String) : Void {
         this.storeName = storeName;
         this.basket = basket;
         this.id = id;
@@ -59,7 +75,7 @@ class Order implements OrderInterface implements Serializable {
     }
 
     public function isIdValid() : Null<Bool> {
-        if (this.getId() == null || this.getId().compareTo(StringUtil.getInstance().EMPTY_STRING) == 0 || this.getId().length() > OrderHistoryData.MAXIDLEN || !StringValidationUtil.getInstance().isNumber(this.getId())) {
+        if (this.getId() == null || jre.lang.JavaObject.compareTo(this.getId(), StringUtil.getInstance().EMPTY_STRING) == 0 || jre.lang.JavaString.length(this.getId()) > OrderHistoryData.MAXIDLEN || !StringValidationUtil.getInstance().isNumber(this.getId())) {
             return false;
         }
         return true;
@@ -71,7 +87,7 @@ class Order implements OrderInterface implements Serializable {
 
     public function getIdValidationInfo() : String {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-        if (this.getId() == null || this.getId().compareTo(EMPTY_STRING) == 0 || this.getId().length() > OrderHistoryData.MAXIDLEN || !StringValidationUtil.getInstance().isNumber(this.getId())) {
+        if (this.getId() == null || jre.lang.JavaObject.compareTo(this.getId(), EMPTY_STRING) == 0 || jre.lang.JavaString.length(this.getId()) > OrderHistoryData.MAXIDLEN || !StringValidationUtil.getInstance().isNumber(this.getId())) {
             return "Please enter a valid order Id < " + OrderHistoryData.MAXIDLEN + " digits in length.<br>";
         }
         return EMPTY_STRING;
@@ -165,8 +181,8 @@ class Order implements OrderInterface implements Serializable {
         return "Create your own Order.emailOrder";
     }
 
-    public function toHashMapOrder() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMapOrder() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(PaymentData.METHOD, this.paymentMethod);
         hashMap.put(ShippingMethodData.NAME, this.shippingType);
         hashMap.put(StoreFrontData.getInstance().NAME, this.storeName);
@@ -181,8 +197,8 @@ class Order implements OrderInterface implements Serializable {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMapOrder();
-        var keySet : Set = hashMap.keySet();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMapOrder();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var keyArray : haxe.ds.Vector<Any> = keySet.toArray();
         var size : Int = keyArray.length;
         var node : Node = document.createElement(OrderData.ORDER);

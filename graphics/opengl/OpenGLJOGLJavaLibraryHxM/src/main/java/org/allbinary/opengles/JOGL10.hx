@@ -16,9 +16,15 @@
 package org.allbinary.opengles;
 
 import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import jre.nio.Buffer;
+import jre.nio.FloatBuffer;
+import jre.nio.IntBuffer;
+import javax.microedition.khronos.opengles.GL10;
 
 //JOGLEToKhronosGL10
-class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
+class JOGL10 implements GL10 {
     public final RED : String = "red: ";
     public final GREEN : String = " green: ";
     public final BLUE : String = " blue: ";
@@ -30,18 +36,18 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
     public final LIGHT : String = "light: ";
     public final FACE : String = "face: ";
     public final TARGET : String = "target: ";
-    private final gl10 : com.jogamp.opengl.GL2;
+    private final gl10 : GL2;
     public final glu : GLU;
     public final GL_LINE : Int;
     public final GL_QUAD_STRIP : Int;
-    public function new(gl : com.jogamp.opengl.GL, gl2 : com.jogamp.opengl.GL2) {
+    public function new(gl : GL, gl2 : GL2) {
         this.gl10 = gl2;
         this.glu = GLU.createGLU(this.gl10);
-        this.GL_LINE = com.jogamp.opengl.GL2.GL_LINE;
-        this.GL_QUAD_STRIP = com.jogamp.opengl.GL2.GL_QUAD_STRIP;
+        this.GL_LINE = GL2.GL_LINE;
+        this.GL_QUAD_STRIP = GL2.GL_QUAD_STRIP;
     }
 
-    public function getJOGLGL() : com.jogamp.opengl.GL2 {
+    public function getJOGLGL() : GL2 {
         return this.gl10;
     }
 
@@ -89,15 +95,23 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glColorMask(red, green, blue, alpha);
     }
 
-    public function glColorPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void {
+    public function glColorPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glColorPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glColorPointer");
+    }
+
+    public function glColorPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         this.gl10.glColorPointer(size, type, stride, pointer);
     }
 
-    public function glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : jre.nio.Buffer) : Void {
+    public function glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : Buffer) : Void {
         this.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data);
     }
 
-    public function glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : jre.nio.Buffer) : Void {
+    public function glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : Buffer) : Void {
         this.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data);
     }
 
@@ -129,7 +143,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glDeleteTextures(n, textures, offset);
     }
 
-    public function glDeleteTextures_int_IntBuffer(n : Int, textures : jre.nio.IntBuffer) : Void {
+    public function glDeleteTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void {
         this.gl10.glDeleteTextures(n, textures);
     }
 
@@ -157,7 +171,15 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glDrawArrays(mode, first, count);
     }
 
-    public function glDrawElements(mode : Int, count : Int, type : Int, indices : jre.nio.Buffer) : Void {
+    public function glDrawElements(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glDrawElements_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glDrawElements");
+    }
+
+    public function glDrawElements_int_int_int_Buffer(mode : Int, count : Int, type : Int, indices : Buffer) : Void {
         this.gl10.glDrawElements(mode, count, type, indices);
     }
 
@@ -197,7 +219,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glFogfv(pname, params, offset);
     }
 
-    public function glFogfv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glFogfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         this.gl10.glFogfv(pname, params);
     }
 
@@ -225,7 +247,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glGenTextures(n, textures, offset);
     }
 
-    public function glGenTextures_int_IntBuffer(n : Int, textures : jre.nio.IntBuffer) : Void {
+    public function glGenTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void {
         this.gl10.glGenTextures(n, textures);
     }
 
@@ -249,7 +271,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glGetIntegerv(pname, params, offset);
     }
 
-    public function glGetIntegerv_int_IntBuffer(pname : Int, params : jre.nio.IntBuffer) : Void {
+    public function glGetIntegerv_int_IntBuffer(pname : Int, params : IntBuffer) : Void {
         this.gl10.glGetIntegerv(pname, params);
     }
 
@@ -281,7 +303,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glLightModelfv(pname, params, offset);
     }
 
-    public function glLightModelfv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glLightModelfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         this.gl10.glLightModelfv(pname, params);
     }
 
@@ -305,7 +327,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glLightfv(light, pname, params, offset);
     }
 
-    public function glLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl10.glLightfv(light, pname, params);
     }
 
@@ -333,7 +355,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glLoadMatrixf(m, offset);
     }
 
-    public function glLoadMatrixf_FloatBuffer(m : jre.nio.FloatBuffer) : Void {
+    public function glLoadMatrixf_FloatBuffer(m : FloatBuffer) : Void {
         this.gl10.glLoadMatrixf(m);
     }
 
@@ -361,7 +383,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glMaterialfv(face, pname, params, offset);
     }
 
-    public function glMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl10.glMaterialfv(face, pname, params);
     }
 
@@ -385,7 +407,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glMultMatrixf(m, offset);
     }
 
-    public function glMultMatrixf_FloatBuffer(m : jre.nio.FloatBuffer) : Void {
+    public function glMultMatrixf_FloatBuffer(m : FloatBuffer) : Void {
         this.gl10.glMultMatrixf(m);
     }
 
@@ -397,7 +419,15 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glNormal3f(nx, ny, nz);
     }
 
-    public function glNormalPointer(type : Int, stride : Int, pointer : jre.nio.Buffer) : Void {
+    public function glNormalPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glNormalPointer_int_int_Buffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glNormalPointer");
+    }
+
+    public function glNormalPointer_int_int_Buffer(type : Int, stride : Int, pointer : Buffer) : Void {
         this.gl10.glNormalPointer(type, stride, pointer);
     }
 
@@ -425,7 +455,7 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glPushMatrix();
     }
 
-    public function glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void {
+    public function glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, type : Int, pixels : Buffer) : Void {
         this.gl10.glReadPixels(x, y, width, height, format, type, pixels);
     }
 
@@ -469,7 +499,15 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glStencilOp(fail, zfail, zpass);
     }
 
-    public function glTexCoordPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void {
+    public function glTexCoordPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glTexCoordPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glTexCoordPointer");
+    }
+
+    public function glTexCoordPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         this.gl10.glTexCoordPointer(size, type, stride, pointer);
     }
 
@@ -493,11 +531,11 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glTexEnvfv(target, pname, params, offset);
     }
 
-    public function glTexEnvfv_int_int_FloatBuffer(target : Int, pname : Int, params : jre.nio.FloatBuffer) : Void {
+    public function glTexEnvfv_int_int_FloatBuffer(target : Int, pname : Int, params : FloatBuffer) : Void {
         this.gl10.glTexEnvfv(target, pname, params);
     }
 
-    public function glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void {
+    public function glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type : Int, pixels : Buffer) : Void {
         this.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type, pixels);
     }
 
@@ -505,11 +543,19 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glTexParameterf(target, pname, param);
     }
 
-    public function glTexParameteri(target : Int, pname : Int, param : Int) : Void {
+    public function glTexParameteri(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glTexParameteri_int_int_int(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glTexParameteri");
+    }
+
+    public function glTexParameteri_int_int_int(target : Int, pname : Int, param : Int) : Void {
         this.gl10.glTexParameteri(target, pname, param);
     }
 
-    public function glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void {
+    public function glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type : Int, pixels : Buffer) : Void {
         this.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
     }
 
@@ -517,7 +563,15 @@ class JOGL10 implements javax.microedition.khronos.opengles.GL10 {
         this.gl10.glTranslatef(x, y, z);
     }
 
-    public function glVertexPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void {
+    public function glVertexPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glVertexPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glVertexPointer");
+    }
+
+    public function glVertexPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         this.gl10.glVertexPointer(size, type, stride, pointer);
     }
 

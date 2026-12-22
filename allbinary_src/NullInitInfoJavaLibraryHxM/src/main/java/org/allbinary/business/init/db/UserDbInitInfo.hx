@@ -18,6 +18,7 @@ package org.allbinary.business.init.db;
 
 class UserDbInitInfo extends DbInitInfo {
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserDbInitInfo);
         if (args.length == 0) {
             super(null, false);
             this._newUserDbInitInfo0();

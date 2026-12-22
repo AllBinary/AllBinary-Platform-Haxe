@@ -22,11 +22,15 @@ interface TableMappingInterface {
     // throws Exception
     function getKey() : Any;
 
-    // throws Exception
-    function toVector() : BasicArrayList;
+    function toVector(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function toHashMap() : HashMap<Dynamic, Dynamic>;
+    function toVector_() : BasicArrayList;
+
+    function toHashMap(...args : Dynamic) : Dynamic;
+
+    // throws Exception
+    function toHashMap_() : HashMap<Dynamic, Dynamic>;
 
 }
 

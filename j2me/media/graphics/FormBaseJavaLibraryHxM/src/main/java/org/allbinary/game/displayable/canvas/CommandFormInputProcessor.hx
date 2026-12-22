@@ -40,18 +40,21 @@ import org.allbinary.util.BasicArrayList;
 
 //In general allow scrolling of the menu and selection the center item
 class CommandFormInputProcessor extends BasicMenuInputProcessor {
-    private final MOTION_GESTURE_SOURCE_ID : Int = GameKeyEventFactory.getInstance().MOTION_GESTURE_SOURCE_ID;
+    private final MOTION_GESTURE_SOURCE_ID : Int;
     private final CLICK_DELAY : Int = 150;
     private final clickTimeHelper : TimeDelayHelper;
     private final DOUBLE_CLICK_DELAY : Int = 1200;
     private final doubleClickTimeHelper : TimeDelayHelper;
-    public final isSingleKeyProcessing : Bool = InputFeatureFactory.getInstance().isSingleKeyProcessing();
+    public final isSingleKeyProcessing : Bool;
     private var form : ScrollSelectionForm;
-    private var hasPressed : Bool = false;
+    private var hasPressed : Bool;
     public function new(gameKeyEventList : BasicArrayList, playerInputId : Int, gameCanvas : MyCanvas, form : ScrollSelectionForm) {
         super(gameKeyEventList, playerInputId, gameCanvas);
+        this.MOTION_GESTURE_SOURCE_ID = GameKeyEventFactory.getInstance().MOTION_GESTURE_SOURCE_ID;
         this.clickTimeHelper = new TimeDelayHelper(this.CLICK_DELAY);
         this.doubleClickTimeHelper = new TimeDelayHelper(this.DOUBLE_CLICK_DELAY);
+        this.isSingleKeyProcessing = InputFeatureFactory.getInstance().isSingleKeyProcessing();
+        this.hasPressed = false;
         this.form = form;
     }
 

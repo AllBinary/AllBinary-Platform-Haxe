@@ -18,12 +18,23 @@ package org.allbinary.business.time;
 
 class Time {
     private var timeLong : Null<haxe.Int64>;
-    public function new(time : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Time);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final time : String = args[0];
+            this._newTime0(time);
+        }
+        else if (args.length == 1) {
+            final time : haxe.Int64 = args[0];
+            this._newTime1(time);
+        }
+    }
+
+    private function _newTime0(time : String) : Void {
         this.timeLong = time;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(time : haxe.Int64) {
+    private function _newTime1(time : haxe.Int64) : Void {
         this.timeLong = time;
     }
 
@@ -32,7 +43,7 @@ class Time {
     }
 
     public function getlong() : haxe.Int64 {
-        return haxe.Int64.ofInt(this.timeLong);
+        return jre.lang.JavaNumber.toInt64(this.timeLong);
     }
 
     public function toString() : String {

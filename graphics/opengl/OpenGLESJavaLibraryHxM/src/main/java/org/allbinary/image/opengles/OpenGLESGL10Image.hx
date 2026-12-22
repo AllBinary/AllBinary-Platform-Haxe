@@ -28,12 +28,14 @@ import org.allbinary.platform.graphics.PlatformBitmapBaseFactory;
 import org.allbinary.platform.opengles.PlatformTextureBaseFactory;
 
 @:allow(org.allbinary.image.opengles) class OpenGLESGL10Image extends OpenGLESImage {
-    private final textureVertexFloatBuffer : FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+    private final textureVertexFloatBuffer : FloatBuffer;
     private final realOpenGLESImageDraw : OpenGLESImageDraw;
-    private var openGLESImageDraw : OpenGLESImageDraw = OpenGLESImageDraw.getInstance();
+    private var openGLESImageDraw : OpenGLESImageDraw;
     public function new(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) {
         super(image, bitmapFactory, textureFactory);
+        this.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.realOpenGLESImageDraw = new OGLESGL10I_Anon_realOpenGLESImag_1ukr22u(this);
+        this.openGLESImageDraw = OpenGLESImageDraw.getInstance();
         this.initVertices();
     }
 

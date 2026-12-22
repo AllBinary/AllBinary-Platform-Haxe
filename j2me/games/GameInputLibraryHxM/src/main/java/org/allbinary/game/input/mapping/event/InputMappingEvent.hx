@@ -19,9 +19,10 @@ import org.allbinary.game.input.mapping.InputToGameKeyMapping;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class InputMappingEvent extends AllBinaryEventObject {
-    private var inputToGameKeyMapping : InputToGameKeyMapping = InputToGameKeyMapping.getNullInstance();
+    private var inputToGameKeyMapping : InputToGameKeyMapping;
     public function new(anyType : Any) {
         super(anyType);
+        this.inputToGameKeyMapping = InputToGameKeyMapping.getNullInstance();
     }
 
     public function setInputToGameKeyMapping(inputToGameKeyMapping : InputToGameKeyMapping) : Void {

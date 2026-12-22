@@ -29,7 +29,7 @@ class StoreThemeCategoryPathView extends CategoryView implements DomNodeInterfac
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = super.toXmlNode(document);
         var storeThemeCategoryInterface : StoreThemeCategoryInterface = (cast this.getCategoryInterface() : StoreThemeCategoryInterface);
         var themeArray : haxe.ds.Vector<Any> = storeThemeCategoryInterface.getThemes().toArray();

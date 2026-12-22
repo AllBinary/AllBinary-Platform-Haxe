@@ -41,9 +41,10 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABHashtable;
 
 class GameOptionsForm extends CommandForm {
-    private final meUtil : MIDPUtil = MIDPUtil.getInstance();
+    private final meUtil : MIDPUtil;
     public function new(commandListener : CommandListener, title : String, backgrounBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+        this.meUtil = MIDPUtil.getInstance();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.addConfiguration();
         final gameFeatureFormUtil : GameFeatureFormUtil = GameFeatureFormUtil.getInstance();

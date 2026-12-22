@@ -22,6 +22,7 @@ import org.allbinary.util.BasicArrayList;
 class DirectoryOrIncludeFileExtensionBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor {
     private var includesString : String;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(DirectoryOrIncludeFileExtensionBooleanFileVisitor);
         if (args.length == 1) {
             final filterStringBasicArrayList : BasicArrayList = args[0];
             super(filterStringBasicArrayList);
@@ -48,7 +49,7 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor extends IncludeFileExten
             return true;
         }
         if (this.includesString == null || file.getAbsolutePath().indexOf(this.includesString) >= 0) {
-            return super.visit(file);
+            return super.visit_AbFile(file);
         } else {
             return false;
         }

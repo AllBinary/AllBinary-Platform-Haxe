@@ -16,8 +16,35 @@
 package org.allbinary.logic.math;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class J2SEMath {
-    private static final instance : J2SEMath = new J2SEMath();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new J2SEMath();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : J2SEMath;
+    private static function get_instance() : J2SEMath { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : J2SEMath
+    #else
+    private static final instance : J2SEMath = new J2SEMath()
+    #end
+    ;
     public static function getInstance() : J2SEMath {
         return J2SEMath.instance;
     }

@@ -18,8 +18,9 @@ package org.allbinary.business.user.commerce.money.payment.gateway;
 import org.allbinary.business.context.modules.storefront.StoreFront;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
+import jre.io.Serializable;
 
-class PaymentGatewayPrimaryKey implements java.io.Serializable {
+class PaymentGatewayPrimaryKey implements Serializable {
     private var storeName : String = null;
     private var name : String = null;
     public function new(storeName : String, gatewayName : String) {
@@ -45,12 +46,12 @@ class PaymentGatewayPrimaryKey implements java.io.Serializable {
 
     public function toString() : String {
         var stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(PaymentGatewayPrimaryKey.getName());
-        stringBuffer.append(StoreFront.getName());
+        stringBuffer.append(std.Type.getClassName(PaymentGatewayPrimaryKey));
+        stringBuffer.append(std.Type.getClassName(StoreFront));
         stringBuffer.append(" =");
         stringBuffer.append(this.getStoreName());
         stringBuffer.append(CommonSeps.getInstance().SPACE);
-        stringBuffer.append(PaymentGateway.getName());
+        stringBuffer.append(std.Type.getClassName(PaymentGateway));
         stringBuffer.append("=");
         stringBuffer.append(this.getName());
         return Std.string(stringBuffer);

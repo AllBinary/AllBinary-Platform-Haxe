@@ -19,6 +19,7 @@ package org.allbinary.business.init.db;
 class LogDbInitInfo extends DbInitInfo {
     private static final INITFILE : String = "logdbinitdata.dat";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(LogDbInitInfo);
         if (args.length == 0) {
             super(INITFILE, true);
             this._newLogDbInitInfo0();

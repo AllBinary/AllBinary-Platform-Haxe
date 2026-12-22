@@ -42,7 +42,10 @@ class DomDocumentFileHelper {
     // throws Exception
     public static function save(file : AbFile, document : Document) : Void {
         var dataOutputStream : AbDataOutputStream = null;
-        try {
+        var jfin_N66120 : Int = 0; var jfinExc_N66120 : Dynamic = null;
+        do {
+            try {
+            try {
             var copyTransformerFactory : TransformerFactory = TransformerFactory.newInstance();
             var copyTransformer : Transformer = copyTransformerFactory.newTransformer();
             var domSource : DOMSource = new DOMSource(document);
@@ -57,10 +60,12 @@ class DomDocumentFileHelper {
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66120 : Dynamic) { jfin_N66120 = 1; jfinExc_N66120 = jfinx_N66120; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
         }
+        if (jfin_N66120 == 1) throw jfinExc_N66120;
     }
 
 }

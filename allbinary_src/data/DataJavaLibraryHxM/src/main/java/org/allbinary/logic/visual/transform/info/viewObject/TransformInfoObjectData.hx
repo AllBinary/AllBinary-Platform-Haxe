@@ -16,8 +16,35 @@
 package org.allbinary.logic.visual.transform.info.viewObject;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformInfoObjectData {
-    private static final instance : TransformInfoObjectData = new TransformInfoObjectData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformInfoObjectData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TransformInfoObjectData;
+    private static function get_instance() : TransformInfoObjectData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformInfoObjectData
+    #else
+    private static final instance : TransformInfoObjectData = new TransformInfoObjectData()
+    #end
+    ;
     public static function getInstance() : TransformInfoObjectData {
         return TransformInfoObjectData.instance;
     }

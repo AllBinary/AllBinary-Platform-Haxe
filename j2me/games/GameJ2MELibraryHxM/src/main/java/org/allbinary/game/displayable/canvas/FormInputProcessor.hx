@@ -34,16 +34,23 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
 class FormInputProcessor extends InputProcessor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance();
-    private final downKeyEventHandler : DownKeyEventHandler = DownKeyEventHandler.getInstance();
-    private final upGameKeyEventHandler : UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance();
-    private final inputFactory : InputFactory = InputFactory.getInstance();
-    private final platformKeyFactory : PlatformKeyFactory = PlatformKeyFactory.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
+    private final gameKeyEventFactory : GameKeyEventFactory;
+    private final downKeyEventHandler : DownKeyEventHandler;
+    private final upGameKeyEventHandler : UpGameKeyEventHandler;
+    private final inputFactory : InputFactory;
+    private final platformKeyFactory : PlatformKeyFactory;
     private final allBinaryGameCanvas : AllBinaryGameCanvas;
     public function new(allBinaryGameCanvas : AllBinaryGameCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
+        this.downKeyEventHandler = DownKeyEventHandler.getInstance();
+        this.upGameKeyEventHandler = UpGameKeyEventHandler.getInstance();
+        this.inputFactory = InputFactory.getInstance();
+        this.platformKeyFactory = PlatformKeyFactory.getInstance();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
 

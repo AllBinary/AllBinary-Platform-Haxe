@@ -28,7 +28,7 @@ class MouseInputAutomationProcessor {
     public static function process(mouseActionScriptInputInterface : MouseActionScriptInputInterface) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        logUtil.putF(new StringMaker().append("Start - Processing Mouse Input at: ").append(mouseActionScriptInputInterface.getPoint().toString()).append(" clicks: ").appendint(Std.int(mouseActionScriptInputInterface.getButtonClicks())).toString(), "MouseInputAutomationProcessor", commonStrings.PROCESS);
+        logUtil.putF(Std.string(new StringMaker().append("Start - Processing Mouse Input at: ").append(Std.string(mouseActionScriptInputInterface.getPoint())).append(" clicks: ").appendint(jre.lang.JavaNumber.toInt(mouseActionScriptInputInterface.getButtonClicks()))), "MouseInputAutomationProcessor", commonStrings.PROCESS);
         var inputRobotInterface : InputRobotInterface = mouseActionScriptInputInterface.getInputRobotInterface();
         if (mouseActionScriptInputInterface.getPoint().x != -1 && mouseActionScriptInputInterface.getPoint().y != -1) {
             inputRobotInterface.mouseMove(mouseActionScriptInputInterface.getPoint());

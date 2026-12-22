@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.template.customizer.includes.style.css;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -27,64 +27,82 @@ import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class GenericCssStyleValidation extends Validation implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new() {
-        super();
+    public var logUtil : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GenericCssStyleValidation);
+        if (args.length == 0) {
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newGenericCssStyleValidation0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Document" : Std.isOfType(args[0], Document))) {
+            final document : Document = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newGenericCssStyleValidation1(document);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newGenericCssStyleValidation2(hashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(document : Document) {
-        super();
+    private function _newGenericCssStyleValidation0() : Void {
+    }
+
+    private function _newGenericCssStyleValidation1(document : Document) : Void {
         var nodeList : NodeList = document.getElementsByTagName(StylesData.getInstance().NAME);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        super();
+    private function _newGenericCssStyleValidation2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.getFormData(hashMap);
     }
 
     // throws Exception
-    public function getFormData(hashMap : HashMap) : Void {
+    public function getFormData(hashMap : HashMap<Dynamic, Dynamic>) : Void {
     }
 
-    public function isValid() : Null<Bool> {
+    public override function isValid_() : Null<Bool> {
         try {
             var isValid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("End: " + isValid, this, this.commonStrings.IS_VALID);
             }
             return isValid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public override function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }
     }
 
-    public function toValidationInfoDoc() : Document {
+    public override function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : Document) : Node {
+    public override function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 

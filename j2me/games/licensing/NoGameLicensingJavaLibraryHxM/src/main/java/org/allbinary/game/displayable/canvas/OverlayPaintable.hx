@@ -21,9 +21,10 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class OverlayPaintable extends InitUpdatePaintable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public override function update_() : Void {

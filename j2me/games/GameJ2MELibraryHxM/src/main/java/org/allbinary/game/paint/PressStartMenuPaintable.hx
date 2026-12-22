@@ -29,17 +29,21 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.time.TimeDelayHelper;
 
 class PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface {
-    private final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfo : DisplayInfoSingleton;
     private final PRESS_START : String = "Press Screen To Start";
     private final KEY_START : String = "Press or Click F2 To Begin";
     private final MENU_START : String = "Press Start From The Menu To Begin";
     private var myFontProcessor : MyFontProcessor;
-    private var startString : String = StringUtil.getInstance().EMPTY_STRING;
-    private var timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(1100);
+    private var startString : String;
+    private var timeDelayHelper : TimeDelayHelper;
     private var flash : Bool = false;
     public function new() {
         super();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.startString = StringUtil.getInstance().EMPTY_STRING;
+        this.timeDelayHelper = new TimeDelayHelper(1100);
+        this.anchor = Anchor.TOP_LEFT;
         if (TouchScreenFactory.getInstance().isTouch()) {
             this.startString = this.PRESS_START;
         } else if (AppletUtil.isAppletLoader(this)) {
@@ -49,7 +53,7 @@ class PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface
         }
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     private var beginWidth : Int = 0;
     private var line : Int = 0;
     public function updateMeasurement(graphics : Graphics) : Void {

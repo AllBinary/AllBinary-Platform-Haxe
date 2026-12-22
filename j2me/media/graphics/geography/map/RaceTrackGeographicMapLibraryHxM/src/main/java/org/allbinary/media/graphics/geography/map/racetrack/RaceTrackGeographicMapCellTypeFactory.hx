@@ -18,13 +18,40 @@ package org.allbinary.media.graphics.geography.map.racetrack;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory {
-    private static final instanceC : RaceTrackGeographicMapCellTypeFactory = new RaceTrackGeographicMapCellTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new RaceTrackGeographicMapCellTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : RaceTrackGeographicMapCellTypeFactory;
+    private static function get_instanceC() : RaceTrackGeographicMapCellTypeFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : RaceTrackGeographicMapCellTypeFactory
+    #else
+    private static final instanceC : RaceTrackGeographicMapCellTypeFactory = new RaceTrackGeographicMapCellTypeFactory()
+    #end
+    ;
     public static function getInstance() : RaceTrackGeographicMapCellTypeFactory {
         return RaceTrackGeographicMapCellTypeFactory.instanceC;
     }
 
-    public var EMPTY_CELL_TYPE : GeographicMapCellType = new GeographicMapCellType(0, -1);
+    public var EMPTY_CELL_TYPE : GeographicMapCellType;
     public var EASY_CELL_TYPE : GeographicMapCellType;
     public final BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
     public final BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
@@ -34,10 +61,12 @@ class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory
     public final VERTICAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
     public final START_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
     public final DEFAULT_FINISH_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType;
-    public var FINISH_LINE_ROAD_CELL_TYPE : GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+    public var FINISH_LINE_ROAD_CELL_TYPE : GeographicMapCellType;
     public function new() {
         super();
+        this.EMPTY_CELL_TYPE = new GeographicMapCellType(0, -1);
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
+        this.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
         final raceTrackGeographicMapCellTypes : RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance();
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
         this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;

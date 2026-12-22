@@ -26,7 +26,14 @@ class ValidationView extends BillingAddressesView implements ValidationComponent
         super(transformInfoInterface);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         var billingAddressesEntity : BillingAddressesEntity = new BillingAddressesEntity(this.getWeblisketSession().getUserName());
         this.streetAddresses = billingAddressesEntity.get();
         if (this.streetAddresses == null) {
@@ -38,7 +45,14 @@ class ValidationView extends BillingAddressesView implements ValidationComponent
         return true;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         return "No Billing Addresses to display.<br />";
     }
 

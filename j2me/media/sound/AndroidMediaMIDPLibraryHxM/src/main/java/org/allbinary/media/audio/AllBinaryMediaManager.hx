@@ -78,7 +78,7 @@ class AllBinaryMediaManager {
                             androidMediaPlayerWrapper = (cast player2 : AndroidMediaPlayerWrapper);
                             MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer());
                         } else {
-                            throw new jre.lang.JavaException("Unknown Property Player: " + Type.getClassName(Type.getClass(player)));
+                            throw new jre.lang.JavaException("Unknown Property Player: " + std.Type.getClassName(std.Type.getClass(player)));
                         }
                     }
                 }

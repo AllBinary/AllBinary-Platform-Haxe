@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -34,37 +34,55 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //containing string values and other hashmaps of the like
 class NameSpaceRequestParams extends RequestParams {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new() {
-        super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("Constructing empty", this, this.commonStrings.CONSTRUCTOR);
+    public var logUtil_NameSpaceRequestParams : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(NameSpaceRequestParams);
+        if (args.length == 0) {
+            super();
+        this.logUtil_NameSpaceRequestParams = LogUtil.getInstance();
+            this._newNameSpaceRequestParams0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final httpServletRequest : HttpServletRequest = args[0];
+            super(httpServletRequest);
+        this.logUtil_NameSpaceRequestParams = LogUtil.getInstance();
+            this._newNameSpaceRequestParams1(httpServletRequest);
+        }
+        else if (args.length == 1) {
+            final pageContext : PageContext = args[0];
+            super(pageContext);
+        this.logUtil_NameSpaceRequestParams = LogUtil.getInstance();
+            this._newNameSpaceRequestParams2(pageContext);
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(httpServletRequest : HttpServletRequest) {
-        super(httpServletRequest);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("Constructing from HttpServletRequest", this, this.commonStrings.CONSTRUCTOR);
+    private function _newNameSpaceRequestParams0() : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("Constructing empty", this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(pageContext : PageContext) {
-        super(pageContext);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR);
+    private function _newNameSpaceRequestParams1(httpServletRequest : HttpServletRequest) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("Constructing from HttpServletRequest", this, this.commonStrings.CONSTRUCTOR);
+        }
+    }
+
+    private function _newNameSpaceRequestParams2(pageContext : PageContext) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     // throws Exception
-    private function createPackageNode(document : Document, packageName : String, packagePropertiesHashMap : HashMap) : Node {
+    private function createPackageNode(document : Document, packageName : String, packagePropertiesHashMap : HashMap<Dynamic, Dynamic>) : Node {
         final node : Node = document.createElement(packageName);
-        final propertyKeySet : Set = packagePropertiesHashMap.keySet();
+        final propertyKeySet : Set<Dynamic> = packagePropertiesHashMap.keySet();
         final propertyKeySetArray : haxe.ds.Vector<Any> = propertyKeySet.toArray();
         final size : Int = propertyKeySetArray.length;
         for (index in 0...size) {
@@ -77,8 +95,8 @@ class NameSpaceRequestParams extends RequestParams {
     }
 
     // throws Exception
-    private function createPackageMultiNode(document : Document, nameSpaceRequestParam : NameSpaceRequestParam, packageName : String, packagePropertiesHashMap : HashMap) : Node {
-        var beginIndex : Int = packageName.indexOf("[".code);
+    private function createPackageMultiNode(document : Document, nameSpaceRequestParam : NameSpaceRequestParam, packageName : String, packagePropertiesHashMap : HashMap<Dynamic, Dynamic>) : Node {
+        var beginIndex : Int = packageName.indexOf(String.fromCharCode("[".code));
         var indexValue : String = packageName.substring(beginIndex + 1, packageName.length - 1);
         var multiElementPackage : String = packageName.substring(0, beginIndex);
         var selectedValue : String = nameSpaceRequestParam.getValue();
@@ -86,8 +104,8 @@ class NameSpaceRequestParams extends RequestParams {
         if (Reflect.compare(propertyValue, NameSpaceRequestParamData.VALUE) != 0) {
             selectedValue = propertyValue;
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("\nAppending Multinode Element: " + multiElementPackage + "[" + indexValue + "] " + selectedValue, this, "createPackageMultiNode");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("\nAppending Multinode Element: " + multiElementPackage + "[" + indexValue + "] " + selectedValue, this, "createPackageMultiNode");
         }
         var nextNode : Node = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue);
         var indexNode : Node = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue);
@@ -96,32 +114,32 @@ class NameSpaceRequestParams extends RequestParams {
     }
 
     // throws Exception
-    private function getRootNode(rootElementPackage : String, packagePropertiesHashMap : HashMap, document : Document) : Node {
+    private function getRootNode(rootElementPackage : String, packagePropertiesHashMap : HashMap<Dynamic, Dynamic>, document : Document) : Node {
         var rootNode : Node = DomSearchHelper.getNodeNoThrow(rootElementPackage, document.getChildNodes());
         if (rootNode == null) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("\nAppending Document Root: " + "\nElementName: " + rootElementPackage + "\nProperties: " + Std.string(packagePropertiesHashMap), this, "getRootNode");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("\nAppending Document Root: " + "\nElementName: " + rootElementPackage + "\nProperties: " + Std.string(packagePropertiesHashMap), this, "getRootNode");
             }
             var node : Node = this.createPackageNode(document, rootElementPackage, packagePropertiesHashMap);
             document.appendChild(node);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "getRootNode");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "getRootNode");
             }
             return node;
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("\nUsing Existing Root Node", this, "getRootNode");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("\nUsing Existing Root Node", this, "getRootNode");
             }
             return rootNode;
         }
     }
 
     // throws Exception
-    private function addNewProperties(document : Document, node : Node, nextPackagePropertiesHashMap : HashMap) : Node {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF(Std.string(new StringMaker().append("\nAdding Any New Properties: ").append(Std.string(nextPackagePropertiesHashMap)).append("\nto node: ").append(node.getNodeName())), this, "addNewProperties");
+    private function addNewProperties(document : Document, node : Node, nextPackagePropertiesHashMap : HashMap<Dynamic, Dynamic>) : Node {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF(Std.string(new StringMaker().append("\nAdding Any New Properties: ").append(Std.string(nextPackagePropertiesHashMap)).append("\nto node: ").append(node.getNodeName())), this, "addNewProperties");
         }
-        final propertyNameSet : Set = nextPackagePropertiesHashMap.keySet();
+        final propertyNameSet : Set<Dynamic> = nextPackagePropertiesHashMap.keySet();
         final propertyNameSetArray : haxe.ds.Vector<Any> = propertyNameSet.toArray();
         final size : Int = propertyNameSetArray.length;
         for (index in 0...size) {
@@ -130,18 +148,18 @@ class NameSpaceRequestParams extends RequestParams {
             var valueNode : Node = DomSearchHelper.getNodeNoThrow(nextPropertyName, node.getChildNodes());
             if (valueNode != null) {
                 var existingElementNodeTextNodeValue : String = DomNodeHelper.getTextNodeValue(valueNode);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("\nIf property: \"" + nextPropertyName + " is the same as:\n" + "Node: " + node.getNodeName() + " then: " + propertyValue + "==" + existingElementNodeTextNodeValue, this, "addNewProperties");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("\nIf property: \"" + nextPropertyName + " is the same as:\n" + "Node: " + node.getNodeName() + " then: " + propertyValue + "==" + existingElementNodeTextNodeValue, this, "addNewProperties");
                 }
                 if (Reflect.compare(propertyValue, existingElementNodeTextNodeValue) != 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                        this.logUtil.putF("At least one Property from NameSpaceRequest Package was different from Node", this, "addNewProperties");
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        this.logUtil_NameSpaceRequestParams.putF("At least one Property from NameSpaceRequest Package was different from Node", this, "addNewProperties");
                     }
-                    throw new haxe.Exception("Property Modifications Should Not Occur");
+                    throw new jre.lang.JavaException("Property Modifications Should Not Occur");
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("Adding a new Property: " + nextPropertyName + "=" + propertyValue, this, "addNewProperties");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("Adding a new Property: " + nextPropertyName + "=" + propertyValue, this, "addNewProperties");
                 }
                 var newPropertyNode : Node = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue);
                 node.appendChild(newPropertyNode);
@@ -151,17 +169,17 @@ class NameSpaceRequestParams extends RequestParams {
     }
 
     // throws Exception
-    private function isElementValueTextNodeEqual(nextPackagePropertiesHashMap : HashMap, node : Node) : Bool {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("\nComparing the value property in: " + Std.string(nextPackagePropertiesHashMap) + "\nto node child leaves of node: " + node.getNodeName(), this, "isElementValueTextNodeEqual");
+    private function isElementValueTextNodeEqual(nextPackagePropertiesHashMap : HashMap<Dynamic, Dynamic>, node : Node) : Bool {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("\nComparing the value property in: " + Std.string(nextPackagePropertiesHashMap) + "\nto node child leaves of node: " + node.getNodeName(), this, "isElementValueTextNodeEqual");
         }
         var propertyValue : String = (cast nextPackagePropertiesHashMap.get(DomData.VALUE) : String);
         var valueNode : Node = DomSearchHelper.getNodeNoThrow(DomData.VALUE, node.getChildNodes());
         if (valueNode != null) {
             var existingElementNodeTextNodeValue : String = DomNodeHelper.getTextNodeValue(valueNode);
             if (Reflect.compare(propertyValue, existingElementNodeTextNodeValue) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("Value Node is the same", this, "isElementValueTextNodeEqual");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("Value Node is the same", this, "isElementValueTextNodeEqual");
                 }
                 return true;
             }
@@ -172,9 +190,9 @@ class NameSpaceRequestParams extends RequestParams {
     }
 
     // throws Exception
-    private function isElementValueTextNodeUnique(nextPackagePropertiesHashMap : HashMap, elementNodeVector : BasicArrayList) : Int {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("\nComparing Properties of: " + elementNodeVector.size() + " Nodes", this, "isElementValueTextNodeUnique");
+    private function isElementValueTextNodeUnique(nextPackagePropertiesHashMap : HashMap<Dynamic, Dynamic>, elementNodeVector : BasicArrayList) : Int {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("\nComparing Properties of: " + elementNodeVector.size() + " Nodes", this, "isElementValueTextNodeUnique");
         }
         final size : Int = elementNodeVector.size();
         for (index in 0...size) {
@@ -193,41 +211,41 @@ class NameSpaceRequestParams extends RequestParams {
         final size : Int = packageVector.size();
         for (index in 1...size) {
             var nextPackageName : String = (cast packageVector.get(index) : String);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF(Std.string(new StringMaker().append("\nTrying to Add Child to Node: ").append(node.getNodeName()).append("\nwith new PackageName: ").append(nextPackageName)), this, "addChildren");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF(Std.string(new StringMaker().append("\nTrying to Add Child to Node: ").append(node.getNodeName()).append("\nwith new PackageName: ").append(nextPackageName)), this, "addChildren");
             }
-            var nextPackagePropertiesHashMap : HashMap = nameSpaceRequestParam.getPackageProperties(index);
+            var nextPackagePropertiesHashMap : HashMap<Dynamic, Dynamic> = nameSpaceRequestParam.getPackageProperties(index);
             var elementNodeVector : BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node.getChildNodes());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("\nDocument Contains " + elementNodeVector.size() + " Node(s) With Same Name", this, "addChildren");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("\nDocument Contains " + elementNodeVector.size() + " Node(s) With Same Name", this, "addChildren");
             }
             var isElementValueTextNodeUniqueIndex : Int = this.isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector);
             if ((elementNodeVector.size() == 0 || isElementValueTextNodeUniqueIndex == -1) && !StringTools.endsWith(nextPackageName, CommonSeps.getInstance().BRACKET_CLOSE)) {
                 var nextNode : Node = this.createPackageNode(document, nextPackageName, nextPackagePropertiesHashMap);
                 node.appendChild(nextNode);
                 node = nextNode;
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("\nAppended Package: " + node.getNodeName(), this, "addChildren");
-                    this.logUtil.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "addChildren");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("\nAppended Package: " + node.getNodeName(), this, "addChildren");
+                    this.logUtil_NameSpaceRequestParams.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "addChildren");
                 }
             } else if (StringTools.endsWith(nextPackageName, CommonSeps.getInstance().BRACKET_CLOSE)) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("Package is MultiNode: just append", this, "addChildren");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("Package is MultiNode: just append", this, "addChildren");
                 }
                 var nextNode : Node = this.createPackageMultiNode(document, nameSpaceRequestParam, nextPackageName, nextPackagePropertiesHashMap);
                 node.appendChild(nextNode);
                 node = nextNode;
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("\nAppended Multinode Element: " + XmlDocumentHelper.toString(document), this, "addChildren");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("\nAppended Multinode Element: " + XmlDocumentHelper.toString(document), this, "addChildren");
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren");
                 }
                 var nodeNameDuplicateNode : Node = (cast elementNodeVector.get(isElementValueTextNodeUniqueIndex) : Node);
                 node = this.addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("\nDuplicate Node Found: Moving to next child ^", this, "addChildre");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_NameSpaceRequestParams.putF("\nDuplicate Node Found: Moving to next child ^", this, "addChildre");
                 }
             }
         }
@@ -236,15 +254,15 @@ class NameSpaceRequestParams extends RequestParams {
 
     // throws Exception
     private function addNameSpace(key : String, value : String, document : Document) : Document {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF(Std.string(new StringMaker().append("NameSpace key: ").append(key).append(" Value: ").append(value)), this, "addNameSpace");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF(Std.string(new StringMaker().append("NameSpace key: ").append(key).append(" Value: ").append(value)), this, "addNameSpace");
         }
         final nameSpaceRequestParam : NameSpaceRequestParam = new NameSpaceRequestParam(key, value);
         final packageVector : BasicArrayList = nameSpaceRequestParam.getPackages();
         final size : Int = packageVector.size();
         for (index in 0...size) {
             var packageName : String = (cast packageVector.get(index) : String);
-            var packagePropertiesHashMap : HashMap = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName));
+            var packagePropertiesHashMap : HashMap<Dynamic, Dynamic> = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName));
             var rootNode : Node = this.getRootNode(packageName, packagePropertiesHashMap, document);
             if (index < size - 1) {
                 return this.addChildren(document, (cast rootNode : Node), nameSpaceRequestParam);
@@ -254,37 +272,37 @@ class NameSpaceRequestParams extends RequestParams {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public override function toHashMap() : HashMap<Dynamic, Dynamic> {
         var document : Document = DomDocumentHelper.create();
-        final hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        final keys : Set = this.getMap().keySet();
+        final hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        final keys : Set<Dynamic> = this.getMap().keySet();
         final keyArray : haxe.ds.Vector<Any> = keys.toArray();
         final keySize : Int = keyArray.length;
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("NameSpace Request Size: " + keys.size(), this, "toHashMap");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("NameSpace Request Size: " + keys.size(), this, "toHashMap");
         }
         for (i in 0...keySize) {
             var key : String = (cast keyArray[i] : String);
             var anyType : Any = this.getMap().get(key);
-            var className : String = (cast Type.getClassName(Type.getClass(anyType)) : String);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("Request Param Class: " + className, this, "toHashMap");
+            var className : String = (cast std.Type.getClassName(std.Type.getClass(anyType)) : String);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("Request Param Class: " + className, this, "toHashMap");
             }
             if (Std.isOfType(this.getMap().get(key), String)) {
                 var value : String = (cast this.getMap().get(key) : String);
-                if (key.indexOf(NameSpaceRequestParamData.NAME) < 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                        this.logUtil.putF("Not NameSpace key: " + key + " Value: " + value, this, "toHashMap()");
+                if (key.indexOf(jre.lang.JavaString.text(NameSpaceRequestParamData.NAME)) < 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        this.logUtil_NameSpaceRequestParams.putF("Not NameSpace key: " + key + " Value: " + value, this, "toHashMap()");
                     }
                     hashMap.put(key, value);
                 } else {
                     document = this.addNameSpace(key, value, document);
                 }
-            } else if (Std.isOfType(this.getMap().get(key), haxe.ds.Vector)) {
+            } else if (jre.lang.JavaObject.isArray(this.getMap().get(key))) {
                 var values : haxe.ds.Vector<String> = (cast this.getMap().get(key) : haxe.ds.Vector<String>);
-                if (key.indexOf(NameSpaceRequestParamData.NAME) < 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                        this.logUtil.putF("Not NameSpace key: " + key + " Value: " + values[0], this, "toHashMap()");
+                if (key.indexOf(jre.lang.JavaString.text(NameSpaceRequestParamData.NAME)) < 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        this.logUtil_NameSpaceRequestParams.putF("Not NameSpace key: " + key + " Value: " + values[0], this, "toHashMap()");
                     }
                     hashMap.put(key, values[0]);
                 } else {
@@ -292,8 +310,8 @@ class NameSpaceRequestParams extends RequestParams {
                 }
             }
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil.putF("NameSpaceRequestParams: " + Std.string(this.getMap()) + "\ntoHashMap(): " + Std.string(hashMap) + "\nDocument Created: " + XmlDocumentHelper.toString(document), this, "toHashMap()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            this.logUtil_NameSpaceRequestParams.putF("NameSpaceRequestParams: " + Std.string(this.getMap()) + "\ntoHashMap(): " + Std.string(hashMap) + "\nDocument Created: " + XmlDocumentHelper.toString(document), this, "toHashMap()");
         }
         hashMap.put(NameSpaceRequestParamData.DOCUMENT, document);
         return hashMap;

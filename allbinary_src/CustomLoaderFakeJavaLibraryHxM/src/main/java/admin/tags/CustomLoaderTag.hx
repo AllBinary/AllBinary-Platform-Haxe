@@ -23,13 +23,16 @@ import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.CustomTagSupport;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CustomLoaderTag extends CustomTagSupport {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var command : String = null;
     private var webappPath : String = null;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public function setCommand(command : String) : Void {
@@ -47,7 +50,7 @@ class CustomLoaderTag extends CustomTagSupport {
             urlGlobals.setWebappPath(this.webappPath);
             URLGLOBALS.init(urlGlobals);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setCustomLoaderWebappPath()", e);
             }
         }
@@ -56,7 +59,7 @@ class CustomLoaderTag extends CustomTagSupport {
     // throws JspTagException
     public function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG);
             }
             if (this.command != null) {

@@ -26,7 +26,14 @@ class SelectExistingValidationView extends HttpStoreComponentView implements Val
         super(transformInfoInterface);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         return true;
     }
 
@@ -38,12 +45,19 @@ class SelectExistingValidationView extends HttpStoreComponentView implements Val
         return null;
     }
 
-    // throws Exception
-    public function validationInfo() : String {
-        throw new haxe.Exception("validationInfo");
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
     }
 
-    public function toXmlDoc() : Document {
+    // throws Exception
+    public function validationInfo_() : String {
+        throw new jre.lang.JavaException("validationInfo");
+    }
+
+    public override function toXmlDoc() : Document {
         return null;
     }
 
@@ -52,7 +66,7 @@ class SelectExistingValidationView extends HttpStoreComponentView implements Val
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         return new SelectExistingView(this.getTransformInfoInterface()).view();
     }
 

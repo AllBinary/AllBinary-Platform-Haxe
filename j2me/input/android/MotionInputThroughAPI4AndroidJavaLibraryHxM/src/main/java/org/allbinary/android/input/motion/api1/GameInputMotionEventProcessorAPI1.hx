@@ -22,8 +22,36 @@ import org.allbinary.input.motion.MotionRecognizer;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventProcessor {
-    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Any;
+    private static function get_instance() : Any { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : Any
+    #else
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getInstance() : GameInputMotionEventProcessorAPI1 {
         if (GameInputMotionEventProcessorAPI1.instance == NullUtil.getInstance().NULL_OBJECT) {
             GameInputMotionEventProcessorAPI1.instance = new GameInputMotionEventProcessorAPI1();
@@ -31,16 +59,18 @@ class GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventProcesso
         return (cast GameInputMotionEventProcessorAPI1.instance : GameInputMotionEventProcessorAPI1);
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final motionRecognizer : MotionRecognizer = new AllMotionRecognizer();
+    public final logUtil : LogUtil;
+    private final motionRecognizer : MotionRecognizer;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.motionRecognizer = new AllMotionRecognizer();
     }
 
     public override function process(motionEvent : MotionEvent) : Void {
         try {
-            var x : Int = Std.int(motionEvent.getX());
-            var y : Int = Std.int(motionEvent.getY());
+            var x : Int = jre.lang.JavaNumber.toInt(motionEvent.getX());
+            var y : Int = jre.lang.JavaNumber.toInt(motionEvent.getY());
             var action : Int = motionEvent.getAction();
             if (action == MotionEvent.ACTION_DOWN) {
                 this.motionRecognizer.processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);

@@ -116,43 +116,75 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface implements MenuListener implements DisplayChangeEventListener implements DemoPaintableInterface {
-    public final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
-    public final myCommandsFactory : MyCommandsFactory = MyCommandsFactory.getInstance();
-    public final gameAdStateFactory : GameAdStateFactory = GameAdStateFactory.getInstance();
-    public final gameInputStrings : GameInputStrings = GameInputStrings.getInstance();
-    public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
-    private final threadFactoryUtil : ThreadFactoryUtil = ThreadFactoryUtil.getInstance();
-    public final formUtil : FormUtil = FormUtil.getInstance();
-    public var fullscreenPaintable : Paintable = FullScreenPaintableFactory.getInstance().paintable;
-    private var basicGameDemoPaintable : StatePaintable = StatePaintableFactory.getInstance();
-    private var specialAnimationInterface : SpecialAnimation = SpecialAnimation.getInstance();
-    private var paintedSpecialAnimationInterface : Animation = SpecialAnimation.getInstance();
-    private final fullScreenUtil : FullScreenUtil = FullScreenUtil.getInstance();
-    private var gameCanvas : AllBinaryGameCanvas = NullGameCanvas.getInstance();
-    private final highScoresHelper : HighScoresHelperBase = new HighScoresHelper();
-    private final realHighScoresPaintable : HighScoresPaintable = new HighScoresPaintable();
-    private var highScoresPaintable : Paintable = NullPaintable.getInstance();
-    private var state : Int = 0;
-    private var canvasThread : Thread = NullThread.NULL_THREAD;
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(6000);
+    public final basicColorFactory : BasicColorFactory;
+    public final myCommandsFactory : MyCommandsFactory;
+    public final gameAdStateFactory : GameAdStateFactory;
+    public final gameInputStrings : GameInputStrings;
+    public final gameStateFactory : GameStateFactory;
+    private final threadFactoryUtil : ThreadFactoryUtil;
+    public final formUtil : FormUtil;
+    public var fullscreenPaintable : Paintable;
+    private var basicGameDemoPaintable : StatePaintable;
+    private var specialAnimationInterface : SpecialAnimation;
+    private var paintedSpecialAnimationInterface : Animation;
+    private final fullScreenUtil : FullScreenUtil;
+    private var gameCanvas : AllBinaryGameCanvas;
+    private final highScoresHelper : HighScoresHelperBase;
+    private final realHighScoresPaintable : HighScoresPaintable;
+    private var highScoresPaintable : Paintable;
+    private var state : Int;
+    private var canvasThread : Thread;
+    private final timeDelayHelper : TimeDelayHelper;
     private var basicColor : BasicColor;
     public final abeClientInformation : AbeClientInformationInterface;
     private final highScoresFactoryInterface : HighScoresFactoryInterface;
-    private var menuInputProcessor : BasicMenuInputProcessor = NoMenuInputProcessor.getInstance();
-    private var menuForm : ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm();
+    private var menuInputProcessor : BasicMenuInputProcessor;
+    private var menuForm : ScrollSelectionForm;
     private final gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory;
     private var initialized : Bool = false;
     private final demoGameRunnable : DemoGameStartupRunnable;
-    private var defaultPaintableInterface : Paintable = NullPaintable.getInstance();
-    private var paintableInterface : PaintableInterface = NullPaintable.getInstance();
+    private var defaultPaintableInterface : Paintable;
+    private var paintableInterface : PaintableInterface;
     private final overlayPaintable : InitUpdatePaintable;
-    private final progressPaintable : PaintableInterface = ProgressCanvasFactory.getLazyInstance();
-    private var tempWait : Int = NullWaitGameRunnable.getInstance().WAIT;
-    private final inputToGameKeyMapping : InputToGameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping();
-    public var gameRunnable : GameRunnable = NullWaitGameRunnable.getInstance();
+    private final progressPaintable : PaintableInterface;
+    private var tempWait : Int;
+    private final inputToGameKeyMapping : InputToGameKeyMapping;
+    public var gameRunnable : GameRunnable;
     public function new(abeClientInformation : AbeClientInformationInterface, commandListener : CommandListener, highScoresFactoryInterface : HighScoresFactoryInterface, paintable : Paintable, overlayPaintable : InitUpdatePaintable, gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory, isContinue : Bool) {
         super(commandListener, CurrentDisplayableFactory.getInstance().DEFAULT_CHILD_NAME_LIST, true);
+        this.basicColorFactory = BasicColorFactory.getInstance();
+        this.myCommandsFactory = MyCommandsFactory.getInstance();
+        this.gameAdStateFactory = GameAdStateFactory.getInstance();
+        this.gameInputStrings = GameInputStrings.getInstance();
+        this.gameStateFactory = GameStateFactory.getInstance();
+        this.threadFactoryUtil = ThreadFactoryUtil.getInstance();
+        this.formUtil = FormUtil.getInstance();
+        this.fullscreenPaintable = FullScreenPaintableFactory.getInstance().paintable;
+        this.basicGameDemoPaintable = StatePaintableFactory.getInstance();
+        this.specialAnimationInterface = SpecialAnimation.getInstance();
+        this.paintedSpecialAnimationInterface = SpecialAnimation.getInstance();
+        this.fullScreenUtil = FullScreenUtil.getInstance();
+        this.gameCanvas = NullGameCanvas.getInstance();
+        this.highScoresHelper = new HighScoresHelper();
+        this.realHighScoresPaintable = new HighScoresPaintable();
+        this.highScoresPaintable = NullPaintable.getInstance();
+        this.state = 0;
+        this.canvasThread = NullThread.NULL_THREAD;
+        this.timeDelayHelper = new TimeDelayHelper(6000);
         this.basicColor = this.basicColorFactory.RED;
+        this.menuInputProcessor = NoMenuInputProcessor.getInstance();
+        this.menuForm = ScrollSelectionForm.getNullScrollSelectionForm();
+        this.defaultPaintableInterface = NullPaintable.getInstance();
+        this.paintableInterface = NullPaintable.getInstance();
+        this.progressPaintable = ProgressCanvasFactory.getLazyInstance();
+        this.tempWait = NullWaitGameRunnable.getInstance().WAIT;
+        this.inputToGameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping();
+        this.gameRunnable = NullWaitGameRunnable.getInstance();
+        this.isSingleKeyRepeatableProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS);
+        this.NONE = GameKeyFactory.getInstance().NONE;
+        this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
+        this.lastKeyNotMapped = -1;
+        this.baseGameStatistics = GameStatisticsFactory.getInstance();
         this.abeClientInformation = abeClientInformation;
         this.setWait(NullWaitGameRunnable.getInstance().WAIT);
         this.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface;
@@ -302,16 +334,16 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface i
         this.removeGameKeyEvent(keyCode, false);
     }
 
-    private var isSingleKeyRepeatableProcessing : Bool = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS);
+    private var isSingleKeyRepeatableProcessing : Bool;
     public override function keyRepeatedByDevice(keyCode : Int, deviceId : Int) : Void {
         if (this.isSingleKeyRepeatableProcessing) {
             this.addGameKeyEvent(keyCode, true);
         }
     }
 
-    private final NONE : GameKey = GameKeyFactory.getInstance().NONE;
-    private final gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance();
-    private var lastKeyNotMapped : Int = -1;
+    private final NONE : GameKey;
+    private final gameKeyEventFactory : GameKeyEventFactory;
+    private var lastKeyNotMapped : Int;
     private function addGameKeyEvent(keyCode : Int, repeated : Bool) : Void {
         try {
             var gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this, keyCode);
@@ -614,15 +646,20 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface i
                 currentDisplayableFactory.setRunnable(demoGameRunnable);
                 currentDisplayableFactory.setMyCanvas(this);
             } else {
-                while (this.isRunning()) {
-                    this.run3();
-                }
-                this.end();
+                this.runCanvasLoop();
             }
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
         }
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
+    }
+
+    // throws Exception
+    private function runCanvasLoop() : Void {
+        while (this.isRunning()) {
+            this.run3();
+        }
+        this.end();
     }
 
     // throws Exception
@@ -651,7 +688,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface i
     }
 
     private static final BOT_GAME_STATS : String = "Bot Game Statistics: ";
-    private final baseGameStatistics : BaseGameStatistics = GameStatisticsFactory.getInstance();
+    private final baseGameStatistics : BaseGameStatistics;
     // throws Exception
     public function end() : Void {
         final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();

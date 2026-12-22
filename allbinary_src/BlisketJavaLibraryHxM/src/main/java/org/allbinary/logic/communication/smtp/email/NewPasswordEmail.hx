@@ -26,6 +26,8 @@ import org.allbinary.logic.communication.smtp.info.BasicEmailInfo;
 import org.allbinary.logic.communication.smtp.info.EmailInfo;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class NewPasswordEmail {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -48,17 +50,17 @@ class NewPasswordEmail {
     // throws Exception
     private function notifyStoreAdmin() : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("notifyStoreAdmin", this, "notifyStoreAdmin");
             }
             var emailSubject : String = "New Password For User: " + this.userInterface.getUserName();
             var emailBody : String = "New Password: " + this.newPassword;
             var basicEmailInfo : BasicEmailInfo = (cast new AdminEmailInfo(emailSubject, emailBody) : BasicEmailInfo);
             var emailInfo : EmailInfo = new EmailInfo(basicEmailInfo);
-            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD);
+            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD);
             adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "emailAdmin", e);
             }
         }
@@ -67,17 +69,17 @@ class NewPasswordEmail {
     // throws Exception
     private function notifyUser() : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email User", this, "notifyUser()");
             }
             var subject : String = "New Password";
             var body : String = "New Password: " + this.newPassword;
             var basicEmailInfo : BasicEmailInfo = (cast new AdminEmailInfo(subject, body) : BasicEmailInfo);
             var emailInfo : EmailInfo = new EmailInfo(basicEmailInfo);
-            var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, this.userInterface);
+            var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, this.userInterface);
             userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "notifyUser", e);
             }
             throw e;

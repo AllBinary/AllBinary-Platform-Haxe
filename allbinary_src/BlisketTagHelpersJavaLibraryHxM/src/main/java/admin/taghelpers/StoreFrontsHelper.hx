@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -28,82 +28,86 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.visual.dhtml.html.select.HtmlSelect;
 import org.allbinary.string.CommonPhoneStrings;
 import org.allbinary.string.CommonSeps;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFrontsHelper extends BasicTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final portion : Portion;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonPhoneStrings = CommonPhoneStrings.getInstance();
         this.portion = new Portion(hashMap);
     }
 
-    public function drop() : String {
+    public override function drop() : String {
         try {
             var success : String = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().dropTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to drop storefronts table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
             }
             return error;
         }
     }
 
-    public function create() : String {
+    public override function create() : String {
         try {
             var success : String = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().createTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to create new storefronts table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "create()", e);
             }
             return error;
         }
     }
 
-    public function restore() : String {
+    public override function restore() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().restoreTable(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance(), this.portion);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to restore backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "restore()", e);
             }
             return error;
         }
     }
 
-    public function backup() : String {
+    public override function backup() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().backupTable(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to make backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "backup()", e);
             }
             return error;
         }
     }
 
-    private final commonPhoneStrings : CommonPhoneStrings = CommonPhoneStrings.getInstance();
+    private final commonPhoneStrings : CommonPhoneStrings;
     private static final CLASS : String = "class";
     private static final TEXT : String = "text";
     public function generateSelect() : String {
@@ -118,13 +122,13 @@ class StoreFrontsHelper extends BasicTable {
                 storeSelect.addOption(storeName);
             }
             success += storeSelect;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "generateSelect()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to generate storefronts select";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "generateSelect()", e);
             }
             return error;

@@ -29,9 +29,10 @@ import org.allbinary.util.BasicArrayList;
 
 class BasicInputMappingHelpPaintable extends HelpPaintable {
     private var gameInputMappingArray : haxe.ds.Vector<GameInputMapping>;
-    private final NONE : GameKey = GameKeyFactory.getInstance().NONE;
+    private final NONE : GameKey;
     public function new(gameInputMappingArray : haxe.ds.Vector<GameInputMapping>, basicColor : BasicColor) {
         super("Help Screen", BasicColorFactory.getInstance().BLACK, basicColor);
+        this.NONE = GameKeyFactory.getInstance().NONE;
         this.gameInputMappingArray = gameInputMappingArray;
         this.update(this.NONE, this.NONE);
     }

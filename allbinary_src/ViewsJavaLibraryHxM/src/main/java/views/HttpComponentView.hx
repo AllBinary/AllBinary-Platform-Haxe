@@ -31,22 +31,27 @@ import org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class HttpComponentView extends TransformInfoHttpComposite implements TransformInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil_HttpComponentView : LogUtil;
+    public final abeClientInformation : AbeClientInformationInterface;
     private var domNodeInterfaceVector : BasicArrayList;
     private var transformDocumentInterface : TransformDocumentInterface = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_HttpComponentView = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
+        this.NO_TYPE = 0;
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_HttpComponentView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
         }
         this.domNodeInterfaceVector = new BasicArrayListD();
         this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()));
     }
 
-    public var NO_TYPE : Int = 0;
+    public var NO_TYPE : Int;
     public function getTypeId() : Int {
         return this.NO_TYPE;
     }
@@ -73,8 +78,8 @@ class HttpComponentView extends TransformInfoHttpComposite implements TransformI
             }
             return this.getTransformDocumentInterface().getDoc();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlDoc()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_HttpComponentView.put(this.commonStrings.EXCEPTION, this, "toXmlDoc()", e);
             }
             throw e;
         }
@@ -93,16 +98,23 @@ class HttpComponentView extends TransformInfoHttpComposite implements TransformI
         return this.getTransformDocumentInterface().getDoc();
     }
 
+    public function view(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.view_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: view");
+    }
+
     // throws Exception
-    public function view() : String {
+    public function view_() : String {
         try {
             this.toXmlDoc();
             var success : String = XmlDocumentHelper.toString(this.getDoc());
             var result : String = new BasicTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_HttpComponentView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

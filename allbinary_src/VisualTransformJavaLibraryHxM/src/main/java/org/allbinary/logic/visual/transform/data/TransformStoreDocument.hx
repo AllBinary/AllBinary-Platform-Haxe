@@ -22,35 +22,51 @@ import org.allbinary.logic.communication.http.request.RequestParams;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.search.SearchRequest;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformStoreDocument extends TransformHttpRequestDocument {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new(pageContext : PageContext, weblisketSession : WeblisketSession) {
-        super(pageContext, weblisketSession);
+    public var logUtil_TransformStoreDocument : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransformStoreDocument);
+        if (args.length == 2) {
+            final pageContext : PageContext = args[0];
+            final weblisketSession : WeblisketSession = args[1];
+            super(pageContext, weblisketSession);
+        this.logUtil_TransformStoreDocument = LogUtil.getInstance();
+            this._newTransformStoreDocument0(pageContext, weblisketSession);
+        }
+        else if (args.length == 1) {
+            final searchRequest : SearchRequest = args[0];
+            super(searchRequest);
+        this.logUtil_TransformStoreDocument = LogUtil.getInstance();
+            this._newTransformStoreDocument1(searchRequest);
+        }
+    }
+
+    private function _newTransformStoreDocument0(pageContext : PageContext, weblisketSession : WeblisketSession) : Void {
         try {
             var storeName : String = weblisketSession.getStoreName();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Using Session StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_TransformStoreDocument.putF("Using Session StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR);
             }
             this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(this.getDoc()));
             this.getBaseNode().appendChild(new RequestParams((cast pageContext.getRequest() : HttpServletRequest)).toXmlNode(this.getDoc()));
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
             }
             throw e;
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(searchRequest : SearchRequest) {
-        super(searchRequest);
+    private function _newTransformStoreDocument1(searchRequest : SearchRequest) : Void {
         try {
             this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(this.getDoc()));
             this.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(this.getDoc()));
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
             }
             throw e;
         }

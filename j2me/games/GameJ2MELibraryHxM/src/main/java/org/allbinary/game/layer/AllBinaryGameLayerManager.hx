@@ -27,8 +27,37 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryGameLayerManager extends AllBinaryLayerManager {
-    private static var NULL_ALLBINARY_LAYER_MANAGER : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_LAYER_MANAGER = NullUtil.getInstance().NULL_OBJECT;
+            jvalue_ID = SmallIntegerSingletonFactory.getInstance().getAt(22);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_LAYER_MANAGER : Any;
+    private static function get_NULL_ALLBINARY_LAYER_MANAGER() : Any { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_LAYER_MANAGER; }
+    private static function set_NULL_ALLBINARY_LAYER_MANAGER(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_LAYER_MANAGER = v; }
+    private static var NULL_ALLBINARY_LAYER_MANAGER(get, set) : Any
+    #else
+    private static var NULL_ALLBINARY_LAYER_MANAGER : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : AllBinaryGameLayerManager {
         if (AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER == NullUtil.getInstance().NULL_OBJECT) {
             AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER = new AllBinaryGameLayerManager(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, GameInfo.NONE);
@@ -36,13 +65,21 @@ class AllBinaryGameLayerManager extends AllBinaryLayerManager {
         return (cast AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER : AllBinaryGameLayerManager);
     }
 
-    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(22);
+    #if cpp
+    private static var jvalue_ID : Null<Int>;
+    private static function get_ID() : Null<Int> { ensureJavaStaticFields(); return jvalue_ID; }
+    public static var ID(get, never) : Null<Int>
+    #else
+    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(22)
+    #end
+    ;
     private var backgroundBasicColor : BasicColor;
     private var foregroundBasicColor : BasicColor;
     private var gameInfo : GameInfo;
-    private var playerGameInputCompositeInterface : PlayerGameInputCompositeInterface = NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE;
+    private var playerGameInputCompositeInterface : PlayerGameInputCompositeInterface;
     public function new(backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor, gameInfo : GameInfo) {
         super();
+        this.playerGameInputCompositeInterface = NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE;
         this.backgroundBasicColor = backgroundBasicColor;
         this.foregroundBasicColor = foregroundBasicColor;
         var itemColorFactory : ItemColorFactory = ItemColorFactory.getInstance();

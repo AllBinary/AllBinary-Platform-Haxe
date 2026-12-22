@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory;
 import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface;
@@ -23,7 +23,7 @@ import views.admin.payment.PaymentProcessorComponent;
 
 class PaymentProcessHelper extends TagHelper {
     private var paymentProcessorComponent : PaymentProcessorComponent;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
         var transformInfoInterface : TransformInfoHttpInterface = (cast TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext) : TransformInfoHttpInterface);
         this.paymentProcessorComponent = new PaymentProcessorComponent(transformInfoInterface);

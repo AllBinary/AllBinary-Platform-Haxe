@@ -15,14 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import java.awt.*;
+//import java.awt.Point;
+//import java.awt.Graphics2D;
 //import java.awt.image.BufferedImage;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonLabels;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImagesRatioUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImagesRatioUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImagesRatioUtil = new ImagesRatioUtil();
+    #if cpp
+    private static var jvalue_instance : ImagesRatioUtil;
+    private static function get_instance() : ImagesRatioUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImagesRatioUtil
+    #else
+    private static final instance : ImagesRatioUtil = new ImagesRatioUtil()
+    #end
+    ;
     public static function getInstance() : ImagesRatioUtil {
         return ImagesRatioUtil.instance;
     }
@@ -36,9 +64,9 @@ class ImagesRatioUtil {
         if (bufferedImageArray.length < totalImages) {
             end = bufferedImageArray.length;
         }
-        final ratio : Float = (bufferedImageArray[0].getWidth() / bufferedImageArray[0].getHeight());
+        final ratio : Float = (jre.lang.JavaNumber.toFloat(bufferedImageArray[0].getWidth())/ jre.lang.JavaNumber.toFloat(bufferedImageArray[0].getHeight()));
         for (index in 1...end) {
-            if (ratio != (bufferedImageArray[index].getWidth() / bufferedImageArray[index].getHeight())) {
+            if (ratio != (jre.lang.JavaNumber.toFloat(bufferedImageArray[index].getWidth())/ jre.lang.JavaNumber.toFloat(bufferedImageArray[index].getHeight()))) {
                 return false;
             }
         }
@@ -52,26 +80,36 @@ class ImagesRatioUtil {
             end = bufferedImageArray.length;
         }
         for (index in 0...end) {
-            ratio += (bufferedImageArray[index].getWidth() / bufferedImageArray[index].getHeight());
+            ratio += (jre.lang.JavaNumber.toFloat(bufferedImageArray[index].getWidth())/ jre.lang.JavaNumber.toFloat(bufferedImageArray[index].getHeight()));
         }
         return (ratio / end);
     }
 
+    public function fudge(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.fudge_BufferedImage_double(args[0], args[1]);
+        }
+        if (args.length == 3) {
+            return this.fudge_BufferedImageArray_int_double(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: fudge");
+    }
+
     // throws Exception
-    public function fudge(bufferedImage : BufferedImage, ratio : Float) : BufferedImage {
-        var imageRatio : Float = (bufferedImage.getWidth() / bufferedImage.getHeight());
+    public function fudge_BufferedImage_double(bufferedImage : BufferedImage, ratio : Float) : BufferedImage {
+        var imageRatio : Float = (jre.lang.JavaNumber.toFloat(bufferedImage.getWidth())/ jre.lang.JavaNumber.toFloat(bufferedImage.getHeight()));
         var point : Point = new Point();
         var newHeight : Int = bufferedImage.getHeight();
         var newWidth : Int = bufferedImage.getWidth();
         if (ratio > imageRatio) {
-            newWidth = Std.int((bufferedImage.getHeight() * ratio));
-            point.x = (newWidth - bufferedImage.getWidth()) / 2;
+            newWidth = jre.lang.JavaMath.d2i((jre.lang.JavaNumber.toFloat(bufferedImage.getHeight()) * ratio));
+            point.x = jre.lang.JavaNumber.divide((newWidth - bufferedImage.getWidth()), 2);
         } else {
-            newHeight = Std.int((bufferedImage.getWidth() / ratio));
-            point.y = (newHeight - bufferedImage.getHeight()) / 2;
+            newHeight = jre.lang.JavaMath.d2i((jre.lang.JavaNumber.toFloat(bufferedImage.getWidth()) / ratio));
+            point.y = jre.lang.JavaNumber.divide((newHeight - bufferedImage.getHeight()), 2);
         }
         final commonLabels : CommonLabels = CommonLabels.getInstance();
-        this.logUtil.putF(commonLabels.WIDTH_LABEL + bufferedImage.getWidth() + " newWidth: " + newWidth + commonLabels.HEIGHT_LABEL + bufferedImage.getHeight() + " newHeight: " + newHeight + " needed ratio: " + (newWidth / newHeight), this, "fudge");
+        this.logUtil.putF(commonLabels.WIDTH_LABEL + bufferedImage.getWidth() + " newWidth: " + newWidth + commonLabels.HEIGHT_LABEL + bufferedImage.getHeight() + " newHeight: " + newHeight + " needed ratio: " + jre.lang.JavaString.dstr((newWidth / newHeight)), this, "fudge");
         var newBufferedImage : BufferedImage = this.imageUtil.create(newWidth, newHeight);
         var g : Graphics2D = newBufferedImage.createGraphics();
         if (point.x > 0) {
@@ -97,7 +135,7 @@ class ImagesRatioUtil {
     }
 
     // throws Exception
-    public function fudge(bufferedImageArray : haxe.ds.Vector<BufferedImage>, totalImages : Int, ratio : Float) : haxe.ds.Vector<BufferedImage> {
+    public function fudge_BufferedImageArray_int_double(bufferedImageArray : haxe.ds.Vector<BufferedImage>, totalImages : Int, ratio : Float) : haxe.ds.Vector<BufferedImage> {
         var end : Int = totalImages;
         if (bufferedImageArray.length < totalImages) {
             end = bufferedImageArray.length;

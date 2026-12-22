@@ -16,7 +16,7 @@
 package org.allbinary.media.image.comparison.motion;
 
 //import java.awt.Rectangle;
-//import java.util.Vector;
+import jre.util.Vector;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 

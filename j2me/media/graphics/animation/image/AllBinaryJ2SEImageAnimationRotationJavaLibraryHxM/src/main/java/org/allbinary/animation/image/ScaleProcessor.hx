@@ -20,15 +20,42 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.media.image.ImageScaleUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScaleProcessor extends ScaleBaseProcessor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instanceC : ScaleProcessor = new ScaleProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new ScaleProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instanceC : ScaleProcessor;
+    private static function get_instanceC() : ScaleProcessor { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : ScaleProcessor
+    #else
+    private static final instanceC : ScaleProcessor = new ScaleProcessor()
+    #end
+    ;
     public static function getInstance() : ScaleBaseProcessor {
         return ScaleProcessor.instanceC;
     }
 
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final imageScaleUtil : ImageScaleUtil = ImageScaleUtil.getInstance();
+    public final commonStrings : CommonStrings;
+    private final imageScaleUtil : ImageScaleUtil;
     public override function update(originalImage : Image, originalImageArray : haxe.ds.Vector<Image>, ximageToShowArray : haxe.ds.Vector<Image>, unused : Int, scaleX : Float, scaleY : Float, maxScaleX : Float, maxScaleY : Float) : Void {
         try {
             this.imageScaleUtil.scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY);
@@ -39,6 +66,9 @@ class ScaleProcessor extends ScaleBaseProcessor {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.imageScaleUtil = ImageScaleUtil.getInstance();
     }
 }
 

@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.money.payment;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
-//import java.util.Random;
+import jre.util.Calendar;
+import jre.util.HashMap;
+import jre.util.Random;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -33,13 +33,16 @@ import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.control.crypt.SuperCrypt;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final tableName : String = "payment";
+    public final logUtil_PaymentEntity : LogUtil;
+    private final tableName_PaymentEntity : String = "payment";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_PaymentEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_PaymentEntity);
     }
 
     public function getLastId(userName : String) : String {
@@ -48,8 +51,8 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
     public function setDefault(userName : String, index : Null<Int>) : Void {
         try {
-            var updateKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
-            var whereKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var updateKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var whereKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereKeyAndValue.put(UserData.USERNAME, userName);
             var paymentInterface : PaymentInterface = this.getDefault(userName);
             if (paymentInterface != null) {
@@ -60,12 +63,12 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
             updateKeyAndValue.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT);
             whereKeyAndValue.put(PaymentData.ID, Std.string(index));
             super.updateWhere(whereKeyAndValue, updateKeyAndValue);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "setDefault");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "setDefault");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "setDefault", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "setDefault", e);
             }
         }
     }
@@ -73,12 +76,12 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
     public function get(userName : String) : BasicArrayList {
         try {
             var paymentVector : BasicArrayList = new BasicArrayListD();
-            var keyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var keyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             keyAndValue.put(UserData.USERNAME, userName);
             var paymentList : BasicArrayList = super.getRows(keyAndValue);
             final size : Int = paymentList.size();
             for (index in 0...size) {
-                var paymentHashMap : HashMap = (cast paymentList.get(index) : HashMap);
+                var paymentHashMap : HashMap<Dynamic, Dynamic> = (cast paymentList.get(index) : HashMap<Dynamic, Dynamic>);
                 var payment : Payment = new Payment(paymentHashMap);
                 if (payment != null) {
                     paymentVector.add(payment);
@@ -86,8 +89,8 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
             }
             return paymentVector;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
@@ -95,23 +98,23 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
     public function getDefault(userName : String) : PaymentInterface {
         try {
-            var paymentHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var updateKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var paymentHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var updateKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             updateKeyAndValue.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT);
             updateKeyAndValue.put(UserData.USERNAME, userName);
             paymentHashMap = super.getRow(updateKeyAndValue);
             if (paymentHashMap != null) {
                 var payment : Payment = new Payment(paymentHashMap);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF(this.commonStrings.SUCCESS, this, "getDefault");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "getDefault");
                 }
                 return (cast payment : PaymentInterface);
             } else {
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "getDefault", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "getDefault", e);
             }
             return null;
         }
@@ -119,16 +122,16 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
 
     public function remove(userName : String, index : Null<Int>) : Void {
         try {
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereHashMap.put(UserData.USERNAME, userName);
             whereHashMap.put(PaymentData.ID, (cast Std.string(index) : String));
             super.deleteWhere(whereHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "remove");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "remove");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "remove", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "remove", e);
             }
         }
     }
@@ -146,15 +149,15 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
             vector.add(new SuperCrypt(random).encrypt(paymentInterface.getNumber()));
             vector.add(Std.string(random));
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             vector.add(time);
-            super.insert(vector);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "add");
+            super.insert_BasicArrayList(vector);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "add");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "add", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "add", e);
             }
         }
     }
@@ -162,11 +165,18 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
     public function createTableStatement() : String {
         var entryData : EntryData = EntryData.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName).append(this.sqlStrings.START).append(PaymentData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(this.sqlStrings.END);
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName_PaymentEntity).append(this.sqlStrings.START).append(PaymentData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.DEFAULT).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.TYPE).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.EXPIRATION).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(PaymentData.NUMBER).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(entryData.ENCRYPTION).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(entryData.TIMECREATED).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(PaymentData.ID).append(this.sqlStrings.END);
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
@@ -174,8 +184,8 @@ class PaymentEntity extends AbSqlBean implements PaymentEntityInterface {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
     public override function dropTable() : String {

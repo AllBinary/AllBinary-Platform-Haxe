@@ -39,6 +39,7 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
     private var CPUFILE : String = "/proc/cpuinfo";
     private var cpuHashMap : HashMap<Dynamic, Dynamic> = null;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Cpu);
         if (args.length == 1) {
             final filePath : String = args[0];
             this._newCpu0(filePath);
@@ -83,7 +84,10 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
 
     // throws Exception
     private function init_LineNumberReader_String(lineNumberReader : LineNumberReader, filePath : String) : Void {
-        try {
+        var jfin_N66823 : Int = 0; var jfinExc_N66823 : Dynamic = null;
+        do {
+            try {
+            {
             var fileReader : FileReader = new FileReader(filePath);
             lineNumberReader = new LineNumberReader(fileReader);
             this.cpuHashMap = StdUtil.getInstance().createHashMap();
@@ -134,12 +138,14 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
                 }
             }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66823 : Dynamic) { jfin_N66823 = 1; jfinExc_N66823 = jfinx_N66823; }
+        } while (false);
         {
             if (lineNumberReader != null) {
                 lineNumberReader.close();
             }
         }
+        if (jfin_N66823 == 1) throw jfinExc_N66823;
     }
 
     public function getProcessor() : String {

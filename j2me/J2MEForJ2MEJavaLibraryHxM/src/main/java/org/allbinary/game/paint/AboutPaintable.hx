@@ -31,8 +31,8 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
         return new AboutPaintable(info, developers);
     }
 
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private final ABOUT : String = CanvasStrings.getInstance().ABOUT;
+    private final displayInfoSingleton : DisplayInfoSingleton;
+    private final ABOUT : String;
     private final info : haxe.ds.Vector<String>;
     private final developers : haxe.ds.Vector<String>;
     private final paintableArray : haxe.ds.Vector<Paintable>;
@@ -41,11 +41,14 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
     private var aboutBeginWidth : Int = 0;
     private var infoBeginWidth : haxe.ds.Vector<Int>;
     private var developersBeginWidth : haxe.ds.Vector<Int>;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public function new(info : haxe.ds.Vector<String>, developers : haxe.ds.Vector<String>) {
         super();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        this.ABOUT = CanvasStrings.getInstance().ABOUT;
         this.paintableArray = haxe.ds.Vector.fromArrayCopy(([this] : Array<Paintable>));
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.anchor = Anchor.TOP_LEFT;
         this.info = info;
         this.infoBeginWidth = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.info.length) 0]);
         this.developers = developers;

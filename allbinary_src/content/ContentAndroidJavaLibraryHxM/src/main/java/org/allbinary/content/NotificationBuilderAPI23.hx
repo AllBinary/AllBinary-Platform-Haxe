@@ -17,7 +17,7 @@ package org.allbinary.content;
 
 import javax.microedition.lcdui.Command;
 import android.app.Notification;
-import android.app.Notification.Builder;
+import android.app.Notification_Builder;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.os.Parcelable;

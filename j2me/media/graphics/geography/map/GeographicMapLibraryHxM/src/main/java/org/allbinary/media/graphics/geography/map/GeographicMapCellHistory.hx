@@ -196,7 +196,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     // throws Exception
     public function isPortionVisited(basicDecimal : BasicDecimal) : Bool {
         final size : Int = this.getSize();
-        final numberRequired : Int = Std.int((size << basicDecimal.getScaledFactor()) / jre.lang.JavaNumber.toInt(basicDecimal.getUnscaled()));
+        final numberRequired : Int = jre.lang.JavaMath.idiv((size << basicDecimal.getScaledFactor()), jre.lang.JavaNumber.toInt(basicDecimal.getUnscaled()));
         final numberNotVisited : Int = this.getSize() - 1 - this.totalVisited;
         if (size - numberNotVisited > numberRequired) {
             return true;

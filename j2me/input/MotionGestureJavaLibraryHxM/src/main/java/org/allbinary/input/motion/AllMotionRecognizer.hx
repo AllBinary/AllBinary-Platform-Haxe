@@ -42,9 +42,9 @@ class AllMotionRecognizer extends MotionRecognizer {
     }
     #end
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final motionGestureRecognizer : MotionGestureRecognizer;
-    private var touchButtonProcessing : Bool = false;
+    private var touchButtonProcessing : Bool;
     private final touchButtonRecognizer : TouchButtonRecognizer;
     private final id : Int;
     private static var index : Int = 0;
@@ -58,6 +58,8 @@ class AllMotionRecognizer extends MotionRecognizer {
     ;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.touchButtonProcessing = false;
         this.id = AllMotionRecognizer.index++;
         this.motionGestureRecognizer = new MotionGestureRecognizer(this.id);
         this.touchButtonRecognizer = new TouchButtonRecognizer();

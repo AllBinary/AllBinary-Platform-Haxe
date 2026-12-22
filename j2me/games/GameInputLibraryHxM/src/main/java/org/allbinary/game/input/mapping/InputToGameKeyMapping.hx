@@ -29,8 +29,36 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputToGameKeyMapping extends InputMapping {
-    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Any;
+    private static function get_instance() : Any { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : Any
+    #else
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : InputToGameKeyMapping {
         if (InputToGameKeyMapping.instance == NullUtil.getInstance().NULL_OBJECT) {
             InputToGameKeyMapping.instance = new InputToGameKeyMapping();
@@ -38,13 +66,16 @@ class InputToGameKeyMapping extends InputMapping {
         return (cast InputToGameKeyMapping.instance : InputToGameKeyMapping);
     }
 
-    private final gameKeyFactory : GameKeyFactory = GameKeyFactory.getInstance();
+    private final gameKeyFactory : GameKeyFactory;
     private final mappedGameKeys : haxe.ds.Vector<GameKey>;
-    private final platformToGameKeyMapping : haxe.ds.Vector<GameKey> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
-    public var negativePlatformToGameKeyMapping : haxe.ds.Vector<GameKey> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
+    private final platformToGameKeyMapping : haxe.ds.Vector<GameKey>;
+    public var negativePlatformToGameKeyMapping : haxe.ds.Vector<GameKey>;
     public function new() {
         super();
+        this.gameKeyFactory = GameKeyFactory.getInstance();
         this.mappedGameKeys = haxe.ds.Vector.fromArrayCopy(([this.gameKeyFactory.UP, this.gameKeyFactory.DOWN, this.gameKeyFactory.LEFT, this.gameKeyFactory.RIGHT] : Array<GameKey>));
+        this.platformToGameKeyMapping = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.negativePlatformToGameKeyMapping = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.clear();
     }

@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.layer.Layer;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LinePathRelativeAnimation extends LinePathAnimation {
-    private static final instanceC : LinePathRelativeAnimation = new LinePathRelativeAnimation();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new LinePathRelativeAnimation();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : LinePathRelativeAnimation;
+    private static function get_instanceC() : LinePathRelativeAnimation { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : LinePathRelativeAnimation
+    #else
+    private static final instanceC : LinePathRelativeAnimation = new LinePathRelativeAnimation()
+    #end
+    ;
     public static function getInstance() : LinePathAnimation {
         return LinePathRelativeAnimation.instanceC;
     }

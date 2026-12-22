@@ -35,7 +35,7 @@ class TouchButtonAndroidResources extends Init {
     public override function init() : Void {
         final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
         final androidResources : AndroidResources = AndroidResources.getInstance();
-        final RESOURCE_STRING_ARRAY : haxe.ds.Vector<TouchButtonResource> = haxe.ds.Vector.fromArrayCopy([TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance()]);
+        final RESOURCE_STRING_ARRAY : haxe.ds.Vector<TouchButtonResource> = haxe.ds.Vector.fromArrayCopy(([TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance()] : Array<TouchButtonResource>));
         final RESOURCE_ARRAY : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...RESOURCE_STRING_ARRAY.length) 0]);
         if (CommonButtons.getInstance().STANDARD_BUTTON_SIZE == 128) {
             RESOURCE_ARRAY[0] = androidResources.raw.touch_button_128_by_128;

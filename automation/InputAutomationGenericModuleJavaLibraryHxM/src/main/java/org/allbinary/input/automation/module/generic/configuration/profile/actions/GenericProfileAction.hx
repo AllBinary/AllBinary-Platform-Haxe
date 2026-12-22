@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.configuration.profile.actions;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.DomSearchHelper;
@@ -27,22 +27,34 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class GenericProfileAction implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var name : String;
     private var genericProfileActionScript : GenericProfileActionScript = null;
     private var genericProfileActionJPanel : GenericProfileActionJPanel = null;
-    public function new(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GenericProfileAction);
+        if (args.length == 2) {
+            final genericProfileActionJPanel : GenericProfileActionJPanel = args[0];
+            final node : Node = args[1];
+            this._newGenericProfileAction0(genericProfileActionJPanel, node);
+        }
+        else if (args.length == 1) {
+            final name : String = args[0];
+            this._newGenericProfileAction1(name);
+        }
+    }
+
+    private function _newGenericProfileAction0(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) : Void {
         var actionNameNode : Node = DomSearchHelper.getNode(GenericProfileActionData.NAME, node.getChildNodes());
         if (actionNameNode != null) {
             this.name = DomNodeHelper.getTextNodeValue(actionNameNode);
         } else {
-            throw new haxe.Exception("Profile Action Name Node Null");
+            throw new jre.lang.JavaException("Profile Action Name Node Null");
         }
         this.setGenericProfileActionScript(new GenericProfileActionScript(this.genericProfileActionJPanel, node));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String) {
+    private function _newGenericProfileAction1(name : String) : Void {
         this.name = name;
         this.setGenericProfileActionScript(new GenericProfileActionScript(this.genericProfileActionJPanel));
     }
@@ -55,10 +67,10 @@ class GenericProfileAction implements DomNodeInterface {
         this.name = name;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(GenericProfileActionData.NAME, this.name);
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 

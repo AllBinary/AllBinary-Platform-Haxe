@@ -16,8 +16,35 @@
 package org.allbinary.game;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullIntermissionEnableListener implements IntermissionEnableListenerInterface {
-    private static final SINGLETON : IntermissionEnableListenerInterface = new NullIntermissionEnableListener();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NullIntermissionEnableListener();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : IntermissionEnableListenerInterface;
+    private static function get_SINGLETON() : IntermissionEnableListenerInterface { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : IntermissionEnableListenerInterface
+    #else
+    private static final SINGLETON : IntermissionEnableListenerInterface = new NullIntermissionEnableListener()
+    #end
+    ;
     public static function getInstance() : IntermissionEnableListenerInterface {
         return NullIntermissionEnableListener.SINGLETON;
     }

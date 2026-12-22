@@ -23,14 +23,41 @@ import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.input.motion.button.CommonButtons;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
-    private static final instance : UpgradableRTSLayerHudPaintable = new UpgradableRTSLayerHudPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new UpgradableRTSLayerHudPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : UpgradableRTSLayerHudPaintable;
+    private static function get_instance() : UpgradableRTSLayerHudPaintable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : UpgradableRTSLayerHudPaintable
+    #else
+    private static final instance : UpgradableRTSLayerHudPaintable = new UpgradableRTSLayerHudPaintable()
+    #end
+    ;
     public static function getInstance() : UpgradableRTSLayerHudPaintable {
         return UpgradableRTSLayerHudPaintable.instance;
     }
 
     private final PERCENT : String = "%";
-    private var rtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    private var rtsLayer : CollidableDestroyableDamageableLayer;
     public var costY : Int = 0;
     public var costY1 : Int = 0;
     private var percentCompleteX2 : Int = 0;
@@ -39,6 +66,8 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     private var charWidth : Int = 0;
     public function new() {
         super();
+        this.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+        this.percentCompleteArray = CharArrayFactory.getInstance().getZeroCharArray();
     }
 
     public override function updateMeasurement(graphics : Graphics) : Void {
@@ -49,7 +78,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     }
 
     public override function update_() : Void {
-        super.update();
+        super.update_();
         final commonButtons : CommonButtons = CommonButtons.getInstance();
         this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE);
         this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE - this.charHeight);
@@ -71,7 +100,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
 
     private var percentComplete : Int = 0;
     private var percentCompleteX : Int = 0;
-    private var percentCompleteArray : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
+    private var percentCompleteArray : haxe.ds.Vector<Int>;
     private var currentTotalDigits : Int = 0;
     public override function updateInfo() : Void {
         final rtsLayer : RTSLayer = (cast this.getRtsLayer() : RTSLayer);

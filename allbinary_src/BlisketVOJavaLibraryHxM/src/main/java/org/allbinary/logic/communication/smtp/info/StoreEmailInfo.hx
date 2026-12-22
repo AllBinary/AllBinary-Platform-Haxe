@@ -20,22 +20,25 @@ import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreEmailInfo extends BasicEmailInfo {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StoreEmailInfo : LogUtil;
     private var storeFrontInterface : StoreFrontInterface;
     public function new(storeFrontInterface : StoreFrontInterface, subject : String, textBody : String) {
         super(subject, textBody);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        this.logUtil_StoreEmailInfo = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR);
+            this.logUtil_StoreEmailInfo.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR);
         }
         this.storeFrontInterface = storeFrontInterface;
         this.init();
     }
 
     // throws Exception
-    public function init() : Void {
+    public override function init() : Void {
         var contextConfigurationInterface : ContextConfigurationInterface = this.storeFrontInterface.getContextConfigurationInterface();
         var emailServerConfigurationInterface : EmailServerConfigurationInterface = contextConfigurationInterface.getEmailServerConfigurationInterface();
         this.setEmailServerConfigurationInterface(emailServerConfigurationInterface);

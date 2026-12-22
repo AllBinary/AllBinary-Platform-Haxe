@@ -16,8 +16,35 @@
 package org.allbinary.logic.io.file.directory;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TrackedStrings {
-    private static final instance : TrackedStrings = new TrackedStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TrackedStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TrackedStrings;
+    private static function get_instance() : TrackedStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TrackedStrings
+    #else
+    private static final instance : TrackedStrings = new TrackedStrings()
+    #end
+    ;
     public static function getInstance() : TrackedStrings {
         return TrackedStrings.instance;
     }

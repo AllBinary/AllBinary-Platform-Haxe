@@ -15,7 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.robot;
 
-//import java.awt.*;
+//import java.awt.Point;
+//import java.awt.Rectangle;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 //import javax.help.HelpSet;
 import org.allbinary.input.automation.AbstractInputRobot;
@@ -23,18 +25,19 @@ import org.allbinary.input.automation.PointFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 
 class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_NullInputRobot : LogUtil;
     public static final LIBRARY_NAME : String = "null";
     public static final NAME : String = "NULL";
     public function new() {
         super(null);
+        this.logUtil_NullInputRobot = LogUtil.getInstance();
     }
 
     public function getName() : String {
         return NullInputRobot.NAME;
     }
 
-    public function getHelpSet() : HelpSet {
+    public override function getHelpSet() : HelpSet {
         return null;
     }
 
@@ -43,23 +46,35 @@ class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
     }
 
     public function keyPress(keycode : Null<Int>) : Void {
-        this.logUtil.putF("KeyCode: " + keycode, this, "keyPress");
+        this.logUtil_NullInputRobot.putF("KeyCode: " + keycode, this, "keyPress");
     }
 
     public function keyRelease(keycode : Null<Int>) : Void {
-        this.logUtil.putF("KeyCode: " + keycode, this, "keyRelease");
+        this.logUtil_NullInputRobot.putF("KeyCode: " + keycode, this, "keyRelease");
     }
 
-    public function mouseMove(x : Null<Int>, y : Null<Int>) : Void {
-        this.logUtil.putF("X: " + x + " Y: " + y, this, "mouseMove");
+    public override function mouseMove(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int)) {
+            this.mouseMove_Integer_Integer(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], Point)) {
+            this.mouseMove_Point(args[0]);
+            return null;
+        }
+        return super.mouseMove(...args);
+    }
+
+    public override function mouseMove_Integer_Integer(x : Null<Int>, y : Null<Int>) : Void {
+        this.logUtil_NullInputRobot.putF("X: " + x + " Y: " + y, this, "mouseMove");
     }
 
     public function mousePress(buttons : Null<Int>) : Void {
-        this.logUtil.putF("Buttons: " + buttons, this, "mousePress");
+        this.logUtil_NullInputRobot.putF("Buttons: " + buttons, this, "mousePress");
     }
 
     public function mouseRelease(buttons : Null<Int>) : Void {
-        this.logUtil.putF("Buttons: " + buttons, this, "mouseRelease");
+        this.logUtil_NullInputRobot.putF("Buttons: " + buttons, this, "mouseRelease");
     }
 
     public function createScreenCapture(screenRect : Rectangle) : BufferedImage {
@@ -95,6 +110,32 @@ class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
     }
 
     public function waitForIdle() : Void {
+    }
+
+    public override function mouseMove_Point(point : Point) : Void {
+        super.mouseMove_Point(point);
+    }
+
+    public override function mouseMoveToTarget(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Rectangle)) {
+            this.mouseMoveToTarget_Rectangle(args[0]);
+            return null;
+        }
+        if (args.length == 3 && Std.isOfType(args[0], Rectangle) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+            this.mouseMoveToTarget_Rectangle_Integer_Integer(args[0], args[1], args[2]);
+            return null;
+        }
+        return super.mouseMoveToTarget(...args);
+    }
+
+    // throws Exception
+    public override function mouseMoveToTarget_Rectangle(rectangle : Rectangle) : Void {
+        super.mouseMoveToTarget_Rectangle(rectangle);
+    }
+
+    // throws Exception
+    public override function mouseMoveToTarget_Rectangle_Integer_Integer(rectangle : Rectangle, x : Null<Int>, y : Null<Int>) : Void {
+        super.mouseMoveToTarget_Rectangle_Integer_Integer(rectangle, x, y);
     }
 
 }

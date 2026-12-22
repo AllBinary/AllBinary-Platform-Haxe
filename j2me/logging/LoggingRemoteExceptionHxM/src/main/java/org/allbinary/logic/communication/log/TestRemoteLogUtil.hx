@@ -21,10 +21,10 @@ import org.allbinary.string.CommonStrings;
 class TestRemoteLogUtil {
     public static final PATH : String = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
     public function new() {
-        Globals.getInstance().init(Type.getClass(this).getClassLoader(), TestRemoteLogUtil.PATH);
+        Globals.getInstance().init(jre.lang.ClassLoader.getSystemClassLoader(), TestRemoteLogUtil.PATH);
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        logUtil.put(commonStrings.EXCEPTION, "Test", "TestClass", new haxe.Exception("Pretend Exception"));
+        logUtil.put(commonStrings.EXCEPTION, "Test", "TestClass", new jre.lang.JavaException("Pretend Exception"));
     }
 
     // throws Exception

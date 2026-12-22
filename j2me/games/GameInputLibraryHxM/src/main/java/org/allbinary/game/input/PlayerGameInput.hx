@@ -26,10 +26,11 @@ import org.allbinary.string.CommonLabels;
 import org.allbinary.util.BasicArrayList;
 
 class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface {
-    public final gameInputStrings : GameInputStrings = GameInputStrings.getInstance();
+    public final gameInputStrings : GameInputStrings;
     private final playerInputId : Int;
     public function new(gameKeyEventList : BasicArrayList, removalGameKeyEventList : BasicArrayList, playerInputId : Int) {
         super(gameKeyEventList, removalGameKeyEventList);
+        this.gameInputStrings = GameInputStrings.getInstance();
         this.playerInputId = playerInputId;
     }
 

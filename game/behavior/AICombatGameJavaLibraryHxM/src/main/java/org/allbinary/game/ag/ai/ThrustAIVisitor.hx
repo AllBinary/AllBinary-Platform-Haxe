@@ -23,10 +23,12 @@ import org.allbinary.logic.util.visitor.Visitor;
 import org.allbinary.string.CommonStrings;
 
 class ThrustAIVisitor extends Visitor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final TRUE : Null<Bool> = BooleanFactory.getInstance().TRUE;
+    public final logUtil : LogUtil;
+    private final TRUE : Null<Bool>;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.TRUE = BooleanFactory.getInstance().TRUE;
     }
 
     public override function visit_Any(anyType : Any) : Any {

@@ -25,9 +25,10 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class DownGameKeyEventHandlerBase extends BasicEventHandler {
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(playerGameInput : PlayerGameInput) : Void {

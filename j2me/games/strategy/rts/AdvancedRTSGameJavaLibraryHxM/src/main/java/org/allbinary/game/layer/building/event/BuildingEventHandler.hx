@@ -20,8 +20,36 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BuildingEventHandler extends BasicEventHandler {
-    private static var eventHandler : BuildingEventHandler = new BuildingEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_eventHandler = new BuildingEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_eventHandler : BuildingEventHandler;
+    private static function get_eventHandler() : BuildingEventHandler { ensureJavaStaticFields(); return jvalue_eventHandler; }
+    private static function set_eventHandler(v : BuildingEventHandler) : BuildingEventHandler { ensureJavaStaticFields(); return jvalue_eventHandler = v; }
+    private static var eventHandler(get, set) : BuildingEventHandler
+    #else
+    private static var eventHandler : BuildingEventHandler = new BuildingEventHandler()
+    #end
+    ;
     public function new() {
         super();
     }

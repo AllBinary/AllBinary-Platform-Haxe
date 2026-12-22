@@ -19,9 +19,36 @@ import org.allbinary.graphics.j2me.StatusFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ToolFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ToolFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ToolFactory = new ToolFactory();
+    #if cpp
+    private static var jvalue_instance : ToolFactory;
+    private static function get_instance() : ToolFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ToolFactory
+    #else
+    private static final instance : ToolFactory = new ToolFactory()
+    #end
+    ;
     public static function getInstance() : ToolFactory {
         return ToolFactory.instance;
     }
@@ -42,7 +69,7 @@ class ToolFactory {
     public function getSelectedToolFactory() : GraphicsItemInterfaceFactoryInterface {
         StatusFactory.getInstance().setStatus("Tool In Use: " + this.tool);
         if (this.tool != null) {
-            this.selectedTool = GraphicItemFactory.getInstance().getInstance(this.tool);
+            this.selectedTool = GraphicItemFactory.getInstance().getInstanceFor(this.tool);
             this.logUtil.putF("New Tool: " + this.selectedTool, this, "getSelectedToolFactory");
             return this.selectedTool;
         } else {

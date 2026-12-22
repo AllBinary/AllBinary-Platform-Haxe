@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.system.loader;
 
-//import java.lang.reflect.Constructor;
+import jre.lang.reflect.Constructor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.java.anyType.ConstructorUtil;
 import org.allbinary.logic.string.StringMaker;
@@ -23,10 +23,39 @@ import org.allbinary.logic.system.security.AbKeys;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.string.CommonSeps;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbeFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : AbeFactory = new AbeFactory();
+    #if cpp
+    private static var jvalue_instance : AbeFactory;
+    private static function get_instance() : AbeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbeFactory
+    #else
+    private static final instance : AbeFactory = new AbeFactory()
+    #end
+    ;
     public static function getInstance() : AbeFactory {
         return AbeFactory.instance;
     }
@@ -51,12 +80,12 @@ class AbeFactory {
         try {
             return this.getClass(abeClientInformation, className).newInstance();
         } catch (e : LicensingException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("Failure for: " + className, this, "getInstance(classname)", e);
             }
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("Failure for: " + className, this, "getInstance(classname)", e);
             }
             return null;
@@ -72,15 +101,15 @@ class AbeFactory {
             if (this.useCustomLoader) {
                 var loader : ClassLoader = new AbeClassLoader(parent, AbKeys.getInstance().getKey(abeClientInformation, className));
                 var myClass : Class<Dynamic> = loader.loadClass(className);
-                constructor = myClass.getConstructor(classes);
+                constructor = jre.lang.JavaClass.getConstructor(myClass);
                 return constructor.newInstance(params);
             } else {
                 var myClass : Class<Dynamic> = parent.loadClass(className);
-                constructor = myClass.getConstructor(classes);
+                constructor = jre.lang.JavaClass.getConstructor(myClass);
                 return constructor.newInstance(params);
             }
         } catch (e : LicensingException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Failure for: ");
                 stringBuffer.append(className);
@@ -90,7 +119,7 @@ class AbeFactory {
             }
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Failure for: ");
                 stringBuffer.append(className);
@@ -116,12 +145,12 @@ class AbeFactory {
                 return c;
             }
         } catch (e : LicensingException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("Failure for: " + className, this, "getClass(className)", e);
             }
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("Failure for: " + className, this, "getClass(className)", e);
             }
             return null;

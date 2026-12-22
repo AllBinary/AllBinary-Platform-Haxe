@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.generator;
 
-//import java.io.IOException;
+import jre.io.IOException;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.AbDataInputStream;
 import org.allbinary.logic.io.AbDataOutputStream;
@@ -25,6 +25,8 @@ import org.allbinary.logic.io.DataOutputStreamFactory;
 import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UniqueIdGenerator implements IdGeneratorInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -40,7 +42,7 @@ class UniqueIdGenerator implements IdGeneratorInterface {
             final idData : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(this.newFile);
             idData.writeLong(value);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "initialize", e);
             }
@@ -58,7 +60,10 @@ class UniqueIdGenerator implements IdGeneratorInterface {
     public function getNext() : String {
         var idData : AbDataInputStream = null;
         var idOutData : AbDataOutputStream = null;
-        try {
+        var jfin_N66748 : Int = 0; var jfinExc_N66748 : Dynamic = null; var jfinRet_N66748 : Null<String> = null;
+        do {
+            try {
+            try {
             final idFile : AbFileInputStream = AbFileInputStream.createFromAbFile(this.newFile);
             idData = new AbDataInputStream(idFile);
             this.id = idData.readLong();
@@ -66,19 +71,22 @@ class UniqueIdGenerator implements IdGeneratorInterface {
             idOutData = new AbDataOutputStream(idOutFile);
             idOutData.writeLong(this.id + 1);
             final idLong : Null<haxe.Int64> = this.id;
-            return Std.string(idLong);
+            { jfinRet_N66748 = Std.string(idLong); jfin_N66748 = 2; break; }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "getNext", e);
             }
-            return "Error";
+            { jfinRet_N66748 = "Error"; jfin_N66748 = 2; break; }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66748 : Dynamic) { jfin_N66748 = 1; jfinExc_N66748 = jfinx_N66748; }
+        } while (false);
         {
             StreamUtil.getInstance().close(idData);
             StreamUtil.getInstance().close(idOutData);
         }
+        if (jfin_N66748 == 1) throw jfinExc_N66748;
+        return jfinRet_N66748;
     }
 
 }

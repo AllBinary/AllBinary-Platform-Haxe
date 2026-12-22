@@ -15,13 +15,41 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.java.help;
 
-//import java.net.URL;
+import jre.net.URL;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.help.HelpSet;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class JavaHelpSetNotifier {
-    private static var vector : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_vector = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_vector : BasicArrayList;
+    private static function get_vector() : BasicArrayList { ensureJavaStaticFields(); return jvalue_vector; }
+    private static function set_vector(v : BasicArrayList) : BasicArrayList { ensureJavaStaticFields(); return jvalue_vector = v; }
+    private static var vector(get, set) : BasicArrayList
+    #else
+    private static var vector : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     public function new() {
     }
 
@@ -36,7 +64,7 @@ class JavaHelpSetNotifier {
         var urlArray : haxe.ds.Vector<Any> = JavaHelpSetNotifier.vector.toArray();
         for (i in 0...size) {
             var nextURL : URL = (cast urlArray[i] : URL);
-            if (Reflect.compare(url.toString(), nextURL.toString()) == 0) {
+            if (Reflect.compare(Std.string(url), Std.string(nextURL)) == 0) {
                 isNotified = true;
             }
         }

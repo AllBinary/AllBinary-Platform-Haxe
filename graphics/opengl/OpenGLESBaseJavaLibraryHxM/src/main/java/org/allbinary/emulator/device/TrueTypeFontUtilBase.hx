@@ -56,7 +56,7 @@ class TrueTypeFontUtilBase {
         this.baseCharWidth = this.fontSize + (6 * this.scale);
         this.cellSize = this.fontSize + (6 * this.scale);
         this.textureSize = this.getAsTextureSize(this.CELLS_PER_ROW * this.cellSize);
-        this.actualCellsPerRow = Std.int(this.textureSize / this.cellSize);
+        this.actualCellsPerRow = jre.lang.JavaMath.idiv(this.textureSize, this.cellSize);
     }
 
     public function getAsTextureSize(textureSize : Int) : Int {

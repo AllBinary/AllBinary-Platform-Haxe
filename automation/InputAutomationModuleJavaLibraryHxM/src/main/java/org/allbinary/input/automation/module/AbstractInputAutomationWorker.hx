@@ -64,7 +64,7 @@ class AbstractInputAutomationWorker implements RunnableInterface {
     public function startDataWorkers() : Void {
         if (!isAnyDataWorkerRunning()) {
             this.captureThread = new Thread(this.getCaptureWorker());
-            this.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + this.captureThread.getState().toString(), this, "startCaptureWorkers");
+            this.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + Std.string(this.captureThread.getState()), this, "startCaptureWorkers");
             this.captureThread.start();
         }
     }
@@ -85,7 +85,7 @@ class AbstractInputAutomationWorker implements RunnableInterface {
 
     // throws Exception
     public function process() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function run() : Void {

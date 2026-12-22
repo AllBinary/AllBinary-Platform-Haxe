@@ -28,15 +28,18 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     private final moveForSmallScreen : Bool;
     public final updateMyFontProcessor : MyFontProcessor;
     public var myFontProcessor : MyFontProcessor;
-    public var processor : Processor = Processor.getInstance();
-    private var preItemIndexDx : ItemIndexDx = ItemIndexDx.getInstance();
+    public var processor : Processor;
+    private var preItemIndexDx : ItemIndexDx;
     private var dx : Int = 0;
     private var dy : Int = 0;
-    private var maxWidth : Int = 0;
+    private var maxWidth : Int;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, formPaintableFactory : ItemPaintableFactory, border : Int, adjustedExtraBorder : Int, moveForSmallScreen : Bool, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.processor = Processor.getInstance();
+        this.preItemIndexDx = ItemIndexDx.getInstance();
+        this.maxWidth = 0;
         this.moveForSmallScreen = moveForSmallScreen;
     }
 

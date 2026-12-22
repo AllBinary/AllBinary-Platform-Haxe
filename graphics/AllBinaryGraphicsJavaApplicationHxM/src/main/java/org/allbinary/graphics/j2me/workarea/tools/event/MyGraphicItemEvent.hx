@@ -16,17 +16,18 @@
 package org.allbinary.graphics.j2me.workarea.tools.event;
 
 //import javax.swing.tree.MutableTreeNode;
+import jre.util.EventObject;
 
-class MyGraphicItemEvent extends java.util.EventObject {
+class MyGraphicItemEvent extends EventObject {
     public function new(source : Any) {
         super(source);
     }
 
-    public function getSource() : Any {
+    public override function getSource() : Any {
         return super.getSource();
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         return super.toString();
     }
 

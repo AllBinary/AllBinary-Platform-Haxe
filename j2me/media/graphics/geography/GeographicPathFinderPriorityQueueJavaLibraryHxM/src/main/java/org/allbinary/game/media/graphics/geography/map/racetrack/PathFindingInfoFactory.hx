@@ -27,8 +27,35 @@ import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInf
 import org.allbinary.util.BasicArrayListS;
 
 //1.4.2
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PathFindingInfoFactory extends BasePathFindingInfoFactory {
-    private static final instance : PathFindingInfoFactory = new PathFindingInfoFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PathFindingInfoFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PathFindingInfoFactory;
+    private static function get_instance() : PathFindingInfoFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PathFindingInfoFactory
+    #else
+    private static final instance : PathFindingInfoFactory = new PathFindingInfoFactory()
+    #end
+    ;
     public static function getInstance() : PathFindingInfoFactory {
         return PathFindingInfoFactory.instance;
     }

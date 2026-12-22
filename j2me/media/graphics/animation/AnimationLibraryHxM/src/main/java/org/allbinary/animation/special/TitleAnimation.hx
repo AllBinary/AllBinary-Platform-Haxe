@@ -26,7 +26,7 @@ import org.allbinary.logic.ABSystemWrapper;
 import org.allbinary.logic.math.PrimitiveIntUtil;
 
 class TitleAnimation extends SpecialAnimation {
-    public final systemWrapper : ABSystemWrapper = ABSystemWrapper.getInstance();
+    public final systemWrapper : ABSystemWrapper;
     public var deltaX : Float = 0.0;
     public var deltaY : Float = 0.0;
     public var deltaZ : Float = 0.0;
@@ -38,13 +38,16 @@ class TitleAnimation extends SpecialAnimation {
     public final sizeP : Int;
     public final y : Int;
     private var lastFrameStartTime : haxe.Int64;
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfoSingleton : DisplayInfoSingleton;
     public static function createAnimation(animationInterfaceArray : haxe.ds.Vector<IndexedAnimation>, basicColorArray : haxe.ds.Vector<BasicColor>, dxArray : haxe.ds.Vector<Int>, dyArray : haxe.ds.Vector<Int>, y : Int, width : Int) : TitleAnimation {
         return new TitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, new IndexedAnimationBehavior(1, 250));
     }
 
     public function new(animationInterfaceArray : haxe.ds.Vector<IndexedAnimation>, basicColorArray : haxe.ds.Vector<BasicColor>, dxArray : haxe.ds.Vector<Int>, dyArray : haxe.ds.Vector<Int>, y : Int, width : Int, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.systemWrapper = ABSystemWrapper.getInstance();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        this.CLEAR_COLOR = BasicColorFactory.getInstance().CLEAR_COLOR;
         this.lastFrameStartTime = this.systemWrapper.currentTimeMillis();
         this.animationInterfaceArray = animationInterfaceArray;
         this.sizeP = this.animationInterfaceArray.length;
@@ -120,7 +123,7 @@ class TitleAnimation extends SpecialAnimation {
         this.paintXY(graphics, x, y);
     }
 
-    public final CLEAR_COLOR : BasicColor = BasicColorFactory.getInstance().CLEAR_COLOR;
+    public final CLEAR_COLOR : BasicColor;
     public override function paintXY(graphics : Graphics, ax : Int, ay : Int) : Void {
         var x : Int = 0;
         if (this.widthP != Integer.MIN_VALUE) {

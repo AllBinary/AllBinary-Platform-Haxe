@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.item.options;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.BasicDataTableInterface;
@@ -23,9 +23,11 @@ import org.allbinary.data.tables.BasicDataTableInterface;
 interface BasicOptionItemsEntityInterface extends BasicDataTableInterface {
     function delete(value : String) : Void;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert(...args : Dynamic) : Dynamic;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

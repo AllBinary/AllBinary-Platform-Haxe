@@ -19,10 +19,12 @@ package tags;
 import org.allbinary.string.CommonStrings;
 
 class CustomTagSupport extends TagSupport {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final tagStrings : TagStrings = TagStrings.getInstance();
+    public final commonStrings : CommonStrings;
+    public final tagStrings : TagStrings;
     public function new() {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.tagStrings = TagStrings.getInstance();
     }
 }
 

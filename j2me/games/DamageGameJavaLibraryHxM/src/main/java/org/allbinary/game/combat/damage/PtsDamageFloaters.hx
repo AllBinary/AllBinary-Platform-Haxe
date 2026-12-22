@@ -49,12 +49,12 @@ class PtsDamageFloaters extends DamageFloaters {
     }
     #end
 
-    public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
+    public final basicSetColorUtil : BasicColorSetUtil;
     private var layerInterface : AllBinaryLayer;
-    private var lastDamage : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
-    private var lastDamageString : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) 0])]);
-    private var lastDamageStringSizeArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
-    private var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(5);
+    private var lastDamage : haxe.ds.Vector<Int>;
+    private var lastDamageString : haxe.ds.Vector<haxe.ds.Vector<Int>>;
+    private var lastDamageStringSizeArray : haxe.ds.Vector<Int>;
+    private var circularIndexUtil : CircularIndexUtil;
     private final primitiveLongUtil : PrimitiveLongUtil;
     #if cpp
     private static var jvalue_basicColorArrayIndexer : BasicColorArrayIndexer;
@@ -66,6 +66,12 @@ class PtsDamageFloaters extends DamageFloaters {
     ;
     public function new(layerInterface : AllBinaryLayer) {
         super();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
+        this.lastDamage = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
+        this.lastDamageString = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) 0])]);
+        this.lastDamageStringSizeArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0]);
+        this.circularIndexUtil = CircularIndexUtil.createInstance(5);
+        this.myRandomFactory = MyRandomFactory.getInstance();
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(100000);
         this.layerInterface = layerInterface;
         var CHAR_ARRAY : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
@@ -86,7 +92,7 @@ class PtsDamageFloaters extends DamageFloaters {
         this.circularIndexUtil.next();
     }
 
-    private final myRandomFactory : MyRandomFactory = MyRandomFactory.getInstance();
+    private final myRandomFactory : MyRandomFactory;
     public override function paint(graphics : Graphics) : Void {
         final viewPosition : ViewPositionBase = this.layerInterface.getViewPosition();
         final x : Int = viewPosition.getX();

@@ -15,20 +15,47 @@
 // Generated Code Do Not Modify
 package org.allbinary.media;
 
-//import java.awt.Dimension;
+import jre.awt.Dimension;
 //import java.awt.DisplayMode;
 //import java.awt.GraphicsDevice;
 //import java.awt.GraphicsEnvironment;
-//import java.awt.Toolkit;
+import jre.awt.Toolkit;
 import org.allbinary.graphics.PointFactory;
 import org.allbinary.graphics.Rectangle;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DisplaysUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new DisplaysUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static function getInstance() : DisplaysUtil {
         return DisplaysUtil.instance;
     }
 
-    private static final instance : DisplaysUtil = new DisplaysUtil();
+    #if cpp
+    private static var jvalue_instance : DisplaysUtil;
+    private static function get_instance() : DisplaysUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : DisplaysUtil
+    #else
+    private static final instance : DisplaysUtil = new DisplaysUtil()
+    #end
+    ;
     public function getPrimaryScreenSize() : Rectangle {
         final dimension : Dimension = Toolkit.getDefaultToolkit().getScreenSize();
         return new Rectangle(PointFactory.getInstance().ZERO_ZERO, dimension.width, dimension.height);

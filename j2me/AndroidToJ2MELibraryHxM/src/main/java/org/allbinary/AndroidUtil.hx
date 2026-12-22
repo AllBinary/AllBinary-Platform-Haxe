@@ -18,9 +18,36 @@ package org.allbinary;
 import android.app.Activity;
 import android.os.Build;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidUtil {
-    public static final NULL_ACTIVITY : Activity = new Activity();
-    private static final version : Int = Std.parseInt(Build.VERSION.SDK);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ACTIVITY = new Activity();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ACTIVITY : Activity;
+    private static function get_NULL_ACTIVITY() : Activity { ensureJavaStaticFields(); return jvalue_NULL_ACTIVITY; }
+    public static var NULL_ACTIVITY(get, never) : Activity
+    #else
+    public static final NULL_ACTIVITY : Activity = new Activity()
+    #end
+    ;
+    private static final version : Int = jre.lang.Integer.parseInt(Build.VERSION.SDK);
     public static function isMemoryRestrictive() : Bool {
         if (AndroidUtil.version < 30) {
             return true;

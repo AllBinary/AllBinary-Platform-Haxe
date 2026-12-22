@@ -38,9 +38,10 @@ class OpenGLTextureFactory extends PlatformTextureBaseFactory {
         return OpenGLTextureFactory.instance;
     }
 
-    private final gluUtils : OpenGLGLUUtils = OpenGLGLUUtils.getInstance();
+    private final gluUtils : OpenGLGLUUtils;
     public function new() {
         super();
+        this.gluUtils = OpenGLGLUUtils.getInstance();
     }
 
     public override function load(gl : GL10, target : Int, level : Int, image : Image, border : Int, flip : Bool) : Void {

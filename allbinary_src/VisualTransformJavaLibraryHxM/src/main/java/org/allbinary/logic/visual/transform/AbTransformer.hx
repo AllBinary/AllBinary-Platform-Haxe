@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform;
 
-//import java.io.InputStream;
-//import java.io.StringBufferInputStream;
+import jre.io.InputStream;
+import jre.io.StringBufferInputStream;
 //import javax.xml.transform.URIResolver;
 //import javax.xml.transform.stream.StreamSource;
 import org.allbinary.data.tree.dom.XslHelper;
@@ -25,6 +25,8 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator;
 import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AbTransformer implements BasicTransformerInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -63,20 +65,20 @@ class AbTransformer implements BasicTransformerInterface {
     // throws Exception
     public function translate(xmlDocumentStr : String) : String {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 this.logUtil.putF("xml: \n" + xmlDocumentStr, this, "translate(String xmlDocumentStr)");
             }
             if (this.getURIResolver() == null) {
-                throw new haxe.Exception("No URIResolver");
+                throw new jre.lang.JavaException("No URIResolver");
             }
             var result : String = XslHelper.getInstance().translate(this.getURIResolver(), new StreamSource(this.getInputStream()), new StreamSource(new StringBufferInputStream(xmlDocumentStr)));
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGING)) {
                 this.logUtil.putF("translated xml: " + result, this, "translate(String xmlDocumentStr)");
             }
-            var transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(this.getTransformInfoInterface());
+            var transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstanceFor(this.getTransformInfoInterface());
             return transformInfoObjectConfigGeneratorInterface.process(result);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put(this.transformInfoInterface.log(), this, "translate(document)", e);
             }
             throw e;

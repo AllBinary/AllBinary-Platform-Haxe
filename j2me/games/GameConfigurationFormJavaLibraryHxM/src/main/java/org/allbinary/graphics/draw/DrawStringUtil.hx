@@ -78,9 +78,9 @@ class DrawStringUtil {
                 var width : Int = graphics.getFont().stringWidth(string);
                 var minTotalLines : Int = 1;
                 if (width > maxWidth) {
-                    minTotalLines = (Std.int(width / maxWidth)) + 1;
+                    minTotalLines = (jre.lang.JavaMath.idiv(width, maxWidth)) + 1;
                 }
-                var linePortion : Int = Std.int(string.length / minTotalLines);
+                var linePortion : Int = jre.lang.JavaMath.idiv(string.length, minTotalLines);
                 var offset : Int = 0;
                 var currentLength : Int = linePortion;
                 var size : Int = string.length;

@@ -43,8 +43,35 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UnitRTSFormInput extends RTSFormInput {
-    public static final DECAL_ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(23);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_DECAL_ID = SmallIntegerSingletonFactory.getInstance().getAt(23);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_DECAL_ID : Null<Int>;
+    private static function get_DECAL_ID() : Null<Int> { ensureJavaStaticFields(); return jvalue_DECAL_ID; }
+    public static var DECAL_ID(get, never) : Null<Int>
+    #else
+    public static final DECAL_ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(23)
+    #end
+    ;
     public final noMoneyGameNotificationEvent : GameNotificationEvent;
     public final newUnitGameNotificationEvent : GameNotificationEvent;
     public function new(groupInterface : haxe.ds.Vector<Group>) {

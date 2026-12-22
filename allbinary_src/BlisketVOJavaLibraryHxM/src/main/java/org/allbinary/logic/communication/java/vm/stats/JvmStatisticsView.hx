@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.java.vm.stats;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.w3c.dom.Document;
@@ -28,7 +28,7 @@ class JvmStatisticsView extends JvmStatisticsMapping implements DomNodeInterface
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap);
         return node;
     }

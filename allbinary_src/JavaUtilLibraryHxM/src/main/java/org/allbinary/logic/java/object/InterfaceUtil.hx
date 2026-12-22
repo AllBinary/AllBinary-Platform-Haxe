@@ -24,7 +24,7 @@ class InterfaceUtil {
 
     public static function viewAll(myClass : Class<Dynamic>, lineBreak : String) : String {
         final stringBuffer : StringMaker = new StringMaker();
-        final interfaces : haxe.ds.Vector<Class<Dynamic>> = myClass.getInterfaces();
+        final interfaces : haxe.ds.Vector<Class<Dynamic>> = jre.lang.JavaClass.getInterfaces(myClass);
         stringBuffer.append(lineBreak);
         stringBuffer.append("Interfaces: ");
         stringBuffer.append(lineBreak);
@@ -58,9 +58,9 @@ class InterfaceUtil {
     }
 
     public static function isImplemented_Class_Any(clazz : Class<Dynamic>, anyType : Any) : Bool {
-        var classes : haxe.ds.Vector<Class<Dynamic>> = Type.getClass(anyType).getInterfaces();
+        var classes : haxe.ds.Vector<Class<Dynamic>> = jre.lang.JavaClass.getInterfaces(std.Type.getClass(anyType));
         for (index in 0...classes.length) {
-            if (Type.getClassName(clazz).compareTo(classes[index].getName()) == 0) {
+            if (jre.lang.JavaObject.compareTo(std.Type.getClassName(clazz), classes[index].getName()) == 0) {
                 return true;
             }
         }
@@ -68,7 +68,7 @@ class InterfaceUtil {
     }
 
     public static function isImplemented_String_Any(className : String, anyType : Any) : Bool {
-        var classes : haxe.ds.Vector<Class<Dynamic>> = Type.getClass(anyType).getInterfaces();
+        var classes : haxe.ds.Vector<Class<Dynamic>> = jre.lang.JavaClass.getInterfaces(std.Type.getClass(anyType));
         for (index in 0...classes.length) {
             if (classes[index].getName().indexOf(className) == 0) {
                 return true;
@@ -79,10 +79,10 @@ class InterfaceUtil {
 
     public static function isImplementedView(clazz : Class<Dynamic>, anyType : Any) : String {
         var stringBuffer : StringMaker = new StringMaker();
-        var classes : haxe.ds.Vector<Class<Dynamic>> = Type.getClass(anyType).getInterfaces();
+        var classes : haxe.ds.Vector<Class<Dynamic>> = jre.lang.JavaClass.getInterfaces(std.Type.getClass(anyType));
         stringBuffer.append("isImplementedView: \n");
         for (index in 0...classes.length) {
-            stringBuffer.append(Type.getClassName(clazz));
+            stringBuffer.append(std.Type.getClassName(clazz));
             stringBuffer.append(" should be = ");
             stringBuffer.append(classes[index].getName());
             stringBuffer.append(classes[index].getName());

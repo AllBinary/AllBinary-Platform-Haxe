@@ -21,13 +21,14 @@ import org.allbinary.graphics.color.BasicColorFactory;
 import org.allbinary.layer.AllBinaryLayer;
 
 class HealthBarAnimation extends Animation {
-    private final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
+    private final basicColorFactory : BasicColorFactory;
     public var x2 : Int = 0;
     public var thickness : Int = 0;
     private var location : Int;
     public var allbinaryLayer : AllBinaryLayer;
     public function new(layerInterface : AllBinaryLayer, location : Int) {
         super();
+        this.basicColorFactory = BasicColorFactory.getInstance();
         this.allbinaryLayer = layerInterface;
         this.location = location;
         final basicHudFactory : BasicHudFactory = BasicHudFactory.getInstance();

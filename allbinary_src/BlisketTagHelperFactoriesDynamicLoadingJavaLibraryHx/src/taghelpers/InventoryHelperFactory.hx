@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import admin.taghelpers.HelperFactory;
@@ -27,7 +27,7 @@ class InventoryHelperFactory {
     }
 
     // throws LicensingException
-    public static function getInstance(hashMap : HashMap, pageContext : PageContext) : Any {
+    public static function getInstance(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Any {
         return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);
     }
 

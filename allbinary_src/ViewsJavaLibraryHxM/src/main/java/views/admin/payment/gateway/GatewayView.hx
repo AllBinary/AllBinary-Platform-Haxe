@@ -22,14 +22,17 @@ import org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGate
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class GatewayView extends PaymentGatewayViewAbstract {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_GatewayView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_GatewayView = LogUtil.getInstance();
     }
 
-    public function getFormData(request : HttpServletRequest) : Void {
+    public override function getFormData(request : HttpServletRequest) : Void {
         super.getFormData(request);
         if (StringValidationUtil.getInstance().isEmpty(this.getPaymentGatewayPrimaryKey().getName())) {
             this.getPaymentGatewayPrimaryKey().setName(this.getWeblisketSession().getPaymentMethod());
@@ -42,8 +45,8 @@ class GatewayView extends PaymentGatewayViewAbstract {
             var paymentGatewayInterface : PaymentGatewayInterface = PaymentGatewayEntityFactory.getInstance().getPaymentGatewayInterface(this.getPaymentGatewayPrimaryKey().getStoreName(), BasicPaymentTypeUtil.getInstance().get(this.getPaymentGatewayPrimaryKey().getName()));
             return new PaymentGatewayComponent(this.getTransformInfoInterface(), paymentGatewayInterface).view();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "edit()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_GatewayView.put(this.commonStrings.EXCEPTION, this, "edit()", e);
             }
             throw e;
         }

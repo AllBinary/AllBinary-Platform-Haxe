@@ -25,6 +25,23 @@ import org.allbinary.string.CommonStrings;
 class ConstrainedMotionRectanglesResultsCacheSingleton {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private static var cacheInterface : CacheInterface = null;
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        final logUtil : LogUtil = LogUtil.getInstance();
+        final commonStrings : CommonStrings = CommonStrings.getInstance();
+        final STATIC_BLOCK : String = "Static Block";
+        final instance : String = "MotionRectanglesResultsCacheSingleton";
+        try {
+            logUtil.putF(commonStrings.START, instance, STATIC_BLOCK);
+            ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX);
+            logUtil.putF(commonStrings.END, instance, STATIC_BLOCK);
+        } catch (e : haxe.Exception) {
+            logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e);
+        }
+        return true;
+    }
+    #else
     static function __init__() {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -38,6 +55,7 @@ class ConstrainedMotionRectanglesResultsCacheSingleton {
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e);
         }
     }
+    #end
     public function new() {
     }
 

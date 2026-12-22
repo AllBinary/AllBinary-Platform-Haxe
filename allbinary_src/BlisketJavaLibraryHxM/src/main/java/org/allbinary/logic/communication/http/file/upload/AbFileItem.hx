@@ -15,11 +15,11 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.file.upload;
 
-//import java.io.File;
-//import java.io.IOException;
-//import java.io.InputStream;
-//import java.io.OutputStream;
-//import java.io.UnsupportedEncodingException;
+import jre.io.File;
+import jre.io.IOException;
+import jre.io.InputStream;
+import jre.io.OutputStream;
+import jre.io.UnsupportedEncodingException;
 import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.file.AbFile;
@@ -29,6 +29,8 @@ import org.allbinary.string.CommonStrings;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.commons.fileupload.FileItemHeaders;
 import org.apache.commons.fileupload.FileItemUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AbFileItem implements FileItem {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -67,30 +69,52 @@ class AbFileItem implements FileItem {
         return this.byteArray;
     }
 
-    // throws UnsupportedEncodingException
-    public function getString(encoding : String) : String {
-        return haxe.io.Bytes.ofData(this.byteArray, encoding).toString();
+    public function getString(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.getString_String(args[0]);
+        }
+        if (args.length == 0) {
+            return this.getString_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getString");
     }
 
-    public function getString() : String {
+    // throws UnsupportedEncodingException
+    public function getString_String(encoding : String) : String {
+        return jre.lang.JavaString.fromBytes(this.byteArray, encoding);
+    }
+
+    public function getString_() : String {
         try {
             return FileItemUtil.getInstance().getString(this.byteArray);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getString", e);
             }
             return StringUtil.getInstance().EMPTY_STRING;
         }
     }
 
-    // throws Exception
-    public function write(file : File) : Void {
-        throw new haxe.Exception(this.commonStrings.NOT_IMPLEMENTED);
+    public function write(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], File)) {
+            this.write_File(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.write_AbFile(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: write");
     }
 
     // throws Exception
-    public function write(file : AbFile) : Void {
-        throw new haxe.Exception(this.commonStrings.NOT_IMPLEMENTED);
+    public function write_File(file : File) : Void {
+        throw new jre.lang.JavaException(this.commonStrings.NOT_IMPLEMENTED);
+    }
+
+    // throws Exception
+    public function write_AbFile(file : AbFile) : Void {
+        throw new jre.lang.JavaException(this.commonStrings.NOT_IMPLEMENTED);
     }
 
     public function delete() : Void {
@@ -122,11 +146,11 @@ class AbFileItem implements FileItem {
     }
 
     public function getHeaders() : FileItemHeaders {
-        throw new haxe.Exception(this.commonStrings.NOT_IMPLEMENTED);
+        throw new jre.lang.JavaException(this.commonStrings.NOT_IMPLEMENTED);
     }
 
     public function setHeaders(fih : FileItemHeaders) : Void {
-        throw new haxe.Exception(this.commonStrings.NOT_IMPLEMENTED);
+        throw new jre.lang.JavaException(this.commonStrings.NOT_IMPLEMENTED);
     }
 
 }

@@ -15,17 +15,18 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.comparison.motion;
 
-//import java.awt.*;
+//import java.awt.Rectangle;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
 class ConsolidateMotionRectangles extends MotionRectangles {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private static final NAME : String = "consolidatedMotionRectangles_";
     public function new(motionRectangles : MotionRectangles) {
         super(NAME, motionRectangles.getImageComparisonResult());
+        this.logUtil = LogUtil.getInstance();
         final vector : BasicArrayList = motionRectangles.getVector();
         final size : Int = vector.size();
         for (index in 0...size) {

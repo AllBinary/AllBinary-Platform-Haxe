@@ -17,10 +17,39 @@ package org.allbinary.data.tables.user.commerce.money.payment.transaction;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransactionResultEntityFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransactionResultEntityFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransactionResultEntityFactory = new TransactionResultEntityFactory();
+    #if cpp
+    private static var jvalue_instance : TransactionResultEntityFactory;
+    private static function get_instance() : TransactionResultEntityFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransactionResultEntityFactory
+    #else
+    private static final instance : TransactionResultEntityFactory = new TransactionResultEntityFactory()
+    #end
+    ;
     public static function getInstance() : TransactionResultEntityFactory {
         return TransactionResultEntityFactory.instance;
     }
@@ -30,10 +59,10 @@ class TransactionResultEntityFactory {
 
     public function getTransactionResultEntityInstance() : TransactionResultEntity {
         try {
-            return new org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntity();
+            return new TransactionResultEntity();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
             }
             return null;

@@ -37,25 +37,25 @@ class InputAutomationRobotBundleActivator implements BundleActivator {
 
     // throws Exception
     public function init() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function registerAsService(bundleContext : BundleContext) : Void {
-        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationRobotServiceInterface.getName());
+        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), std.Type.getClassName(InputAutomationRobotServiceInterface));
     }
 
     // throws Exception
     private function getInputAutomationRobotChangeListener(context : BundleContext) : InputAutomationRobotChangeListener {
-        var serviceReference : ServiceReference = context.getServiceReference(InputAutomationRobotChangeListener.getName());
+        var serviceReference : ServiceReference = context.getServiceReference(std.Type.getClassName(InputAutomationRobotChangeListener));
         if (serviceReference != null) {
             var inputAutomationRobotChangeListener : InputAutomationRobotChangeListener = (cast context.getService(serviceReference) : InputAutomationRobotChangeListener);
             if (inputAutomationRobotChangeListener == null) {
-                throw new haxe.Exception("No Service For ServiceReference");
+                throw new jre.lang.JavaException("No Service For ServiceReference");
             }
             return inputAutomationRobotChangeListener;
         } else {
-            this.logUtil.putF("No ServiceReference: " + InputAutomationRobotChangeListener.getName(), this, "getInputAutomationRobotChangeListener");
+            this.logUtil.putF("No ServiceReference: " + std.Type.getClassName(InputAutomationRobotChangeListener), this, "getInputAutomationRobotChangeListener");
             return null;
         }
     }

@@ -26,12 +26,12 @@ class HtmlLengthInput extends HtmlValueInput {
     }
 
     public function setMaxLength(length : Null<Int>) : Void {
-        this.length = length;
+        this.length = jre.lang.JavaString.fromAny(Std.string(length));
         addAttribute(this.MAXLENGTH, this.length);
     }
 
     public function setSize(size : Null<Int>) : Void {
-        this.size = size;
+        this.size = jre.lang.JavaString.fromAny(Std.string(size));
         addAttribute(this.MAXLENGTH, this.size);
     }
 

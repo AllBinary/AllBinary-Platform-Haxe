@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.generator;
 
-//import java.io.IOException;
+import jre.io.IOException;
 
 interface IdGeneratorInterface {
     // throws IOException

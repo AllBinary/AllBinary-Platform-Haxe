@@ -18,9 +18,10 @@ package org.allbinary.graphics.color;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class ColorChangeEvent extends AllBinaryEventObject {
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE;
+    private var basicColor : BasicColor;
     public function new(anyType : Any) {
         super(anyType);
+        this.basicColor = BasicColorFactory.getInstance().WHITE;
     }
 
     public function setBasicColorP(basicColor : BasicColor) : Void {

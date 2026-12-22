@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.game.test;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.input.automation.module.AbstractInputAutomationWorker;
@@ -31,7 +31,7 @@ import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface;
 import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface;
 
 class TestInputAutomationCaptureWorker extends AbstractInputAutomationWorker {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_TestInputAutomationCaptureWorker : LogUtil;
     private var genericProfileActions : GenericProfileActions = null;
     private final MESSAGE : String = "GenericInputAutomationCaptureWorker";
     private final PROCESS_DATA_WORKER_RESULTS : String = "processDataWorkerResults";
@@ -39,7 +39,8 @@ class TestInputAutomationCaptureWorker extends AbstractInputAutomationWorker {
     private final IMAGE_NOT_AVAILABLE : String = "Image Not Available";
     public function new(inputAutomationActionInterface : InputAutomationActionInterface, genericProfileActions : GenericProfileActions, imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface) {
         super(inputAutomationActionInterface);
-        this.logUtil.putF(this.MESSAGE, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_TestInputAutomationCaptureWorker = LogUtil.getInstance();
+        this.logUtil_TestInputAutomationCaptureWorker.putF(this.MESSAGE, this, this.commonStrings.CONSTRUCTOR);
         this.setGenericProfileActions(genericProfileActions);
     }
 
@@ -47,10 +48,10 @@ class TestInputAutomationCaptureWorker extends AbstractInputAutomationWorker {
     public function processDataWorkerResults() : Void {
         final cacheInterface : J2SECacheInterface = (cast CapturedBufferedImagesCacheSingleton.getInstance() : J2SECacheInterface);
         if (cacheInterface.keySet().size() > 0) {
-            this.logUtil.putF(this.IMAGE_AVAILABLE_SO_PROCESSING, this, this.PROCESS_DATA_WORKER_RESULTS);
+            this.logUtil_TestInputAutomationCaptureWorker.putF(this.IMAGE_AVAILABLE_SO_PROCESSING, this, this.PROCESS_DATA_WORKER_RESULTS);
             var anyType : Any = cacheInterface.keySet().toArray()[0];
-            var hashMap : HashMap = this.getGenericProfileActions().getHashMap();
-            var set : Set = hashMap.keySet();
+            var hashMap : HashMap<Dynamic, Dynamic> = this.getGenericProfileActions().getHashMap();
+            var set : Set<Dynamic> = hashMap.keySet();
             final actionNameArray : haxe.ds.Vector<Any> = set.toArray();
             final size : Int = actionNameArray.length;
             for (index in 0...size) {
@@ -61,13 +62,13 @@ class TestInputAutomationCaptureWorker extends AbstractInputAutomationWorker {
             }
             cacheInterface.get(anyType);
         } else {
-            this.logUtil.putF(this.IMAGE_NOT_AVAILABLE, this, this.PROCESS_DATA_WORKER_RESULTS);
+            this.logUtil_TestInputAutomationCaptureWorker.putF(this.IMAGE_NOT_AVAILABLE, this, this.PROCESS_DATA_WORKER_RESULTS);
         }
     }
 
     // throws Exception
-    public function process() : Void {
-        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
+    public override function process() : Void {
+        this.logUtil_TestInputAutomationCaptureWorker.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);
         this.startDataWorkers();
         this.processDataWorkerResults();
     }

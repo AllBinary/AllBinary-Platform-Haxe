@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.AbContext;
@@ -43,16 +43,20 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
 import views.admin.inventory.listings.ProductListingFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil_StaticPagesRequestHelper : LogUtil;
+    private final abeClientInformation : AbeClientInformationInterface;
     private var request : HttpServletRequest;
     private var storeName : String = null;
     private var searchParams : SearchParams = null;
     private var xslFile : String;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super(propertiesHashMap, pageContext);
+        this.logUtil_StaticPagesRequestHelper = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.xslFile = (cast propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME) : String);
         this.getFormData();
@@ -66,8 +70,8 @@ class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
     // throws Exception
     private function email() : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
-                this.logUtil.putF("Generated Static Pages Notification Email", this, "email");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+                this.logUtil_StaticPagesRequestHelper.putF("Generated Static Pages Notification Email", this, "email");
             }
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.storeName);
             var adminEmailSubject : String = "Generated Static Pages Email Notification";
@@ -76,13 +80,13 @@ class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
             var storeAdminBasicEmailInfo : BasicEmailInfo = (cast new StoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody) : BasicEmailInfo);
             var storeAdminEmailInfo : EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);
             var adminEmailInfo : EmailInfo = new EmailInfo(adminBasicEmailInfo);
-            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.STOREGENERATINGSTATICPAGES);
-            var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, this.abeClientInformation, storeFrontInterface);
+            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.STOREGENERATINGSTATICPAGES);
+            var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, this.abeClientInformation, storeFrontInterface);
             storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, storeAdminEmailInfo);
             adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, adminEmailInfo);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "email", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.FAILURE, this, "email", e);
             }
         }
     }
@@ -93,14 +97,14 @@ class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
             var searchRequest : SearchRequest = new SearchRequest(null, this.searchParams, this.xslFile, contentType, this.getPropertiesHashMap(), this.getPageContext());
             var success : String = ProductListingFactory.getInstance(searchRequest).generateAll(this.storeName);
             this.email();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
-                this.logUtil.putF(success, this, "generateStaticPages()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil_StaticPagesRequestHelper.putF(success, this, "generateStaticPages()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to generate staticpages table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e);
             }
             return error;
         }
@@ -113,14 +117,14 @@ class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
             var toAbPath : AbPath = new AbPath(URLGLOBALS.getWebappPath() + storeFrontInterface.getName() + AbPathData.getInstance().SEPARATOR + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING);
             FileUtil.getInstance().copy(fromAbPath, toAbPath);
             var success : String = "Made Public";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
-                this.logUtil.putF(success, this, "makePublic()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
+                this.logUtil_StaticPagesRequestHelper.putF(success, this, "makePublic()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to makePublic";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "makePublic()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.EXCEPTION, this, "makePublic()", e);
             }
             return error;
         }

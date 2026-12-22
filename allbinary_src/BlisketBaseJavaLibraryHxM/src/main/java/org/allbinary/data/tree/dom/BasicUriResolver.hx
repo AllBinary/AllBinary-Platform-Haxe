@@ -27,6 +27,8 @@ import org.allbinary.logic.io.path.AbFilePath;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicUriResolver implements URIResolver {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -48,7 +50,7 @@ class BasicUriResolver implements URIResolver {
             stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH);
             stringBuffer.append(href);
             final abPath : AbPath = (cast new AbFilePath(Std.string(stringBuffer)) : AbPath);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append(this.uriResolverStrings.ATTEMPT);
                 stringBuffer.append(href);

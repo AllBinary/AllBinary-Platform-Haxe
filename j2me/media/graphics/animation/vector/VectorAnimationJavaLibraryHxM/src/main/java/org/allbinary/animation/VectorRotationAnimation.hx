@@ -23,7 +23,7 @@ import org.allbinary.math.AngleInfo;
 
 class VectorRotationAnimation extends VectorBaseRotationAnimation {
     public function new(currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>, basicColor : BasicColor, animationBehavior : AnimationBehavior) {
-        super(AngleInfo.getInstance(jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, currentPoints.length)))), currentPoints, basicColor, animationBehavior);
+        super(AngleInfo.getInstance((((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, currentPoints.length)))) << 16) >> 16)), currentPoints, basicColor, animationBehavior);
         this.angleInfo.adjustAngle(this.getFrame());
     }
 

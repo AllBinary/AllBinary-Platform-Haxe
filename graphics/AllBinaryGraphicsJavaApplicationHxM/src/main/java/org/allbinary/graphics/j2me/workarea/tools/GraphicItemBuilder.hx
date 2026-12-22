@@ -27,7 +27,7 @@ class GraphicItemBuilder {
         if (Reflect.compare(graphicItemName, PointsDomUtil.getInstance().LINES) == 0) {
             return new LinesGraphicItem(node);
         } else {
-            throw new haxe.Exception("Graphic Item Does Not Exist: " + graphicItemName);
+            throw new jre.lang.JavaException("Graphic Item Does Not Exist: " + graphicItemName);
         }
     }
 

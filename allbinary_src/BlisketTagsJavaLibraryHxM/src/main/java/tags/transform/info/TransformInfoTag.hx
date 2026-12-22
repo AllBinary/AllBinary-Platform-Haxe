@@ -24,9 +24,11 @@ import org.allbinary.logic.io.OutputTypeData;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
 import taghelpers.transform.info.TransformInfoRequestHelperFactory;
 import tags.ModifyTag;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformInfoTag extends ModifyTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_TransformInfoTag : LogUtil;
     private var name : String = null;
     private var storeName : String = null;
     private var objectFile : String = null;
@@ -38,13 +40,25 @@ class TransformInfoTag extends ModifyTag {
     private var dataFile : String = null;
     private var data : String = null;
     private var type : String = null;
-    public function new() {
-        super(new TransformInfoRequestHelperFactory());
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoTag);
+        if (args.length == 0) {
+            super(new TransformInfoRequestHelperFactory());
+        this.logUtil_TransformInfoTag = LogUtil.getInstance();
+            this._newTransformInfoTag0();
+        }
+        else if (args.length == 1) {
+            final tagHelperFactoryInterface : TagHelperFactoryInterface = args[0];
+            super(tagHelperFactoryInterface);
+        this.logUtil_TransformInfoTag = LogUtil.getInstance();
+            this._newTransformInfoTag1(tagHelperFactoryInterface);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(tagHelperFactoryInterface : TagHelperFactoryInterface) {
-        super(tagHelperFactoryInterface);
+    private function _newTransformInfoTag0() : Void {
+    }
+
+    private function _newTransformInfoTag1(tagHelperFactoryInterface : TagHelperFactoryInterface) : Void {
     }
 
     public function setName(value : String) : Void {
@@ -100,8 +114,8 @@ class TransformInfoTag extends ModifyTag {
     public function setType(value : String) : Void {
         this.type = value;
         this.getPropertiesHashMap().put(OutputTypeData.getInstance().NAME, this.type);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF("TransformInfoTag type set: " + this.type, this, "setType");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_TransformInfoTag.putF("TransformInfoTag type set: " + this.type, this, "setType");
         }
     }
 
@@ -114,7 +128,7 @@ class TransformInfoTag extends ModifyTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             return super.doStartTag();
         } catch (e : haxe.Exception) {

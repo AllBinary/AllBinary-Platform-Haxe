@@ -19,6 +19,7 @@ import jre.util.Hashtable;
 
 class ABHashtable<K, V> extends Hashtable<K, V> {
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ABHashtable);
         if (args.length == 1) {
             final initialCapacity : Int = args[0];
             super(initialCapacity);

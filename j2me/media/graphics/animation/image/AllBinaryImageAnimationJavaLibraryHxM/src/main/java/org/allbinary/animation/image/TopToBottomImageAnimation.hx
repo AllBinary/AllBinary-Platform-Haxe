@@ -25,6 +25,7 @@ class TopToBottomImageAnimation extends ImageSegmentAnimation {
     private var currentHeight : Int;
     public function new(image : Image, sequenceArray : haxe.ds.Vector<Int>, animationBehavior : AnimationBehavior) {
         super(image, sequenceArray, animationBehavior);
+        this.anchor_TopToBottomImageAnimation = Anchor.TOP_LEFT;
         this.currentHeight = 0;
         if (this.getSequence()[0] == -1) {
             this.setFrame(this.getSize() - 1);
@@ -58,7 +59,7 @@ class TopToBottomImageAnimation extends ImageSegmentAnimation {
         this.currentHeight = jre.lang.JavaNumber.divide(this.getDrawHeight() * this.getFrame(), this.getSize());
     }
 
-    private var anchor_TopToBottomImageAnimation : Int = Anchor.TOP_LEFT;
+    private var anchor_TopToBottomImageAnimation : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y, this.anchor_TopToBottomImageAnimation);
     }

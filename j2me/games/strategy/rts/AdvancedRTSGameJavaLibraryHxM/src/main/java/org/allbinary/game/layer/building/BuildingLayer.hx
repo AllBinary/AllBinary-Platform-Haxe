@@ -82,6 +82,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     private final pathsHashtable : ABHashtable<Any, Any>;
     public function new(remoteInfo : RemoteInfo, buildingPropertiesFactory : BuildingPropertiesFactory, advancedRTSProperties : AdvancedRTSProperties, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, healthInterface : Health, rtsFormInput : RTSFormInput, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, x : Int, y : Int) {
         super(remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition());
+        this.timeDelayHelper = new TimeDelayHelper(3000);
         this.setCollidableInferface(new CollidableRTSBehavior(true));
         this.getWaypointBehavior().setWaypoint(new Waypoint(this, SelectSound.getInstance()));
         this.damageFloaters = buildingPropertiesFactory.getDamageFloaters(this);
@@ -126,7 +127,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
         }
     }
 
-    public final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(3000);
+    public final timeDelayHelper : TimeDelayHelper;
     // throws Exception
     public override function processBuiltTick(allBinaryLayerManager : AllBinaryLayerManager) : Void {
         if (this.getHealthInterface().isDamaged()) {
@@ -163,18 +164,18 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
 
     public override function getCost() : Int {
         final total : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64((this.getLevel() * this.getBuildingLevelCost())));
-        return haxe.Int64.toInt(total);
+        return (total).low;
     }
 
     public override function getDowngradeCost() : Int {
         final downgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64(((this.getLevel() - 1) * this.getBuildingLevelCost())));
         this.logUtil.putF("Cost: " + downgradeCost, this, "getDowngradeCost");
-        return Std.int(haxe.Int64.toInt(downgradeCost) * 9 / 10);
+        return Std.int((downgradeCost).low * 9 / 10);
     }
 
     public override function getUpgradeCost() : Int {
         final upgradeCost : haxe.Int64 = RTSLayerUtil.getInstance().getCostExponential(jre.lang.JavaNumber.toInt64(((this.getLevel() + 1) * this.getBuildingLevelCost())));
-        return haxe.Int64.toInt(upgradeCost);
+        return (upgradeCost).low;
     }
 
     public override function downgrade() : Void {

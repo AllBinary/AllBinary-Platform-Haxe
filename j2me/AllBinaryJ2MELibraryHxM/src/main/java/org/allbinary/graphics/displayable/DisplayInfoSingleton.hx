@@ -156,8 +156,8 @@ class DisplayInfoSingleton {
                     this.ratio = aLastHeight / this.scaleLargestTo;
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(Std.string(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME);
-                    aLastWidth = Std.int((aLastWidth * this.displayRatio));
-                    aLastHeight = Std.int((aLastHeight * this.displayRatio));
+                    aLastWidth = jre.lang.JavaMath.d2i((aLastWidth * this.displayRatio));
+                    aLastHeight = jre.lang.JavaMath.d2i((aLastHeight * this.displayRatio));
                     this.scalableListener.scale(this.ratio);
                 } else {
                     this.ratio = 1.0;
@@ -169,8 +169,8 @@ class DisplayInfoSingleton {
                     this.ratio = aLastWidth / this.scaleLargestTo;
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(Std.string(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME);
-                    aLastWidth = Std.int((aLastWidth * this.displayRatio));
-                    aLastHeight = Std.int((aLastHeight * this.displayRatio));
+                    aLastWidth = jre.lang.JavaMath.d2i((aLastWidth * this.displayRatio));
+                    aLastHeight = jre.lang.JavaMath.d2i((aLastHeight * this.displayRatio));
                     this.scalableListener.scale(this.ratio);
                 } else {
                     this.ratio = 1.0;
@@ -267,8 +267,8 @@ class DisplayInfoSingleton {
                             this.ratio = aLastHeight / this.scaleLargestTo;
                             stringMaker.delete(0, stringMaker.length());
                             this.logUtil.putF(Std.string(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio)), this, this.commonStrings.UPDATE);
-                            aLastWidth = Std.int((aLastWidth * this.displayRatio));
-                            aLastHeight = Std.int((aLastHeight * this.displayRatio));
+                            aLastWidth = jre.lang.JavaMath.d2i((aLastWidth * this.displayRatio));
+                            aLastHeight = jre.lang.JavaMath.d2i((aLastHeight * this.displayRatio));
                             this.scalableListener.scale(this.ratio);
                         } else {
                             this.ratio = 1.0;
@@ -280,8 +280,8 @@ class DisplayInfoSingleton {
                             this.ratio = aLastWidth / this.scaleLargestTo;
                             stringMaker.delete(0, stringMaker.length());
                             this.logUtil.putF(Std.string(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio)), this, this.commonStrings.UPDATE);
-                            aLastWidth = Std.int((aLastWidth * this.displayRatio));
-                            aLastHeight = Std.int((aLastHeight * this.displayRatio));
+                            aLastWidth = jre.lang.JavaMath.d2i((aLastWidth * this.displayRatio));
+                            aLastHeight = jre.lang.JavaMath.d2i((aLastHeight * this.displayRatio));
                             this.scalableListener.scale(this.ratio);
                         } else {
                             this.ratio = 1.0;

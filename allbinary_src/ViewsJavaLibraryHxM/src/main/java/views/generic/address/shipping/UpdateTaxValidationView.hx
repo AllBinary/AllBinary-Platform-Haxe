@@ -33,11 +33,18 @@ class UpdateTaxValidationView extends ShippingAddressView implements ValidationC
         super(transformInfoInterface);
     }
 
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
     // throws Exception
-    public function isValid() : Null<Bool> {
+    public function isValid_() : Null<Bool> {
         this.streetAddress = new StreetAddress(this.getRequest());
         var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface().getStoreName());
-        if (TaxFactory.getInstance().getInstance(this.abeClientInformation, storeFrontInterface).isValid(this.streetAddress, storeFrontInterface) == false) {
+        if (TaxFactory.getInstance().getInstanceFor(this.abeClientInformation, storeFrontInterface).isValid(this.streetAddress, storeFrontInterface) == false) {
             return false;
         }
         var billingAddressesEntity : ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession().getUserName());
@@ -49,7 +56,7 @@ class UpdateTaxValidationView extends ShippingAddressView implements ValidationC
         final size : Int = streetAddressList.size();
         for (index in 0...size) {
             var aStreetAddress : StreetAddress = (cast streetAddressList.get(index) : StreetAddress);
-            if (aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0) {
+            if (jre.lang.JavaObject.compareTo(aStreetAddress.getName(), ShippingAddressData.TAX) == 0) {
                 count++;
             }
         }
@@ -59,7 +66,14 @@ class UpdateTaxValidationView extends ShippingAddressView implements ValidationC
         return true;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         return "Unable to update tax location.";
     }
 

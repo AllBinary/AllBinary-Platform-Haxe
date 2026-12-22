@@ -8,8 +8,36 @@ import org.allbinary.graphics.color.BasicColorFactory;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ABCustomItem {
-    public static var NULL_CUSTOM_ITEM : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_CUSTOM_ITEM = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_CUSTOM_ITEM : Any;
+    private static function get_NULL_CUSTOM_ITEM() : Any { ensureJavaStaticFields(); return jvalue_NULL_CUSTOM_ITEM; }
+    private static function set_NULL_CUSTOM_ITEM(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_CUSTOM_ITEM = v; }
+    public static var NULL_CUSTOM_ITEM(get, set) : Any
+    #else
+    public static var NULL_CUSTOM_ITEM : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : ABCustomItem {
         if (ABCustomItem.NULL_CUSTOM_ITEM == NullUtil.getInstance().NULL_OBJECT) {
             ABCustomItem.NULL_CUSTOM_ITEM = new ABCustomItem(StringUtil.getInstance().EMPTY_STRING, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE);

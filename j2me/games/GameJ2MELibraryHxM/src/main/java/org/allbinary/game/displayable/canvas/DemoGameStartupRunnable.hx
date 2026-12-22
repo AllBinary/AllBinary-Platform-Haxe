@@ -20,10 +20,11 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.thread.ABRunnable;
 
 class DemoGameStartupRunnable extends ABRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final demoCanvas : DemoCanvas;
     public function new(demoCanvas : DemoCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.demoCanvas = demoCanvas;
     }
 

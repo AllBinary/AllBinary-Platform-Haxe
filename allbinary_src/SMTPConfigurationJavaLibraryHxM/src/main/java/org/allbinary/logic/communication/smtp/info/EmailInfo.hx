@@ -17,23 +17,38 @@ package org.allbinary.logic.communication.smtp.info;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class EmailInfo {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var basicEmailInfo : BasicEmailInfo = null;
     private var htmlAttachment : String = null;
     private var contentBase : String = null;
-    public function new(basicEmailInfo : BasicEmailInfo) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(EmailInfo);
+        if (args.length == 1) {
+            final basicEmailInfo : BasicEmailInfo = args[0];
+            this._newEmailInfo0(basicEmailInfo);
+        }
+        else if (args.length == 3) {
+            final basicEmailInfo : BasicEmailInfo = args[0];
+            final htmlAttachment : String = args[1];
+            final contentBase : String = args[2];
+            this._newEmailInfo1(basicEmailInfo, htmlAttachment, contentBase);
+        }
+    }
+
+    private function _newEmailInfo0(basicEmailInfo : BasicEmailInfo) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR);
         }
         this.init(basicEmailInfo, null, null);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(basicEmailInfo : BasicEmailInfo, htmlAttachment : String, contentBase : String) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    private function _newEmailInfo1(basicEmailInfo : BasicEmailInfo, htmlAttachment : String, contentBase : String) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR);
         }

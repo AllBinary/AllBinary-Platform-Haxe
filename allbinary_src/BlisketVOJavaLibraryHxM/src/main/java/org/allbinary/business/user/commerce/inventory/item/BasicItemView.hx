@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -26,6 +26,8 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicItemView implements DomNodeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -40,14 +42,14 @@ class BasicItemView implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toXmlNode");
         }
-        var hashMap : HashMap = this.itemInterface.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.itemInterface.toHashMap();
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
         hashMap.put(this.basicItemData.IMAGE, EMPTY_STRING);
         var stringUtil : StringUtil = StringUtil.getInstance();
-        var keySet : Set = hashMap.keySet();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var node : Node = document.createElement(this.basicItemData.ITEM);
         final nameArray : haxe.ds.Vector<Any> = keySet.toArray();
         final size2 : Int = nameArray.length;

@@ -5,11 +5,13 @@ package org.osgi.framework;
 interface Bundle {
     function getSymbolicName() : String;
 
-    // throws BundleException
-    function start() : Void;
+    function start(...args : Dynamic) : Dynamic;
 
     // throws BundleException
-    function start(options : Int) : Void;
+    function start_() : Void;
+
+    // throws BundleException
+    function start_int(options : Int) : Void;
 
 }
 

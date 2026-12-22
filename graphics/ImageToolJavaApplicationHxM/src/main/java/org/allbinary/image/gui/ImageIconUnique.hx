@@ -16,7 +16,7 @@
 package org.allbinary.image.gui;
 
 //import java.awt.image.BufferedImage;
-//import javax.swing.*;
+//import javax.swing.ImageIcon;
 
 class ImageIconUnique extends ImageIcon {
     private var id : Int = 0;

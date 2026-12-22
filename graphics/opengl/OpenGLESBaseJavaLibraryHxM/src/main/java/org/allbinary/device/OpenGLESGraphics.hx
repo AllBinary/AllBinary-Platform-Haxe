@@ -10,10 +10,12 @@ import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface;
 import org.allbinary.string.CommonStrings;
 
 class OpenGLESGraphics extends Graphics implements OpenGLSurfaceChangedInterface implements GraphicsInterface {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public var gl : GL10 = NullGL10.NULL_GL10;
+    public final commonStrings : CommonStrings;
+    public var gl : GL10;
     public function new() {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.gl = NullGL10.NULL_GL10;
     }
 
     public function updateGL(gl : GL) : Void {

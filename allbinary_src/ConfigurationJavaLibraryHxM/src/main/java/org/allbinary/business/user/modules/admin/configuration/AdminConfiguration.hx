@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.admin.configuration;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.business.context.configuration.ContextConfiguration;
 import org.allbinary.business.context.configuration.ContextConfigurationData;
@@ -29,28 +29,41 @@ import org.allbinary.logic.control.crypt.file.CryptFileWriter;
 import org.allbinary.string.CommonStrings;
 
 class AdminConfiguration implements AdminConfigurationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var contextConfigurationInterface : ContextConfigurationInterface;
-    public function new() {
-        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-        this.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstance(AdminConfigurationData.CONTEXTNAME);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AdminConfiguration);
+        if (args.length == 0) {
+            this._newAdminConfiguration0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+            this._newAdminConfiguration1(request);
+        }
+        else if (args.length == 1) {
+            final storeHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newAdminConfiguration2(storeHashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : HttpServletRequest) {
+    private function _newAdminConfiguration0() : Void {
+        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstanceFor(AdminConfigurationData.CONTEXTNAME);
+    }
+
+    private function _newAdminConfiguration1(request : HttpServletRequest) : Void {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.getFormData(new RequestParams(request).toHashMap());
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(storeHashMap : HashMap) {
+    private function _newAdminConfiguration2(storeHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.getFormData(storeHashMap);
     }
 
     // throws Exception
-    private function getFormData(storeHashMap : HashMap) : Void {
+    private function getFormData(storeHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.logUtil.putF(this.commonStrings.START, this, "getFormData");
         this.setContextConfigurationInterface((cast new ContextConfiguration(storeHashMap) : ContextConfigurationInterface));
     }

@@ -27,8 +27,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameConfigurationCentral {
-    private static var SINGLETON : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : Any;
+    private static function get_SINGLETON() : Any { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : Any) : Any { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : Any
+    #else
+    private static var SINGLETON : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getInstance() : GameConfigurationCentral {
         if (GameConfigurationCentral.SINGLETON == NullUtil.getInstance().NULL_OBJECT) {
             GameConfigurationCentral.SINGLETON = new GameConfigurationCentral();

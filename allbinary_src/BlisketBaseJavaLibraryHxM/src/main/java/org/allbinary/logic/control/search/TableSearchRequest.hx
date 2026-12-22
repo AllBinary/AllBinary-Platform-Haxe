@@ -31,7 +31,7 @@ class TableSearchRequest {
         this.keywords = keywords;
         this.searchParams = searchParams;
         this.xslFile = xslFile;
-        this.pageName = this.pageName;
+        // this.pageName = this.pageName; (assigns the value to itself)
         this.contentType = contentType;
     }
 

@@ -50,18 +50,23 @@ class AndroidHardware implements HardwareInterface {
     // throws Exception
     private function init(filePath : String) : Void {
         var lineNumberReader : Closeable = NullCloseable.NULL_CLOSEABLE;
-        try {
+        var jfin_N66530 : Int = 0; var jfinExc_N66530 : Dynamic = null;
+        do {
+            try {
+            try {
             lineNumberReader = this.get(filePath);
         } catch (e : haxe.Exception) {
             this.logUtil.put("Hardware Data: " + Std.string(this), this, this.commonStrings.INIT, e);
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66530 : Dynamic) { jfin_N66530 = 1; jfinExc_N66530 = jfinx_N66530; }
+        } while (false);
         {
             if (lineNumberReader != null) {
                 lineNumberReader.close();
             }
         }
+        if (jfin_N66530 == 1) throw jfinExc_N66530;
     }
 
     // throws Exception
@@ -73,7 +78,9 @@ class AndroidHardware implements HardwareInterface {
         var nextLine : String = lineNumberReader.readLine();
         while (nextLine != null) {
             nextLine = lineNumberReader.readLine();
-            this.componentInterfaceVector.add(new UnknownHardware(nextLine));
+            if (nextLine != null) {
+                this.componentInterfaceVector.add(new UnknownHardware(nextLine));
+            }
         }
         return lineNumberReader;
     }

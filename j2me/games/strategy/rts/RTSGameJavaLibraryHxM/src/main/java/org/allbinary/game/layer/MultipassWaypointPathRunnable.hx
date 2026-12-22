@@ -26,23 +26,29 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
 @:allow(org.allbinary.game.layer) class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
-    private final multipassState : MultipassState = new MultipassState();
-    private var done : Bool = false;
+    public final logUtil : LogUtil;
+    private final basicArrayListUtil : BasicArrayListUtil;
+    private final multipassState : MultipassState;
+    private var done : Bool;
     private var list : BasicArrayList;
-    private var pathFindingInfo : Any = NullUtil.getInstance().NULL_OBJECT;
+    private var pathFindingInfo : Any;
     private final FIRST_RUNNABLE : Runnable;
     private final SECOND_RUNNABLE : Runnable;
     private final END_RUNNABLE : Runnable;
-    private final ALREADY_ENDED_RUNNABLE : Runnable = new MWPR_Anon_ALREADY_ENDED_RUNNABLE_1hvcudo();
+    private final ALREADY_ENDED_RUNNABLE : Runnable;
     private var currentPassRunnable : Runnable;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
+        this.multipassState = new MultipassState();
+        this.done = false;
         this.list = this.basicArrayListUtil.getImmutableInstance();
+        this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT;
         this.FIRST_RUNNABLE = new MWPR_FirstRunnable_1xqo1ql(this, this);
         this.SECOND_RUNNABLE = new MWPR_SecondRunnable_1v01psw(this, this);
         this.END_RUNNABLE = new MWPR_EndRunnable_19k4vp6(this, this);
+        this.ALREADY_ENDED_RUNNABLE = new MWPR_Anon_ALREADY_ENDED_RUNNABLE_1hvcudo();
         this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
 

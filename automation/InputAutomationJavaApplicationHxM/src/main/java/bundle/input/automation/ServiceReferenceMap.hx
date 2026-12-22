@@ -15,13 +15,14 @@
 // Generated Code Do Not Modify
 package bundle.input.automation;
 
-//import java.util.Collection;
-//import java.util.Map;
-//import java.util.Set;
+import jre.util.Collection;
+import jre.util.Map;
+import jre.util.Map_Entry;
+import jre.util.Set;
 import org.osgi.framework.ServiceReference;
 import org.allbinary.logic.string.StringMaker;
 
-class ServiceReferenceMap implements Map {
+class ServiceReferenceMap implements Map<Any, Any> {
     private var serviceReference : ServiceReference;
     public function new(serviceReference : ServiceReference) {
         this.serviceReference = serviceReference;
@@ -55,13 +56,13 @@ class ServiceReferenceMap implements Map {
         return null;
     }
 
-    public function putAll(m : Map) : Void {
+    public function putAll(m : Map<Dynamic, Dynamic>) : Void {
     }
 
     public function clear() : Void {
     }
 
-    public function keySet() : Set {
+    public function keySet() : Set<Any> {
         var keyStringArray : haxe.ds.Vector<String> = this.serviceReference.getPropertyKeys();
         return null;
     }
@@ -70,13 +71,13 @@ class ServiceReferenceMap implements Map {
         return null;
     }
 
-    public function entrySet() : Set {
+    public function entrySet() : Set<Map_Entry<Any, Any>> {
         return null;
     }
 
-    public static function toString(map : Map) : String {
+    public static function toString(map : Map<Dynamic, Dynamic>) : String {
         var stringBuffer : StringMaker = new StringMaker();
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

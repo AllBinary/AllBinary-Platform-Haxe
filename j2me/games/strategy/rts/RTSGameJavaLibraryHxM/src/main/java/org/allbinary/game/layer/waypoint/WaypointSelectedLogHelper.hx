@@ -26,15 +26,42 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WaypointSelectedLogHelper extends WaypointLogHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instanceC : WaypointSelectedLogHelper = new WaypointSelectedLogHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new WaypointSelectedLogHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instanceC : WaypointSelectedLogHelper;
+    private static function get_instanceC() : WaypointSelectedLogHelper { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : WaypointSelectedLogHelper
+    #else
+    private static final instanceC : WaypointSelectedLogHelper = new WaypointSelectedLogHelper()
+    #end
+    ;
     public static function getInstance() : WaypointSelectedLogHelper {
         return WaypointSelectedLogHelper.instanceC;
     }
 
-    private final commonSeps : CommonSeps = CommonSeps.getInstance();
-    private final stringUtil : StringUtil = StringUtil.getInstance();
+    private final commonSeps : CommonSeps;
+    private final stringUtil : StringUtil;
     public override function onWaypointEvent(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, advancedRTSGameLayer : PathFindingLayerInterface) : Void {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
@@ -128,6 +155,9 @@ class WaypointSelectedLogHelper extends WaypointLogHelper {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonSeps = CommonSeps.getInstance();
+        this.stringUtil = StringUtil.getInstance();
     }
 }
 

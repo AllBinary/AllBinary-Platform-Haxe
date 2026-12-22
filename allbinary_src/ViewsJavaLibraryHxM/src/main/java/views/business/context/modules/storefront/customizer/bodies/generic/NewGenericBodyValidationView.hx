@@ -24,41 +24,59 @@ import org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBo
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.customizer.CustomizerUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import views.ValidationOnlyTempUtil;
 
 class NewGenericBodyValidationView extends GenericBodyCustomizerView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_NewGenericBodyValidationView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_NewGenericBodyValidationView = LogUtil.getInstance();
         this.body = new GenericBodyValidation();
     }
 
     // throws Exception
-    public function toXmlDoc() : Document {
+    public override function toXmlDoc() : Document {
         return null;
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             {
                 CustomizerUtil.getInstance().insert(this.getTransformInfoInterface(), (cast this.body : DomNodeInterface));
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_NewGenericBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append(this.body.validationInfo());
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_NewGenericBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Getting Validation Info";
         }
@@ -73,8 +91,8 @@ class NewGenericBodyValidationView extends GenericBodyCustomizerView implements 
     }
 
     // throws Exception
-    public function view() : String {
-        return views.ValidationOnlyTempUtil.getInstance().view(this);
+    public override function view_() : String {
+        return ValidationOnlyTempUtil.getInstance().view(this);
     }
 
     // throws Exception

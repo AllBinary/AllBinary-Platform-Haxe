@@ -21,13 +21,27 @@ class MyCanvasEventSource {
     private var command : String;
     private var treeNode : MutableTreeNode;
     private var angle : Float = 0.0;
-    public function new(command : String, treeNode : MutableTreeNode) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(MyCanvasEventSource);
+        if (args.length == 2) {
+            final command : String = args[0];
+            final treeNode : MutableTreeNode = args[1];
+            this._newMyCanvasEventSource0(command, treeNode);
+        }
+        else if (args.length == 3) {
+            final command : String = args[0];
+            final angle : Float = args[1];
+            final treeNode : MutableTreeNode = args[2];
+            this._newMyCanvasEventSource1(command, angle, treeNode);
+        }
+    }
+
+    private function _newMyCanvasEventSource0(command : String, treeNode : MutableTreeNode) : Void {
         this.command = command;
         this.treeNode = treeNode;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(command : String, angle : Float, treeNode : MutableTreeNode) {
+    private function _newMyCanvasEventSource1(command : String, angle : Float, treeNode : MutableTreeNode) : Void {
         this.command = command;
         this.treeNode = treeNode;
         this.setAngle(angle);

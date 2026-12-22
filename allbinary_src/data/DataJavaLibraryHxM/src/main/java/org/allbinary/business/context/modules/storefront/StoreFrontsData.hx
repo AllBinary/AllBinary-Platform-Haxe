@@ -16,8 +16,35 @@
 package org.allbinary.business.context.modules.storefront;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class StoreFrontsData {
-    private static final instance : StoreFrontsData = new StoreFrontsData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new StoreFrontsData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : StoreFrontsData;
+    private static function get_instance() : StoreFrontsData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : StoreFrontsData
+    #else
+    private static final instance : StoreFrontsData = new StoreFrontsData()
+    #end
+    ;
     public static function getInstance() : StoreFrontsData {
         return StoreFrontsData.instance;
     }

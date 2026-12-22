@@ -1,0 +1,54 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+package org.allbinary.image.gui;
+
+//import java.awt.Graphics;
+//import java.awt.image.BufferedImage;
+//import java.awt.image.RenderedImage;
+import jre.io.File;
+//import javax.imageio.ImageIO;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.media.image.BufferedImageUtil2;
+import org.allbinary.media.image.ImageProcessorInput;
+import org.allbinary.media.image.ImageProcessorInputCompositeInterface;
+import org.allbinary.media.image.ImageStrings;
+import org.allbinary.media.image.MirrorImageUtil;
+import org.allbinary.string.CommonStrings;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import javax.swing.JButton;
+//import javax.swing.JCheckBox;
+//import javax.swing.JLabel;
+//import javax.swing.JLayeredPane;
+//import javax.swing.JPanel;
+import org.jdesktop.layout.GroupLayout;
+import org.jdesktop.layout.LayoutStyle;
+
+@:allow(org.allbinary.image.gui) class MSIJP_Anon_initComponents_1_0xanvlk extends JPanel {
+    public var jouter : MirrorSpriteImageJPanel;
+    public function new(jouter : MirrorSpriteImageJPanel) {
+        super();
+        this.jouter = jouter;
+    }
+
+    public function paint(graphics : Graphics) : Void {
+        if (jouter.result != null) {
+            graphics.drawImage(jouter.result, 0, 0, jouter.result.getWidth(null), jouter.result.getHeight(null), null);
+        }
+    }
+
+}
+

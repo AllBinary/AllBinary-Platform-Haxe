@@ -23,19 +23,32 @@ import org.w3c.dom.Document;
 
 class TransformInfoObjectConfigAndManipulatorFactoryBase implements TransformInfoObjectConfigAndManipulatorFactoryInterface {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
-        throw new haxe.Exception();
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface) && Std.isOfType(args[2], AbPath)) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(args[0], args[1], args[2]);
+        }
+        if (args.length == 2) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface(args[0], args[1]);
+        }
+        if (args.length == 3) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_Document(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface {
-        throw new haxe.Exception();
+    public function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface {
-        throw new haxe.Exception();
+    public function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface {
+        throw new jre.lang.JavaException();
+    }
+
+    // throws Exception
+    public function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_Document(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

@@ -17,8 +17,35 @@ package org.allbinary.logic.visual.dhtml.html.table;
 
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HtmlTableData {
-    private static final instance : HtmlTableData = new HtmlTableData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HtmlTableData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HtmlTableData;
+    private static function get_instance() : HtmlTableData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HtmlTableData
+    #else
+    private static final instance : HtmlTableData = new HtmlTableData()
+    #end
+    ;
     public static function getInstance() : HtmlTableData {
         return HtmlTableData.instance;
     }
@@ -36,7 +63,7 @@ class HtmlTableData {
     public final ROWS : String = "rows";
     public final FRAMES : haxe.ds.Vector<String>;
     public function new() {
-        this.FRAMES = haxe.ds.Vector.fromArrayCopy([this.NONE, this.TOP, this.BOTTOM, this.TOPBOT, this.SIDES, this.ALL, this.BORDERED]);
+        this.FRAMES = haxe.ds.Vector.fromArrayCopy(([this.NONE, this.TOP, this.BOTTOM, this.TOPBOT, this.SIDES, this.ALL, this.BORDERED] : Array<String>));
     }
 }
 

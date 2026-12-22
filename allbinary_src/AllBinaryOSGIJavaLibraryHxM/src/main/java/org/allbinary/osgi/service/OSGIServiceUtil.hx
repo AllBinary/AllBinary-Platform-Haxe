@@ -23,8 +23,35 @@ import org.osgi.framework.ServiceReference;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.osgi.OSGIServiceInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OSGIServiceUtil {
-    private static final instance : OSGIServiceUtil = new OSGIServiceUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OSGIServiceUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OSGIServiceUtil;
+    private static function get_instance() : OSGIServiceUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OSGIServiceUtil
+    #else
+    private static final instance : OSGIServiceUtil = new OSGIServiceUtil()
+    #end
+    ;
     public static function getInstance() : OSGIServiceUtil {
         return OSGIServiceUtil.instance;
     }
@@ -44,7 +71,7 @@ class OSGIServiceUtil {
                 if (serviceReference != null) {
                     final osgiServiceInterface : OSGIServiceInterface = (cast bundleContext.getService(serviceReference) : OSGIServiceInterface);
                     if (osgiServiceInterface == null) {
-                        throw new haxe.Exception("No Service For Reference");
+                        throw new jre.lang.JavaException("No Service For Reference");
                     }
                     vector.add(osgiServiceInterface);
                 }

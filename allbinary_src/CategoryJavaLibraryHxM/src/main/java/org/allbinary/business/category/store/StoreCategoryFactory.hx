@@ -27,52 +27,65 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreCategoryFactory extends CategoryAbstractFactory implements CategoryFactoryInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StoreCategoryFactory : LogUtil;
     private var transformInfoInterface : TransformInfoInterface;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
-            this.logUtil.putF(this.commonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
+        this.logUtil_StoreCategoryFactory = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
+            this.logUtil_StoreCategoryFactory.putF(this.commonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
         }
         this.transformInfoInterface = transformInfoInterface;
     }
 
-    public function getRootInstance() : CategoryInterface {
+    public override function getRootInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.getRootInstance_();
+        }
+        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+            return this.getRootInstance_AbPath(args[0]);
+        }
+        return super.getRootInstance(...args);
+    }
+
+    public override function getRootInstance_() : CategoryInterface {
         try {
             var categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = (cast new RootStoreCategoryPropertiesFactory(this.transformInfoInterface) : CategoryPropertiesFactoryInterface);
             return (cast new Category(categoryPropertiesFactoryInterface) : CategoryInterface);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                this.logUtil_StoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
             }
             return null;
         }
     }
 
-    public function getRootInstance(categoryPath : AbPath) : CategoryInterface {
+    public override function getRootInstance_AbPath(categoryPath : AbPath) : CategoryInterface {
         try {
             var level : Int = CategoryUtil.getPathLevel(categoryPath);
             var categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = (cast new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, categoryPath) : CategoryPropertiesFactoryInterface);
             return (cast new Category(categoryPropertiesFactoryInterface, level) : CategoryInterface);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
-                this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                this.logUtil_StoreCategoryFactory.put(commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
             }
             return null;
         }
     }
 
-    public function getRootInstanceFromNode(node : Node) : CategoryInterface {
+    public override function getRootInstanceFromNode(node : Node) : CategoryInterface {
         try {
             var categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = (cast new RootStoreCategoryPropertiesFactory(this.transformInfoInterface, node) : CategoryPropertiesFactoryInterface);
             var categoryPath : AbPath = new AbPath(CategoryUtil.getNameFromNode(node), StringUtil.getInstance().EMPTY_STRING);
             var level : Int = CategoryUtil.getPathLevel(categoryPath);
             return (cast new Category(categoryPropertiesFactoryInterface, level) : CategoryInterface);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                this.logUtil_StoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e);
             }
             return null;
         }

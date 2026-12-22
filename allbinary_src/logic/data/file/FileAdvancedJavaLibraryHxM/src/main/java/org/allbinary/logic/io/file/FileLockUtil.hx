@@ -24,9 +24,36 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.AbFileOutputStream;
 import org.allbinary.logic.io.StreamUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileLockUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileLockUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : FileLockUtil = new FileLockUtil();
+    #if cpp
+    private static var jvalue_instance : FileLockUtil;
+    private static function get_instance() : FileLockUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileLockUtil
+    #else
+    private static final instance : FileLockUtil = new FileLockUtil()
+    #end
+    ;
     public static function getInstance() : FileLockUtil {
         return FileLockUtil.instance;
     }
@@ -83,47 +110,65 @@ class FileLockUtil {
 
     // throws Exception
     public function getLock_AbFile(file : AbFile) : FileLock {
-        try {
-            return this.getLock(AbFileOutputStream.createFromAbFileAppend(file, true));
+        var jfin_N66899 : Int = 0; var jfinExc_N66899 : Dynamic = null; var jfinRet_N66899 : Null<FileLock> = null;
+        do {
+            try {
+            try {
+            { jfinRet_N66899 = this.getLock(AbFileOutputStream.createFromAbFileAppend(file, true)); jfin_N66899 = 2; break; }
         } catch (e : haxe.Exception) {
             this.logUtil.put("Exception returns null", this, "getLock", e);
-            return null;
+            { jfinRet_N66899 = null; jfin_N66899 = 2; break; }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66899 : Dynamic) { jfin_N66899 = 1; jfinExc_N66899 = jfinx_N66899; }
+        } while (false);
         {
         }
+        if (jfin_N66899 == 1) throw jfinExc_N66899;
+        return jfinRet_N66899;
     }
 
     // throws Exception
     public function getLock_AbFileOutputStream(fileOutputStream : AbFileOutputStream) : FileLock {
-        try {
+        var jfin_N67106 : Int = 0; var jfinExc_N67106 : Dynamic = null; var jfinRet_N67106 : Null<FileLock> = null;
+        do {
+            try {
+            try {
             var fileLock : FileLock = this.getLock(fileOutputStream.getChannel());
-            return fileLock;
+            { jfinRet_N67106 = fileLock; jfin_N67106 = 2; break; }
         } catch (e : haxe.Exception) {
             this.logUtil.put("Exception returns null", this, "getLock", e);
-            return null;
+            { jfinRet_N67106 = null; jfin_N67106 = 2; break; }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67106 : Dynamic) { jfin_N67106 = 1; jfinExc_N67106 = jfinx_N67106; }
+        } while (false);
         {
             this.logUtil.putF("Finally - Closing FileOutputStream", this, "getLock");
             StreamUtil.getInstance().close(fileOutputStream);
         }
+        if (jfin_N67106 == 1) throw jfinExc_N67106;
+        return jfinRet_N67106;
     }
 
     // throws Exception
     public function getLock_FileChannel(fileChannel : FileChannel) : FileLock {
-        try {
+        var jfin_N67413 : Int = 0; var jfinExc_N67413 : Dynamic = null; var jfinRet_N67413 : Null<FileLock> = null;
+        do {
+            try {
+            try {
             var fileLock : FileLock = fileChannel.tryLock();
-            return fileLock;
+            { jfinRet_N67413 = fileLock; jfin_N67413 = 2; break; }
         } catch (e : haxe.Exception) {
             this.logUtil.put("Exception returns null", this, "getLock", e);
-            return null;
+            { jfinRet_N67413 = null; jfin_N67413 = 2; break; }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67413 : Dynamic) { jfin_N67413 = 1; jfinExc_N67413 = jfinx_N67413; }
+        } while (false);
         {
             this.logUtil.putF("Finally - Closing FileChannel", this, "getLock");
             fileChannel.close();
         }
+        if (jfin_N67413 == 1) throw jfinExc_N67413;
+        return jfinRet_N67413;
     }
 
 }

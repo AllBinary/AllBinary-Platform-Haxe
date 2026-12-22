@@ -24,8 +24,35 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageModifierUtil {
-    private static final instance : ImageModifierUtil = new ImageModifierUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageModifierUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageModifierUtil;
+    private static function get_instance() : ImageModifierUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageModifierUtil
+    #else
+    private static final instance : ImageModifierUtil = new ImageModifierUtil()
+    #end
+    ;
     public static function getInstanceOrCreate() : ImageModifierUtil {
         return ImageModifierUtil.instance;
     }
@@ -66,9 +93,9 @@ class ImageModifierUtil {
     public function changeColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Void {
         final newBufferedImage : BufferedImage = this.imageUtil.getBufferedImage(image);
         final MAX : Float = 255.0;
-        final r : Float = (basicColor.red) / MAX;
-        final g : Float = (basicColor.green) / MAX;
-        final b : Float = (basicColor.blue) / MAX;
+        final r : Float = (jre.lang.JavaNumber.toFloat(basicColor.red)) / MAX;
+        final g : Float = (jre.lang.JavaNumber.toFloat(basicColor.green)) / MAX;
+        final b : Float = (jre.lang.JavaNumber.toFloat(basicColor.blue)) / MAX;
         final width : Int = image.getWidth();
         final height : Int = image.getHeight();
         var colorModel : ColorModel = null;
@@ -85,16 +112,16 @@ class ImageModifierUtil {
                 rx = colorModel.getRed(dataElements);
                 gx = colorModel.getGreen(dataElements);
                 bx = colorModel.getBlue(dataElements);
-                rx = Std.int(rx * r);
-                gx = Std.int(gx * g);
-                bx = Std.int(bx * b);
+                rx = jre.lang.JavaMath.d2i(rx * r);
+                gx = jre.lang.JavaMath.d2i(gx * g);
+                bx = jre.lang.JavaMath.d2i(bx * b);
                 newBufferedImage.setRGB(index, index2, (ax << 24) | (rx << 16) | (gx << 8) | (bx));
             }
         }
     }
 
     public function setAlpha(unusedOriginalImage : Image, image : Image, imageIndex : Int, alphaInt : Int) : Void {
-        var alpha : Int = alphaInt;
+        var alpha : Int = (((alphaInt) << 24) >> 24);
         final newBufferedImage : BufferedImage = this.imageUtil.getBufferedImage(image);
         final width : Int = image.getWidth();
         final height : Int = image.getHeight();

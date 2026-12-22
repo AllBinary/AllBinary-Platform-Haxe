@@ -26,16 +26,45 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CheatGameInputProcessor extends PlayerGameInput {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_inputProcessor = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     private final PROCESS_GAME : String = "processGame";
     private final gameCanvas : AllBinaryGameCanvas;
-    public static var inputProcessor : SpecialGameInputInterface = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT;
+    #if cpp
+    private static var jvalue_inputProcessor : SpecialGameInputInterface;
+    private static function get_inputProcessor() : SpecialGameInputInterface { ensureJavaStaticFields(); return jvalue_inputProcessor; }
+    private static function set_inputProcessor(v : SpecialGameInputInterface) : SpecialGameInputInterface { ensureJavaStaticFields(); return jvalue_inputProcessor = v; }
+    public static var inputProcessor(get, set) : SpecialGameInputInterface
+    #else
+    public static var inputProcessor : SpecialGameInputInterface = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
+    #end
+    ;
     public function new(gameCanvas : AllBinaryGameCanvas) {
         super(new BasicArrayListD(), new BasicArrayListD(), -1);
+        this.gameKeyFactory = GameKeyFactory.getInstance();
         this.gameCanvas = gameCanvas;
     }
 
-    private final gameKeyFactory : GameKeyFactory = GameKeyFactory.getInstance();
+    private final gameKeyFactory : GameKeyFactory;
     // synchronized
     public override function update() : Void {
         try {

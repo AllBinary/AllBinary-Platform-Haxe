@@ -72,8 +72,11 @@ class LayerManager {
 
     // throws Exception
     public function remove(layerInterface : AllBinaryLayer) : Void {
-        // synchronized (this.anyType)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67496 = jre.lang.JavaMonitor.enter(this.anyType);
+        untyped __cpp__('struct JScopeN67496 { ::jre::lang::JavaMonitor lock; ~JScopeN67496() { lock->leave(); } } jscopeN67496{ {0} }', jmonitorN67496);
+        #end
             this.layerManagerLogging.remove(layerInterface);
             final result : Bool = this.list.remove(layerInterface);
             this.layerManagerLogging.removeResult(this, layerInterface, result);
@@ -90,8 +93,11 @@ class LayerManager {
 
     // throws Exception
     public function cleanup() : Void {
-        // synchronized (this.anyType)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67869 = jre.lang.JavaMonitor.enter(this.anyType);
+        untyped __cpp__('struct JScopeN67869 { ::jre::lang::JavaMonitor lock; ~JScopeN67869() { lock->leave(); } } jscopeN67869{ {0} }', jmonitorN67869);
+        #end
             this.list.clear();
             this.layerManagerLogging.clear();
             this.tsUtil.gc();
@@ -100,8 +106,11 @@ class LayerManager {
     }
 
     public function paint(g : Graphics, x : Int, y : Int) : Void {
-        // synchronized (this.anyType)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68023 = jre.lang.JavaMonitor.enter(this.anyType);
+        untyped __cpp__('struct JScopeN68023 { ::jre::lang::JavaMonitor lock; ~JScopeN68023() { lock->leave(); } } jscopeN68023{ {0} }', jmonitorN68023);
+        #end
             var comp : Layer = null;
             {
                 var index : Int = this.list.size();

@@ -65,14 +65,18 @@ class OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface {
     public static final texture2dList : BasicArrayList = new BasicArrayListD()
     #end
     ;
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final commonStrings : CommonStrings;
     public final textureFactory : PlatformTextureBaseFactory;
     public final openGLBitmap : PlatformBitmapBase;
-    public final openGLESImageProperties : OpenGLESImageProperties = new OpenGLESImageProperties();
-    public var imageProcessor : OpenGLESImageProcessor = OpenGLESImageProcessor.getInstance();
-    public var openGLESImageTranslate : OpenGLESImageTranslate = OpenGLESImageTranslate.getInstance();
+    public final openGLESImageProperties : OpenGLESImageProperties;
+    public var imageProcessor : OpenGLESImageProcessor;
+    public var openGLESImageTranslate : OpenGLESImageTranslate;
     public function new(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.openGLESImageProperties = new OpenGLESImageProperties();
+        this.imageProcessor = OpenGLESImageProcessor.getInstance();
+        this.openGLESImageTranslate = OpenGLESImageTranslate.getInstance();
         this.openGLBitmap = bitmapFactory.createBitmap(image);
         this.textureFactory = textureFactory;
     }

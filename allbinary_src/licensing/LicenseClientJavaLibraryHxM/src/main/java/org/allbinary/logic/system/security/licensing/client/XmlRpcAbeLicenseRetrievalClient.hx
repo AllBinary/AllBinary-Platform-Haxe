@@ -33,13 +33,21 @@ import org.apache.xmlrpc.XmlRpcClient;
 import org.apache.xmlrpc.XmlRpcException;
 
 class XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient {
-    public final logUtil_XmlRpcAbeLicenseRetrievalClient : LogUtil = LogUtil.getInstance();
+    public final logUtil_XmlRpcAbeLicenseRetrievalClient : LogUtil;
     public function new(clientInfo : AbeClientInformationInterface) {
         super(clientInfo, "LicServ.getLicense");
+        this.logUtil_XmlRpcAbeLicenseRetrievalClient = LogUtil.getInstance();
+    }
+
+    public override function get(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[1], CryptInterface)) {
+            return this.get_Any_CryptInterface(args[0], args[1]);
+        }
+        return super.get(...args);
     }
 
     // throws Exception
-    public override function get(anyType : Any, cryptInterface : CryptInterface) : Any {
+    public function get_Any_CryptInterface(anyType : Any, cryptInterface : CryptInterface) : Any {
         try {
             final server : String = getClientInfo().getLicenseServer(this.getServer());
             final stringBuffer : StringMaker = new StringMaker();
@@ -64,15 +72,15 @@ class XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient {
             }
             final abeLicenseInterface : AbeLicenseInterface = new AbeClientLicense(resultHashtable);
             this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(this.commonStrings.END + Std.string(stringBuffer), this, this.commonStrings.GET);
-            isOnline = true;
+            org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient.isOnline = true;
             return abeLicenseInterface;
         } catch (e : IOException) {
             this.logUtil_XmlRpcAbeLicenseRetrievalClient.put(EXCEPTION_IN_CLIENT, this, this.commonStrings.GET, e);
             this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(TRYING_OTHER_SERVERS + ExceptionUtil.getInstance().getStackTrace(e), this, this.commonStrings.GET);
-            if (!e.message.startsWith(HOST_NOT_RESOLVED)) {
+            if (!jre.lang.JavaString.startsWith(e.message, HOST_NOT_RESOLVED)) {
                 return this.tryAnother(anyType);
             } else {
-                isOnline = false;
+                org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient.isOnline = false;
                 throw new jre.lang.JavaException(HOST_NOT_RESOLVED_MSG);
             }
         } catch (e : XmlRpcException) {

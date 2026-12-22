@@ -24,9 +24,11 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.view.ViewPositionBase;
 
 class ImageMiniMapLayer extends MiniMapLayer {
-    private var image : Image = NullImage.NULL_IMAGE;
+    private var image : Image;
     public function new(geographicMapInterface : BasicGeographicMap, viewPosition : ViewPositionBase) {
         super(geographicMapInterface, viewPosition);
+        this.image = NullImage.NULL_IMAGE;
+        this.anchor = Anchor.TOP_LEFT;
     }
 
     // throws Exception
@@ -36,7 +38,7 @@ class ImageMiniMapLayer extends MiniMapLayer {
         this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paint(graphics : Graphics) : Void {
         graphics.drawImage(this.image, this.x, this.y, this.anchor);
         this.paintDots(graphics);

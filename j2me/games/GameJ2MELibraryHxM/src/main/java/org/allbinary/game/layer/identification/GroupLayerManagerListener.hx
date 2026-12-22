@@ -65,10 +65,12 @@ class GroupLayerManagerListener extends LayerManagerEventListener {
         return GroupLayerManagerListener.SINGLETON;
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final list : BasicArrayList = new BasicArrayListD();
+    public final logUtil : LogUtil;
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.list = new BasicArrayListD();
         LayerManagerEventHandler.getInstance().addListener(this);
     }
 

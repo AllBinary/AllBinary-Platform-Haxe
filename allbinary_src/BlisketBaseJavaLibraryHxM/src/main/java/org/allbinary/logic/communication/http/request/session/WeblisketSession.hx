@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request.session;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.http.HttpSession;
 //import javax.servlet.jsp.PageContext;
@@ -32,16 +32,34 @@ import org.allbinary.business.user.role.UserRoleB;
 import org.allbinary.business.user.role.UserRoleData;
 import org.allbinary.logic.java.bool.BooleanFactory;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.globals.GLOBALS2;
 
 class WeblisketSession implements WeblisketSessionInterface {
     private var session : HttpSession;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
-        // this(hashMap, (cast pageContext.getRequest() : HttpServletRequest)) - Haxe has one constructor
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(WeblisketSession);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : Std.isOfType(args[1], PageContext))) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final pageContext : PageContext = args[1];
+            {
+                final hashMap : HashMap<Dynamic, Dynamic> = hashMap;
+                final httpServletRequest : HttpServletRequest = (cast pageContext.getRequest() : HttpServletRequest);
+            }
+            this._newWeblisketSession0(hashMap, pageContext);
+        }
+        else if (args.length == 2) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final httpServletRequest : HttpServletRequest = args[1];
+            this._newWeblisketSession1(hashMap, httpServletRequest);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap, httpServletRequest : HttpServletRequest) {
-        var propertiesHashMap : HashMap = hashMap;
+    private function _newWeblisketSession0(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
+        this._newWeblisketSession1(hashMap, (cast pageContext.getRequest() : HttpServletRequest));
+    }
+
+    private function _newWeblisketSession1(hashMap : HashMap<Dynamic, Dynamic>, httpServletRequest : HttpServletRequest) : Void {
+        var propertiesHashMap : HashMap<Dynamic, Dynamic> = hashMap;
         var request : HttpServletRequest = httpServletRequest;
         this.session = request.getSession(true);
         if (this.getStoreName() == null) {
@@ -65,7 +83,19 @@ class WeblisketSession implements WeblisketSessionInterface {
         this.session.setAttribute(Std.string(PaymentGatewayData.NAME), value);
     }
 
-    public function setAuthenticated() : Void {
+    public function setAuthenticated(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.setAuthenticated_();
+            return null;
+        }
+        if (args.length == 1) {
+            this.setAuthenticated_boolean(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setAuthenticated");
+    }
+
+    public function setAuthenticated_() : Void {
         this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING);
     }
 
@@ -86,7 +116,7 @@ class WeblisketSession implements WeblisketSessionInterface {
     }
 
     public function getWebAppPath() : String {
-        return (cast this.session.getAttribute(org.allbinary.globals.GLOBALS2.WEBAPPPATH) : String);
+        return (cast this.session.getAttribute(GLOBALS2.WEBAPPPATH) : String);
     }
 
     public function getUserName() : String {
@@ -139,11 +169,11 @@ class WeblisketSession implements WeblisketSessionInterface {
             this.session.setAttribute(basketName, orderInterface);
             return orderInterface;
         } else {
-            throw new haxe.Exception("Basket Name Not Found");
+            throw new jre.lang.JavaException("Basket Name Not Found");
         }
     }
 
-    public function setAuthenticated(value : Bool) : Void {
+    public function setAuthenticated_boolean(value : Bool) : Void {
         this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING);
     }
 

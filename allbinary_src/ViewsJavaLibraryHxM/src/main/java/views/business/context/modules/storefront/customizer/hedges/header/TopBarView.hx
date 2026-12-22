@@ -22,12 +22,15 @@ import org.allbinary.logic.visual.transform.template.customizer.hedges.heading.H
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TopBarView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_TopBarView : LogUtil;
     public var heading : HeadingValidation = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_TopBarView = LogUtil.getInstance();
     }
 
     public function addDomNodeInterfaces() : Void {
@@ -39,21 +42,21 @@ class TopBarView extends HttpStoreComponentView implements DomNodeInterface {
         try {
             return this.heading.toXmlNode(document);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_TopBarView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             throw e;
         }
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_TopBarView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

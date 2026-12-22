@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.util;
 
-//import java.util.Stack;
-import jsinterop.annotations.JsType;
+import jre.util.Stack;
+//import jsinterop.annotations.JsType;
 
 class ABStack<E> extends Stack<E> {
     public override function push(item : E) : E {

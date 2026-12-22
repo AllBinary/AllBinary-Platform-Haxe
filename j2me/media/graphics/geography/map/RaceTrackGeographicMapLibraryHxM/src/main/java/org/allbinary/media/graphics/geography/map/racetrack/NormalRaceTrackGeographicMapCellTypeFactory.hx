@@ -16,8 +16,35 @@
 package org.allbinary.media.graphics.geography.map.racetrack;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NormalRaceTrackGeographicMapCellTypeFactory extends RaceTrackGeographicMapCellTypeFactory {
-    private static final instanceC : NormalRaceTrackGeographicMapCellTypeFactory = new NormalRaceTrackGeographicMapCellTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new NormalRaceTrackGeographicMapCellTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : NormalRaceTrackGeographicMapCellTypeFactory;
+    private static function get_instanceC() : NormalRaceTrackGeographicMapCellTypeFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : NormalRaceTrackGeographicMapCellTypeFactory
+    #else
+    private static final instanceC : NormalRaceTrackGeographicMapCellTypeFactory = new NormalRaceTrackGeographicMapCellTypeFactory()
+    #end
+    ;
     public static function getInstance() : NormalRaceTrackGeographicMapCellTypeFactory {
         return NormalRaceTrackGeographicMapCellTypeFactory.instanceC;
     }

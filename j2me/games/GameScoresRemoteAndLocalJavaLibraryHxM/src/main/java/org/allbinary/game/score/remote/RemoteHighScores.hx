@@ -31,16 +31,45 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.EnumerationUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RemoteHighScores extends HighScores {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance();
-    private static final hashTable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashTable = StdUtil.getInstance().createHashtable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    private final enumerationUtil : EnumerationUtil;
+    #if cpp
+    private static var jvalue_hashTable : ABHashtable<Any, Any>;
+    private static function get_hashTable() : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashTable; }
+    private static var hashTable(get, never) : ABHashtable<Any, Any>
+    #else
+    private static final hashTable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable()
+    #end
+    ;
     private final abeClientInformation : AbeClientInformationInterface;
     private final softwareInformation : SoftwareInformation;
     private var ascending : Null<Bool> = null;
     public final ASCENDING : String = "ASCENDING";
     public function new(abeClientInformation : AbeClientInformationInterface, softwareInformation : SoftwareInformation, gameInfo : GameInfo, heading : String, columnTwoHeading : String, ascending : Null<Bool>, preload : Bool) {
         super(Std.string(gameInfo), heading, columnTwoHeading);
+        this.logUtil = LogUtil.getInstance();
+        this.enumerationUtil = EnumerationUtil.getInstance();
         this.abeClientInformation = abeClientInformation;
         this.softwareInformation = softwareInformation;
         this.setAscending(ascending);

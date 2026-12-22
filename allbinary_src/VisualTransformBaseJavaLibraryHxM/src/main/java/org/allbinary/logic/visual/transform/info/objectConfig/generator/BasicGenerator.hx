@@ -16,15 +16,18 @@
 package org.allbinary.logic.visual.transform.info.objectConfig.generator;
 
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicGenerator extends TransformInfoObjectConfigGenerator {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
-    public function process(input : String) : String {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    public override function process(input : String) : String {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Processing", this, this.commonStrings.PROCESS);
         }
         return input;

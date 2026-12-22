@@ -32,22 +32,27 @@ import org.allbinary.util.BasicArrayListD;
 class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
     private final updateMyFontProcessor : MyFontProcessor;
     public var myFontProcessor : MyFontProcessor;
-    public var textArrayP : haxe.ds.Vector<String> = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
-    private var anchor : Int = Anchor.TOP_LEFT;
-    private var fontHeight : Int = 0;
-    private var offsetY : Int = 0;
-    private var textChangeListener : TextChangeListener = TextChangeListener.getInstance();
+    public var textArrayP : haxe.ds.Vector<String>;
+    private var anchor : Int;
+    private var fontHeight : Int;
+    private var offsetY : Int;
+    private var textChangeListener : TextChangeListener;
     public function new(text : String, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.textArrayP = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
+        this.anchor = Anchor.TOP_LEFT;
+        this.fontHeight = 0;
+        this.offsetY = 0;
+        this.textChangeListener = TextChangeListener.getInstance();
         this.setText(text);
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
         this.fontHeight = font.getHeight();
-        final adjustedFontHeight : Int = Std.int(-(this.fontHeight * 2.00));
+        final adjustedFontHeight : Int = jre.lang.JavaMath.d2i(-(this.fontHeight * 2.00));
         this.offsetY = (SWTJOGLProcessor.getInstance().isJOGL() ? adjustedFontHeight : 0);
         this.textChangeListener.onMeasure();
         this.textChangeListener = TextChangeListener.getInstance();

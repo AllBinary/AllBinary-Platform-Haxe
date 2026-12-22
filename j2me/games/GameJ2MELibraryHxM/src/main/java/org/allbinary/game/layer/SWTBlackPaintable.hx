@@ -22,14 +22,16 @@ import org.allbinary.graphics.color.BasicColorSetUtil;
 import org.allbinary.graphics.paint.Paintable;
 
 class SWTBlackPaintable extends Paintable {
-    private final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
-    private final BLACK : BasicColor = BasicColorFactory.getInstance().BLACK;
+    private final basicSetColorUtil : BasicColorSetUtil;
+    private final BLACK : BasicColor;
     public override function paint(graphics : Graphics) : Void {
         this.basicSetColorUtil.setBasicColorP(graphics, this.BLACK);
     }
 
     public function new() {
         super();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
+        this.BLACK = BasicColorFactory.getInstance().BLACK;
     }
 }
 

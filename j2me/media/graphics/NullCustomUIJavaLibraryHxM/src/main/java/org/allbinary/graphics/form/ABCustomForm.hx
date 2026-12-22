@@ -9,10 +9,12 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
 class ABCustomForm extends CustomScreen {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
     }
 
     public function getAllitems() : haxe.ds.Vector<ABCustomItem> {

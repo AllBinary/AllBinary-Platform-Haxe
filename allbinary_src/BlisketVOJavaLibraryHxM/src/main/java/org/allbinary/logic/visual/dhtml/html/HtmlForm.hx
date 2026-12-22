@@ -35,7 +35,7 @@ class HtmlForm {
     private var action : String;
     public var inputs : BasicArrayList;
     public function new(action : String) {
-        this.METHODS = haxe.ds.Vector.fromArrayCopy([this.GET, this.POST]);
+        this.METHODS = haxe.ds.Vector.fromArrayCopy(([this.GET, this.POST] : Array<String>));
         this.action = action;
         this.inputs = new BasicArrayListD();
     }

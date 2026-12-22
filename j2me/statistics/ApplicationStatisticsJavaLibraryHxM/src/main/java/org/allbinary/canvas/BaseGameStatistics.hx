@@ -58,7 +58,7 @@ class BaseGameStatistics {
     public function getRefreshRate() : Int {
         var elapsed : haxe.Int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime);
         if (elapsed > 1) {
-            final time : Int = haxe.Int64.toInt((this.totalRefreshes / (elapsed >> this.DEFAULT_SCALE_FACTOR)));
+            final time : Int = (((((jre.lang.JavaMath.ldiv(this.totalRefreshes, (elapsed >> this.DEFAULT_SCALE_FACTOR)))).low) << 16) >> 16);
             return time;
         } else {
             return 0;
@@ -81,7 +81,7 @@ class BaseGameStatistics {
         var totalTime : haxe.Int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime);
         totalTime = (totalTime >> this.DEFAULT_SCALE_FACTOR);
         if (totalTime > 0 && this.updateDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
-            var framesPerSec : Int = haxe.Int64.toInt((this.totalFrames / totalTime));
+            var framesPerSec : Int = ((jre.lang.JavaMath.ldiv(this.totalFrames, totalTime))).low;
             if (framesPerSec < 10) {
                 this.CHAR_ARRAY[1][0] = this.SPACE_CHAR;
                 this.CHAR_ARRAY[1][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec];
@@ -94,7 +94,7 @@ class BaseGameStatistics {
                 this.CHAR_ARRAY[1][0] = this.PLUS_CHAR;
                 this.CHAR_ARRAY[1][1] = this.PLUS_CHAR;
             }
-            var refreshesPerSec : Int = haxe.Int64.toInt((this.totalRefreshes / totalTime));
+            var refreshesPerSec : Int = ((jre.lang.JavaMath.ldiv(this.totalRefreshes, totalTime))).low;
             if (refreshesPerSec < 10) {
                 this.CHAR_ARRAY[3][0] = this.X_CHAR;
                 this.CHAR_ARRAY[3][1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec];
@@ -117,9 +117,9 @@ class BaseGameStatistics {
         if (totalTime > 0) {
             this.STRING_ARRAY[1] = Std.string(totalTime);
             this.STRING_ARRAY[3] = Std.string(this.totalFrames);
-            this.STRING_ARRAY[5] = Std.string(this.totalFrames / totalTime);
+            this.STRING_ARRAY[5] = Std.string(jre.lang.JavaMath.ldiv(this.totalFrames, totalTime));
             this.STRING_ARRAY[7] = Std.string(this.totalRefreshes);
-            this.STRING_ARRAY[9] = Std.string(this.totalRefreshes / totalTime);
+            this.STRING_ARRAY[9] = Std.string(jre.lang.JavaMath.ldiv(this.totalRefreshes, totalTime));
         } else {
             var string : String = this.EMPTY_STRING;
             this.STRING_ARRAY[1] = string;
@@ -138,12 +138,12 @@ class BaseGameStatistics {
         stringBuffer.append(this.STRING_ARRAY[2]);
         stringBuffer.appendlong(this.totalFrames);
         stringBuffer.append(this.STRING_ARRAY[4]);
-        stringBuffer.appendlong(this.totalFrames / totalTime);
+        stringBuffer.appendlong(jre.lang.JavaMath.ldiv(this.totalFrames, totalTime));
         if (this.totalRefreshes > 0) {
             stringBuffer.append(this.STRING_ARRAY[6]);
             stringBuffer.appendlong(this.totalRefreshes);
             stringBuffer.append(this.STRING_ARRAY[8]);
-            stringBuffer.appendlong(this.totalRefreshes / totalTime);
+            stringBuffer.appendlong(jre.lang.JavaMath.ldiv(this.totalRefreshes, totalTime));
             stringBuffer.append(CommonSeps.getInstance().NEW_LINE);
         }
         return Std.string(stringBuffer);

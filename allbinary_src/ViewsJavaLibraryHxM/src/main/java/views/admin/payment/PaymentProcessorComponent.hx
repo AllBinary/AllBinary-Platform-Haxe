@@ -22,16 +22,19 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentProcessorComponent extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_PaymentProcessorComponent : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_PaymentProcessorComponent = LogUtil.getInstance();
     }
 
     // throws Exception
     public function addDomNodeInterfaces() : Void {
-        var paymentProcessorInterface : PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstance(this.getTransformInfoInterface());
+        var paymentProcessorInterface : PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance().getInstanceFor(this.getTransformInfoInterface());
         paymentProcessorInterface.process();
         var httpTransformInfoInterface : TransformInfoHttpInterface = (cast this.getTransformInfoInterface() : TransformInfoHttpInterface);
         httpTransformInfoInterface.getWeblisketSession().removeBasket();
@@ -39,13 +42,13 @@ class PaymentProcessorComponent extends HttpStoreComponentView {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_PaymentProcessorComponent.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

@@ -55,7 +55,7 @@ import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
 import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory;
 
 class WaypointRTSFormInput extends RTSFormInput {
-    private final WAYPOINT_EVENT : RTSLayerEvent = new RTSLayerEvent(NullRTSLayer.NULL_RTS_LAYER);
+    private final WAYPOINT_EVENT : RTSLayerEvent;
     public final dragToSpotGameNotificationEvent : GameNotificationEvent;
     public final spotTakenGameNotificationEvent : GameNotificationEvent;
     public final buildingCollisionGameNotificationEvent : GameNotificationEvent;
@@ -63,9 +63,11 @@ class WaypointRTSFormInput extends RTSFormInput {
     public final newWaypointGameNotificationEvent : GameNotificationEvent;
     public final noMoneyGameNotificationEvent : GameNotificationEvent;
     private var isPrimaryWaypointCreator : Bool;
-    private var stickyAssociatedRtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    private var stickyAssociatedRtsLayer : PathFindingLayerInterface;
     public function new(groupInterface : haxe.ds.Vector<Group>, isPrimaryWaypointCreator : Bool) {
         super(groupInterface);
+        this.WAYPOINT_EVENT = new RTSLayerEvent(NullRTSLayer.NULL_RTS_LAYER);
+        this.stickyAssociatedRtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         final smallIntegerSingletonFactory : SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();

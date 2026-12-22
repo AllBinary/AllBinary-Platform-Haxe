@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.business.context.modules.storefront.StoreFrontFactory;
@@ -23,16 +23,19 @@ import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
 import org.allbinary.business.user.commerce.inventory.basket.BasketInterface;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasketHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var weblisketSession : WeblisketSession;
     private var storeFrontInterface : StoreFrontInterface = null;
-    private var propertiesHashMap : HashMap;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic>;
     private var pageContext : PageContext;
     private final MAX : Int = 200;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.propertiesHashMap = hashMap;
         this.pageContext = pageContext;
         var storeName : String = (cast this.propertiesHashMap.get(StoreFrontData.getInstance().NAME) : String);
@@ -45,13 +48,13 @@ class BasketHelper extends TagHelper {
     public function isBasketEmpty() : Null<Bool> {
         try {
             var basket : BasketInterface = this.weblisketSession.getOrder().getBasket();
-            if (Std.int(basket.getNumberOfItems()) <= 0) {
+            if (jre.lang.JavaObject.intValue(basket.getNumberOfItems()) <= 0) {
                 return true;
             } else {
                 return false;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isBasketEmpty()", e);
             }
             return true;

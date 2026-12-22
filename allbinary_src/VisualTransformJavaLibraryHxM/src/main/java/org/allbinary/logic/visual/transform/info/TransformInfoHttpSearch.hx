@@ -46,17 +46,17 @@ class TransformInfoHttpSearch extends TransformInfoHttp {
     }
 
     // throws Exception
-    public function getTemplateFilePath() : AbPath {
+    public override function getTemplateFilePath() : AbPath {
         return new AbPath(this.getPath(), this.getTemplateFile());
     }
 
     // throws Exception
-    public function getObjectConfigFilePath() : AbPath {
+    public override function getObjectConfigFilePath() : AbPath {
         return new AbPath(this.getPath(), this.getObjectConfigFile());
     }
 
     // throws Exception
-    public function getDataFilePath() : AbPath {
+    public override function getDataFilePath() : AbPath {
         return new AbPath(this.getPath(), this.getDataFile());
     }
 

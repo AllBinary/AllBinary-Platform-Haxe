@@ -27,25 +27,37 @@ import org.allbinary.media.image.ImageModifierUtil;
 import org.allbinary.media.image.ImageRotationUtil;
 
 class AllBinaryJ2SEImageRotationAnimation extends ImageBaseRotationAnimation {
-    private final imageRotationUtil : ImageRotationUtil = ImageRotationUtil.getInstance();
-    private final imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+    private final imageRotationUtil : ImageRotationUtil;
+    private final imageModifierUtil : ImageModifierUtil;
     private final realOriginalImage : Image;
-    private final originalImageArray : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
-    private final twoImages : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
+    private final originalImageArray : haxe.ds.Vector<Image>;
+    private final twoImages : haxe.ds.Vector<Image>;
     private var imageToShow : Image;
     private var bufferedImageIndex : Int = 0;
-    private var lastScaleX : Float = 1.0;
-    private var lastScaleY : Float = 1.0;
-    private var scaleX : Float = 1.0;
-    private var scaleY : Float = 1.0;
+    private var lastScaleX : Float;
+    private var lastScaleY : Float;
+    private var scaleX : Float;
+    private var scaleY : Float;
     private var maxScaleX : Float = 0.0;
     private var maxScaleY : Float = 0.0;
-    private var alphaProcessor : ModifierBaseProcessor = ModifierBaseProcessor.getInstance();
-    private var setColorProcessor : ModifierBaseProcessor = ModifierBaseProcessor.getInstance();
-    private var changeColorProcessor : ModifierBaseProcessor = ModifierBaseProcessor.getInstance();
-    private var scaleProcessor : ScaleBaseProcessor = ScaleProcessor.getInstance();
+    private var alphaProcessor : ModifierBaseProcessor;
+    private var setColorProcessor : ModifierBaseProcessor;
+    private var changeColorProcessor : ModifierBaseProcessor;
+    private var scaleProcessor : ScaleBaseProcessor;
     public function new(originalImage : Image, image : Image, angleInfo : AngleInfo, totalAngle : Int, animationBehavior : AnimationBehavior) {
         super(image, angleInfo, totalAngle, animationBehavior);
+        this.imageRotationUtil = ImageRotationUtil.getInstance();
+        this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+        this.originalImageArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
+        this.twoImages = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
+        this.lastScaleX = 1.0;
+        this.lastScaleY = 1.0;
+        this.scaleX = 1.0;
+        this.scaleY = 1.0;
+        this.alphaProcessor = ModifierBaseProcessor.getInstance();
+        this.setColorProcessor = ModifierBaseProcessor.getInstance();
+        this.changeColorProcessor = ModifierBaseProcessor.getInstance();
+        this.scaleProcessor = ScaleProcessor.getInstance();
         this.realOriginalImage = originalImage;
         this.originalImageArray[0] = originalImage;
         this.imageToShow = image;
@@ -55,7 +67,7 @@ class AllBinaryJ2SEImageRotationAnimation extends ImageBaseRotationAnimation {
 
     public override function setBasicColorP(basicColor : BasicColor) : Void {
         var changed : Bool = false;
-        if (this.getBasicColorP() == null || jre.lang.JavaObject.intValue(this.getBasicColorP()) != basicColor.intValue()) {
+        if (this.getBasicColorP() == null || jre.lang.JavaObject.intValue(this.getBasicColorP()) != jre.lang.JavaObject.intValue(basicColor)) {
             changed = true;
         }
         super.setBasicColorP(basicColor);
@@ -67,7 +79,7 @@ class AllBinaryJ2SEImageRotationAnimation extends ImageBaseRotationAnimation {
 
     public override function changeBasicColor(basicColor : BasicColor) : Void {
         var changed : Bool = false;
-        if (this.getChangeBasicColor() == null || jre.lang.JavaObject.intValue(this.getChangeBasicColor()) != basicColor.intValue()) {
+        if (this.getChangeBasicColor() == null || jre.lang.JavaObject.intValue(this.getChangeBasicColor()) != jre.lang.JavaObject.intValue(basicColor)) {
             changed = true;
         }
         super.changeBasicColor(basicColor);

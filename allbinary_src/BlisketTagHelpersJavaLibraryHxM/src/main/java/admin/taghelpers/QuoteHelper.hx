@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -43,15 +43,19 @@ import org.allbinary.logic.communication.sql.AbSqlTableUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class QuoteHelper extends BasicTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil : LogUtil;
+    private final abeClientInformation : AbeClientInformationInterface;
     private final weblisketSession : WeblisketSession;
     private final storeFrontInterface : StoreFrontInterface = null;
     private final portion : Portion;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         var storeName : String = (cast hashMap.get(StoreFrontData.getInstance().NAME) : String);
         if (storeName != null) {
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName);
@@ -73,7 +77,7 @@ class QuoteHelper extends BasicTable {
         var userEmailTextBody : String = Std.string(stringBuffer);
         var basicEmailInfo : BasicEmailInfo = (cast new StoreEmailInfo(this.storeFrontInterface, userEmailSubject, userEmailTextBody) : BasicEmailInfo);
         var emailInfo : EmailInfo = new EmailInfo(basicEmailInfo);
-        var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user);
+        var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user);
         userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo);
     }
 
@@ -96,8 +100,8 @@ class QuoteHelper extends BasicTable {
         var adminEmailTextBody : String = Std.string(stringBuffer);
         var basicEmailInfo : BasicEmailInfo = (cast new StoreEmailInfo(this.storeFrontInterface, adminEmailSubject, adminEmailTextBody) : BasicEmailInfo);
         var emailInfo : EmailInfo = new EmailInfo(basicEmailInfo);
-        var storeAdminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST);
-        var adminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.QUOTEREQUEST, this.abeClientInformation, this.storeFrontInterface);
+        var storeAdminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST);
+        var adminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(UserEmailEventNameData.QUOTEREQUEST, this.abeClientInformation, this.storeFrontInterface);
         storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo);
         adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo);
     }
@@ -111,7 +115,7 @@ class QuoteHelper extends BasicTable {
             var id : Int = 0;
             final size : Int = vector.size();
             for (index in 0...size) {
-                var nextId : Int = Std.int(((cast vector.get(index) : Null<Int>)));
+                var nextId : Int = jre.lang.JavaObject.intValue(((cast vector.get(index) : Null<Int>)));
                 if (id < nextId) {
                     id = nextId;
                 }
@@ -122,76 +126,76 @@ class QuoteHelper extends BasicTable {
                 this.emailAdmins(quoteRequest);
                 return "Thank You For Your Business.<p/>";
             } else {
-                throw new haxe.Exception("No Quote Request");
+                throw new jre.lang.JavaException("No Quote Request");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, "email", e);
             }
             return "Thank You For Your Business.<p>";
         }
     }
 
-    public function drop() : String {
+    public override function drop() : String {
         try {
             var success : String = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().dropTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to drop QuoteRequest table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
             }
             return error;
         }
     }
 
-    public function create() : String {
+    public override function create() : String {
         try {
             var success : String = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().createTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to create new QuoteRequest table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e);
             }
             return error;
         }
     }
 
-    public function restore() : String {
+    public override function restore() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().restoreTable(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance(), portion);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to restore backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e);
             }
             return error;
         }
     }
 
-    public function backup() : String {
+    public override function backup() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().backupTable(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to make backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e);
             }
             return error;

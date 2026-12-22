@@ -2,8 +2,35 @@
 package org.allbinary.animation;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PolygonRasterizer {
-    private static final instance : PolygonRasterizer = new PolygonRasterizer();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PolygonRasterizer();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PolygonRasterizer;
+    private static function get_instance() : PolygonRasterizer { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PolygonRasterizer
+    #else
+    private static final instance : PolygonRasterizer = new PolygonRasterizer()
+    #end
+    ;
     public static function getInstance() : PolygonRasterizer {
         return PolygonRasterizer.instance;
     }
@@ -46,14 +73,14 @@ class PolygonRasterizer {
         for (scanY in minY...maxY + 1) {
             var intersectCount : Int = 0;
             for (i in 0...numPoints) {
-                var next : Int = (i + 1) % numPoints;
+                var next : Int = jre.lang.JavaMath.irem((i + 1), numPoints);
                 var x1 : Int = x[i];
                 var y1 : Int = y[i];
                 var x2 : Int = x[next];
                 var y2 : Int = y[next];
                 if ((y1 < scanY && y2 >= scanY) || (y2 < scanY && y1 >= scanY)) {
                     if (y2 != y1) {
-                        var interX : Int = x1 + Std.int((scanY - y1) * (x2 - x1) / (y2 - y1));
+                        var interX : Int = x1 + jre.lang.JavaMath.idiv((scanY - y1) * (x2 - x1), (y2 - y1));
                         scanlineX[intersectCount++] = interX;
                     }
                 }

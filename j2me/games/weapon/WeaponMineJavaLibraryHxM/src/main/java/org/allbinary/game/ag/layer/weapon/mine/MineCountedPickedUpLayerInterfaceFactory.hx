@@ -27,9 +27,37 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInterfaceFactory {
-    private final weaponLayerCircularStaticPool : WeaponLayerCircularPool = MineLayerCircularStaticPool.getInstance();
-    private static var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    private final weaponLayerCircularStaticPool : WeaponLayerCircularPool;
+    #if cpp
+    private static var jvalue_pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface;
+    private static function get_pickedUpLayerInterfaceFactoryInterface() : PickedUpLayerInterfaceFactoryInterface { ensureJavaStaticFields(); return jvalue_pickedUpLayerInterfaceFactoryInterface; }
+    private static function set_pickedUpLayerInterfaceFactoryInterface(v : PickedUpLayerInterfaceFactoryInterface) : PickedUpLayerInterfaceFactoryInterface { ensureJavaStaticFields(); return jvalue_pickedUpLayerInterfaceFactoryInterface = v; }
+    private static var pickedUpLayerInterfaceFactoryInterface(get, set) : PickedUpLayerInterfaceFactoryInterface
+    #else
+    private static var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+    #end
+    ;
     // throws Exception
     public static function init() : Void {
         MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = new MineCountedPickedUpLayerInterfaceFactory();
@@ -37,6 +65,9 @@ class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInter
 
     public function new() {
         super(PickedUpLayerTypeFactory.getInstance().MINE, IconLayerFactory.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(MineWeaponResources.getInstance().DROP_ICON_RESOURCE).getInstanceFor(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(MineWeaponResources.getInstance().DROP_RESOURCE).getInstanceFor(0));
+        this.weaponLayerCircularStaticPool = MineLayerCircularStaticPool.getInstance();
+        this.weaponProperties = new WeaponProperties(-haxe.Int64.ofInt(1), -haxe.Int64.ofInt(1), 0, 8000, 10);
+        this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
     }
 
     public static function getInstance() : PickedUpLayerInterfaceFactoryInterface {
@@ -47,8 +78,8 @@ class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInter
         return 3;
     }
 
-    private final weaponProperties : WeaponProperties = new WeaponProperties(-haxe.Int64.ofInt(1), -haxe.Int64.ofInt(1), 0, 8000, 10);
-    private final smallIntegerSingletonFactory : SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
+    private final weaponProperties : WeaponProperties;
+    private final smallIntegerSingletonFactory : SmallIntegerSingletonFactory;
     // throws Exception
     public override function getNextInstance(hashtable : ABHashtable<Any, Any>, x : Int, y : Int, z : Int) : AllBinaryLayer {
         final sourceLayerInterface : AllBinaryLayer = (cast hashtable.get((cast this.smallIntegerSingletonFactory.getAt(0) : Any)) : AllBinaryLayer);

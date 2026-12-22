@@ -24,11 +24,11 @@ class ImageUnifierProperties {
     }
 
     public function getWidth() : Int {
-        return Std.int(this.getColumns()) * Std.int(this.getImageUnifierCell().getWidth());
+        return jre.lang.JavaObject.intValue(this.getColumns()) * jre.lang.JavaObject.intValue(this.getImageUnifierCell().getWidth());
     }
 
     public function getHeight() : Int {
-        return Std.int(this.getRows()) * Std.int(this.getImageUnifierCell().getHeight());
+        return jre.lang.JavaObject.intValue(this.getRows()) * jre.lang.JavaObject.intValue(this.getImageUnifierCell().getHeight());
     }
 
     public function getRows() : Null<Int> {

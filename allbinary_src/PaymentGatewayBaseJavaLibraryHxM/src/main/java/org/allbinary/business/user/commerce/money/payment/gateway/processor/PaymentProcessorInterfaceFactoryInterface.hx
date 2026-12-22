@@ -20,7 +20,7 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 
 interface PaymentProcessorInterfaceFactoryInterface {
     // throws Exception
-    function getInstance(transformInfoInterface : TransformInfoInterface, paymentTransactionInterface : PaymentTransactionInterface) : PaymentProcessorInterface;
+    function getInstanceFor(transformInfoInterface : TransformInfoInterface, paymentTransactionInterface : PaymentTransactionInterface) : PaymentProcessorInterface;
 
 }
 

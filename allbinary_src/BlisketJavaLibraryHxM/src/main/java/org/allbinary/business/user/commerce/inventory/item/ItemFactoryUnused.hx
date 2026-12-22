@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.business.user.commerce.money.MoneyException;
 import org.allbinary.data.tables.TableMappingInterface;
@@ -25,13 +25,23 @@ class ItemFactoryUnused {
     public function new() {
     }
 
+    public static function getInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], HashMap)) {
+            return ItemFactoryUnused.getInstance_HashMap(args[0]);
+        }
+        if (args.length == 1) {
+            return ItemFactoryUnused.getInstance_HttpServletRequest(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws MoneyException
-    public static function getInstance(hashMap : HashMap) : TableMappingInterface {
+    public static function getInstance_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : TableMappingInterface {
         return (cast new Item(hashMap) : TableMappingInterface);
     }
 
     // throws Exception, MoneyException
-    public static function getInstance(request : HttpServletRequest) : TableMappingInterface {
+    public static function getInstance_HttpServletRequest(request : HttpServletRequest) : TableMappingInterface {
         return (cast new Item(new RequestParams(request).toHashMap()) : TableMappingInterface);
     }
 

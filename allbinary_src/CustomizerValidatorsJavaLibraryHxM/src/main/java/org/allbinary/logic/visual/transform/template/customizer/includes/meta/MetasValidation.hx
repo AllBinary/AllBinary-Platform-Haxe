@@ -30,13 +30,30 @@ import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class MetasValidation extends Validation implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil;
     private var storeFrontInterface : StoreFrontInterface;
     private var metaValidationVector : BasicArrayList;
-    public function new(storeName : String) {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(MetasValidation);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final storeName : String = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newMetasValidation0(storeName);
+        }
+        else if (args.length == 1) {
+            final document : Document = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newMetasValidation1(document);
+        }
+    }
+
+    private function _newMetasValidation0(storeName : String) : Void {
         this.storeFrontInterface = StoreFrontFactory.getInstance(storeName);
         this.metaValidationVector = new BasicArrayListD();
         var contentValue : String = this.storeFrontInterface.getName() + " E-Commerce Site";
@@ -48,41 +65,39 @@ class MetasValidation extends Validation implements DomNodeInterface {
         this.metaValidationVector.add(descriptionMetaValidation);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(document : Document) {
-        super();
-        throw new haxe.Exception(CommonStrings.getInstance().NOT_IMPLEMENTED);
+    private function _newMetasValidation1(document : Document) : Void {
+        throw new jre.lang.JavaException(CommonStrings.getInstance().NOT_IMPLEMENTED);
     }
 
-    public function isValid() : Null<Bool> {
+    public override function isValid_() : Null<Bool> {
         try {
             var valid : Null<Bool> = true;
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public override function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }
     }
 
-    public function toValidationInfoDoc() : Document {
+    public override function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : Document) : Node {
+    public override function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 

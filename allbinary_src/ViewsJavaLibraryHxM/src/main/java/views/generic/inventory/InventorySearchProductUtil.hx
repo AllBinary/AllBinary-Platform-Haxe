@@ -30,10 +30,39 @@ import org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory;
 import org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InventorySearchProductUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InventorySearchProductUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : InventorySearchProductUtil = new InventorySearchProductUtil();
+    #if cpp
+    private static var jvalue_instance : InventorySearchProductUtil;
+    private static function get_instance() : InventorySearchProductUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InventorySearchProductUtil
+    #else
+    private static final instance : InventorySearchProductUtil = new InventorySearchProductUtil()
+    #end
+    ;
     public static function getInstance() : InventorySearchProductUtil {
         return InventorySearchProductUtil.instance;
     }
@@ -55,10 +84,10 @@ class InventorySearchProductUtil {
                 return this.ITEM_NOT_FOUND;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, "getProduct", e);
             }
-            throw new haxe.Exception("Failed to getProduct");
+            throw new jre.lang.JavaException("Failed to getProduct");
         }
     }
 

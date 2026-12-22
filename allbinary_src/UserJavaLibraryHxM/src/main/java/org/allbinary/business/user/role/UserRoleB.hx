@@ -21,8 +21,36 @@ import org.allbinary.business.user.UserFactoryInterface;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UserRoleB extends UserRole {
-    public static var roleVector : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_roleVector = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_roleVector : BasicArrayList;
+    private static function get_roleVector() : BasicArrayList { ensureJavaStaticFields(); return jvalue_roleVector; }
+    private static function set_roleVector(v : BasicArrayList) : BasicArrayList { ensureJavaStaticFields(); return jvalue_roleVector = v; }
+    public static var roleVector(get, set) : BasicArrayList
+    #else
+    public static var roleVector : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     public function new(aBasicUserRole : BasicUserRole, aUserFactoryInterface : UserFactoryInterface) {
         super(aBasicUserRole, aUserFactoryInterface);
         UserRoleB.roleVector.add(this);
@@ -42,7 +70,7 @@ class UserRoleB extends UserRole {
                 }
             }
         }
-        throw new haxe.Exception("Unable to get role - Unknown Role = " + role);
+        throw new jre.lang.JavaException("Unable to get role - Unknown Role = " + role);
     }
 
     public static function getAll() : BasicArrayList {

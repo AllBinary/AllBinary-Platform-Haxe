@@ -78,7 +78,7 @@ class BasicGraphicsPipeline {
                 y = secondPoint.getY() * sin;
                 secondX = (secondPoint.getX() * cos) - y;
                 secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos);
-                point = pointFactory.createXY(Std.int(haxe.Int64.toInt(secondX) / 10000), Std.int(haxe.Int64.toInt(secondY) / 10000));
+                point = pointFactory.createXY(Std.int((secondX).low / 10000), Std.int((secondY).low / 10000));
                 newBasicArrayList.add(point);
             } else {
                 newBasicArrayList.add(secondPoint);

@@ -23,10 +23,39 @@ import org.w3c.dom.Attr;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformInfoPropertiesFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformInfoPropertiesFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransformInfoPropertiesFactory = new TransformInfoPropertiesFactory();
+    #if cpp
+    private static var jvalue_instance : TransformInfoPropertiesFactory;
+    private static function get_instance() : TransformInfoPropertiesFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformInfoPropertiesFactory
+    #else
+    private static final instance : TransformInfoPropertiesFactory = new TransformInfoPropertiesFactory()
+    #end
+    ;
     public static function getInstance() : TransformInfoPropertiesFactory {
         return TransformInfoPropertiesFactory.instance;
     }
@@ -41,7 +70,7 @@ class TransformInfoPropertiesFactory {
         final attributes : NamedNodeMap = node.getAttributes();
         final attrNode : Attr = (cast attributes.getNamedItem(transformInfoData.NAME) : Attr);
         final name : String = attrNode.getValue();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(CommonLabels.getInstance().NEXT + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()");
         }
         final labelNode : Node = DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList);

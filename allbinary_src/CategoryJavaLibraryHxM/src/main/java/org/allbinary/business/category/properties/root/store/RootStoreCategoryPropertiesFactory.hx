@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.properties.root.store;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface;
 import org.allbinary.business.category.properties.CategoryPropertiesInterface;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -23,35 +23,57 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class RootStoreCategoryPropertiesFactory implements CategoryPropertiesFactoryInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var categoryPropertiesInterface : CategoryPropertiesInterface;
-    public function new(transformInfoInterface : TransformInfoInterface) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(RootStoreCategoryPropertiesFactory);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            this._newRootStoreCategoryPropertiesFactory0(transformInfoInterface);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final abPath : AbPath = args[1];
+            this._newRootStoreCategoryPropertiesFactory1(transformInfoInterface, abPath);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Node" : Std.isOfType(args[1], Node))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final node : Node = args[1];
+            this._newRootStoreCategoryPropertiesFactory2(transformInfoInterface, node);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final categoryPropertiesHashMap : HashMap<Dynamic, Dynamic> = args[1];
+            this._newRootStoreCategoryPropertiesFactory3(transformInfoInterface, categoryPropertiesHashMap);
+        }
+    }
+
+    private function _newRootStoreCategoryPropertiesFactory0(transformInfoInterface : TransformInfoInterface) : Void {
         this.categoryPropertiesInterface = (cast new RootStoreCategoryProperties(transformInfoInterface) : CategoryPropertiesInterface);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, abPath : AbPath) {
+    private function _newRootStoreCategoryPropertiesFactory1(transformInfoInterface : TransformInfoInterface, abPath : AbPath) : Void {
         this.categoryPropertiesInterface = (cast new RootStoreCategoryProperties(transformInfoInterface, abPath) : CategoryPropertiesInterface);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, node : Node) {
+    private function _newRootStoreCategoryPropertiesFactory2(transformInfoInterface : TransformInfoInterface, node : Node) : Void {
         this.categoryPropertiesInterface = (cast new RootStoreCategoryProperties(transformInfoInterface, node) : CategoryPropertiesInterface);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap) {
+    private function _newRootStoreCategoryPropertiesFactory3(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.categoryPropertiesInterface = (cast new RootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap) : CategoryPropertiesInterface);
     }
 
-    public function getInstance() : CategoryPropertiesInterface {
+    public function getInstanceFor() : CategoryPropertiesInterface {
         try {
             return (cast this.categoryPropertiesInterface : CategoryPropertiesInterface);
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
             }
             return null;

@@ -21,16 +21,45 @@ import org.allbinary.input.AllBinarySensor;
 import org.allbinary.logic.math.Orientation;
 import org.allbinary.logic.math.PrimitiveFloatUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryOrientationSensor extends AllBinarySensor {
-    public static final NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor();
-    public var sensorDataFloatArray : haxe.ds.Vector<Float> = PrimitiveFloatUtil.getArrayInstance();
-    public var listener : CompleteMotionGestureInputEventListenerInterface = NoCompleteMotionGestureInputEventListener.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR = new AllBinaryOrientationSensor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor;
+    private static function get_NULL_ALLBINARY_ORIENTATION_SENSOR() : AllBinaryOrientationSensor { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_ORIENTATION_SENSOR; }
+    public static var NULL_ALLBINARY_ORIENTATION_SENSOR(get, never) : AllBinaryOrientationSensor
+    #else
+    public static final NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor()
+    #end
+    ;
+    public var sensorDataFloatArray : haxe.ds.Vector<Float>;
+    public var listener : CompleteMotionGestureInputEventListenerInterface;
     public function setCompleteMotionGestureInputEventListener(completeMotionGestureInputEventListenerInterface : CompleteMotionGestureInputEventListenerInterface) : Void {
         this.listener = completeMotionGestureInputEventListenerInterface;
     }
 
     public function new() {
         super();
+        this.sensorDataFloatArray = PrimitiveFloatUtil.getArrayInstance();
+        this.listener = NoCompleteMotionGestureInputEventListener.getInstance();
     }
 
     // throws Exception

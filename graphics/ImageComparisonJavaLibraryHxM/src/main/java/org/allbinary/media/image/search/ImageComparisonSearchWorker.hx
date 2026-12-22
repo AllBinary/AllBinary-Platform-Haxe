@@ -30,14 +30,16 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class ImageComparisonSearchWorker extends BasicEventHandler implements ImageComparisonResultsListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_ImageComparisonSearchWorker : LogUtil;
+    public final commonStrings_ImageComparisonSearchWorker : CommonStrings;
     private final imageComparisonInfoVector : BasicArrayList;
     private var index : haxe.Int64 = haxe.Int64.ofInt(0);
     private var running : Bool = false;
     private var imageSearchConstraintsInterface : ImageComparisonSearchConstraintsInterface;
     public function new(imageSearchConstraintsInterface : ImageComparisonSearchConstraintsInterface) {
         super();
+        this.logUtil_ImageComparisonSearchWorker = LogUtil.getInstance();
+        this.commonStrings_ImageComparisonSearchWorker = CommonStrings.getInstance();
         this.imageComparisonInfoVector = new BasicArrayListD();
         this.imageSearchConstraintsInterface = imageSearchConstraintsInterface;
     }
@@ -63,20 +65,20 @@ class ImageComparisonSearchWorker extends BasicEventHandler implements ImageComp
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonSearchWorker.putF(this.commonStrings_ImageComparisonSearchWorker.START, this, this.commonStrings_ImageComparisonSearchWorker.RUN);
             this.setRunning(true);
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             timeHelper.setStartTimeTNT();
             var imageComparisonInfo : ImageComparisonResult = (cast this.imageComparisonInfoVector.get(0) : ImageComparisonResult);
-            this.logUtil.putF(imageComparisonInfo.toString(), this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonSearchWorker.putF(Std.string(imageComparisonInfo), this, this.commonStrings_ImageComparisonSearchWorker.RUN);
             var latestBufferedImage : BufferedImage = imageComparisonInfo.getBufferedImages()[1];
             this.imageComparisonInfoVector.remove(imageComparisonInfo);
             this.index++;
-            this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonSearchWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_ImageComparisonSearchWorker.RUN);
             this.setRunning(false);
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonSearchWorker.putF(this.commonStrings_ImageComparisonSearchWorker.END, this, this.commonStrings_ImageComparisonSearchWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_ImageComparisonSearchWorker.put(this.commonStrings_ImageComparisonSearchWorker.EXCEPTION, this, this.commonStrings_ImageComparisonSearchWorker.RUN, e);
         }
     }
 

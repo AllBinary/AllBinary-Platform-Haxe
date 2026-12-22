@@ -64,10 +64,11 @@ class AllBinaryLayer extends Layer implements LayerInterface {
     private var halfWidth : Int = 0;
     private var halfHeight : Int = 0;
     private final name : String;
-    private var viewPosition : ViewPositionBase = ViewPositionBase.NULL_VIEW_POSITION;
+    private var viewPosition : ViewPositionBase;
     public function new(name : String, rectangle : Rectangle, viewPosition : ViewPositionBase) {
         super(rectangle.getWidth(), rectangle.getHeight());
         this.viewPositionEvent = new ViewPositionEvent(this);
+        this.viewPosition = ViewPositionBase.NULL_VIEW_POSITION;
         var localName : String = null;
         localName = Std.string(new StringMaker().append(name).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(this))));
         this.name = localName;
@@ -124,6 +125,10 @@ class AllBinaryLayer extends Layer implements LayerInterface {
     }
 
     public function paintThreed(graphics : Graphics) : Void {
+    }
+
+    // throws Exception
+    public function release() : Void {
     }
 
     public function getX2() : Int {

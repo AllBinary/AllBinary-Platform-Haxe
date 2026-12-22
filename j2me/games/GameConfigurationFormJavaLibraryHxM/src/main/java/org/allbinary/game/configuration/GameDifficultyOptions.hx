@@ -29,10 +29,11 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.util.BasicArrayList;
 
 class GameDifficultyOptions extends CommandForm {
-    private final meUtil : MIDPUtil = MIDPUtil.getInstance();
+    private final meUtil : MIDPUtil;
     private final list : BasicArrayList;
     public function new(commandListener : CommandListener, title : String, list : BasicArrayList, backgrounBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+        this.meUtil = MIDPUtil.getInstance();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.list = list;
         this.update();

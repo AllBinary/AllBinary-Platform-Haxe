@@ -7,33 +7,42 @@ import android.widget.Toast;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
-class ToastUtil {
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
+@:allow(org.allbinary.android) class ToastUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ToastUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ToastUtil = new ToastUtil();
+    #if cpp
+    private static var jvalue_instance : ToastUtil;
+    private static function get_instance() : ToastUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ToastUtil
+    #else
+    private static final instance : ToastUtil = new ToastUtil()
+    #end
+    ;
     public static function getInstance() : ToastUtil {
         return ToastUtil.instance;
     }
 
     public function makeToast(view : View, context : Context, message : String, time : Int) : Void {
-        // Java inner class: Haxe does not nest classes so move this to its own module
-        class MakeToast implements Runnable {
-            public final string : String;
-            public function new(string : String) {
-                this.string = string;
-            }
-
-            public function run() : Void {
-                final logUtil : LogUtil = LogUtil.getInstance();
-                try {
-                    Toast.makeText(context, this.string, time).show();
-                } catch (e : haxe.Exception) {
-                    final commonStrings : CommonStrings = CommonStrings.getInstance();
-                    logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                }
-            }
-
-        }
-        view.post(new MakeToast(message));
+        view.post(new ToastUtil_MakeToast(context, message, time));
     }
 
     public function new() {

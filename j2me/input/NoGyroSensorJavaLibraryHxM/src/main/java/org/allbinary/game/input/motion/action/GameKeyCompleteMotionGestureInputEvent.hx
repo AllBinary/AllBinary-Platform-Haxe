@@ -23,10 +23,12 @@ import org.allbinary.game.input.mapping.InputToGameKeyMapping;
 import org.allbinary.input.motion.gesture.MotionGestureInput;
 
 class GameKeyCompleteMotionGestureInputEvent extends CompleteMotionGestureInputEvent implements GameKeyEventSourceInterface {
-    private var gameKey : GameKey = GameKey.NULL_GAME_KEY;
-    private var gameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
+    private var gameKey : GameKey;
+    private var gameKeyEvent : GameKeyEvent;
     public function new(name : String, motionGestureInput : MotionGestureInput, inputToGameKeyMapping : InputToGameKeyMapping) {
         super(name, motionGestureInput);
+        this.gameKey = GameKey.NULL_GAME_KEY;
+        this.gameKeyEvent = GameKeyEvent.NONE;
     }
 
     public function getSourceId() : Int {

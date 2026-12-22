@@ -21,13 +21,15 @@ import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.logic.string.StringMaker;
 
 class RTSLayerCompositePaintable extends Paintable {
-    private var upgradeCost : String = StringUtil.getInstance().EMPTY_STRING;
-    private var downGradeCost : String = StringUtil.getInstance().EMPTY_STRING;
+    private var upgradeCost : String;
+    private var downGradeCost : String;
     private final UPGRADE : String = "Up: $";
     private final DOWNGRADE : String = "Down: $-";
     public final upgradableRTSLayerHudPaintable : UpgradableRTSLayerHudPaintable;
     public function new(upgradableRTSLayerHudPaintable : UpgradableRTSLayerHudPaintable) {
         super();
+        this.upgradeCost = StringUtil.getInstance().EMPTY_STRING;
+        this.downGradeCost = StringUtil.getInstance().EMPTY_STRING;
         this.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable;
     }
 

@@ -37,10 +37,12 @@ class HtmlSelect extends HtmlTag {
     private var size : String;
     private var selected : String = null;
     private var options : BasicArrayList;
-    private var multiple : String = "multiple";
-    private var isMultipleSelect : Bool = false;
+    private var multiple : String;
+    private var isMultipleSelect : Bool;
     public function new(before : String, size : String, name : String, after : String) {
         super();
+        this.multiple = "multiple";
+        this.isMultipleSelect = false;
         this.before = before;
         this.size = size;
         this.name = name;
@@ -83,7 +85,7 @@ class HtmlSelect extends HtmlTag {
         var optionsSize : Int = optionsArray.length;
         for (i in 0...optionsSize) {
             var value : String = (cast optionsArray[i] : String);
-            if (value != null && value.compareTo(stringUtil.EMPTY_STRING) != 0) {
+            if (value != null && Reflect.compare(value, stringUtil.EMPTY_STRING) != 0) {
                 result += this.STARTOPTION;
                 result += this.END;
                 result += value;
@@ -109,7 +111,7 @@ class HtmlSelect extends HtmlTag {
         for (i in 0...attributeSize) {
             var key : String = (cast attributeKeys[i] : String);
             var value : String = (cast otherAttributes.get(key) : String);
-            if (value != null && value.compareTo(stringUtil.EMPTY_STRING) != 0) {
+            if (value != null && Reflect.compare(value, stringUtil.EMPTY_STRING) != 0) {
                 result += key;
                 result += "=\"";
                 result += value;

@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.log;
 
-//import java.io.IOException;
+import org.allbinary.logic.string.StringUtil;
+import jre.io.IOException;
 import org.apache.xmlrpc.XmlRpcClient;
 import org.apache.xmlrpc.XmlRpcException;
 import org.allbinary.util.BasicArrayList;
@@ -28,13 +29,14 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.ABHashtable;
 
 class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
-    private final noCrypt : NoCrypt = new NoCrypt();
+    private final noCrypt : NoCrypt;
     public function new(clientInfo : AbeClientInformationInterface) {
         super(clientInfo, "SSLLogServ.logUtil");
+        this.noCrypt = new NoCrypt();
     }
 
     // throws Exception
-    public function get(anyType : Any) : Any {
+    public override function get_Any(anyType : Any) : Any {
         try {
             var param : BasicArrayList = new BasicArrayListD();
             var serverUrl : String = getClientInfo().getLicenseServer(this.getServer());
@@ -42,18 +44,18 @@ class XmlRpcRemoteLogClient extends XmlRpcAbeClient {
             serverUrl = serverUrl.substring(0, index + 1) + "logservssl.php";
             final xmlRpcClient : XmlRpcClient = new XmlRpcClient(serverUrl);
             this.setClient(xmlRpcClient);
-            xmlRpcClient.setBasicAuthentication(null, null);
+            xmlRpcClient.setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING);
             var hashtable : ABHashtable<Any, Any> = (cast anyType : ABHashtable<Any, Any>);
             param.add(hashtable);
-            var result : Any = xmlRpcClient.execute(this.getRemoteMethod(), param, this.noCrypt);
-            trace(CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE + result.toString());
+            var result : Any = xmlRpcClient.executeWithCrypt(this.getRemoteMethod(), param, this.noCrypt);
+            trace(CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE + Std.string(result));
             return result;
         } catch (e : IOException) {
             trace("IOException Trying Other Servers");
-            if (!e.message.startsWith(HOST_NOT_RESOLVED)) {
+            if (!jre.lang.JavaString.startsWith(e.message, HOST_NOT_RESOLVED)) {
                 return this.tryAnother(anyType);
             } else {
-                throw new haxe.Exception(HOST_NOT_RESOLVED_MSG);
+                throw new jre.lang.JavaException(HOST_NOT_RESOLVED_MSG);
             }
         } catch (e : XmlRpcException) {
             return this.tryAnother(anyType);

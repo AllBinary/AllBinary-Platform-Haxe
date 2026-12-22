@@ -18,8 +18,35 @@ package org.allbinary.media.graphics.geography.map.racetrack;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class EmptyRaceRaceTrackGeographicMapCellTypeFactory extends RaceTrackGeographicMapCellTypeFactory {
-    private static final instanceC : EmptyRaceRaceTrackGeographicMapCellTypeFactory = new EmptyRaceRaceTrackGeographicMapCellTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new EmptyRaceRaceTrackGeographicMapCellTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+    private static function get_instanceC() : EmptyRaceRaceTrackGeographicMapCellTypeFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : EmptyRaceRaceTrackGeographicMapCellTypeFactory
+    #else
+    private static final instanceC : EmptyRaceRaceTrackGeographicMapCellTypeFactory = new EmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    #end
+    ;
     public static function getInstance() : EmptyRaceRaceTrackGeographicMapCellTypeFactory {
         return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC;
     }

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context.modules.storefront;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -50,13 +50,15 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFront implements StoreFrontInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final directory : Directory = Directory.getInstance();
-    private final stringUtil : StringUtil = StringUtil.getInstance();
-    private final abPathUtil : AbPathUtil = AbPathUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var directory : Directory = Directory.getInstance();
+    private var stringUtil : StringUtil = StringUtil.getInstance();
+    private var abPathUtil : AbPathUtil = AbPathUtil.getInstance();
     private var name : String;
     private var basketName : String;
     private var homeHostName : String;
@@ -85,13 +87,15 @@ class StoreFront implements StoreFrontInterface {
     private var testFtpPassword : String;
     private var timeCreated : String;
     private var lastModified : String;
-    private final MINCHAR : Int = 0;
-    private final MINSTORENAMELENGTH : Int = 1;
-    private final MAXCHAR : Int = 255;
+    private var MINCHAR : Int = 0;
+    private var MINSTORENAMELENGTH : Int = 1;
+    private var MAXCHAR : Int = 255;
     private static final RESOURCES : String = " Resources" + AbPathData.getInstance().SEPARATOR;
-    private final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-    private final ONE_EMPTY_STRING_ARRAY : haxe.ds.Vector<String> = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
-    public function new() {
+    private var EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
+    private var ONE_EMPTY_STRING_ARRAY : haxe.ds.Vector<String> = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(StoreFront);
+        if (args.length == 0) {
         this.name = this.stringUtil.EMPTY_STRING;
         this.basketName = this.stringUtil.EMPTY_STRING;
         this.homeHostName = this.stringUtil.EMPTY_STRING;
@@ -119,79 +123,90 @@ class StoreFront implements StoreFrontInterface {
         this.testFtpPassword = this.stringUtil.EMPTY_STRING;
         this.timeCreated = this.stringUtil.EMPTY_STRING;
         this.lastModified = this.stringUtil.EMPTY_STRING;
+            this._newStoreFront0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+        this.name = this.stringUtil.EMPTY_STRING;
+        this.basketName = this.stringUtil.EMPTY_STRING;
+        this.homeHostName = this.stringUtil.EMPTY_STRING;
+        this.homeHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.hostName = this.stringUtil.EMPTY_STRING;
+        this.hostNamePath = this.abPathUtil.NO_ABPATH;
+        this.testHomeHostName = this.stringUtil.EMPTY_STRING;
+        this.testHomeHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.testHostName = this.stringUtil.EMPTY_STRING;
+        this.testHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.imagePath = this.abPathUtil.NO_ABPATH;
+        this.staticPath = this.abPathUtil.NO_ABPATH;
+        this.categoryPath = this.abPathUtil.NO_ABPATH;
+        this.inventoryControl = this.stringUtil.EMPTY_STRING;
+        this.subStores = this.stringUtil.EMPTY_STRING;
+        this.tagLocation = this.stringUtil.EMPTY_STRING;
+        this.packageLocation = this.stringUtil.EMPTY_STRING;
+        this.ftp = this.stringUtil.EMPTY_STRING;
+        this.ftpPath = this.abPathUtil.NO_ABPATH;
+        this.ftpUserName = this.stringUtil.EMPTY_STRING;
+        this.ftpPassword = this.stringUtil.EMPTY_STRING;
+        this.testFtp = this.stringUtil.EMPTY_STRING;
+        this.testFtpPath = this.abPathUtil.NO_ABPATH;
+        this.testFtpUserName = this.stringUtil.EMPTY_STRING;
+        this.testFtpPassword = this.stringUtil.EMPTY_STRING;
+        this.timeCreated = this.stringUtil.EMPTY_STRING;
+        this.lastModified = this.stringUtil.EMPTY_STRING;
+            this._newStoreFront1(request);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+        this.name = this.stringUtil.EMPTY_STRING;
+        this.basketName = this.stringUtil.EMPTY_STRING;
+        this.homeHostName = this.stringUtil.EMPTY_STRING;
+        this.homeHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.hostName = this.stringUtil.EMPTY_STRING;
+        this.hostNamePath = this.abPathUtil.NO_ABPATH;
+        this.testHomeHostName = this.stringUtil.EMPTY_STRING;
+        this.testHomeHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.testHostName = this.stringUtil.EMPTY_STRING;
+        this.testHostNamePath = this.abPathUtil.NO_ABPATH;
+        this.imagePath = this.abPathUtil.NO_ABPATH;
+        this.staticPath = this.abPathUtil.NO_ABPATH;
+        this.categoryPath = this.abPathUtil.NO_ABPATH;
+        this.inventoryControl = this.stringUtil.EMPTY_STRING;
+        this.subStores = this.stringUtil.EMPTY_STRING;
+        this.tagLocation = this.stringUtil.EMPTY_STRING;
+        this.packageLocation = this.stringUtil.EMPTY_STRING;
+        this.ftp = this.stringUtil.EMPTY_STRING;
+        this.ftpPath = this.abPathUtil.NO_ABPATH;
+        this.ftpUserName = this.stringUtil.EMPTY_STRING;
+        this.ftpPassword = this.stringUtil.EMPTY_STRING;
+        this.testFtp = this.stringUtil.EMPTY_STRING;
+        this.testFtpPath = this.abPathUtil.NO_ABPATH;
+        this.testFtpUserName = this.stringUtil.EMPTY_STRING;
+        this.testFtpPassword = this.stringUtil.EMPTY_STRING;
+        this.timeCreated = this.stringUtil.EMPTY_STRING;
+        this.lastModified = this.stringUtil.EMPTY_STRING;
+            this._newStoreFront2(hashMap);
+        }
+    }
+
+    private function _newStoreFront0() : Void {
         this.contextConfigurationInterface = new ContextConfiguration();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : HttpServletRequest) {
-        this.name = this.stringUtil.EMPTY_STRING;
-        this.basketName = this.stringUtil.EMPTY_STRING;
-        this.homeHostName = this.stringUtil.EMPTY_STRING;
-        this.homeHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.hostName = this.stringUtil.EMPTY_STRING;
-        this.hostNamePath = this.abPathUtil.NO_ABPATH;
-        this.testHomeHostName = this.stringUtil.EMPTY_STRING;
-        this.testHomeHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.testHostName = this.stringUtil.EMPTY_STRING;
-        this.testHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.imagePath = this.abPathUtil.NO_ABPATH;
-        this.staticPath = this.abPathUtil.NO_ABPATH;
-        this.categoryPath = this.abPathUtil.NO_ABPATH;
-        this.inventoryControl = this.stringUtil.EMPTY_STRING;
-        this.subStores = this.stringUtil.EMPTY_STRING;
-        this.tagLocation = this.stringUtil.EMPTY_STRING;
-        this.packageLocation = this.stringUtil.EMPTY_STRING;
-        this.ftp = this.stringUtil.EMPTY_STRING;
-        this.ftpPath = this.abPathUtil.NO_ABPATH;
-        this.ftpUserName = this.stringUtil.EMPTY_STRING;
-        this.ftpPassword = this.stringUtil.EMPTY_STRING;
-        this.testFtp = this.stringUtil.EMPTY_STRING;
-        this.testFtpPath = this.abPathUtil.NO_ABPATH;
-        this.testFtpUserName = this.stringUtil.EMPTY_STRING;
-        this.testFtpPassword = this.stringUtil.EMPTY_STRING;
-        this.timeCreated = this.stringUtil.EMPTY_STRING;
-        this.lastModified = this.stringUtil.EMPTY_STRING;
+    private function _newStoreFront1(request : HttpServletRequest) : Void {
         this.getFormData(new RequestParams(request).toHashMap());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", this, "StoreFront");
         }
-        this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance("Admin"));
+        this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstanceFor("Admin"));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        this.name = this.stringUtil.EMPTY_STRING;
-        this.basketName = this.stringUtil.EMPTY_STRING;
-        this.homeHostName = this.stringUtil.EMPTY_STRING;
-        this.homeHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.hostName = this.stringUtil.EMPTY_STRING;
-        this.hostNamePath = this.abPathUtil.NO_ABPATH;
-        this.testHomeHostName = this.stringUtil.EMPTY_STRING;
-        this.testHomeHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.testHostName = this.stringUtil.EMPTY_STRING;
-        this.testHostNamePath = this.abPathUtil.NO_ABPATH;
-        this.imagePath = this.abPathUtil.NO_ABPATH;
-        this.staticPath = this.abPathUtil.NO_ABPATH;
-        this.categoryPath = this.abPathUtil.NO_ABPATH;
-        this.inventoryControl = this.stringUtil.EMPTY_STRING;
-        this.subStores = this.stringUtil.EMPTY_STRING;
-        this.tagLocation = this.stringUtil.EMPTY_STRING;
-        this.packageLocation = this.stringUtil.EMPTY_STRING;
-        this.ftp = this.stringUtil.EMPTY_STRING;
-        this.ftpPath = this.abPathUtil.NO_ABPATH;
-        this.ftpUserName = this.stringUtil.EMPTY_STRING;
-        this.ftpPassword = this.stringUtil.EMPTY_STRING;
-        this.testFtp = this.stringUtil.EMPTY_STRING;
-        this.testFtpPath = this.abPathUtil.NO_ABPATH;
-        this.testFtpUserName = this.stringUtil.EMPTY_STRING;
-        this.testFtpPassword = this.stringUtil.EMPTY_STRING;
-        this.timeCreated = this.stringUtil.EMPTY_STRING;
-        this.lastModified = this.stringUtil.EMPTY_STRING;
+    private function _newStoreFront2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.getFormData(hashMap);
         final domDocumentString : String = (cast hashMap.get(StoreFrontData.getInstance().CONFIGURATION) : String);
         if (domDocumentString == null) {
             final document : Document = DomDocumentHelper.create(domDocumentString);
-            this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document));
+            this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstanceFor(document));
         }
     }
 
@@ -203,21 +218,31 @@ class StoreFront implements StoreFrontInterface {
         }
     }
 
+    private function createPath(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.createPath_String_HashMap(args[0], args[1]);
+        }
+        if (args.length == 3) {
+            return this.createPath_String_String_HashMap(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: createPath");
+    }
+
     // throws Exception
-    private function createPath(key : String, hashMap : HashMap) : AbPath {
+    private function createPath_String_HashMap(key : String, hashMap : HashMap<Dynamic, Dynamic>) : AbPath {
         return new AbPath(this.create(this.EMPTY_STRING, key, hashMap), StringUtil.getInstance().EMPTY_STRING);
     }
 
     // throws Exception
-    private function createPath(append : String, key : String, hashMap : HashMap) : AbPath {
+    private function createPath_String_String_HashMap(append : String, key : String, hashMap : HashMap<Dynamic, Dynamic>) : AbPath {
         return new AbPath(this.create(append, key, hashMap), StringUtil.getInstance().EMPTY_STRING);
     }
 
-    private function get(key : String, hashMap : HashMap) : String {
+    private function get(key : String, hashMap : HashMap<Dynamic, Dynamic>) : String {
         return this.create(this.EMPTY_STRING, key, hashMap);
     }
 
-    private function create(append : String, key : String, hashMap : HashMap) : String {
+    private function create(append : String, key : String, hashMap : HashMap<Dynamic, Dynamic>) : String {
         var path : String = (cast hashMap.get(key) : String);
         if (StringValidationUtil.getInstance().isEmpty(path)) {
             return this.EMPTY_STRING;
@@ -231,7 +256,7 @@ class StoreFront implements StoreFrontInterface {
     }
 
     // throws Exception
-    private function getFormData(storeHashMap : HashMap) : Void {
+    private function getFormData(storeHashMap : HashMap<Dynamic, Dynamic>) : Void {
         var storeFrontData : StoreFrontData = StoreFrontData.getInstance();
         this.name = (cast storeHashMap.get(storeFrontData.NAME) : String);
         this.basketName = (cast storeHashMap.get(storeFrontData.NAME) : String);
@@ -277,8 +302,8 @@ class StoreFront implements StoreFrontInterface {
                 isSpacesContained = true;
             }
             if (isSpacesContained || isEscapedCharactersContained) {
-                final hashMap : HashMap = SpecialCharacterUtil.getHashMap();
-                hashMap.put(haxe.ds.Vector.fromArrayCopy([CommonSeps.getInstance().SPACE]), this.ONE_EMPTY_STRING_ARRAY);
+                final hashMap : HashMap<Dynamic, Dynamic> = SpecialCharacterUtil.getHashMap();
+                hashMap.put(haxe.ds.Vector.fromArrayCopy(([CommonSeps.getInstance().SPACE] : Array<String>)), this.ONE_EMPTY_STRING_ARRAY);
                 this.name = new Replace(hashMap).all(this.name);
             }
         }
@@ -469,7 +494,7 @@ class StoreFront implements StoreFrontInterface {
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
@@ -477,12 +502,12 @@ class StoreFront implements StoreFrontInterface {
     }
 
     public function getTestHtmlPath() : String {
-        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath();
+        return URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath();
     }
 
     public function getCurrentHostName() : String {
         var location : String = this.EMPTY_STRING;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostName();
         } else {
             location = this.getHostName();
@@ -492,7 +517,7 @@ class StoreFront implements StoreFrontInterface {
 
     public function getCurrentHostNamePath() : String {
         var location : String = this.EMPTY_STRING;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostNamePath();
         } else {
             location = this.getHostNamePath();
@@ -502,7 +527,7 @@ class StoreFront implements StoreFrontInterface {
 
     public function getCurrentHomeHostName() : String {
         var location : String = this.EMPTY_STRING;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostName();
         } else {
             location = this.getHomeHostName();
@@ -512,7 +537,7 @@ class StoreFront implements StoreFrontInterface {
 
     public function getCurrentHomeHostNamePath() : String {
         var location : String = this.EMPTY_STRING;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostNamePath();
         } else {
             location = this.getHomeHostNamePath();
@@ -587,7 +612,18 @@ class StoreFront implements StoreFrontInterface {
         return this.tagLocation;
     }
 
-    public function getPackageLocation() : String {
+    public function getPackageLocation(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.getPackageLocation_();
+        }
+        if (args.length == 1) {
+            this.getPackageLocation_String(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getPackageLocation");
+    }
+
+    public function getPackageLocation_() : String {
         return this.packageLocation;
     }
 
@@ -706,7 +742,7 @@ class StoreFront implements StoreFrontInterface {
         this.inventoryControl = value;
     }
 
-    public function getPackageLocation(value : String) : Void {
+    public function getPackageLocation_String(value : String) : Void {
         this.packageLocation = value;
     }
 
@@ -771,7 +807,7 @@ class StoreFront implements StoreFrontInterface {
     public function install(current : Int, total : Int) : Void {
         try {
             if (!this.createDirectories()) {
-                throw new haxe.Exception("Unable to create store directories");
+                throw new jre.lang.JavaException("Unable to create store directories");
             }
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.delete(0, stringBuffer.length());
@@ -794,7 +830,7 @@ class StoreFront implements StoreFrontInterface {
             final toDirectoryAbPath : AbPath = new AbPath(Std.string(stringBuffer), StringUtil.getInstance().EMPTY_STRING);
             if (current == 0) {
                 if (!this.directory.create(toDirectoryAbPath)) {
-                    throw new haxe.Exception("Unable to create store view directory: " + Std.string(toDirectoryAbPath));
+                    throw new jre.lang.JavaException("Unable to create store view directory: " + Std.string(toDirectoryAbPath));
                 }
             }
             final viewTotal : Int = Std.int((total * 85) / 100);
@@ -817,7 +853,7 @@ class StoreFront implements StoreFrontInterface {
                 this.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e);
             }
             throw e;
@@ -859,8 +895,15 @@ class StoreFront implements StoreFrontInterface {
         FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, true, false, current, total);
     }
 
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
     // throws Exception
-    public function toVector() : BasicArrayList {
+    public function toVector_() : BasicArrayList {
         final dataVector : BasicArrayList = new BasicArrayListD();
         dataVector.add(this.name);
         dataVector.add(this.homeHostName);
@@ -889,16 +932,23 @@ class StoreFront implements StoreFrontInterface {
         dataVector.add(this.testFtpUserName);
         dataVector.add(this.testFtpPassword);
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         dataVector.add(time);
         dataVector.add(time);
         return dataVector;
     }
 
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
         final storeFrontData : StoreFrontData = StoreFrontData.getInstance();
-        final dataHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        final dataHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         dataHashMap.put(storeFrontData.NAME, this.name);
         dataHashMap.put(storeFrontData.HOMEHOSTNAME, this.homeHostName);
         dataHashMap.put(storeFrontData.HOMEHOSTNAMEPATH, Std.string(this.homeHostNamePath));
@@ -926,7 +976,7 @@ class StoreFront implements StoreFrontInterface {
         dataHashMap.put(storeFrontData.TESTFTPUSERNAME, this.testFtpUserName);
         dataHashMap.put(storeFrontData.TESTFTPPASSWORD, this.testFtpPassword);
         final calendar : Calendar = Calendar.getInstance();
-        final time : String = Std.string(calendar.getTimeInMillis());
+        final time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         dataHashMap.put(EntryData.getInstance().LASTMODIFIED, time);
         return dataHashMap;
     }

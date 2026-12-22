@@ -71,11 +71,11 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
 
     public final debug : Bool = true;
     public final showMoreCaptionStates : Bool;
-    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
-    public var rtsLayer2LogHelper : RTSLayer2LogHelper = RTSLayer2LogHelper.getInstance();
-    public var waypointLogHelperP : WaypointLogHelper = WaypointLogHelper.getInstance();
-    public var waypoint2LogHelperP : Waypoint2LogHelper = Waypoint2LogHelper.getInstance();
-    public var waypointRunnableLogHelperP : WaypointRunnableLogHelper = WaypointRunnableLogHelper.getInstance();
+    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
+    public var rtsLayer2LogHelper : RTSLayer2LogHelper;
+    public var waypointLogHelperP : WaypointLogHelper;
+    public var waypoint2LogHelperP : Waypoint2LogHelper;
+    public var waypointRunnableLogHelperP : WaypointRunnableLogHelper;
     private final rtsFormInput : RTSFormInput;
     private var verticleBuildAnimationInterface : IndexedAnimation;
     public var rangeAnimation : Animation;
@@ -83,33 +83,49 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
     public var sensorRangeAnimation : Animation;
     public var initSensorRangeAnimation : Animation;
     public final baseAnimationInterface : Animation;
-    private final buildFrameTimeHelper : TimeDelayHelper = new TimeDelayHelper(50);
+    private final buildFrameTimeHelper : TimeDelayHelper;
     private final buildAnimationInterface : Animation;
     private var animationInterface : Animation;
     public final initAnimationInterface : IndexedAnimation;
     public var indexedButShouldBeRotationAnimationInterface : IndexedAnimation;
     public final emptyAnimationInterface : IndexedAnimation;
     public final destroyAnimationInterface : IndexedAnimation;
-    public final fireTimeHelper : TimeDelayHelper = new TimeDelayHelper(700);
+    public final fireTimeHelper : TimeDelayHelper;
     private final rootName : String;
-    public final hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    public final hashtable : ABHashtable<Any, Any>;
     private final BUILD_VALUE : Int = 63;
     public final geographicMapCellPositionAreaBase : GeographicMapCellPositionAreaBase;
-    private var healthInterface : Health = Health.NULL_HEALTH;
+    private var healthInterface : Health;
     private static final id : Int = 0;
-    private var level : Int = 1;
-    private var maxLevel : Int = 1;
+    private var level : Int;
+    private var maxLevel : Int;
     private var hackVerticleBuild : Int;
-    public var slightAngle : Int = 0;
+    public var slightAngle : Int;
     public static final MAIN_INDEX : Int = 0;
     public static final SECONDARY_INDEX : Int = 1;
     public var percentCompleteP : Int = 0;
-    private var destroyed : Bool = false;
-    private var selected : Bool = false;
+    private var destroyed : Bool;
+    private var selected : Bool;
     public function new(remoteInfo : RemoteInfo, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, healthInterface : Health, rtsFormInput : RTSFormInput, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, x : Int, y : Int, viewPosition : ViewPositionBase) {
         super(remoteInfo, groupInterface, name, rectangle, viewPosition);
         this.showMoreCaptionStates = this.debug;
+        this.inputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance();
+        this.waypointLogHelperP = WaypointLogHelper.getInstance();
+        this.waypoint2LogHelperP = Waypoint2LogHelper.getInstance();
+        this.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance();
+        this.buildFrameTimeHelper = new TimeDelayHelper(50);
+        this.fireTimeHelper = new TimeDelayHelper(700);
+        this.hashtable = StdUtil.getInstance().createHashtable();
+        this.healthInterface = Health.NULL_HEALTH;
+        this.level = 1;
+        this.maxLevel = 1;
         this.hackVerticleBuild = this.BUILD_VALUE;
+        this.slightAngle = 0;
+        this.destroyed = false;
+        this.selected = false;
+        this.rtsLayerUtil = RTSLayerUtil.getInstance();
+        this.layerDistanceUtil = LayerDistanceUtil.getInstance();
         this.initInputProcessors();
         this.rootName = rootName;
         this.healthInterface = healthInterface;
@@ -234,7 +250,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         return RTSLayer.id;
     }
 
-    private final rtsLayerUtil : RTSLayerUtil = RTSLayerUtil.getInstance();
+    private final rtsLayerUtil : RTSLayerUtil;
     public function downgrade() : Void {
         this.rtsLayerUtil.downgrade(this);
     }
@@ -258,7 +274,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
             this.verticleBuildAnimationInterface.nextFrame();
             this.hackVerticleBuild++;
         }
-        this.percentCompleteP = Std.int(100 * this.hackVerticleBuild / this.BUILD_VALUE);
+        this.percentCompleteP = jre.lang.JavaMath.idiv(100 * this.hackVerticleBuild, this.BUILD_VALUE);
         this.getHudPaintable().updateInfo();
     }
 
@@ -314,7 +330,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         this.animationInterface = animationInterface;
     }
 
-    private final layerDistanceUtil : LayerDistanceUtil = LayerDistanceUtil.getInstance();
+    private final layerDistanceUtil : LayerDistanceUtil;
     // throws Exception
     public function setTarget(targetGameLayer : PathFindingLayerInterface) : Void {
         final anotherTargetDistance : Int = this.layerDistanceUtil.getDistance((cast this : AllBinaryLayer), (cast targetGameLayer : AllBinaryLayer));

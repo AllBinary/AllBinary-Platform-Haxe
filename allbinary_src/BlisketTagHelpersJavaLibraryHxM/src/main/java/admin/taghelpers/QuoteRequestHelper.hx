@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -27,15 +27,18 @@ import org.allbinary.business.user.quoterequest.QuoteRequest;
 import org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //TWB - Am I missing the correct Quote Request? Probably not
 class QuoteRequestHelper extends ModifyTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var weblisketSession : WeblisketSession;
     private var storeFrontInterface : StoreFrontInterface = null;
     private var quoteRequest : QuoteRequest;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         var request : HttpServletRequest = (cast pageContext.getRequest() : HttpServletRequest);
         this.weblisketSession = new WeblisketSession(hashMap, pageContext);
         this.quoteRequest = new QuoteRequest(this.weblisketSession.getUserName(), request);
@@ -53,43 +56,43 @@ class QuoteRequestHelper extends ModifyTable {
         return this.quoteRequest.validationInfo();
     }
 
-    public function insert() : String {
+    public override function insert() : String {
         try {
             var values : BasicArrayList = this.quoteRequest.toVector();
             QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().insert(values);
             var success : String = "New QuoteRequest Successfully added to the QuoteRequest Table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add QuoteRequest";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e);
             }
             return error;
         }
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
-            var values : HashMap = this.quoteRequest.toHashMap();
+            var values : HashMap<Dynamic, Dynamic> = this.quoteRequest.toHashMap();
             QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().update(this.quoteRequest.getUserName(), values);
             var success : String = "New QuoteRequest Successfully updated";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update QuoteRequest";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
         }
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         return commonStrings.NOT_IMPLEMENTED;
     }
 

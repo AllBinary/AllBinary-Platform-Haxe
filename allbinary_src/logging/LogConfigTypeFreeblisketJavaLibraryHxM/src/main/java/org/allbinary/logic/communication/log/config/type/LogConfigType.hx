@@ -19,11 +19,39 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogConfigType {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_availableLogConfigTypes = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
     private var name : String;
     private var description : String;
-    public static var availableLogConfigTypes : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jvalue_availableLogConfigTypes : BasicArrayList;
+    private static function get_availableLogConfigTypes() : BasicArrayList { ensureJavaStaticFields(); return jvalue_availableLogConfigTypes; }
+    private static function set_availableLogConfigTypes(v : BasicArrayList) : BasicArrayList { ensureJavaStaticFields(); return jvalue_availableLogConfigTypes = v; }
+    public static var availableLogConfigTypes(get, set) : BasicArrayList
+    #else
+    public static var availableLogConfigTypes : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     public function new(name : String, description : String) {
         this.name = name;
         this.description = description;

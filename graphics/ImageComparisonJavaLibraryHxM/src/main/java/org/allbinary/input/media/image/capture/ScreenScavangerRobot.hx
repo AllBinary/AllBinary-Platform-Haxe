@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.media.image.capture;
 
-//import java.awt.Dimension;
+import jre.awt.Dimension;
 //import java.awt.Rectangle;
-//import java.awt.Toolkit;
+import jre.awt.Toolkit;
 //import java.awt.image.BufferedImage;
 import org.allbinary.input.automation.robot.InputRobotFactory;
 import org.allbinary.input.automation.robot.InputRobotInterface;

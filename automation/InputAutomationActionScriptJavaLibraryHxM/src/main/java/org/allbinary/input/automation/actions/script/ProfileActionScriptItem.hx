@@ -17,15 +17,16 @@ package org.allbinary.input.automation.actions.script;
 
 //import java.awt.event.ActionEvent;
 //import java.awt.event.ActionListener;
-//import javax.swing.*;
+//import javax.swing.JPopupMenu;
+//import javax.swing.JMenuItem;
 //import javax.swing.tree.DefaultMutableTreeNode;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Node;
 
 class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileActionScriptItemInterface implements ActionListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil;
+    public var commonStrings : CommonStrings;
     private var jPopupMenu : JPopupMenu = null;
     private static final EDIT : String = "Edit";
     public static final DELETE : String = "Delete";
@@ -39,15 +40,31 @@ class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileA
     public static final NEW_MOUSE_INPUT : String = "Mouse";
     public static final NEW_JOYSTICK_INPUT : String = "Joystick";
     public static final NEW_IMAGE_OUTPUT : String = "Image";
-    public function new(label : String, node : Node) {
-        super(label);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ProfileActionScriptItem);
+        if (args.length == 2) {
+            final label : String = args[0];
+            final node : Node = args[1];
+            super(label);
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+            this._newProfileActionScriptItem0(label, node);
+        }
+        else if (args.length == 1) {
+            final label : String = args[0];
+            super(label);
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+            this._newProfileActionScriptItem1(label);
+        }
+    }
+
+    private function _newProfileActionScriptItem0(label : String, node : Node) : Void {
         this.init();
         this.logUtil.putF("Label: " + label, this, this.commonStrings.CONSTRUCTOR);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(label : String) {
-        super(label);
+    private function _newProfileActionScriptItem1(label : String) : Void {
         this.init();
         this.logUtil.putF("Label: " + label, this, this.commonStrings.CONSTRUCTOR);
     }
@@ -64,7 +81,7 @@ class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileA
 
     // throws Exception
     public function process(frame : Null<haxe.Int64>) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getJPopupMenu() : JPopupMenu {
@@ -72,11 +89,11 @@ class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileA
     }
 
     public function showDialog() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function actionPerformed(actionEvent : ActionEvent) : Void {
-        if (actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.EDIT) == 0) {
+        if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), ProfileActionScriptItem.EDIT) == 0) {
             this.showDialog();
         }
     }

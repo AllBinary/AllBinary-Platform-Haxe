@@ -24,12 +24,23 @@ import org.w3c.dom.Node;
 
 class TimeCreatedView implements DomNodeInterface {
     private var timeCreated : TimeCreated = null;
-    public function new(timeCreated : TimeCreated) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TimeCreatedView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeCreated" : Std.isOfType(args[0], TimeCreated))) {
+            final timeCreated : TimeCreated = args[0];
+            this._newTimeCreatedView0(timeCreated);
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            this._newTimeCreatedView1(node);
+        }
+    }
+
+    private function _newTimeCreatedView0(timeCreated : TimeCreated) : Void {
         this.setTimeCreated(timeCreated);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newTimeCreatedView1(node : Node) : Void {
         this.setTimeCreated(new TimeCreated(DomNodeHelper.getTextNodeValue(node)));
     }
 

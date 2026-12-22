@@ -21,8 +21,35 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogUtil {
-    private static final instance : LogUtil = new LogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogUtil;
+    private static function get_instance() : LogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogUtil
+    #else
+    private static final instance : LogUtil = new LogUtil()
+    #end
+    ;
     public static function getInstance() : LogUtil {
         return LogUtil.instance;
     }
@@ -41,8 +68,8 @@ class LogUtil {
 
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
-            className = new StringMaker().append(Type.getClassName(Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType))).toString();
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(LogUtil.LOG_SUCCESS);
@@ -50,7 +77,7 @@ class LogUtil {
     }
 
     public function putFS(specialMessage : String, className : String, functionName : String) : Void {
-        className = new StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType))).toString();
+        className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(LogUtil.LOG_SUCCESS);
         trace(message);
@@ -59,8 +86,8 @@ class LogUtil {
     private static final LOG_SUCCESS : String = "org.allbinary: ";
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
-            className = new StringMaker().append(Type.getClassName(Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType))).toString();
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
         trace(LogUtil.LOG_SUCCESS);

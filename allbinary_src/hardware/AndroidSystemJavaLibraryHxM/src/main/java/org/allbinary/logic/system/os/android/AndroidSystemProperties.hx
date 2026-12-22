@@ -21,8 +21,35 @@ import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidSystemProperties {
-    private static final SINGLETON : AndroidSystemProperties = new AndroidSystemProperties(ResourceUtil.getInstance().getContext());
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new AndroidSystemProperties(ResourceUtil.getInstance().getContext());
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : AndroidSystemProperties;
+    private static function get_SINGLETON() : AndroidSystemProperties { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : AndroidSystemProperties
+    #else
+    private static final SINGLETON : AndroidSystemProperties = new AndroidSystemProperties(ResourceUtil.getInstance().getContext())
+    #end
+    ;
     public static function getInstance() : AndroidSystemProperties {
         return AndroidSystemProperties.SINGLETON;
     }

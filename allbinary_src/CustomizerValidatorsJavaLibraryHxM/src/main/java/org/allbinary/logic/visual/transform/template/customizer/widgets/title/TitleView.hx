@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.template.customizer.widgets.title;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomData;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -27,32 +27,47 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TitleView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var title : String;
     private static final NAME : String = "None";
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TitleView);
+        if (args.length == 0) {
+            this._newTitleView0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newTitleView1(node);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newTitleView2(hashMap);
+        }
+    }
+
+    private function _newTitleView0() : Void {
         this.title = TitleView.NAME;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newTitleView1(node : Node) : Void {
         var titleTextNode : Node = DomSearchHelper.getNode(TitleData.getInstance().TEXT, node.getChildNodes());
         var valueNode : Node = DomSearchHelper.getNode(DomData.VALUE, titleTextNode.getChildNodes());
         this.title = DomNodeHelper.getTextNodeValue(valueNode);
         if (StringValidationUtil.getInstance().isEmpty(this.title)) {
             this.title = TitleView.NAME;
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Title: " + this.getTitle(), this, "Consructor()");
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    private function _newTitleView2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("HashMap: " + Std.string(hashMap), this, this.commonStrings.CONSTRUCTOR);
         }
         this.getFormData(hashMap);
@@ -62,23 +77,23 @@ class TitleView implements DomNodeInterface {
         return this.title;
     }
 
-    public function getFormData(hashMap : HashMap) : Void {
+    public function getFormData(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.title = (cast hashMap.get(TitleData.getInstance().TEXT) : String);
         if (StringValidationUtil.getInstance().isEmpty(this.title)) {
             this.title = TitleView.NAME;
         }
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(TitleData.getInstance().TEXT, this.getTitle());
         return hashMap;
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("TitleView HashMap: " + Std.string(hashMap), this, "toXmlNode()");
         }
         return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap);

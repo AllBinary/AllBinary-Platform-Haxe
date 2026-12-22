@@ -36,9 +36,10 @@ import org.allbinary.util.BasicArrayListD;
 class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerInterface {
     private var trackingList : BasicArrayList;
     private var firingDistance : Int = 0;
-    public var isFollowLimitedByTerrain : Bool = false;
+    public var isFollowLimitedByTerrain : Bool;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(hashtable, ownerLayerInterface, gameInput);
+        this.isFollowLimitedByTerrain = false;
         TrackingEventHandler.getInstance().addListenerInterface(this);
         this.trackingList = new BasicArrayListD();
     }

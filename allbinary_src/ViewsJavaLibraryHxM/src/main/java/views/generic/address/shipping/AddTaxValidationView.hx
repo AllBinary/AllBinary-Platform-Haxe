@@ -30,19 +30,29 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AddTaxValidationView extends ShippingAddressView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_AddTaxValidationView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_AddTaxValidationView = LogUtil.getInstance();
+    }
+
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
     }
 
     // throws Exception
-    public function isValid() : Null<Bool> {
+    public function isValid_() : Null<Bool> {
         try {
             this.streetAddress = new StreetAddress(this.getRequest());
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface().getStoreName());
-            var taxInterface : TaxModuleInterface = TaxFactory.getInstance().getInstance(this.abeClientInformation, storeFrontInterface);
+            var taxInterface : TaxModuleInterface = TaxFactory.getInstance().getInstanceFor(this.abeClientInformation, storeFrontInterface);
             if (taxInterface == null) {
                 return false;
             }
@@ -57,25 +67,32 @@ class AddTaxValidationView extends ShippingAddressView implements ValidationComp
             final size : Int = streetAddressList.size();
             for (index in 0...size) {
                 var aStreetAddress : StreetAddress = (cast streetAddressList.get(index) : StreetAddress);
-                if (aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0) {
+                if (jre.lang.JavaObject.compareTo(aStreetAddress.getName(), ShippingAddressData.TAX) == 0) {
                     return false;
                 }
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_AddTaxValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface().getStoreName());
-            var taxInterface : TaxModuleInterface = TaxFactory.getInstance().getInstance(this.abeClientInformation, storeFrontInterface);
+            var taxInterface : TaxModuleInterface = TaxFactory.getInstance().getInstanceFor(this.abeClientInformation, storeFrontInterface);
             if (taxInterface == null) {
                 stringBuffer.append("Unable to Load Tax Component<br/>");
             } else {
@@ -88,14 +105,14 @@ class AddTaxValidationView extends ShippingAddressView implements ValidationComp
             final size : Int = streetAddressList.size();
             for (index in 0...size) {
                 var aStreetAddress : StreetAddress = (cast streetAddressList.get(index) : StreetAddress);
-                if (aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0) {
+                if (jre.lang.JavaObject.compareTo(aStreetAddress.getName(), ShippingAddressData.TAX) == 0) {
                     stringBuffer.append("Not a valid tax location<br/>");
                 }
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to create validateInfo", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_AddTaxValidationView.put("Failed to create validateInfo", this, "validationInfo()", e);
             }
             return "Error Creating ValidationInfo";
         }

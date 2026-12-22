@@ -26,8 +26,10 @@ interface TransformInterface extends DomDocumentMappingInterface extends Composi
 
     function getTransformDocumentInterface() : TransformDocumentInterface;
 
+    function view(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function view() : String;
+    function view_() : String;
 
 }
 

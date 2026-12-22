@@ -18,6 +18,8 @@ package org.allbinary.logic.communication.smtp.event.modules.log;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.smtp.event.EmailEvent;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class LogUserEmailEventListenerModule implements UserEmailEventListenerInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -26,7 +28,7 @@ class LogUserEmailEventListenerModule implements UserEmailEventListenerInterface
 
     // throws Exception
     public function onEmailSendRequest(userEmailInfoEvent : EmailEvent) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             var message : String = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + Std.string(userEmailInfoEvent);
             this.logUtil.putF(message, this, "onEmailSendRequest");
         }

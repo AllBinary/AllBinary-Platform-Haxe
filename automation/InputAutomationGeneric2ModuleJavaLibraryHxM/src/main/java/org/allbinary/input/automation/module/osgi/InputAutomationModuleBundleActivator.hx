@@ -39,20 +39,20 @@ class InputAutomationModuleBundleActivator implements BundleActivator {
 
     // throws Exception
     public function init() : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     private function getInputAutomationConfigurationModuleChangeListener(context : BundleContext) : InputAutomationConfigurationModuleChangeListener {
-        var serviceReference : ServiceReference = context.getServiceReference(InputAutomationConfigurationModuleChangeListener.getName());
+        var serviceReference : ServiceReference = context.getServiceReference(std.Type.getClassName(InputAutomationConfigurationModuleChangeListener));
         if (serviceReference != null) {
             var inputAutomationConfigurationModuleChangeListener : InputAutomationConfigurationModuleChangeListener = (cast context.getService(serviceReference) : InputAutomationConfigurationModuleChangeListener);
             if (inputAutomationConfigurationModuleChangeListener == null) {
-                throw new haxe.Exception("No Service For ServiceReference");
+                throw new jre.lang.JavaException("No Service For ServiceReference");
             }
             return inputAutomationConfigurationModuleChangeListener;
         } else {
-            this.logUtil.putF("No ServiceReference: " + InputAutomationConfigurationModuleChangeListener.getName(), this, "addModules");
+            this.logUtil.putF("No ServiceReference: " + std.Type.getClassName(InputAutomationConfigurationModuleChangeListener), this, "addModules");
             return null;
         }
     }
@@ -74,7 +74,7 @@ class InputAutomationModuleBundleActivator implements BundleActivator {
 
     // throws Exception
     public function registerAsService(bundleContext : BundleContext) : Void {
-        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationModuleServiceInterface.getName());
+        OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), std.Type.getClassName(InputAutomationModuleServiceInterface));
     }
 
     private function removeModules(context : BundleContext) : Void {

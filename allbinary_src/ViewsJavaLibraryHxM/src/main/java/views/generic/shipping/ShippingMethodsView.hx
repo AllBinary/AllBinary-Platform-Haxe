@@ -37,13 +37,16 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ShippingMethodsView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_ShippingMethodsView : LogUtil;
     private var shippingMethods : ShippingMethods;
     private var storeFrontInterface : StoreFrontInterface;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_ShippingMethodsView = LogUtil.getInstance();
         this.storeFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface().getStoreName());
         this.shippingMethods = new ShippingMethods(this.abeClientInformation, this.storeFrontInterface);
     }
@@ -54,7 +57,7 @@ class ShippingMethodsView extends HttpStoreComponentView implements DomNodeInter
             var shippingMethodsNode : Node = document.createElement(ShippingMethodsData.SHIPPINGMETHODSORDERSUMMARIES);
             var order : OrderInterface = this.getWeblisketSession().getOrder();
             var basket : BasketInterface = this.getWeblisketSession().getOrder().getBasket();
-            var shippingAddressesEntityInterface : StreetAddressesEntityInterface = ShippingAddressesEntityFactory.getInstance().getInstance(this.getWeblisketSession().getUserName());
+            var shippingAddressesEntityInterface : StreetAddressesEntityInterface = ShippingAddressesEntityFactory.getInstance().getInstanceFor(this.getWeblisketSession().getUserName());
             var streetAddress : StreetAddress = shippingAddressesEntityInterface.getDefault();
             var shippingVector : BasicArrayList = this.shippingMethods.get();
             final size : Int = shippingVector.size();
@@ -65,7 +68,7 @@ class ShippingMethodsView extends HttpStoreComponentView implements DomNodeInter
                 shippingMethodNode.appendChild(shippingView.toXmlNode(document));
                 var shippingCost : Money = shipping.getCost(order);
                 var subTotal : Money = basket.getSubTotal();
-                var taxRate : Null<Float> = TaxFactory.getInstance().getInstance(this.abeClientInformation, storeFrontInterface).getTaxRate(streetAddress, storeFrontInterface);
+                var taxRate : Null<Float> = TaxFactory.getInstance().getInstanceFor(this.abeClientInformation, storeFrontInterface).getTaxRate(streetAddress, storeFrontInterface);
                 var tax : Money = new Money();
                 var total : Money = new Money();
                 total.add(Std.string(shippingCost));
@@ -83,8 +86,8 @@ class ShippingMethodsView extends HttpStoreComponentView implements DomNodeInter
             }
             return shippingMethodsNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_ShippingMethodsView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             throw e;
         }
@@ -94,14 +97,14 @@ class ShippingMethodsView extends HttpStoreComponentView implements DomNodeInter
         this.addDomNodeInterface((cast this : DomNodeInterface));
     }
 
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view ShippingMethods";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_ShippingMethodsView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             return error;
         }

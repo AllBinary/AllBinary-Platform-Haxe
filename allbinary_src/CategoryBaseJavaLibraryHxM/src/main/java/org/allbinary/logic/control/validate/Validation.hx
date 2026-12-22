@@ -21,24 +21,38 @@ import org.w3c.dom.Node;
 
 class Validation implements ValidationInterface {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
     // throws Exception
-    public function isValid() : Null<Bool> {
-        throw new haxe.Exception();
+    public function isValid_() : Null<Bool> {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function toValidationInfoNode(document : Document) : Node {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function toValidationInfoDoc() : Document {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
+    }
+
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
     }
 
     // throws Exception
-    public function validationInfo() : String {
-        throw new haxe.Exception();
+    public function validationInfo_() : String {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

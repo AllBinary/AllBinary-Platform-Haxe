@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation;
 
-//import java.util.Map;
+import jre.util.Map;
 import org.osgi.framework.BundleContext;
 
 interface RemoteFramework {
@@ -23,7 +23,7 @@ interface RemoteFramework {
 
     function disconnect(bc : BundleContext) : Void;
 
-    function getSystemProperties(bc : BundleContext) : Map;
+    function getSystemProperties(bc : BundleContext) : Map<Dynamic, Dynamic>;
 
 }
 

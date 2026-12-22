@@ -21,22 +21,22 @@ class BasicTable implements BasicTableInterface {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     // throws Exception
     public function drop() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function create() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function restore() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
     public function backup() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

@@ -17,9 +17,13 @@ package org.allbinary.logic.visual.transform.info;
 
 
 interface TransformInfoHttpStoreInterface extends TransformInfoHttpInterface {
-    function setStoreName(value : String) : Void;
+    function setStoreName(...args : Dynamic) : Dynamic;
 
-    function getStoreName() : String;
+    function setStoreName_String(value : String) : Void;
+
+    function getStoreName(...args : Dynamic) : Dynamic;
+
+    function getStoreName_() : String;
 
 }
 

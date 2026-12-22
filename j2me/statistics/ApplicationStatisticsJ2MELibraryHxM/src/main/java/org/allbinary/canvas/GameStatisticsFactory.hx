@@ -51,7 +51,7 @@ class GameStatisticsFactory extends BaseGameStatistics {
         return GameStatisticsFactory.instance;
     }
 
-    private var stringBuffer : StringMaker = new StringMaker();
+    private var stringBuffer : StringMaker;
     public override function add(string : String) : Void {
         if (this.stringBuffer.length() > 12000) {
             this.stringBuffer.delete(0, this.stringBuffer.length());
@@ -66,6 +66,7 @@ class GameStatisticsFactory extends BaseGameStatistics {
 
     public function new() {
         super();
+        this.stringBuffer = new StringMaker();
     }
 }
 

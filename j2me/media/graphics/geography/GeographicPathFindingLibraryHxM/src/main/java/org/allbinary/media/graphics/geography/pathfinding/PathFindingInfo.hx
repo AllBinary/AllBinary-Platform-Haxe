@@ -18,8 +18,35 @@ package org.allbinary.media.graphics.geography.pathfinding;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PathFindingInfo implements PathFindingInfoInterface {
-    public static final NULL_PATH_FINDING_INFO : PathFindingInfo = new PathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance());
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PATH_FINDING_INFO = new PathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance());
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PATH_FINDING_INFO : PathFindingInfo;
+    private static function get_NULL_PATH_FINDING_INFO() : PathFindingInfo { ensureJavaStaticFields(); return jvalue_NULL_PATH_FINDING_INFO; }
+    public static var NULL_PATH_FINDING_INFO(get, never) : PathFindingInfo
+    #else
+    public static final NULL_PATH_FINDING_INFO : PathFindingInfo = new PathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance())
+    #end
+    ;
     private var pathFinder : GeographicPathFinderBase = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE;
     private final startPathFindingNodeList : BasicArrayList;
     private final endPathFindingNodeList : BasicArrayList;

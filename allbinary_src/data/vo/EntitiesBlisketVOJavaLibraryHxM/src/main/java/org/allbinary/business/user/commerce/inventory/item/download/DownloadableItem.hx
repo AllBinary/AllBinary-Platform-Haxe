@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item.download;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -28,20 +28,32 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.time.TimeUtil;
 
 class DownloadableItem {
-    private final id : String;
-    private final basicItemId : String;
-    private final enabled : String;
-    private final system : String;
-    private final platform : String;
-    private final specialName : String;
-    private final version : String;
-    private final changes : String;
-    private final licenseFile : String;
-    private final file : String;
-    private final size : Null<haxe.Int64>;
-    private final validTime : Null<haxe.Int64>;
-    private final retries : String;
-    public function new(id : String) {
+    private var id : String;
+    private var basicItemId : String;
+    private var enabled : String;
+    private var system : String;
+    private var platform : String;
+    private var specialName : String;
+    private var version : String;
+    private var changes : String;
+    private var licenseFile : String;
+    private var file : String;
+    private var size : Null<haxe.Int64>;
+    private var validTime : Null<haxe.Int64>;
+    private var retries : String;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(DownloadableItem);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final id : String = args[0];
+            this._newDownloadableItem0(id);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newDownloadableItem1(hashMap);
+        }
+    }
+
+    private function _newDownloadableItem0(id : String) : Void {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
         this.id = new ProductIdGenerator().getNext();
         this.basicItemId = id;
@@ -58,8 +70,7 @@ class DownloadableItem {
         this.retries = EMPTY_STRING;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newDownloadableItem1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.id = (cast hashMap.get(DownloadItemData.ID) : String);
         this.basicItemId = (cast hashMap.get(BasicItemData.getInstance().ID) : String);
         this.enabled = (cast hashMap.get(EntryData.getInstance().ENABLE) : String);
@@ -114,8 +125,8 @@ class DownloadableItem {
         return values;
     }
 
-    public function toHashMap() : HashMap {
-        var values : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var values : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         values.put(DownloadItemData.ID, this.getId());
         values.put(BasicItemData.getInstance().ID, this.basicItemId);
         values.put(EntryData.getInstance().ENABLE, this.enabled);
@@ -130,7 +141,7 @@ class DownloadableItem {
         values.put(DownloadItemData.VALID_TIME, Std.string(this.getValidTime()));
         values.put(DownloadItemData.RETRIES, this.getRetries());
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.put(EntryData.getInstance().LASTMODIFIED, time);
         return values;
     }

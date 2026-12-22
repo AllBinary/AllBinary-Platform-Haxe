@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.http.HttpServletResponse;
 //import javax.servlet.jsp.PageContext;
@@ -34,18 +34,22 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
 import views.admin.inventory.listings.InventoryViewFactory;
 import views.admin.inventory.listings.InventoryViewSearchInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventoryHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
+    public final logUtil : LogUtil;
+    public final basicItemData : BasicItemData;
     private var weblisketSession : WeblisketSession = null;
     private var response : HttpServletResponse;
     private var request : HttpServletRequest;
     private var streetAddress : StreetAddress = null;
     private var id : String = null;
     private var searchRequest : SearchRequest = null;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
         this.response = (cast pageContext.getResponse() : HttpServletResponse);
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         var storeName : String = (cast propertiesHashMap.get(StoreFrontData.getInstance().NAME) : String);
@@ -67,13 +71,13 @@ class InventoryHelper extends TagHelper {
         try {
             var inventoryViewSearchInterface : InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest);
             var result : String = inventoryViewSearchInterface.getProduct(this.id);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfull Inventory View Summary", this, "viewSummary()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to View Summary";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewSummary()", e);
             }
             return error + "<br>" + "Exception: " + e + "<br>";
@@ -89,13 +93,13 @@ class InventoryHelper extends TagHelper {
             }
             var inventoryViewSearchInterface : InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest);
             var result : String = inventoryViewSearchInterface.searchSingleDynamicPage();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to search Inventory by keyword";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "searchSingleDynamicPage()", e);
             }
             return error + "<br>" + "Exception: " + e + "<br>";

@@ -23,11 +23,12 @@ import org.allbinary.game.state.GameStateFactory;
 import org.allbinary.graphics.paint.NullPaintable;
 
 class EndGameProcessor extends Processor {
-    public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
+    public final gameStateFactory : GameStateFactory;
     private var gameCanvas : AllBinaryGameCanvas;
     private final WAIT : haxe.Int64 = 5000;
     public function new(gameCanvas : AllBinaryGameCanvas) {
         super();
+        this.gameStateFactory = GameStateFactory.getInstance();
         this.gameCanvas = gameCanvas;
     }
 

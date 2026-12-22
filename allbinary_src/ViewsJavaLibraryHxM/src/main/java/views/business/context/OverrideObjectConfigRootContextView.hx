@@ -30,21 +30,24 @@ import org.allbinary.logic.visual.transform.template.TransformTemplateInterface;
 import org.allbinary.string.CommonSeps;
 import org.w3c.dom.Document;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OverrideObjectConfigRootContextView extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_OverrideObjectConfigRootContextView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "OverrideObjectRootContextView()");
+        this.logUtil_OverrideObjectConfigRootContextView = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_OverrideObjectConfigRootContextView.putF("View Name: " + transformInfoInterface.getName(), this, "OverrideObjectRootContextView()");
         }
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("View Name: " + this.getTransformInfoInterface().getName(), this, "view()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_OverrideObjectConfigRootContextView.putF("View Name: " + this.getTransformInfoInterface().getName(), this, "view()");
             }
             var rootTransformInfoInterface : TransformInfoInterface = (cast new TransformInfoHttp((cast this.getTransformInfoInterface() : TransformInfoHttp)) : TransformInfoInterface);
             var stringBuffer : StringMaker = new StringMaker();
@@ -56,25 +59,25 @@ class OverrideObjectConfigRootContextView extends HttpStoreComponentView {
             } else if (this.getTransformInfoInterface().getName().indexOf(RootTransformInfoData.NAME) > 0) {
                 rootTransformInfoInterface.setName(nameStart + RootTransformInfoData.NAME);
             } else {
-                throw new haxe.Exception("Override Currently Not Supported");
+                throw new jre.lang.JavaException("Override Currently Not Supported");
             }
             var overrideObjectConfigDocument : Document = this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper.toString(overrideObjectConfigDocument), this, "view()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_OverrideObjectConfigRootContextView.putF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper.toString(overrideObjectConfigDocument), this, "view()");
             }
             final transformFactory : TransformFactory = TransformFactory.getInstance();
-            var rootComponentInterface : TransformInterface = transformFactory.getInstance(this.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface);
+            var rootComponentInterface : TransformInterface = transformFactory.getInstanceFor(this.abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface);
             var transformTemplateInterface : TransformTemplateInterface = (cast rootComponentInterface : TransformTemplateInterface);
-            var componentInterface : TransformInterface = transformFactory.getInstance(this.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface());
-            var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(this.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument);
+            var componentInterface : TransformInterface = transformFactory.getInstanceFor(this.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface());
+            var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstanceFor(this.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument);
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Set OverrideObjectConfig: " + Std.string(componentInterface.getTransformInfoInterface().getObjectConfigInterface()), this, "view()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_OverrideObjectConfigRootContextView.putF("Set OverrideObjectConfig: " + Std.string(componentInterface.getTransformInfoInterface().getObjectConfigInterface()), this, "view()");
             }
             return componentInterface.view();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_OverrideObjectConfigRootContextView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

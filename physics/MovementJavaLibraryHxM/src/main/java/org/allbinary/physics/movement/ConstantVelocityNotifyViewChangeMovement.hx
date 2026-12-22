@@ -25,9 +25,10 @@ import org.allbinary.math.AngleFactory;
 class ConstantVelocityNotifyViewChangeMovement extends Movement {
     public var basicVelocityProperties : BasicVelocityProperties;
     private var speedBasicDecimal : BasicDecimal;
-    private final axisMathVectorUtil : AxisMathVectorUtil = AxisMathVectorUtil.getInstance();
+    private final axisMathVectorUtil : AxisMathVectorUtil;
     public function new() {
         super();
+        this.axisMathVectorUtil = AxisMathVectorUtil.getInstance();
         this.speedBasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;
         this.basicVelocityProperties = new BasicVelocityProperties();
     }

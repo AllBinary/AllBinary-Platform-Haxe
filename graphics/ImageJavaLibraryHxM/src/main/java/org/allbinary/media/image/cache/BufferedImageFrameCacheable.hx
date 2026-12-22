@@ -49,10 +49,10 @@ class BufferedImageFrameCacheable implements CacheableInterface {
 
     public function toString() : String {
         var stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(Type.getClassName(Type.getClass(this)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(this)));
         stringBuffer.append(" Frame: ");
         stringBuffer.appendlong(this.getFrame());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.store.theme;
 
-//import java.util.Comparator;
+import jre.util.Comparator;
 
-class ThemeComparator implements Comparator {
+class ThemeComparator implements Comparator<Any> {
     public function new() {
     }
 

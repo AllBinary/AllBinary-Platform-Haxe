@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.gui.dialog;
 
-//import java.io.File;
+import jre.io.File;
 
 interface FileJDialogListenerInterface {
     function onFiles(files : haxe.ds.Vector<File>) : Void;

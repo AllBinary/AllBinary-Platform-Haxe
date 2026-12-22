@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.StaticPagesHelperFactory;
 import admin.taghelpers.StaticPagesRequestHelperFactory;
@@ -24,12 +24,15 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.search.SearchData;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.logic.visual.transform.info.TransformInfoData;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StaticPagesTag extends TableTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StaticPagesTag : LogUtil;
     private var xslFile : String = null;
     public function new() {
         super();
+        this.logUtil_StaticPagesTag = LogUtil.getInstance();
         this.setTagHelperFactory(new StaticPagesHelperFactory());
         this.setTagRequestHelperFactory(new StaticPagesRequestHelperFactory());
     }
@@ -41,17 +44,17 @@ class StaticPagesTag extends TableTag {
     // throws LicensingException
     public function generateStaticPages() : String {
         try {
-            var anyType : Any = new StaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod("generateStaticPages", null);
+            var anyType : Any = new StaticPagesRequestHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "generateStaticPages");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to generate staticpages table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StaticPagesTag.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e);
             }
             return error;
         }
@@ -60,36 +63,36 @@ class StaticPagesTag extends TableTag {
     // throws LicensingException
     public function makePublic() : String {
         try {
-            var anyType : Any = new StaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod("makePublic", null);
+            var anyType : Any = new StaticPagesRequestHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "makePublic");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to makePublic";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "makePublic()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StaticPagesTag.put(this.commonStrings.EXCEPTION, this, "makePublic()", e);
             }
             return error;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if (this.getCommand().compareTo(SearchData.GENERATESTATICPAGES) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), SearchData.GENERATESTATICPAGES) == 0) {
                         this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xslFile);
                         final output : String = this.generateStaticPages();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output);
                         }
-                    } else if (this.getCommand().compareTo(SearchData.MAKEPUBLIC) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), SearchData.MAKEPUBLIC) == 0) {
                         final output : String = this.makePublic();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output);
                         }
                     } else {

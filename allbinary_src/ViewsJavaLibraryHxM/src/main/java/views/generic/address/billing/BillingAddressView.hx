@@ -25,13 +25,16 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
 import views.generic.address.StatesView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BillingAddressView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_BillingAddressView : LogUtil;
     private var request : HttpServletRequest;
     public var streetAddress : StreetAddress = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_BillingAddressView = LogUtil.getInstance();
         this.request = (cast this.getPageContext().getRequest() : HttpServletRequest);
     }
 
@@ -46,8 +49,8 @@ class BillingAddressView extends HttpStoreComponentView implements DomNodeInterf
             formNode.appendChild(this.streetAddress.toXmlNode(document));
             return formNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_BillingAddressView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             throw e;
         }
@@ -59,13 +62,13 @@ class BillingAddressView extends HttpStoreComponentView implements DomNodeInterf
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_BillingAddressView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 package javax.microedition.khronos.opengles;
 
+import jre.nio.Buffer;
+import jre.nio.FloatBuffer;
+import jre.nio.IntBuffer;
+import jre.nio.ShortBuffer;
 
-interface GL11Ext extends javax.microedition.khronos.opengles.GL {
+interface GL11Ext extends GL {
     function glTexParameterfv(target : Int, pname : Int, param : haxe.ds.Vector<Float>, offset : Int) : Void;
 
     function glCurrentPaletteMatrixOES(matrixpaletteindex : Int) : Void;
@@ -13,7 +17,7 @@ interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     function glDrawTexfvOES_floatArray_int(coords : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glDrawTexfvOES_FloatBuffer(coords : jre.nio.FloatBuffer) : Void;
+    function glDrawTexfvOES_FloatBuffer(coords : FloatBuffer) : Void;
 
     function glDrawTexiOES(x : Int, y : Int, z : Int, width : Int, height : Int) : Void;
 
@@ -21,7 +25,7 @@ interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     function glDrawTexivOES_intArray_int(coords : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glDrawTexivOES_IntBuffer(coords : jre.nio.IntBuffer) : Void;
+    function glDrawTexivOES_IntBuffer(coords : IntBuffer) : Void;
 
     function glDrawTexsOES(x : Int, y : Int, z : Int, width : Int, height : Int) : Void;
 
@@ -29,7 +33,7 @@ interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     function glDrawTexsvOES_shortArray_int(coords : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glDrawTexsvOES_ShortBuffer(coords : jre.nio.ShortBuffer) : Void;
+    function glDrawTexsvOES_ShortBuffer(coords : ShortBuffer) : Void;
 
     function glDrawTexxOES(x : Int, y : Int, z : Int, width : Int, height : Int) : Void;
 
@@ -37,7 +41,7 @@ interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     function glDrawTexxvOES_intArray_int(coords : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glDrawTexxvOES_IntBuffer(coords : jre.nio.IntBuffer) : Void;
+    function glDrawTexxvOES_IntBuffer(coords : IntBuffer) : Void;
 
     function glEnable(cap : Int) : Void;
 
@@ -47,13 +51,13 @@ interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     function glMatrixIndexPointerOES(...args : Dynamic) : Dynamic;
 
-    function glMatrixIndexPointerOES_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glMatrixIndexPointerOES_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void;
 
     function glMatrixIndexPointerOES_int_int_int_int(size : Int, type : Int, stride : Int, offset : Int) : Void;
 
     function glWeightPointerOES(...args : Dynamic) : Dynamic;
 
-    function glWeightPointerOES_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glWeightPointerOES_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void;
 
     function glWeightPointerOES_int_int_int_int(size : Int, type : Int, stride : Int, offset : Int) : Void;
 

@@ -79,8 +79,11 @@ class TsUtil {
     public function getRecord(anyType : Any, recordId : Int) : haxe.ds.Vector<Int> {
         final recordStore : RecordStore = (cast anyType : RecordStore);
         var data : haxe.ds.Vector<Int> = null;
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN66337 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN66337 { ::jre::lang::JavaMonitor lock; ~JScopeN66337() { lock->leave(); } } jscopeN66337{ {0} }', jmonitorN66337);
+        #end
             data = haxe.ds.Vector.fromArrayCopy([for (index in 0...recordStore.getRecordSize(recordId)) 0]);
             recordStore.getRecord(recordId, data, 0);
         }

@@ -19,7 +19,7 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 
 interface TransformInfoObjectConfigGeneratorFactoryInterface {
     // throws Exception
-    function getInstance(transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigGenerator;
+    function getInstanceFor(transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigGenerator;
 
 }
 

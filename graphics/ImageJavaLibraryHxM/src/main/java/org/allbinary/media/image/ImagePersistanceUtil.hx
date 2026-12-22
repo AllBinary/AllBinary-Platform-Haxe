@@ -8,9 +8,9 @@
 package org.allbinary.media.image;
 
 //import java.awt.image.BufferedImage;
-//import java.io.File;
-//import java.io.IOException;
-//import java.util.Iterator;
+import jre.io.File;
+import jre.io.IOException;
+import jre.util.Iterator;
 //import javax.imageio.IIOImage;
 //import javax.imageio.ImageIO;
 //import javax.imageio.ImageWriteParam;
@@ -23,8 +23,35 @@ import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.string.CommonStrings;
 import org.apache.batik.ext.awt.image.codec.png.PNGImageWriter;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImagePersistanceUtil {
-    private static final instance : ImagePersistanceUtil = new ImagePersistanceUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImagePersistanceUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImagePersistanceUtil;
+    private static function get_instance() : ImagePersistanceUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImagePersistanceUtil
+    #else
+    private static final instance : ImagePersistanceUtil = new ImagePersistanceUtil()
+    #end
+    ;
     public static function getInstance() : ImagePersistanceUtil {
         return ImagePersistanceUtil.instance;
     }
@@ -35,29 +62,49 @@ class ImagePersistanceUtil {
     public function saveWithBatik(file : AbFile, bufferedImage : BufferedImage) : Void {
         final batikPNGImageWriter : PNGImageWriter = new PNGImageWriter();
         final fileOutputStream : AbFileOutputStream = AbFileOutputStream.createFromAbFile(file);
-        try {
+        var jfin_N66301 : Int = 0; var jfinExc_N66301 : Dynamic = null;
+        do {
+            try {
+            {
             batikPNGImageWriter.writeImage(bufferedImage, fileOutputStream);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66301 : Dynamic) { jfin_N66301 = 1; jfinExc_N66301 = jfinx_N66301; }
+        } while (false);
         {
             fileOutputStream.flush();
             StreamUtil.getInstance().close(fileOutputStream);
         }
+        if (jfin_N66301 == 1) throw jfinExc_N66301;
         this.logUtil.putF("Wrote Image: " + file.getAbsolutePath(), this, this.commonStrings.SAVE);
     }
 
-    public function saveWithImageIO(filePath : String, bufferedImage : BufferedImage) : Void {
+    public function saveWithImageIO(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], BufferedImage)) {
+            this.saveWithImageIO_String_BufferedImage(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.saveWithImageIO_File_BufferedImage(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: saveWithImageIO");
+    }
+
+    public function saveWithImageIO_String_BufferedImage(filePath : String, bufferedImage : BufferedImage) : Void {
         this.saveWithImageIO(new File(filePath), bufferedImage);
     }
 
-    public function saveWithImageIO(file : File, bufferedImage : BufferedImage) : Void {
+    public function saveWithImageIO_File_BufferedImage(file : File, bufferedImage : BufferedImage) : Void {
         var writer : ImageWriter = null;
         var ios : ImageOutputStream = null;
-        try {
-            final iter : Iterator = ImageIO.getImageWritersByFormatName("jpeg");
+        var jfin_N66766 : Int = 0; var jfinExc_N66766 : Dynamic = null;
+        do {
+            try {
+            try {
+            final iter : Iterator<Dynamic> = ImageIO.getImageWritersByFormatName("jpeg");
             if (!iter.hasNext()) {
                 this.logUtil.putF("Unable to save image to jpeg file type.", this, this.commonStrings.SAVE);
-                return;
+                { jfin_N66766 = 2; break; }
             }
             writer = (cast iter.next() : ImageWriter);
             ios = ImageIO.createImageOutputStream(file);
@@ -70,14 +117,15 @@ class ImagePersistanceUtil {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66766 : Dynamic) { jfin_N66766 = 1; jfinExc_N66766 = jfinx_N66766; }
+        } while (false);
         {
             try {
                 if (ios != null) {
                     ios.flush();
                     try {
                         if (ios != null) {
-                            this.logUtil.putF(ios.toString(), ios, this.commonStrings.CLOSE);
+                            this.logUtil.putF(Std.string(ios), ios, this.commonStrings.CLOSE);
                             ios.close();
                         }
                     } catch (e : haxe.Exception) {
@@ -91,6 +139,8 @@ class ImagePersistanceUtil {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e2);
             }
         }
+        if (jfin_N66766 == 1) throw jfinExc_N66766;
+        if (jfin_N66766 == 2) return;
     }
 
     public function new() {

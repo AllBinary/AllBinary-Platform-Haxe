@@ -16,8 +16,35 @@
 package org.allbinary.game.layer.waypoint;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WaypointInfoHudPaintableSingleton {
-    private static final instance : WaypointInfoHudPaintable = new WaypointInfoHudPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new WaypointInfoHudPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : WaypointInfoHudPaintable;
+    private static function get_instance() : WaypointInfoHudPaintable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : WaypointInfoHudPaintable
+    #else
+    private static final instance : WaypointInfoHudPaintable = new WaypointInfoHudPaintable()
+    #end
+    ;
     public static function getInstance() : WaypointInfoHudPaintable {
         return WaypointInfoHudPaintableSingleton.instance;
     }

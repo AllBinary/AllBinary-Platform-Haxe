@@ -19,32 +19,33 @@ import org.allbinary.input.automation.actions.script.condition.ProfileActionScri
 import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction;
 import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel;
 import org.allbinary.logic.communication.log.LogUtil;
+//import java.awt.GridLayout;
+//import java.awt.Panel;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import javax.swing.JButton;
 
-class RemoveActionScriptItemJPanel extends java.awt.Panel {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+@:allow(org.allbinary.input.automation.module.generic.configuration.profile.actions.script) class RemoveActionScriptItemJPanel extends Panel {
+    public final logUtil : LogUtil;
     private var genericProfileActionJPanel : GenericProfileActionJPanel;
     private var profileActionScriptConditionInterface : ProfileActionScriptConditionInterface;
     public function new(genericProfileActionJPanel : GenericProfileActionJPanel, profileActionScriptConditionInterface : ProfileActionScriptConditionInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.initComponents();
         this.genericProfileActionJPanel = genericProfileActionJPanel;
         this.profileActionScriptConditionInterface = profileActionScriptConditionInterface;
     }
 
     private function initComponents() : Void {
-        this.removeJButton = new javax.swing.JButton();
-        setLayout(new java.awt.GridLayout());
+        this.removeJButton = new JButton();
+        setLayout(new GridLayout());
         this.removeJButton.setText("Remove");
-        this.removeJButton.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                removeJButtonActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.removeJButton.addActionListener(new RASIJP_Anon_initComponents_1_04b4dwx(this));
         add(this.removeJButton);
     }
 
-    private function removeJButtonActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function removeJButtonActionPerformed(evt : ActionEvent) : Void {
         final genericProfileAction : GenericProfileAction = this.genericProfileActionJPanel.getGenericProfileAction();
         if (genericProfileAction == null) {
             this.logUtil.putF("GenericProfileAction was null", this, "removeJButtonActionPerformed");
@@ -54,6 +55,6 @@ class RemoveActionScriptItemJPanel extends java.awt.Panel {
         this.genericProfileActionJPanel.updateProfileActionUI();
     }
 
-    private var removeJButton : javax.swing.JButton = null;
+    private var removeJButton : JButton = null;
 }
 

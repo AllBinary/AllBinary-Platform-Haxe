@@ -21,9 +21,36 @@ import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileUtil2 {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileUtil2();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : FileUtil2 = new FileUtil2();
+    #if cpp
+    private static var jvalue_instance : FileUtil2;
+    private static function get_instance() : FileUtil2 { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileUtil2
+    #else
+    private static final instance : FileUtil2 = new FileUtil2()
+    #end
+    ;
     public static function getInstance() : FileUtil2 {
         return FileUtil2.instance;
     }

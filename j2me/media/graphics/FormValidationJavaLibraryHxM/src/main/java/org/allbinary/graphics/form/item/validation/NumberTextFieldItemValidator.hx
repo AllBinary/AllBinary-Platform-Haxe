@@ -50,7 +50,7 @@ class NumberTextFieldItemValidator extends ValidatorBase {
         var textLength : Int = string.length;
         if (textLength > 0 && textLength < this.maxChars) {
             try {
-                Std.parseInt(this.textFieldItem.getString());
+                jre.lang.Integer.parseInt(this.textFieldItem.getString());
             } catch (e : NumberFormatException) {
                 result = BooleanFactory.getInstance().FALSE;
             }
@@ -74,7 +74,7 @@ class NumberTextFieldItemValidator extends ValidatorBase {
         final stringMaker : StringMaker = new StringMaker();
         if (textLength > 0 && textLength < this.maxChars) {
             try {
-                var number : Null<Int> = smallIntegerSingletonFactory.createInstance(Std.parseInt(this.textFieldItem.getString()));
+                var number : Null<Int> = smallIntegerSingletonFactory.createInstance(jre.lang.Integer.parseInt(this.textFieldItem.getString()));
                 if (jre.lang.JavaNumber.toInt(number) > this.min) {
                     stringMaker.delete(0, stringMaker.length());
                     list.add(Std.string(stringMaker.append(name).append(" is to small")));

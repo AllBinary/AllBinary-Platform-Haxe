@@ -38,19 +38,25 @@ import org.allbinary.view.ViewPosition;
 import org.allbinary.view.ViewPositionBase;
 
 class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
-    private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+    private var animationInterface : Animation;
     public var initAnimationInterface : Animation;
     private var destroyedAnimationInterface : Animation;
-    private var sourceLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var sourceLayerInterface : AllBinaryLayer;
     public var totalDamage : Int = 0;
     private var initDamage : Int = 0;
-    private var destroyed : Bool = true;
-    public var scoreableInterface : ScoreableInterface = NoScoreable.getInstance();
+    private var destroyed : Bool;
+    public var scoreableInterface : ScoreableInterface;
     private var movement : Movement;
-    private var weaponProperties : WeaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES;
+    private var weaponProperties : WeaponProperties;
     private final multiPlayerType : Int;
     public function new(name : String, remoteInfo : RemoteInfo, multiPlayerType : Int, movement : Movement, animationInterface : Animation, destroyedAnimationInterface : Animation, rectangle : Rectangle, viewPosition : ViewPositionBase) {
         super(remoteInfo, BasicGroupFactory.getInstance().NONE_ARRAY, name, rectangle, viewPosition);
+        this.animationInterface = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+        this.sourceLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+        this.destroyed = true;
+        this.scoreableInterface = NoScoreable.getInstance();
+        this.weaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES;
+        this.collidableWeaponBehavior = CollidableWeaponBehavior.getNullInstance();
         this.initAnimationInterface = animationInterface;
         this.setAnimationInterface(animationInterface);
         this.destroyedAnimationInterface = destroyedAnimationInterface;
@@ -58,7 +64,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
         this.multiPlayerType = multiPlayerType;
     }
 
-    private var collidableWeaponBehavior : CollidableWeaponBehavior = CollidableWeaponBehavior.getNullInstance();
+    private var collidableWeaponBehavior : CollidableWeaponBehavior;
     public override function setCollidableInferface(collidableInferface : CollidableBaseBehavior) : Void {
         super.setCollidableInferface(collidableInferface);
         this.collidableWeaponBehavior = (cast this.getCollidableInferface() : CollidableWeaponBehavior);

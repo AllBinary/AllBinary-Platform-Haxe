@@ -18,6 +18,8 @@ package views.admin.inventory.listings;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.search.SearchRequest;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ProductListingFactory {
     public function new() {
@@ -26,9 +28,9 @@ class ProductListingFactory {
     public static function getInstance(searchRequest : SearchRequest) : ProductListingInterface {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            return (cast new views.admin.inventory.listings.ProductListing(searchRequest) : ProductListingInterface);
+            return (cast new ProductListing(searchRequest) : ProductListingInterface);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 logUtil.put(commonStrings.EXCEPTION, "ProductListingFactory", commonStrings.GET_INSTANCE, e);
             }

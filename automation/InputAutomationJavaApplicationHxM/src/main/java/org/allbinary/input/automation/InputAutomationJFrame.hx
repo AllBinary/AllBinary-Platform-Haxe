@@ -16,10 +16,10 @@
 package org.allbinary.input.automation;
 
 import org.allbinary.thread.ARunnable;
-//import java.net.URI;
-//import java.net.URL;
-//import java.awt.Desktop;
-//import java.util.List;
+import jre.net.URI;
+import jre.net.URL;
+import jre.awt.Desktop;
+import jre.util.List;
 //import javax.swing.ImageIcon;
 //import javax.swing.JDialog;
 //import javax.help.HelpSet;
@@ -49,24 +49,50 @@ import org.allbinary.logic.system.loader.WebappClassLoaderInfo;
 import org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.thread.RunnableInterface;
+import jre.awt.Dimension;
+import jre.awt.EventQueue;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import java.awt.event.FocusAdapter;
+import jre.awt.event.FocusEvent;
+import jre.awt.event.WindowEvent;
+//import java.awt.event.WindowFocusListener;
+//import javax.swing.GroupLayout;
+//import javax.swing.JCheckBoxMenuItem;
+//import javax.swing.JFrame;
+//import javax.swing.JLabel;
+//import javax.swing.JList;
+//import javax.swing.JMenu;
+//import javax.swing.JMenuBar;
+//import javax.swing.JMenuItem;
+//import javax.swing.JPanel;
+//import javax.swing.JScrollPane;
+//import javax.swing.JTabbedPane;
+//import javax.swing.WindowConstants;
+//import javax.swing.event.ListSelectionEvent;
+//import javax.swing.event.ListSelectionListener;
 
-class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomationConfigurationModuleChangeListener implements InputAutomationRobotChangeListener implements HelpSetListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var inputAutomationModuleConfigurations : InputAutomationModuleConfigurations = new InputAutomationModuleConfigurations();
+@:allow(org.allbinary.input.automation) class InputAutomationJFrame extends JFrame implements InputAutomationConfigurationModuleChangeListener implements InputAutomationRobotChangeListener implements HelpSetListener {
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
+    private var inputAutomationModuleConfigurations : InputAutomationModuleConfigurations;
     private var inputAutomationModuleFactory : InputAutomationModuleFactoryFactory = null;
     private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = null;
     private var runnableInterface : RunnableInterface = null;
     private var thread : Thread = null;
     private var helpSet : HelpSet;
-    private final uri : URI = new URI("http://geocities.com/allbinary/");
+    private final uri : URI;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.inputAutomationModuleConfigurations = new InputAutomationModuleConfigurations();
+        this.uri = new URI("http://geocities.com/allbinary/");
         this.initComponents();
-        var url : URL = Type.getClass(this).getResource("/help/Help.hs");
+        var url : URL = std.Type.getClass(this).getResource("/help/Help.hs");
         this.logUtil.putF("URL: " + url, this, this.commonStrings.CONSTRUCTOR);
         this.helpSet = JavaHelpUtil.getInstance().getHelpSet(url);
-        url = Type.getClass(this).getResource("/resources/allbinaryicon8bit.jpg");
+        url = std.Type.getClass(this).getResource("/resources/allbinaryicon8bit.jpg");
         final imageIcon : ImageIcon = new ImageIcon(url);
         this.setIconImage(imageIcon.getImage());
         this.init();
@@ -96,161 +122,93 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
     }
 
     private function initComponents() : Void {
-        this.noModuleSelectedJDialog = new javax.swing.JDialog();
-        this.noModuleSelectedJLabel = new javax.swing.JLabel();
-        this.gameRobotJTabbedPane = new javax.swing.JTabbedPane();
-        this.inputAutomationModuleJPanel = new javax.swing.JPanel();
-        this.jScrollPane1 = new javax.swing.JScrollPane();
-        this.inputAutomationModuleJList = new javax.swing.JList();
-        this.automationModuleConfigurationJPanel = new javax.swing.JPanel();
-        this.mainJMenuBar = new javax.swing.JMenuBar();
-        this.processingJMenu = new javax.swing.JMenu();
-        this.startJMenuItem = new javax.swing.JMenuItem();
-        this.stopJMenuItem = new javax.swing.JMenuItem();
-        this.optionsJMenu = new javax.swing.JMenu();
-        this.stopOnFocusJCheckBoxMenuItem = new javax.swing.JCheckBoxMenuItem();
-        this.toolsJMenu = new javax.swing.JMenu();
-        this.helpJMenuItem = new javax.swing.JMenuItem();
-        this.updatesJMenuItem = new javax.swing.JMenuItem();
-        this.subscriptionJMenuItem = new javax.swing.JMenuItem();
-        this.modulesJMenuItem = new javax.swing.JMenuItem();
-        this.aboutJMenuItem = new javax.swing.JMenuItem();
-        this.noModuleSelectedJDialog.setMinimumSize(new java.awt.Dimension(200, 100));
+        this.noModuleSelectedJDialog = new JDialog();
+        this.noModuleSelectedJLabel = new JLabel();
+        this.gameRobotJTabbedPane = new JTabbedPane();
+        this.inputAutomationModuleJPanel = new JPanel();
+        this.jScrollPane1 = new JScrollPane();
+        this.inputAutomationModuleJList = new JList();
+        this.automationModuleConfigurationJPanel = new JPanel();
+        this.mainJMenuBar = new JMenuBar();
+        this.processingJMenu = new JMenu();
+        this.startJMenuItem = new JMenuItem();
+        this.stopJMenuItem = new JMenuItem();
+        this.optionsJMenu = new JMenu();
+        this.stopOnFocusJCheckBoxMenuItem = new JCheckBoxMenuItem();
+        this.toolsJMenu = new JMenu();
+        this.helpJMenuItem = new JMenuItem();
+        this.updatesJMenuItem = new JMenuItem();
+        this.subscriptionJMenuItem = new JMenuItem();
+        this.modulesJMenuItem = new JMenuItem();
+        this.aboutJMenuItem = new JMenuItem();
+        this.noModuleSelectedJDialog.setMinimumSize(new Dimension(200, 100));
         this.noModuleSelectedJLabel.setText("Please Select A Module");
-        var noModuleSelectedJDialogLayout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this.noModuleSelectedJDialog.getContentPane());
+        var noModuleSelectedJDialogLayout : GroupLayout = new GroupLayout(this.noModuleSelectedJDialog.getContentPane());
         this.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout);
-        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(noModuleSelectedJLabel).addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
-        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(noModuleSelectedJLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE));
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        this.setMinimumSize(new java.awt.Dimension(325, 215));
+        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE));
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        this.setMinimumSize(new Dimension(325, 215));
         setResizable(false);
-        addWindowFocusListener(/* anonymous class body:
-            public function windowGainedFocus(evt : java.awt.event.WindowEvent) : Void {
-                formWindowGainedFocus(evt);
-            }
-
-            public function windowLostFocus(evt : java.awt.event.WindowEvent) : Void {
-                formWindowLostFocus(evt);
-            }
-
-*/ new java.awt.event.WindowFocusListener());
-        addFocusListener(/* anonymous class body:
-            public function focusGained(evt : java.awt.event.FocusEvent) : Void {
-                formFocusGained(evt);
-            }
-
-            public function focusLost(evt : java.awt.event.FocusEvent) : Void {
-                formFocusLost(evt);
-            }
-
-*/ new java.awt.event.FocusAdapter());
-        this.gameRobotJTabbedPane.setMinimumSize(new java.awt.Dimension(320, 200));
-        this.inputAutomationModuleJList.setMinimumSize(new java.awt.Dimension(200, 0));
-        this.inputAutomationModuleJList.addListSelectionListener(/* anonymous class body:
-            public function valueChanged(evt : javax.swing.event.ListSelectionEvent) : Void {
-                inputAutomationModuleJListValueChanged(evt);
-            }
-
-*/ new javax.swing.event.ListSelectionListener());
+        addWindowFocusListener(new IAJF_Anon_initComponents_1_1ol827x(this));
+        addFocusListener(new IAJF_Anon_initComponents_2_0iona87(this));
+        this.gameRobotJTabbedPane.setMinimumSize(new Dimension(320, 200));
+        this.inputAutomationModuleJList.setMinimumSize(new Dimension(200, 0));
+        this.inputAutomationModuleJList.addListSelectionListener(new IAJF_Anon_initComponents_3_0eij9xt(this));
         this.jScrollPane1.setViewportView(this.inputAutomationModuleJList);
-        var inputAutomationModuleJPanelLayout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this.inputAutomationModuleJPanel);
+        var inputAutomationModuleJPanelLayout : GroupLayout = new GroupLayout(this.inputAutomationModuleJPanel);
         this.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout);
-        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)));
-        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, Short.MAX_VALUE)));
+        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
         this.gameRobotJTabbedPane.addTab("Modules", inputAutomationModuleJPanel);
-        var automationModuleConfigurationJPanelLayout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this.automationModuleConfigurationJPanel);
+        var automationModuleConfigurationJPanelLayout : GroupLayout = new GroupLayout(this.automationModuleConfigurationJPanel);
         this.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout);
-        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE));
-        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE));
+        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, Short.MAX_VALUE));
+        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, Short.MAX_VALUE));
         this.gameRobotJTabbedPane.addTab("Configuration", automationModuleConfigurationJPanel);
         this.processingJMenu.setText("Processing");
         this.processingJMenu.setToolTipText("Set module processing state");
         this.startJMenuItem.setText(this.commonStrings.START);
-        this.startJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                startJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.startJMenuItem.addActionListener(new IAJF_Anon_initComponents_4_1b84ucy(this));
         this.processingJMenu.add(this.startJMenuItem);
         this.stopJMenuItem.setText("Stop");
-        this.stopJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                stopJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.stopJMenuItem.addActionListener(new IAJF_Anon_initComponents_5_1pditd0(this));
         this.processingJMenu.add(this.stopJMenuItem);
         this.mainJMenuBar.add(this.processingJMenu);
         this.optionsJMenu.setText("Options");
-        this.optionsJMenu.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                optionsJMenuActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.optionsJMenu.addActionListener(new IAJF_Anon_initComponents_6_0ixj7vi(this));
         this.stopOnFocusJCheckBoxMenuItem.setSelected(true);
         this.stopOnFocusJCheckBoxMenuItem.setEnabled(false);
         this.stopOnFocusJCheckBoxMenuItem.setLabel("Stop Module On Focus");
-        this.stopOnFocusJCheckBoxMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.stopOnFocusJCheckBoxMenuItem.addActionListener(new IAJF_Anon_initComponents_7_0e7u2h4(this));
         this.optionsJMenu.add(this.stopOnFocusJCheckBoxMenuItem);
         this.mainJMenuBar.add(this.optionsJMenu);
         this.toolsJMenu.setText("Help");
         this.helpJMenuItem.setText("Help");
-        this.helpJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                helpJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.helpJMenuItem.addActionListener(new IAJF_Anon_initComponents_8_19d9me1(this));
         this.toolsJMenu.add(this.helpJMenuItem);
         this.updatesJMenuItem.setText("Updates");
-        this.updatesJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                updatesJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.updatesJMenuItem.addActionListener(new IAJF_Anon_initComponents_9_1myu0wf(this));
         this.toolsJMenu.add(this.updatesJMenuItem);
         this.subscriptionJMenuItem.setText("Subscription");
-        this.subscriptionJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                subscriptionJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.subscriptionJMenuItem.addActionListener(new IAJF_Anon_initComponents_10_1bu6s0i(this));
         this.toolsJMenu.add(this.subscriptionJMenuItem);
         this.modulesJMenuItem.setText("Module Manager");
-        this.modulesJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                modulesJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.modulesJMenuItem.addActionListener(new IAJF_Anon_initComponents_11_1ovuzes(this));
         this.toolsJMenu.add(this.modulesJMenuItem);
         this.aboutJMenuItem.setText("About");
-        this.aboutJMenuItem.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                aboutJMenuItemActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
+        this.aboutJMenuItem.addActionListener(new IAJF_Anon_initComponents_12_0ifattq(this));
         this.toolsJMenu.add(this.aboutJMenuItem);
         this.mainJMenuBar.add(this.toolsJMenu);
         setJMenuBar(this.mainJMenuBar);
-        var layout : javax.swing.GroupLayout = new javax.swing.GroupLayout(getContentPane());
+        var layout : GroupLayout = new GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE));
         pack();
     }
 
-    private function subscriptionJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function subscriptionJMenuItemActionPerformed(evt : ActionEvent) : Void {
         try {
             Desktop.getDesktop().browse(this.uri);
         } catch (e : haxe.Exception) {
@@ -258,7 +216,7 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function updatesJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function updatesJMenuItemActionPerformed(evt : ActionEvent) : Void {
         try {
             Desktop.getDesktop().browse(this.uri);
         } catch (e : haxe.Exception) {
@@ -266,13 +224,13 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function aboutJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function aboutJMenuItemActionPerformed(evt : ActionEvent) : Void {
         var textJDialog : JDialog = new BasicTextJDialog("Copyright (c) 2002-2007 AllBinary");
         textJDialog.setVisible(true);
         textJDialog.setLocationRelativeTo(this);
     }
 
-    private function modulesJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function modulesJMenuItemActionPerformed(evt : ActionEvent) : Void {
         try {
             new DesktopBundle().start();
         } catch (e : haxe.Exception) {
@@ -280,21 +238,21 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function helpJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function helpJMenuItemActionPerformed(evt : ActionEvent) : Void {
         JavaHelpUtil.getInstance().show(this.helpSet);
     }
 
-    private function stopOnFocusJCheckBoxMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function stopOnFocusJCheckBoxMenuItemActionPerformed(evt : ActionEvent) : Void {
     }
 
-    private function optionsJMenuActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function optionsJMenuActionPerformed(evt : ActionEvent) : Void {
     }
 
-    private function formWindowLostFocus(evt : java.awt.event.WindowEvent) : Void {
+    private function formWindowLostFocus(evt : WindowEvent) : Void {
         this.logUtil.putF("Nothing", this, "focusLost");
     }
 
-    private function formWindowGainedFocus(evt : java.awt.event.WindowEvent) : Void {
+    private function formWindowGainedFocus(evt : WindowEvent) : Void {
         if (this.stopOnFocusJCheckBoxMenuItem.isSelected()) {
             this.logUtil.putF("Stopping", this, "focusGained");
             if (this.runnableInterface != null) {
@@ -303,21 +261,21 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function formFocusLost(evt : java.awt.event.FocusEvent) : Void {
+    private function formFocusLost(evt : FocusEvent) : Void {
     }
 
-    private function formFocusGained(evt : java.awt.event.FocusEvent) : Void {
+    private function formFocusGained(evt : FocusEvent) : Void {
     }
 
-    private function inputAutomationModuleJListValueChanged(evt : javax.swing.event.ListSelectionEvent) : Void {
+    private function inputAutomationModuleJListValueChanged(evt : ListSelectionEvent) : Void {
         try {
             var gameAutomationRobotModuleNameString : String = (cast this.inputAutomationModuleJList.getSelectedValue() : String);
             if (gameAutomationRobotModuleNameString != null) {
-                this.inputAutomationModuleInterface = this.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString);
+                this.inputAutomationModuleInterface = this.inputAutomationModuleFactory.getInstanceFor(gameAutomationRobotModuleNameString);
                 this.getAutomationModuleConfigurationJPanel().removeAll();
-                var layout : javax.swing.GroupLayout = (cast this.getAutomationModuleConfigurationJPanel().getLayout() : javax.swing.GroupLayout);
-                layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
-                layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+                var layout : GroupLayout = (cast this.getAutomationModuleConfigurationJPanel().getLayout() : GroupLayout);
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
                 this.gameRobotJTabbedPane.setEnabledAt(1, true);
                 this.logUtil.putF("Setting Module: " + gameAutomationRobotModuleNameString + " and Configuration JPanel", this, "gameAutomationRobotModuleJListValueChanged");
             } else {
@@ -329,7 +287,7 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function stopJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function stopJMenuItemActionPerformed(evt : ActionEvent) : Void {
         if (this.runnableInterface != null) {
             this.runnableInterface.setRunning(false);
         } else {
@@ -338,11 +296,11 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private function startJMenuItemActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function startJMenuItemActionPerformed(evt : ActionEvent) : Void {
         try {
             this.logUtil.putF("Starting", this, "startJMenuItemActionPerformed");
             if (this.inputAutomationModuleInterface != null) {
-                this.runnableInterface = this.inputAutomationModuleInterface.getInstance();
+                this.runnableInterface = this.inputAutomationModuleInterface.getInstanceFor();
                 if (this.runnableInterface != null) {
                     this.thread = new Thread(this.runnableInterface);
                     this.thread.setPriority(Thread.MIN_PRIORITY + 1);
@@ -376,26 +334,8 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         final appUrlGlobals : AppUrlGlobals = new AppUrlGlobals();
         appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/");
         URLGLOBALS.init(appUrlGlobals);
-        WebappClassLoaderInfo.setLoader(Type.getClass(appUrlGlobals).getClassLoader());
-        java.awt.EventQueue.invokeLater(/* anonymous class body:
-            public function run() : Void {
-                final logUtil : LogUtil = LogUtil.getInstance();
-                final commonStrings : CommonStrings = CommonStrings.getInstance();
-                try {
-                    logUtil.putF("Running", this, commonStrings.RUN);
-                    INPUTAUTOMATION_JFRAME = new InputAutomationJFrame();
-                    InputRobotFactory.getInstance().addListener(InputAutomationJFrame.getInstance());
-                    if (inputAutomationBundleActivatorListenerInterface != null) {
-                        inputAutomationBundleActivatorListenerInterface.registerAsService();
-                        inputAutomationBundleActivatorListenerInterface.useServices();
-                    }
-                    INPUTAUTOMATION_JFRAME.setVisible(true);
-                } catch (e : haxe.Exception) {
-                    logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                }
-            }
-
-*/ new ARunnable());
+        WebappClassLoaderInfo.setLoader(jre.lang.ClassLoader.getSystemClassLoader());
+        EventQueue.invokeLater(new InputAutomationJFrame_Anon_create_1(inputAutomationBundleActivatorListenerInterface));
     }
 
     // throws Exception
@@ -403,15 +343,27 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         InputAutomationJFrame.create(null);
     }
 
-    public function getAutomationModuleConfigurationJPanel() : javax.swing.JPanel {
+    public function getAutomationModuleConfigurationJPanel() : JPanel {
         return this.automationModuleConfigurationJPanel;
     }
 
-    public function setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel : javax.swing.JPanel) : Void {
+    public function setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel : JPanel) : Void {
         this.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel;
     }
 
-    public function onAdd(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void {
+    public function onAdd(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], InputAutomationRobotChangeEvent)) {
+            this.onAdd_InputAutomationRobotChangeEvent(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.onAdd_InputAutomationConfigurationModuleChangeEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: onAdd");
+    }
+
+    public function onAdd_InputAutomationRobotChangeEvent(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onAdd");
             InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface());
@@ -420,7 +372,19 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    public function onRemove(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void {
+    public function onRemove(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], InputAutomationRobotChangeEvent)) {
+            this.onRemove_InputAutomationRobotChangeEvent(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.onRemove_InputAutomationConfigurationModuleChangeEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: onRemove");
+    }
+
+    public function onRemove_InputAutomationRobotChangeEvent(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onRemove");
             InputRobotFactory.getInstance().add(inputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper().getInputRobotInterface());
@@ -429,7 +393,7 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    public function onAdd(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void {
+    public function onAdd_InputAutomationConfigurationModuleChangeEvent(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onAdd");
             this.inputAutomationModuleConfigurations.add(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration());
@@ -439,16 +403,16 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    public function onRemove(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void {
+    public function onRemove_InputAutomationConfigurationModuleChangeEvent(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onRemove");
             final inputAutomationConfiguration : InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().inputAutomationConfiguration;
-            final inputAutomationModuleConfigurationList : java.util.List<InputAutomationModuleConfiguration> = inputAutomationConfiguration.getInputAutomationModuleConfigurationList();
+            final inputAutomationModuleConfigurationList : List<InputAutomationModuleConfiguration> = inputAutomationConfiguration.getInputAutomationModuleConfigurationList();
             if (inputAutomationModuleConfigurationList == null) {
                 final logUtil : LogUtil = LogUtil.getInstance();
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 logUtil.putF("inputAutomationModuleConfigurationList: " + inputAutomationModuleConfigurationList, this, commonStrings.INIT);
-                throw new haxe.Exception();
+                throw new jre.lang.JavaException();
             }
             final inputAutomationModuleConfigurations : InputAutomationModuleConfigurations = new InputAutomationModuleConfigurations(inputAutomationConfiguration.getInputAutomationModuleConfigurationList());
             inputAutomationModuleConfigurations.remove(inputAutomationConfigurationChangeEvent.getInputAutomationModuleConfiguration());
@@ -458,24 +422,24 @@ class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomatio
         }
     }
 
-    private var aboutJMenuItem : javax.swing.JMenuItem = null;
-    private var automationModuleConfigurationJPanel : javax.swing.JPanel = null;
-    private var gameRobotJTabbedPane : javax.swing.JTabbedPane = null;
-    private var helpJMenuItem : javax.swing.JMenuItem = null;
-    private var inputAutomationModuleJList : javax.swing.JList = null;
-    private var inputAutomationModuleJPanel : javax.swing.JPanel = null;
-    private var jScrollPane1 : javax.swing.JScrollPane = null;
-    private var mainJMenuBar : javax.swing.JMenuBar = null;
-    private var modulesJMenuItem : javax.swing.JMenuItem = null;
-    private var noModuleSelectedJDialog : javax.swing.JDialog = null;
-    private var noModuleSelectedJLabel : javax.swing.JLabel = null;
-    private var optionsJMenu : javax.swing.JMenu = null;
-    private var processingJMenu : javax.swing.JMenu = null;
-    private var startJMenuItem : javax.swing.JMenuItem = null;
-    private var stopJMenuItem : javax.swing.JMenuItem = null;
-    private var stopOnFocusJCheckBoxMenuItem : javax.swing.JCheckBoxMenuItem = null;
-    private var subscriptionJMenuItem : javax.swing.JMenuItem = null;
-    private var toolsJMenu : javax.swing.JMenu = null;
-    private var updatesJMenuItem : javax.swing.JMenuItem = null;
+    private var aboutJMenuItem : JMenuItem = null;
+    private var automationModuleConfigurationJPanel : JPanel = null;
+    private var gameRobotJTabbedPane : JTabbedPane = null;
+    private var helpJMenuItem : JMenuItem = null;
+    private var inputAutomationModuleJList : JList = null;
+    private var inputAutomationModuleJPanel : JPanel = null;
+    private var jScrollPane1 : JScrollPane = null;
+    private var mainJMenuBar : JMenuBar = null;
+    private var modulesJMenuItem : JMenuItem = null;
+    private var noModuleSelectedJDialog : JDialog = null;
+    private var noModuleSelectedJLabel : JLabel = null;
+    private var optionsJMenu : JMenu = null;
+    private var processingJMenu : JMenu = null;
+    private var startJMenuItem : JMenuItem = null;
+    private var stopJMenuItem : JMenuItem = null;
+    private var stopOnFocusJCheckBoxMenuItem : JCheckBoxMenuItem = null;
+    private var subscriptionJMenuItem : JMenuItem = null;
+    private var toolsJMenu : JMenu = null;
+    private var updatesJMenuItem : JMenuItem = null;
 }
 

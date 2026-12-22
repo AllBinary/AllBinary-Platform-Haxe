@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module;
 
-//import java.util.Collection;
-//import java.util.HashMap;
-//import java.util.Iterator;
+import jre.util.Collection;
+import jre.util.HashMap;
+import jre.util.Iterator;
 //import javax.help.HelpSet;
 //import javax.help.event.HelpSetEvent;
 //import javax.help.event.HelpSetListener;
@@ -31,15 +31,15 @@ import org.allbinary.string.CommonStrings;
 
 class InputAutomationModuleFactoryFactory {
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private var hashMap : HashMap;
+    private var hashMap : HashMap<Dynamic, Dynamic>;
     private var defaultListModelHelper : DefaultListModelHelper;
     private var helpSetListenerInterface : HelpSetListener;
     public function new(inputAutomationModuleConfigurations : InputAutomationModuleConfigurations, helpSetListenerInterface : HelpSetListener) {
         this.helpSetListenerInterface = helpSetListenerInterface;
         this.defaultListModelHelper = new DefaultListModelHelper();
         this.hashMap = StdUtil.getInstance().createHashMap();
-        final collection : Collection = inputAutomationModuleConfigurations.getHashMap().values();
-        final iterator : Iterator = collection.iterator();
+        final collection : Collection<Dynamic> = inputAutomationModuleConfigurations.getHashMap().values();
+        final iterator : Iterator<Dynamic> = collection.iterator();
         var inputAutomationModuleConfiguration : InputAutomationModuleConfiguration = null;
         while (iterator.hasNext()) {
             inputAutomationModuleConfiguration = (cast iterator.next() : InputAutomationModuleConfiguration);
@@ -64,7 +64,7 @@ class InputAutomationModuleFactoryFactory {
         return (cast this.defaultListModelHelper.getListModel() : ListModel);
     }
 
-    public function getInstance(moduleName : String) : InputAutomationModuleFactoryInterface {
+    public function getInstanceFor(moduleName : String) : InputAutomationModuleFactoryInterface {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         this.logUtil.putF("Getting Module: " + moduleName, this, commonStrings.GET_INSTANCE);
         final inputAutomationModuleFactoryInterface : InputAutomationModuleFactoryInterface = (cast this.hashMap.get(moduleName) : InputAutomationModuleFactoryInterface);

@@ -32,6 +32,7 @@ class TweenedImageAnimation extends IndexedAnimation {
     public var circularIndexUtil : CircularIndexUtil;
     public function new(image : Image, dx : Int, dy : Int, totalFrames : Int, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.anchor = Anchor.TOP_LEFT;
         this.image = image;
         this.dx = dx;
         this.dy = dy;
@@ -71,7 +72,7 @@ class TweenedImageAnimation extends IndexedAnimation {
         return PrimitiveIntUtil.getArrayInstance();
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         var frame : Int = this.getFrame();
         var currentX : Int = this.dx * frame;

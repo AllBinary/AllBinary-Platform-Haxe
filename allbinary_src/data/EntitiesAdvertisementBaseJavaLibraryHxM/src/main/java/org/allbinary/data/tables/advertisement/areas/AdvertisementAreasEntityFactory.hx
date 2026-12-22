@@ -17,6 +17,8 @@ package org.allbinary.data.tables.advertisement.areas;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AdvertisementAreasEntityFactory {
     private static final CLASSNAME : String = "org.allbinary.data.tables.AdvertisementEntity";
@@ -28,7 +30,7 @@ class AdvertisementAreasEntityFactory {
         try {
             return (cast new AdvertisementAreasEntity() : AdvertisementAreasEntityInterface);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 logUtil.put(commonStrings.EXCEPTION, "AdvertisementAreasEntityFactory", commonStrings.GET_INSTANCE, e);
             }

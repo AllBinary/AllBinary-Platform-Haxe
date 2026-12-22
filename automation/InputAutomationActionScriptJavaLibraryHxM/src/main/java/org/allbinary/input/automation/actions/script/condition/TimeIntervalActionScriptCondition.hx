@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -27,61 +27,73 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class TimeIntervalActionScriptCondition extends BasicProfileActionScriptCondition implements TimeIntervalActionScriptConditionInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_TimeIntervalActionScriptCondition : LogUtil;
     private var timeIntervalActionScriptConditionJPanel : TimeIntervalActionScriptConditionJPanel = null;
     private var timeHelper : TimeDelayHelper = null;
     private static final NAME : String = "Time Interval";
-    public function new(node : Node) {
-        super(TimeIntervalActionScriptCondition.NAME, node);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TimeIntervalActionScriptCondition);
+        if (args.length == 1) {
+            final node : Node = args[0];
+            super(TimeIntervalActionScriptCondition.NAME, node);
+        this.logUtil_TimeIntervalActionScriptCondition = LogUtil.getInstance();
+            this._newTimeIntervalActionScriptCondition0(node);
+        }
+        else if (args.length == 0) {
+            super(TimeIntervalActionScriptCondition.NAME);
+        this.logUtil_TimeIntervalActionScriptCondition = LogUtil.getInstance();
+            this._newTimeIntervalActionScriptCondition1();
+        }
+    }
+
+    private function _newTimeIntervalActionScriptCondition0(node : Node) : Void {
         var actionNode : Node = DomSearchHelper.getNode(TimeIntervalActionScriptConditionData.NAME, node.getChildNodes());
         if (actionNode != null) {
             var nodeList : NodeList = actionNode.getChildNodes();
             for (index in 0...nodeList.getLength()) {
                 var childNode : Node = nodeList.item(index);
-                if (childNode.getNodeName().compareTo(TimeIntervalActionScriptConditionData.TIME) == 0) {
+                if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), TimeIntervalActionScriptConditionData.TIME) == 0) {
                     var interval : String = DomNodeHelper.getTextNodeValue(childNode);
                     this.setTimeDelayHelper(new TimeDelayHelper(Std.string(interval)));
                 } else {
-                    throw new haxe.Exception("Time Interval Action Script Condition Unknown Node");
+                    throw new jre.lang.JavaException("Time Interval Action Script Condition Unknown Node");
                 }
             }
         } else {
-            throw new haxe.Exception("Time Interval Action Script Condition Node Null");
+            throw new jre.lang.JavaException("Time Interval Action Script Condition Node Null");
         }
         this.init();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super(TimeIntervalActionScriptCondition.NAME);
+    private function _newTimeIntervalActionScriptCondition1() : Void {
         this.setTimeDelayHelper(new TimeDelayHelper(0));
         this.init();
     }
 
-    private function init() : Void {
+    private override function init() : Void {
         this.timeIntervalActionScriptConditionJPanel = new TimeIntervalActionScriptConditionJPanel(this);
     }
 
-    public function showDialog() : Void {
+    public override function showDialog() : Void {
         this.timeIntervalActionScriptConditionJPanel.getTimeIntervalActionJDialog().setVisible(true);
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(TimeIntervalActionScriptConditionData.TIME, Std.string(this.timeHelper.delay));
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil_TimeIntervalActionScriptCondition.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = super.toXmlNode(document);
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.NAME, this.toHashMap()));
         return node;
     }
 
     public function log() : Void {
-        this.logUtil.putF("Time Interval: " + this.timeHelper.delay, this, "log");
+        this.logUtil_TimeIntervalActionScriptCondition.putF("Time Interval: " + this.timeHelper.delay, this, "log");
     }
 
     public function getTimeDelayHelper() : TimeDelayHelper {
@@ -93,11 +105,11 @@ class TimeIntervalActionScriptCondition extends BasicProfileActionScriptConditio
     }
 
     // throws Exception
-    public function shouldProcess(frame : Null<haxe.Int64>) : Bool {
+    public override function shouldProcess_Long(frame : Null<haxe.Int64>) : Bool {
         final timeHelper : TimeDelayHelper = this.getTimeDelayHelper();
         if (timeHelper.isTimeTNT()) {
             timeHelper.setStartTimeTNT();
-            return super.shouldProcess(frame);
+            return super.shouldProcess_Long(frame);
         }
         return false;
     }

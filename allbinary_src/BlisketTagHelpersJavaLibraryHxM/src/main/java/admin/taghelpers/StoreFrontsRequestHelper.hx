@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -37,18 +37,22 @@ import org.allbinary.logic.communication.smtp.info.StoreEmailInfo;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFrontsRequestHelper extends ModifyTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil : LogUtil;
+    private final abeClientInformation : AbeClientInformationInterface;
     private final pageContext : PageContext;
     private final request : HttpServletRequest;
     private final weblisketSession : WeblisketSession;
     private var storeName : String = null;
     private var modifyingStoreFrontInterface : StoreFrontInterface = null;
     private final portion : Portion;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         this.pageContext = pageContext;
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.weblisketSession = new WeblisketSession(hashMap, pageContext);
@@ -62,18 +66,18 @@ class StoreFrontsRequestHelper extends ModifyTable {
         this.modifyingStoreFrontInterface = (cast new StoreFront(this.request) : StoreFrontInterface);
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
             var success : String = "Updated Successfully";
-            var hashMapData : HashMap = this.modifyingStoreFrontInterface.toHashMap();
+            var hashMapData : HashMap<Dynamic, Dynamic> = this.modifyingStoreFrontInterface.toHashMap();
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().update(hashMapData);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update storefronts table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
@@ -103,8 +107,8 @@ class StoreFrontsRequestHelper extends ModifyTable {
         var storeAdminBasicEmailInfo : BasicEmailInfo = (cast new StoreEmailInfo(this.modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody) : BasicEmailInfo);
         var storeAdminEmailInfo : EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);
         var adminEmailInfo : EmailInfo = new EmailInfo(adminBasicEmailInfo);
-        var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.STORECREATED);
-        var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(UserEmailEventNameData.STORECREATED, this.abeClientInformation, this.modifyingStoreFrontInterface);
+        var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.STORECREATED);
+        var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(UserEmailEventNameData.STORECREATED, this.abeClientInformation, this.modifyingStoreFrontInterface);
         storeAdminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STORECREATED, storeAdminEmailInfo);
         adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STORECREATED, adminEmailInfo);
     }
@@ -114,18 +118,18 @@ class StoreFrontsRequestHelper extends ModifyTable {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Intall StoreFront Successfully: ");
-            stringBuffer.appendint(Std.int(Std.int(this.portion.getCurrent())));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaObject.intValue(this.portion.getCurrent())));
             stringBuffer.append(" of ");
-            stringBuffer.appendint(Std.int(Std.int(this.portion.getTotal())));
+            stringBuffer.appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaObject.intValue(this.portion.getTotal())));
             var success : String = Std.string(stringBuffer);
-            this.modifyingStoreFrontInterface.install(Std.int(this.portion.getCurrent()), Std.int(this.portion.getTotal()));
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            this.modifyingStoreFrontInterface.install(jre.lang.JavaObject.intValue(this.portion.getCurrent()), jre.lang.JavaObject.intValue(this.portion.getTotal()));
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "install()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to Install storefront";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e);
             }
             return error;
@@ -133,35 +137,35 @@ class StoreFrontsRequestHelper extends ModifyTable {
     }
 
     // synchronized
-    public function insert() : String {
+    public override function insert() : String {
         try {
             var success : String = "Added Successfully";
             var values : BasicArrayList = this.modifyingStoreFrontInterface.toVector();
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add storefront";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e);
             }
             return error;
         }
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         try {
             var success : String = "Delete Successfully";
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().delete(this.storeName);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to delete storefronts table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;

@@ -24,43 +24,60 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.customizer.CustomizerUtil;
 import views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InsertCssValidationView extends CssCustomizerView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_InsertCssValidationView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_InsertCssValidationView = LogUtil.getInstance();
     }
 
     // throws Exception
-    public function toXmlDoc() : Document {
+    public override function toXmlDoc() : Document {
         return null;
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var isValid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Started Validation", this, this.commonStrings.IS_VALID);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_InsertCssValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID);
             }
             if (isValid == true) {
                 CustomizerUtil.getInstance().insert(this.getTransformInfoInterface(), (cast this.styleValidationInterface : DomNodeInterface));
             }
             return isValid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_InsertCssValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_InsertCssValidationView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Getting Validation Info";
         }
@@ -75,12 +92,12 @@ class InsertCssValidationView extends CssCustomizerView implements ValidationCom
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_InsertCssValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

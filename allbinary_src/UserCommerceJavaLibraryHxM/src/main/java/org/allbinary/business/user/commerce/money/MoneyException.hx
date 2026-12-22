@@ -16,7 +16,7 @@
 package org.allbinary.business.user.commerce.money;
 
 
-class MoneyException extends haxe.Exception {
+class MoneyException extends jre.lang.JavaException {
     public function new() {
         super();
     }

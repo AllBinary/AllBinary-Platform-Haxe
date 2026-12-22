@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -61,11 +61,11 @@ class PaymentGateway implements PaymentGatewayInterface {
     private var special9 : String = null;
     private var lastModified : String = null;
     private var timeEntered : String = null;
-    public function new(hashMap : HashMap) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>) {
         this.getFormData(hashMap);
     }
 
-    public function getFormData(hashMap : HashMap) : Void {
+    public function getFormData(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         var stringUtil : StringUtil = StringUtil.getInstance();
         final empty : String = stringUtil.EMPTY_STRING;
         this.storeName = (cast hashMap.get(Std.string(StoreFrontData.getInstance().NAME)) : String);
@@ -454,14 +454,24 @@ class PaymentGateway implements PaymentGatewayInterface {
         this.timeEntered = value;
     }
 
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        if (args.length == 1) {
+            return this.toHashMap_boolean(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
         return this.toHashMap(true);
     }
 
     // throws Exception
-    public function toHashMap(isEncrypted : Bool) : HashMap {
-        var paymentGatewayHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap_boolean(isEncrypted : Bool) : HashMap<Dynamic, Dynamic> {
+        var paymentGatewayHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         paymentGatewayHashMap.put(EntryData.getInstance().ENABLE, this.enable);
         paymentGatewayHashMap.put(Std.string(StoreFrontData.getInstance().NAME), this.storeName);
         paymentGatewayHashMap.put(Std.string(PaymentGatewayData.NAME), this.getName());
@@ -516,11 +526,21 @@ class PaymentGateway implements PaymentGatewayInterface {
         return paymentGatewayHashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        if (args.length == 1) {
+            return this.toVector_boolean(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         return this.toVector(true);
     }
 
-    public function toVector(isEncrypted : Bool) : BasicArrayList {
+    public function toVector_boolean(isEncrypted : Bool) : BasicArrayList {
         var updateVector : BasicArrayList = new BasicArrayListD();
         updateVector.add(this.enable);
         updateVector.add(this.storeName);

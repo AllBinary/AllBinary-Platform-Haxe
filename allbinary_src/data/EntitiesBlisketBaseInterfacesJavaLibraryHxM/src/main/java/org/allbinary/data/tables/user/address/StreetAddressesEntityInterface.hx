@@ -21,7 +21,9 @@ import org.allbinary.data.tables.BasicDataTableInterface;
 interface StreetAddressesEntityInterface extends BasicDataTableInterface {
     function remove(index : Null<Int>) : Void;
 
-    function add(address : StreetAddress) : Void;
+    function add(...args : Dynamic) : Dynamic;
+
+    function add_StreetAddress(address : StreetAddress) : Void;
 
     function update(address : StreetAddress) : Void;
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.constraints;
 
-//import java.awt.*;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.input.automation.module.ImageComparatorConstraints;
@@ -26,11 +26,11 @@ class NoImageComparatorConstraints extends ImageComparatorConstraints {
         this.setMaxNonMatchingPixelDeltas(Integer.MAX_VALUE);
     }
 
-    public function isColorAllowed(frame : Int, point : GPoint, color : Color) : Bool {
+    public override function isColorAllowed(frame : Int, point : GPoint, color : Color) : Bool {
         return true;
     }
 
-    public function isImageValid(bufferedImage : BufferedImage) : Bool {
+    public override function isImageValid(bufferedImage : BufferedImage) : Bool {
         return true;
     }
 

@@ -19,8 +19,35 @@ package org.allbinary.math;
 //import jsinterop.annotations.JsMethod;
 //import jsinterop.annotations.JsProperty;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PositionStrings {
-    private static final instance : PositionStrings = new PositionStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PositionStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PositionStrings;
+    private static function get_instance() : PositionStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PositionStrings
+    #else
+    private static final instance : PositionStrings = new PositionStrings()
+    #end
+    ;
     public static function getInstance() : PositionStrings {
         return PositionStrings.instance;
     }

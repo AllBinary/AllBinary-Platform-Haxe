@@ -17,8 +17,35 @@ package org.allbinary.thread;
 
 
 //This is mainly for network communications.
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PathFindingThreadPool extends ThreadPool {
-    private static final instance : ThreadPool = new PathFindingThreadPool("PathFinding", 1, 1);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PathFindingThreadPool("PathFinding", 1, 1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ThreadPool;
+    private static function get_instance() : ThreadPool { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ThreadPool
+    #else
+    private static final instance : ThreadPool = new PathFindingThreadPool("PathFinding", 1, 1)
+    #end
+    ;
     public static function getInstance() : ThreadPool {
         return PathFindingThreadPool.instance;
     }

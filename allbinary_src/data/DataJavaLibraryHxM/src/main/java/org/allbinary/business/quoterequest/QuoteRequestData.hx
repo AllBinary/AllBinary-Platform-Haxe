@@ -16,8 +16,35 @@
 package org.allbinary.business.quoterequest;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class QuoteRequestData {
-    private static final instance : QuoteRequestData = new QuoteRequestData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new QuoteRequestData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : QuoteRequestData;
+    private static function get_instance() : QuoteRequestData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : QuoteRequestData
+    #else
+    private static final instance : QuoteRequestData = new QuoteRequestData()
+    #end
+    ;
     public static function getInstance() : QuoteRequestData {
         return QuoteRequestData.instance;
     }

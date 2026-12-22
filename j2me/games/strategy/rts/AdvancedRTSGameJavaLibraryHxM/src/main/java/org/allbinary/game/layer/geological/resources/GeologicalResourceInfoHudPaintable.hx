@@ -25,9 +25,10 @@ import org.allbinary.graphics.draw.KeyValueDrawCharArray;
 class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
     private static final RESOURCES : String = "Resources: ";
     private final keyvalueDrawString_GeologicalResourceInfoHudPaintable : KeyValueDrawCharArray;
-    private var fontHeight : Int = 0;
+    private var fontHeight : Int;
     public function new() {
         super();
+        this.fontHeight = 0;
         this.keyvalueDrawString_GeologicalResourceInfoHudPaintable = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
     }
 

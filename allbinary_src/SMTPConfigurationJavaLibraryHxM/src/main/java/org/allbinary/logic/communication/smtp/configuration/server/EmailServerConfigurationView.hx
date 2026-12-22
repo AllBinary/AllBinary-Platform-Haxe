@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.server;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -25,7 +25,19 @@ import org.w3c.dom.NodeList;
 
 class EmailServerConfigurationView implements DomNodeInterface {
     private var emailServerConfigurationInterface : EmailServerConfigurationInterface;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(EmailServerConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newEmailServerConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final emailServerConfigurationInterface : EmailServerConfigurationInterface = args[0];
+            this._newEmailServerConfigurationView1(emailServerConfigurationInterface);
+        }
+    }
+
+    private function _newEmailServerConfigurationView0(node : Node) : Void {
         var childNodeList : NodeList = node.getChildNodes();
         var server : String = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.SERVER, childNodeList);
         var accountName : String = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.ACCOUNT, childNodeList);
@@ -33,8 +45,7 @@ class EmailServerConfigurationView implements DomNodeInterface {
         this.emailServerConfigurationInterface = (cast new EmailServerConfiguration(accountName, password, server) : EmailServerConfigurationInterface);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(emailServerConfigurationInterface : EmailServerConfigurationInterface) {
+    private function _newEmailServerConfigurationView1(emailServerConfigurationInterface : EmailServerConfigurationInterface) : Void {
         this.emailServerConfigurationInterface = emailServerConfigurationInterface;
     }
 
@@ -45,7 +56,7 @@ class EmailServerConfigurationView implements DomNodeInterface {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var emailConfigurationMapping : EmailServerConfigurationMapping = new EmailServerConfigurationMapping(this.emailServerConfigurationInterface);
-        var hashMap : HashMap = emailConfigurationMapping.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = emailConfigurationMapping.toHashMap();
         var node : Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap);
         return node;
     }

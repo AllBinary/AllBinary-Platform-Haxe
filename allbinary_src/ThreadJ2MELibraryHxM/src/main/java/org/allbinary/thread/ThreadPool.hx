@@ -62,8 +62,11 @@ class ThreadPool {
     }
 
     public function runTaskWithPriority(task : PriorityRunnable) : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN66853 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN66853 { ::jre::lang::JavaMonitor lock; ~JScopeN66853() { lock->leave(); } } jscopeN66853{ {0} }', jmonitorN66853);
+        #end
             if (!this.isAlive) {
                 this.init();
             }
@@ -90,8 +93,11 @@ class ThreadPool {
     }
 
     public function runTask(task : Runnable) : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67540 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN67540 { ::jre::lang::JavaMonitor lock; ~JScopeN67540() { lock->leave(); } } jscopeN67540{ {0} }', jmonitorN67540);
+        #end
             if (!this.isAlive) {
                 this.init();
             }
@@ -104,8 +110,11 @@ class ThreadPool {
 
     // throws InterruptedException
     public function getTask() : Runnable {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67728 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN67728 { ::jre::lang::JavaMonitor lock; ~JScopeN67728() { lock->leave(); } } jscopeN67728{ {0} }', jmonitorN67728);
+        #end
             while (this.taskQueue.size() == 0) {
                 if (!this.isAlive) {
                     return this.NULL_RUNNABLE;
@@ -118,8 +127,11 @@ class ThreadPool {
     }
 
     public function clear() : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67963 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN67963 { ::jre::lang::JavaMonitor lock; ~JScopeN67963() { lock->leave(); } } jscopeN67963{ {0} }', jmonitorN67963);
+        #end
             if (this.isAlive) {
                 this.taskQueue.clear();
             }
@@ -127,8 +139,11 @@ class ThreadPool {
     }
 
     public function close() : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68051 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN68051 { ::jre::lang::JavaMonitor lock; ~JScopeN68051() { lock->leave(); } } jscopeN68051{ {0} }', jmonitorN68051);
+        #end
             if (this.isAlive) {
                 this.isAlive = false;
                 this.taskQueue.clear();
@@ -137,8 +152,11 @@ class ThreadPool {
     }
 
     public function join() : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68163 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN68163 { ::jre::lang::JavaMonitor lock; ~JScopeN68163() { lock->leave(); } } jscopeN68163{ {0} }', jmonitorN68163);
+        #end
             this.isAlive = false;
             this.taskQueue.clear();
             jre.lang.JavaObject.notifyAll(this);

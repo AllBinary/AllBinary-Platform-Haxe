@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user.event;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.UserInterface;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -23,33 +23,45 @@ import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterf
 import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEmailEventsConfiguration implements UserEmailEventsConfigurationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var emailEventHashMap : HashMap = null;
-    public function new() {
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var emailEventHashMap : HashMap<Dynamic, Dynamic> = null;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserEmailEventsConfiguration);
+        if (args.length == 0) {
+            this._newUserEmailEventsConfiguration0();
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newUserEmailEventsConfiguration1(hashMap);
+        }
+    }
+
+    private function _newUserEmailEventsConfiguration0() : Void {
         this.init();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newUserEmailEventsConfiguration1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.init();
     }
 
     private function init() : Void {
         this.emailEventHashMap = StdUtil.getInstance().createHashMap();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, " Constructor");
         }
     }
 
-    public function getEventConfigurationHashMap() : HashMap {
+    public function getEventConfigurationHashMap() : HashMap<Dynamic, Dynamic> {
         return this.emailEventHashMap;
     }
 
     public function addUserEmailEventConfiguration(userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Adding: " + userEmailEventConfigurationInterface.log(), this, "addUserEmailEventConfiguration");
         }
         this.emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface);

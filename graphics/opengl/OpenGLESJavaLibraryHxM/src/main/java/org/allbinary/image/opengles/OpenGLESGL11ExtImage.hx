@@ -29,11 +29,12 @@ import org.allbinary.platform.opengles.PlatformTextureBaseFactory;
 
 //Many devices don't support this even though it is supposed to
 class OpenGLESGL11ExtImage extends OpenGLESImage {
-    public final logUtil_OpenGLESGL11ExtImage : LogUtil = LogUtil.getInstance();
+    public final logUtil_OpenGLESGL11ExtImage : LogUtil;
     private var a : Int = 0;
     private final rectangle : haxe.ds.Vector<Int>;
     public function new(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) {
         super(image, bitmapFactory, textureFactory);
+        this.logUtil_OpenGLESGL11ExtImage = LogUtil.getInstance();
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent);
         this.rectangle = haxe.ds.Vector.fromArrayCopy(([0, this.getHeight(), this.getWidth(), -this.getHeight()] : Array<Int>));
     }

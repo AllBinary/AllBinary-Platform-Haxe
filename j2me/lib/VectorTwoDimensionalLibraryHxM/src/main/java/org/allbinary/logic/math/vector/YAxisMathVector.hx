@@ -23,7 +23,7 @@ class YAxisMathVector extends MathVector {
         this.calculate();
     }
 
-    public function getResult() : BasicDecimal {
+    public override function getResult() : BasicDecimal {
         return resultBasicDecimal;
     }
 

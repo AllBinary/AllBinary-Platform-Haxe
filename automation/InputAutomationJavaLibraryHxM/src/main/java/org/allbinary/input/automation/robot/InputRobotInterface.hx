@@ -15,7 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.robot;
 
-//import java.awt.*;
+//import java.awt.Rectangle;
+//import java.awt.Color;
+//import java.awt.Point;
 //import java.awt.image.BufferedImage;
 //import javax.help.HelpSet;
 
@@ -40,7 +42,9 @@ interface InputRobotInterface {
 
     function getMousePoint() : Point;
 
-    function mouseMove(x : Null<Int>, y : Null<Int>) : Void;
+    function mouseMove(...args : Dynamic) : Dynamic;
+
+    function mouseMove_Integer_Integer(x : Null<Int>, y : Null<Int>) : Void;
 
     function mousePress(buttons : Null<Int>) : Void;
 
@@ -56,13 +60,15 @@ interface InputRobotInterface {
 
     function waitForIdle() : Void;
 
-    function mouseMove(point : Point) : Void;
+    function mouseMove_Point(point : Point) : Void;
+
+    function mouseMoveToTarget(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function mouseMoveToTarget(rectangle : Rectangle) : Void;
+    function mouseMoveToTarget_Rectangle(rectangle : Rectangle) : Void;
 
     // throws Exception
-    function mouseMoveToTarget(rectangle : Rectangle, x : Null<Int>, y : Null<Int>) : Void;
+    function mouseMoveToTarget_Rectangle_Integer_Integer(rectangle : Rectangle, x : Null<Int>, y : Null<Int>) : Void;
 
 }
 

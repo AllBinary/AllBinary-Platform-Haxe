@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -34,16 +34,19 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlTableUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserHelper extends Table {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final hashMap : HashMap;
+    public final logUtil : LogUtil;
+    private final hashMap : HashMap<Dynamic, Dynamic>;
     private final pageContext : PageContext;
     private final request : HttpServletRequest;
     private final path : String;
     private final portion : Portion;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.hashMap = hashMap;
         this.pageContext = pageContext;
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
@@ -51,9 +54,9 @@ class UserHelper extends Table {
         this.portion = new Portion(hashMap);
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         try {
-            var requestHashMap : HashMap = new RequestParams(this.request).toHashMap();
+            var requestHashMap : HashMap<Dynamic, Dynamic> = new RequestParams(this.request).toHashMap();
             var userName : UserName = new UserName(requestHashMap);
             UserEntityFactory.getInstance().deleteWhere(UserData.USERNAME, userName.get());
             var stringBuffer : StringMaker = new StringMaker();
@@ -63,13 +66,13 @@ class UserHelper extends Table {
             stringBuffer.append(userName.get());
             stringBuffer.append(" from to the user table");
             var success : String = Std.string(stringBuffer);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to remove user with " + UserData.USERNAME + " from User table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;
@@ -77,7 +80,7 @@ class UserHelper extends Table {
     }
 
     // throws Exception
-    public function insert() : String {
+    public override function insert() : String {
         try {
             var userInterface : UserInterface = NewUserFactory.getInstance(this.request, hashMap);
             var enable : String = (cast this.hashMap.get(EntryData.getInstance().ENABLE) : String);
@@ -87,98 +90,98 @@ class UserHelper extends Table {
             var values : BasicArrayList = userInterface.toVector();
             UserEntityFactory.getInstance().insert(values);
             var success : String = "New User Successfully added to the Users Table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add User";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e);
             }
             return error;
         }
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
             var user : UserInterface = NewUserFactory.getInstance(this.request, hashMap);
-            var values : HashMap = user.toHashMap();
+            var values : HashMap<Dynamic, Dynamic> = user.toHashMap();
             UserEntityFactory.getInstance().update(user.getUserName(), values);
             var success : String = "New User Successfully added to the Users Table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add User";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
         }
     }
 
-    public function drop() : String {
+    public override function drop() : String {
         try {
             var success : String = UserEntityFactory.getInstance().dropTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP);
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to drop user table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
             }
             return error;
         }
     }
 
-    public function create() : String {
+    public override function create() : String {
         try {
             var success : String = UserEntityFactory.getInstance().createTable();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, "create()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to create user table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e);
             }
             return error;
         }
     }
 
-    public function restore() : String {
+    public override function restore() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().restoreTable(UserEntityFactory.getInstance(), this.portion);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to restore backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e);
             }
             return error;
         }
     }
 
-    public function backup() : String {
+    public override function backup() : String {
         try {
             final success : String = "Restore Successful";
             final result : String = AbSqlTableUtil.getInstance().backupTable(UserEntityFactory.getInstance());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, "backup()");
             }
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to make backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e);
             }
             return error;

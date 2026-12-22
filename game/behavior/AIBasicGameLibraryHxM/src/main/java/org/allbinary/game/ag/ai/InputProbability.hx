@@ -20,8 +20,36 @@ import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputProbability {
-    public static var INPUT_PROBABILITY : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_INPUT_PROBABILITY = SmallIntegerSingletonFactory.getInstance().getAt(0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_INPUT_PROBABILITY : Null<Int>;
+    private static function get_INPUT_PROBABILITY() : Null<Int> { ensureJavaStaticFields(); return jvalue_INPUT_PROBABILITY; }
+    private static function set_INPUT_PROBABILITY(v : Null<Int>) : Null<Int> { ensureJavaStaticFields(); return jvalue_INPUT_PROBABILITY = v; }
+    public static var INPUT_PROBABILITY(get, set) : Null<Int>
+    #else
+    public static var INPUT_PROBABILITY : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    #end
+    ;
     private final likelyhoodIntegerArray : haxe.ds.Vector<haxe.ds.Vector<Null<Int>>>;
     private final repeatLikelyhoodIntegerArray : haxe.ds.Vector<Null<Int>>;
     private final max : Int;

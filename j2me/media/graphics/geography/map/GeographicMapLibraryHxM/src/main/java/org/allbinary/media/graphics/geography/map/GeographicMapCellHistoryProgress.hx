@@ -18,10 +18,12 @@ package org.allbinary.media.graphics.geography.map;
 import org.allbinary.logic.NullUtil;
 
 class GeographicMapCellHistoryProgress extends GeographicMapCellHistoryProgressBase {
-    private var totalVisitedArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_INT_ARRAY;
-    private var geographicMapCellHistoryArray : haxe.ds.Vector<GeographicMapCellHistory> = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
+    private var totalVisitedArray : haxe.ds.Vector<Int>;
+    private var geographicMapCellHistoryArray : haxe.ds.Vector<GeographicMapCellHistory>;
     public function new(geographicMapCellHistoryArray : haxe.ds.Vector<GeographicMapCellHistory>) {
         super();
+        this.totalVisitedArray = NullUtil.getInstance().NULL_INT_ARRAY;
+        this.geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
         this.geographicMapCellHistoryArray = geographicMapCellHistoryArray;
         this.init();
     }

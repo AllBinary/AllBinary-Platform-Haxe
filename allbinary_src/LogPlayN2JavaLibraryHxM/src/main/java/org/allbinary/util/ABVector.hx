@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.util;
 
-//import java.util.Vector;
-import jsinterop.annotations.JsType;
+import jre.util.Vector;
+//import jsinterop.annotations.JsType;
 
 class ABVector<E> extends Vector<E> {
     public override function ensureCapacity(minCapacity : Int) : Void {
@@ -95,19 +95,40 @@ class ABVector<E> extends Vector<E> {
         return super.set(index, element);
     }
 
-    public override function add(element : E) : Bool {
+    public override function add(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.add_E(args[0]);
+        }
+        if (args.length == 2) {
+            this.add_int_E(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: add");
+    }
+
+    public function add_E(element : E) : Bool {
         return super.add(element);
     }
 
-    public override function remove(obj : Any) : Bool {
+    public override function remove(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.remove_Any(args[0]);
+        }
+        if (args.length == 1) {
+            return this.remove_int(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: remove");
+    }
+
+    public function remove_Any(obj : Any) : Bool {
         return super.remove(obj);
     }
 
-    public override function add(index : Int, element : E) : Void {
+    public function add_int_E(index : Int, element : E) : Void {
         super.add(index, element);
     }
 
-    public override function remove(index : Int) : E {
+    public function remove_int(index : Int) : E {
         return super.remove(index);
     }
 
@@ -127,7 +148,7 @@ class ABVector<E> extends Vector<E> {
         return super.toString();
     }
 
-    public override function removeRange(fromIndex : Int, toIndex : Int) : Void {
+    public function removeRange(fromIndex : Int, toIndex : Int) : Void {
         super.removeRange(fromIndex, toIndex);
     }
 

@@ -35,8 +35,36 @@ import org.allbinary.system.Memory;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AllBinaryMidlet extends MIDlet implements CommandListener {
-    private static var NULL_ALLBINARY_MIDLET : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ALLBINARY_MIDLET = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_ALLBINARY_MIDLET : Any;
+    private static function get_NULL_ALLBINARY_MIDLET() : Any { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_MIDLET; }
+    private static function set_NULL_ALLBINARY_MIDLET(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_ALLBINARY_MIDLET = v; }
+    private static var NULL_ALLBINARY_MIDLET(get, set) : Any
+    #else
+    private static var NULL_ALLBINARY_MIDLET : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : AllBinaryMidlet {
         if (AllBinaryMidlet.NULL_ALLBINARY_MIDLET == NullUtil.getInstance().NULL_OBJECT) {
             AllBinaryMidlet.NULL_ALLBINARY_MIDLET = new AllBinaryMidlet();
@@ -44,16 +72,19 @@ class AllBinaryMidlet extends MIDlet implements CommandListener {
         return (cast AllBinaryMidlet.NULL_ALLBINARY_MIDLET : AllBinaryMidlet);
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private final SET_DISPLAY : String = "setDisplay";
     private final SETTING_ : String = "Setting: ";
     private final _DISPLAY_ : String = " Display: ";
     private final SETTING_NO_TITLE : String = "Setting: No Title, Display: ";
-    private var hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    private var hashtable : ABHashtable<Any, Any>;
     private var midletDestroyed : Bool = false;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.hashtable = StdUtil.getInstance().createHashtable();
         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet");
     }
 
@@ -61,6 +92,9 @@ class AllBinaryMidlet extends MIDlet implements CommandListener {
         var title : String = StringUtil.getInstance().EMPTY_STRING;
         if ((cast newDisplay : Dynamic) != NullCanvas.NULL_CANVAS) {
             title = newDisplay.getTitle();
+            if (title == null) {
+                title = StringUtil.getInstance().EMPTY_STRING;
+            }
             this.logUtil.putF(Std.string(new StringMaker().append(this.SETTING_).append(title).append(this._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay))), this, this.SET_DISPLAY);
         }
         final display : Display = this.getDisplay();

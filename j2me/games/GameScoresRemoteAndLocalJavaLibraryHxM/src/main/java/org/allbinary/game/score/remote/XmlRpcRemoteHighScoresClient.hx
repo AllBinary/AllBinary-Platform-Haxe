@@ -30,16 +30,17 @@ import org.apache.xmlrpc.XmlRpcClient;
 import org.apache.xmlrpc.XmlRpcException;
 
 class XmlRpcRemoteHighScoresClient extends XmlRpcAbeClient {
-    public final logUtil_XmlRpcRemoteHighScoresClient : LogUtil = LogUtil.getInstance();
+    public final logUtil_XmlRpcRemoteHighScoresClient : LogUtil;
     private var page : String;
     public function new(clientInfo : AbeClientInformationInterface, page : String, remoteMethod : String) {
         super(clientInfo, remoteMethod);
+        this.logUtil_XmlRpcRemoteHighScoresClient = LogUtil.getInstance();
         this.page = page;
         this.setServer(0);
     }
 
     public override function get(...args : Dynamic) : Dynamic {
-        if (args.length == 2) {
+        if (args.length == 2 && Std.isOfType(args[1], CryptInterface)) {
             return this.get_Any_CryptInterface(args[0], args[1]);
         }
         return super.get(...args);

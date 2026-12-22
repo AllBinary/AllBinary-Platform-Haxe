@@ -15,9 +15,39 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.tools.event;
 
+import jre.util.EventListener;
+//import javax.swing.event.EventListenerList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MyGraphicItemEventService {
-    private static var listenerList : javax.swing.event.EventListenerList = new javax.swing.event.EventListenerList();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_listenerList = new EventListenerList();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_listenerList : EventListenerList;
+    private static function get_listenerList() : EventListenerList { ensureJavaStaticFields(); return jvalue_listenerList; }
+    private static function set_listenerList(v : EventListenerList) : EventListenerList { ensureJavaStaticFields(); return jvalue_listenerList = v; }
+    private static var listenerList(get, set) : EventListenerList
+    #else
+    private static var listenerList : EventListenerList = new EventListenerList()
+    #end
+    ;
     public static var DELETE : String = "delete";
     public static var DESELECT : String = "deselect";
     public static var SELECT : String = "select";
@@ -28,12 +58,12 @@ class MyGraphicItemEventService {
 
     // synchronized
     public static function addListener(listener : MyGraphicItemEventListener) : Void {
-        MyGraphicItemEventService.listenerList.add((cast Type.getClass(listener) : Class<Dynamic>), (cast listener : java.util.EventListener));
+        MyGraphicItemEventService.listenerList.add((cast (cast std.Type.getClass(listener) : Class<Dynamic>) : Class<Dynamic>), (cast listener : EventListener));
     }
 
     // synchronized
     public static function removeListener(listener : MyGraphicItemEventListener) : Void {
-        MyGraphicItemEventService.listenerList.remove((cast Type.getClass(listener) : Class<Dynamic>), (cast listener : java.util.EventListener));
+        MyGraphicItemEventService.listenerList.remove((cast (cast std.Type.getClass(listener) : Class<Dynamic>) : Class<Dynamic>), (cast listener : EventListener));
     }
 
     // throws Exception
@@ -43,16 +73,16 @@ class MyGraphicItemEventService {
         {
             var i : Int = 0;
             while (i < listeners.length) {
-            if (listeners[i] == Type.getClass(listeners[i + 1])) {
-                if (evt.getCommand().compareTo(MyGraphicItemEventService.SELECT) == 0) {
+            if (listeners[i] == std.Type.getClass(listeners[i + 1])) {
+                if (jre.lang.JavaObject.compareTo(evt.getCommand(), MyGraphicItemEventService.SELECT) == 0) {
                     ((cast listeners[i + 1] : MyGraphicItemEventListener)).highlight(evt);
-                } else if (evt.getCommand().compareTo(MyGraphicItemEventService.DESELECT) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(evt.getCommand(), MyGraphicItemEventService.DESELECT) == 0) {
                     ((cast listeners[i + 1] : MyGraphicItemEventListener)).deselect(evt);
-                } else if (evt.getCommand().compareTo(MyGraphicItemEventService.DELETE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(evt.getCommand(), MyGraphicItemEventService.DELETE) == 0) {
                     ((cast listeners[i + 1] : MyGraphicItemEventListener)).delete(evt);
-                } else if (evt.getCommand().compareTo(MyGraphicItemEventService.DUPLICATE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(evt.getCommand(), MyGraphicItemEventService.DUPLICATE) == 0) {
                     ((cast listeners[i + 1] : MyGraphicItemEventListener)).duplicate(evt);
-                } else if (evt.getCommand().compareTo(MyGraphicItemEventService.ROTATE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(evt.getCommand(), MyGraphicItemEventService.ROTATE) == 0) {
                     ((cast listeners[i + 1] : MyGraphicItemEventListener)).rotate(evt);
                 }
             }

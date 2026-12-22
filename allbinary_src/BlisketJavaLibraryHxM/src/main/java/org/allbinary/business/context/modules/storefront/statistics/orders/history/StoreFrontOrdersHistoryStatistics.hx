@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context.modules.storefront.statistics.orders.history;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -72,8 +72,15 @@ class StoreFrontOrdersHistoryStatistics implements StoreFrontOrdersHistoryStatis
         return this.totalMoney;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         var storeFrontOrdersHistoryStatisticsData : StoreFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.getInstance();
         hashMap.put(storeFrontOrdersHistoryStatisticsData.NUMBEROFORDERS, Std.string(this.getNumberOfOrders()));
         hashMap.put(storeFrontOrdersHistoryStatisticsData.SUBTOTAL, Std.string(this.getSubTotal()));
@@ -83,7 +90,14 @@ class StoreFrontOrdersHistoryStatistics implements StoreFrontOrdersHistoryStatis
         return hashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         return null;
     }
 

@@ -31,7 +31,7 @@ class ProgressMidlet extends AllBinaryMidlet {
         super();
         Globals.getInstance().init(TsUtil.getInstance().getClassClassLoader(this), StringUtil.getInstance().EMPTY_STRING);
         this.preInit();
-        this.abeClientInformation = clientInformationFactory.getInstance();
+        this.abeClientInformation = clientInformationFactory.getInstanceFor();
     }
 
     public function preInit() : Void {

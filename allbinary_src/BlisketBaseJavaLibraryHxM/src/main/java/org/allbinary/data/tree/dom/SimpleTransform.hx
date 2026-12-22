@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tree.dom;
 
-//import java.io.StringBufferInputStream;
+import jre.io.StringBufferInputStream;
 //import javax.xml.transform.stream.StreamSource;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;

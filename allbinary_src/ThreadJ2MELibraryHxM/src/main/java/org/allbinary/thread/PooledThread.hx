@@ -21,12 +21,15 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 
 class PooledThread extends Thread {
-    private final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final threadObjectUtil : ThreadObjectUtil = ThreadObjectUtil.getInstance();
+    private final logUtil : LogUtil;
+    private final commonStrings : CommonStrings;
+    private final threadObjectUtil : ThreadObjectUtil;
     private final threadPool : ThreadPool;
     public function new(threadPool : ThreadPool) {
         super(threadPool.createName());
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.threadObjectUtil = ThreadObjectUtil.getInstance();
         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
         this.threadPool = threadPool;
     }

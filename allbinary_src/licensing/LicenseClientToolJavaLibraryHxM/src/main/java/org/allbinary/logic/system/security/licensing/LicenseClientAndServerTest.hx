@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.system.security.licensing;
 
-//import java.io.File;
-//import java.io.FileReader;
-//import java.io.LineNumberReader;
+import jre.io.File;
+import jre.io.FileReader;
+import jre.io.LineNumberReader;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.business.init.LicenseInitInfo;
 import org.allbinary.business.init.LicenseInitInfoUtil;
@@ -25,6 +25,7 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient;
 import org.allbinary.globals.PATH_GLOBALS;
 import org.allbinary.util.BasicArrayList;
+import org.allbinary.string.CommonStrings;
 
 class LicenseClientAndServerTest {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -38,13 +39,8 @@ class LicenseClientAndServerTest {
             var file : File = new File(PrintLicenseInitInfo.PATH + "testlicenseservers.txt");
             var reader : FileReader = new FileReader(file);
             var lineNumberReader : LineNumberReader = new LineNumberReader(reader);
-            while (true) {
-                var line : String = lineNumberReader.readLine();
-                if (line != null) {
-                    this.vector.add(line);
-                } else {
-                    break;
-                }
+            while (lineNumberReader.ready()) {
+                this.vector.add(lineNumberReader.readLine());
             }
         }
     }
@@ -71,19 +67,19 @@ class LicenseClientAndServerTest {
                     var abeLicenseInterface : AbeLicenseInterface = (cast xmlRpcAbeLicenseClient.get(null) : AbeLicenseInterface);
                     if (abeLicenseInterface != null) {
                         stringBuffer.append(PROCESSING);
-                        stringBuffer.append(abeLicenseInterface.toString());
+                        stringBuffer.append(Std.string(abeLicenseInterface));
                     }
                     stringBuffer.append(END);
-                    this.logUtil.putF(RESULT + stringBuffer.toString(), this, "test");
+                    this.logUtil.putF(RESULT + Std.string(stringBuffer), this, "test");
                     stringBuffer.delete(0, stringBuffer.length());
                 } catch (e : haxe.Exception) {
                     list.add(serverName);
-                    this.logUtil.put("Test Error: " + stringBuffer.toString(), this, "test", e);
+                    this.logUtil.put("Test Error: " + Std.string(stringBuffer), this, "test", e);
                 }
             }
-            this.logUtil.putF("Total Servers Failed: " + list.size() + " Failed Servers: " + list.toString(), this, "test");
+            this.logUtil.putF("Total Servers Failed: " + list.size() + " Failed Servers: " + Std.string(list), this, "test");
         } catch (e : haxe.Exception) {
-            this.logUtil.put("Test Error: " + stringBuffer.toString(), this, "test", e);
+            this.logUtil.put("Test Error: " + Std.string(stringBuffer), this, "test", e);
         }
     }
 
@@ -93,7 +89,7 @@ class LicenseClientAndServerTest {
             licensingTest.test();
         } catch (e : haxe.Exception) {
             final logUtil : LogUtil = LogUtil.getInstance();
-            this.logUtil.put(this.commonStrings.EXCEPTION, "main()", "main()", e);
+            logUtil.put(CommonStrings.getInstance().EXCEPTION, "main()", "main()", e);
         }
     }
 

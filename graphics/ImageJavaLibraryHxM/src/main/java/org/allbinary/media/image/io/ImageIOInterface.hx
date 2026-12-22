@@ -17,8 +17,10 @@ package org.allbinary.media.image.io;
 
 
 interface ImageIOInterface {
+    function save(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function save(frame : Null<haxe.Int64>) : Void;
+    function save_Long(frame : Null<haxe.Int64>) : Void;
 
 }
 

@@ -24,10 +24,11 @@ class CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovemen
     private var customGravity : Int;
     public function new(speedBasicDecimal : BasicDecimal, customGravity : Int) {
         super(speedBasicDecimal, new VelocityProperties(jre.lang.JavaNumber.toInt(speedBasicDecimal.getUnscaled()), jre.lang.JavaNumber.toInt(speedBasicDecimal.getUnscaled())));
+        this.gravityUtil = GravityUtil.getInstance();
         this.customGravity = customGravity;
     }
 
-    private final gravityUtil : GravityUtil = GravityUtil.getInstance();
+    private final gravityUtil : GravityUtil;
     // throws Exception
     public override function process(layer : AllBinaryGameLayer) : Void {
         super.process(layer);

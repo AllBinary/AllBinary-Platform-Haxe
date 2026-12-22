@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition;
 
-//import java.awt.*;
+//import java.awt.Point;
 import org.allbinary.media.image.analysis.ColorRangeInterface;
 
 interface ColorAtActionScriptConditionInterface {

@@ -19,6 +19,7 @@ package tags.generic.address.shipping;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.StoreValidationTransformTag;
+import org.allbinary.globals.GLOBALS2;
 
 class TaxAddressTag extends StoreValidationTransformTag {
     public function new() {
@@ -26,27 +27,27 @@ class TaxAddressTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.VIEW) == 0) {
                     this.setName("Basic Shipping Address View");
                     this.setObjectFile("views.generic.address.shipping.TaxValidationView");
-                } else if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.NEW) == 0) {
                     this.setName("Basic Shipping Address View");
                     this.setObjectFile("views.generic.address.shipping.NewValidationView");
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.INSERT) == 0) {
                     this.setName("Basic Shipping Address View");
                     this.setObjectFile("views.generic.address.shipping.AddTaxValidationView");
-                } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.UPDATE) == 0) {
                     this.setName("Basic Shipping Address View");
                     this.setObjectFile("views.generic.address.shipping.UpdateTaxValidationView");
                 } else {
-                    throw new haxe.Exception("No Such View Command: " + this.getCommand());
+                    throw new jre.lang.JavaException("No Such View Command: " + this.getCommand());
                 }
                 return super.doStartTag();
             }
-            throw new haxe.Exception("Command Null");
+            throw new jre.lang.JavaException("Command Null");
         } catch (e : LicensingException) {
             AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e);
             return SKIP_BODY;

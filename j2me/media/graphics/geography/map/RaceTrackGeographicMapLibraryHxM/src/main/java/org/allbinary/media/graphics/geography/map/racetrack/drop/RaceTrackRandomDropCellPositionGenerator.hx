@@ -27,22 +27,53 @@ import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
-    private static var SINGLETON : RaceTrackRandomDropCellPositionGenerator = new RaceTrackRandomDropCellPositionGenerator();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new RaceTrackRandomDropCellPositionGenerator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : RaceTrackRandomDropCellPositionGenerator;
+    private static function get_SINGLETON() : RaceTrackRandomDropCellPositionGenerator { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : RaceTrackRandomDropCellPositionGenerator) : RaceTrackRandomDropCellPositionGenerator { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : RaceTrackRandomDropCellPositionGenerator
+    #else
+    private static var SINGLETON : RaceTrackRandomDropCellPositionGenerator = new RaceTrackRandomDropCellPositionGenerator()
+    #end
+    ;
     public static function getInstance() : RaceTrackRandomDropCellPositionGenerator {
         return RaceTrackRandomDropCellPositionGenerator.SINGLETON;
     }
 
-    private final myRandomFactory : MyRandomFactory = MyRandomFactory.getInstance();
+    private final myRandomFactory : MyRandomFactory;
     private final cellsPerRowOrColumn : Int = 3;
     private final totalCells : Int;
-    private final rowArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([0, 1, 2, 0, 1, 2, 0, 1, 2] : Array<Int>));
-    private final columnArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([0, 0, 0, 1, 1, 1, 2, 2, 2] : Array<Int>));
+    private final rowArray : haxe.ds.Vector<Int>;
+    private final columnArray : haxe.ds.Vector<Int>;
     private var cellWidth : Int = 0;
     private var cellHeight : Int = 0;
     public function new() {
         super();
+        this.myRandomFactory = MyRandomFactory.getInstance();
         this.totalCells = this.cellsPerRowOrColumn * this.cellsPerRowOrColumn;
+        this.rowArray = haxe.ds.Vector.fromArrayCopy(([0, 1, 2, 0, 1, 2, 0, 1, 2] : Array<Int>));
+        this.columnArray = haxe.ds.Vector.fromArrayCopy(([0, 0, 0, 1, 1, 1, 2, 2, 2] : Array<Int>));
     }
 
     // throws Exception

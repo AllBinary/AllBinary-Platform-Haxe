@@ -16,8 +16,36 @@
 package org.allbinary.input.gyro;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GyroSensorFactory {
-    private static var allBinaryGyroSensor : AllBinaryOrientationSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_allBinaryGyroSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_allBinaryGyroSensor : AllBinaryOrientationSensor;
+    private static function get_allBinaryGyroSensor() : AllBinaryOrientationSensor { ensureJavaStaticFields(); return jvalue_allBinaryGyroSensor; }
+    private static function set_allBinaryGyroSensor(v : AllBinaryOrientationSensor) : AllBinaryOrientationSensor { ensureJavaStaticFields(); return jvalue_allBinaryGyroSensor = v; }
+    private static var allBinaryGyroSensor(get, set) : AllBinaryOrientationSensor
+    #else
+    private static var allBinaryGyroSensor : AllBinaryOrientationSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
+    #end
+    ;
     // throws Exception
     public static function init() : Void {
         GyroSensorFactory.allBinaryGyroSensor = new NoGyroSensor();

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.item;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -30,53 +30,57 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventoryEntity extends AbSqlBean implements InventoryEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
-    private final tableName : String = "basicinventory";
+    public final logUtil_InventoryEntity : LogUtil;
+    public final basicItemData : BasicItemData;
+    private final tableName_InventoryEntity : String = "basicinventory";
     public function new() {
         super(new InventoryDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_InventoryEntity = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
+        this.setTableName(this.tableName_InventoryEntity);
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_InventoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_InventoryEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
 
     public function delete(value : String) : Void {
         try {
-            super.deleteWhere(basicItemData.ID, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            super.deleteWhere_String_String(basicItemData.ID, value);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_InventoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_InventoryEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
 
     // throws Exception
     public function getItems(storeFrontInterface : StoreFrontInterface) : BasicArrayList {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-            this.logUtil.putF("Getting Items For: " + storeFrontInterface.getName(), this, "getItems");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            this.logUtil_InventoryEntity.putF("Getting Items For: " + storeFrontInterface.getName(), this, "getItems");
         }
         var itemVector : BasicArrayList = new BasicArrayListD();
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         var itemHashMapVector : BasicArrayList = super.getRows(keysAndValues);
         var size : Int = itemHashMapVector.size();
         for (i in 0...size) {
-            var itemHashMap : HashMap = (cast itemHashMapVector.get(i) : HashMap);
+            var itemHashMap : HashMap<Dynamic, Dynamic> = (cast itemHashMapVector.get(i) : HashMap<Dynamic, Dynamic>);
             if (itemHashMap != null) {
                 var category : String = (cast itemHashMap.get(basicItemData.CATEGORY) : String);
                 if (!StringValidationUtil.getInstance().isEmpty(category) && StringTools.startsWith(category, storeFrontInterface.getCategoryPath())) {
@@ -89,9 +93,9 @@ class InventoryEntity extends AbSqlBean implements InventoryEntityInterface {
 
     // throws MoneyException
     public function getItem(id : String) : ItemInterface {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(basicItemData.ID, id);
-        var itemHashMap : HashMap = super.getRow(keysAndValues);
+        var itemHashMap : HashMap<Dynamic, Dynamic> = super.getRow(keysAndValues);
         if (itemHashMap != null) {
             return new BasicItem(itemHashMap);
         } else {
@@ -106,7 +110,7 @@ class InventoryEntity extends AbSqlBean implements InventoryEntityInterface {
     public function createTableStatement() : String {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.sqlStrings.CREATE_TABLE);
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_InventoryEntity);
         stringBuffer.append(this.sqlStrings.START);
         stringBuffer.append(basicItemData.ID);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
@@ -172,20 +176,27 @@ class InventoryEntity extends AbSqlBean implements InventoryEntityInterface {
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(basicItemData.ID, (cast updatedValues.get(basicItemData.ID) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function deleteWhere(key : String, value : String) : Void {
-        super.deleteWhere(key, value);
+    public override function deleteWhere_String_String(key : String, value : String) : Void {
+        super.deleteWhere_String_String(key, value);
     }
 
 }

@@ -24,15 +24,20 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
         return scrollSelectionForm;
     }
 
-    private var rectPaintable : Paintable = NullPaintable.getInstance();
-    private var multipleScrollSelectionHorizontalFormTypeItemIndexPaintable : ItemIndexPaintable = ItemIndexPaintable.getInstance();
-    private final backgroundColor : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().TRANSPARENT_GREY);
+    private var rectPaintable : Paintable;
+    private var multipleScrollSelectionHorizontalFormTypeItemIndexPaintable : ItemIndexPaintable;
+    private final backgroundColor : Int;
     private var myFontProcessor : MyFontProcessor;
-    private var logged : Bool = false;
-    private var fontHeight : Int = 0;
+    private var logged : Bool;
+    private var fontHeight : Int;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, formPaintableFactory : ItemPaintableFactory, border : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor);
+        this.rectPaintable = NullPaintable.getInstance();
+        this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance();
+        this.backgroundColor = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().TRANSPARENT_GREY);
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.logged = false;
+        this.fontHeight = 0;
         if (J2MEUtil.isJ2ME() || J2MEUtil.isHTML()) {
         } else {
             this.rectPaintable = new MultipleScrollSelectionFormRectPaintable(this);

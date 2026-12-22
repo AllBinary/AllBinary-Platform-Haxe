@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user.event;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -26,9 +26,21 @@ import org.w3c.dom.NodeList;
 
 class UserEmailEventConfigurationView implements DomNodeInterface {
     private var userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = null;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserEmailEventConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newUserEmailEventConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = args[0];
+            this._newUserEmailEventConfigurationView1(userEmailEventConfigurationInterface);
+        }
+    }
+
+    private function _newUserEmailEventConfigurationView0(node : Node) : Void {
         var childNodeList : NodeList = node.getChildNodes();
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         var name : String = DomNodeHelper.getTextNodeValue(UserEmailEventConfigurationData.NAME, childNodeList);
         hashMap.put(UserEmailEventConfigurationData.NAME, name);
         var eventListenerClassPath : String = DomNodeHelper.getTextNodeValue(UserEmailEventConfigurationData.LISTENER_CLASSPATH, childNodeList);
@@ -36,15 +48,14 @@ class UserEmailEventConfigurationView implements DomNodeInterface {
         this.setUserEmailEventConfigurationInterface((cast new UserEmailEventConfiguration(hashMap) : UserEmailEventConfigurationInterface));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) {
+    private function _newUserEmailEventConfigurationView1(userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) : Void {
         this.setUserEmailEventConfigurationInterface(userEmailEventConfigurationInterface);
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var userEmailEventConfigurationMapping : UserEmailEventConfigurationMapping = new UserEmailEventConfigurationMapping(this.getUserEmailEventConfigurationInterface());
-        var hashMap : HashMap = userEmailEventConfigurationMapping.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = userEmailEventConfigurationMapping.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, UserEmailEventConfigurationData.NAME, hashMap);
         return node;
     }

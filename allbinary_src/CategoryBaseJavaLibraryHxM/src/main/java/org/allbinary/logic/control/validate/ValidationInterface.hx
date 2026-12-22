@@ -19,8 +19,10 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 interface ValidationInterface {
+    function isValid(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function isValid() : Null<Bool>;
+    function isValid_() : Null<Bool>;
 
     // throws Exception
     function toValidationInfoNode(document : Document) : Node;
@@ -28,8 +30,10 @@ interface ValidationInterface {
     // throws Exception
     function toValidationInfoDoc() : Document;
 
+    function validationInfo(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function validationInfo() : String;
+    function validationInfo_() : String;
 
 }
 

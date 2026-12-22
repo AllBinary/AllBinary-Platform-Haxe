@@ -16,7 +16,7 @@
 package org.allbinary.animation.image;
 
 import android.graphics.Matrix;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.animation.AnimationBehavior;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.math.AngleInfo;
@@ -24,24 +24,27 @@ import org.allbinary.media.image.AndroidImageUtil;
 import org.allbinary.media.image.ImageModifierUtil;
 
 class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRotationAnimation {
-    private final imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
-    private final androidImageUtil : AndroidImageUtil = AndroidImageUtil.getInstance();
-    private final matrix : Matrix = new Matrix();
+    private final imageModifierUtil : ImageModifierUtil;
+    private final androidImageUtil : AndroidImageUtil;
+    private final matrix : Matrix;
     private final halfWidth : Int;
     private final halfHeight : Int;
     private final increment : Int;
     private final originalImage : Image;
     public function new(originalImage : Image, image : Image, angleInfo : AngleInfo, totalAngle : Int, animationBehavior : AnimationBehavior) {
         super(image, angleInfo, totalAngle, animationBehavior);
+        this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+        this.androidImageUtil = AndroidImageUtil.getInstance();
+        this.matrix = new Matrix();
         this.originalImage = originalImage;
         this.halfWidth = (image.getWidth() >> 1);
         this.halfHeight = (image.getHeight() >> 1);
-        this.increment = Std.int((this.angleInfo.getAngleIncrementInfo().getAngleIncrement()));
+        this.increment = (((jre.lang.JavaNumber.toInt((this.angleInfo.getAngleIncrementInfo().getAngleIncrement()))) << 16) >> 16);
     }
 
     public override function setBasicColorP(basicColor : BasicColor) : Void {
         var changed : Bool = false;
-        if (this.getBasicColorP() == null || Std.int(this.getBasicColorP()) != Std.int(basicColor)) {
+        if (this.getBasicColorP() == null || jre.lang.JavaObject.intValue(this.getBasicColorP()) != jre.lang.JavaObject.intValue(basicColor)) {
             this.imageModifierUtil.setColor(this.originalImage, this.getImage(), 0, basicColor);
             changed = true;
         }

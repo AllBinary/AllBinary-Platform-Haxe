@@ -18,9 +18,13 @@ package bundle.input.automation.robot;
 import org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent;
 
 interface InputAutomationRobotChangeListener {
-    function onAdd(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void;
+    function onAdd(...args : Dynamic) : Dynamic;
 
-    function onRemove(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void;
+    function onAdd_InputAutomationRobotChangeEvent(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void;
+
+    function onRemove(...args : Dynamic) : Dynamic;
+
+    function onRemove_InputAutomationRobotChangeEvent(inputAutomationRobotChangeEvent : InputAutomationRobotChangeEvent) : Void;
 
 }
 

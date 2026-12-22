@@ -17,7 +17,9 @@ package org.allbinary.data.tables;
 
 
 interface BasicDataTableInterface {
-    function createTable() : String;
+    function createTable(...args : Dynamic) : Dynamic;
+
+    function createTable_() : String;
 
     function dropTable() : String;
 

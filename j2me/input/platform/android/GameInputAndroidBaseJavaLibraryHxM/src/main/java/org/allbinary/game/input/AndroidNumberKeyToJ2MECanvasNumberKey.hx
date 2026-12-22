@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.input;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import android.view.KeyEvent;
 
 class AndroidNumberKeyToJ2MECanvasNumberKey {

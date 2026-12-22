@@ -40,8 +40,8 @@ import org.allbinary.graphics.threed.SWTJOGLProcessor;
 
 class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface {
     private static final NAME : String = "MENU";
-    public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
-    private final drawStringUtil : DrawVerticalStringUtil = DrawVerticalStringUtil.getInstance();
+    public final basicSetColorUtil : BasicColorSetUtil;
+    private final drawStringUtil : DrawVerticalStringUtil;
     private final label : String;
     private final foregroundBasicColor : BasicColor;
     private var myFontProcessor : MyFontProcessor;
@@ -52,6 +52,8 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
     private var animationInterface : Animation = null;
     public function new(rectangle : Rectangle, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
+        this.drawStringUtil = DrawVerticalStringUtil.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
         this.foregroundBasicColor = foregroundBasicColor;
         this.label = BasicPopupMenuPaintable.NAME;

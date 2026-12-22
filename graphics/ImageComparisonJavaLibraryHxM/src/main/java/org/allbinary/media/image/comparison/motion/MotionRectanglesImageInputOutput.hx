@@ -15,7 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.comparison.motion;
 
-//import java.awt.*;
+//import java.awt.Graphics;
+//import java.awt.Rectangle;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
@@ -41,8 +43,20 @@ class MotionRectanglesImageInputOutput implements ImageIOInterface {
     public function new() {
     }
 
+    public function save(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.save_Long(args[0]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.save_MotionRectangles_Long(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: save");
+    }
+
     // throws Exception
-    public function save(frame : Null<haxe.Int64>) : Void {
+    public function save_Long(frame : Null<haxe.Int64>) : Void {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         var motionRectanglesResultsFrameCacheable : MotionRectanglesResultsFrameCacheable = (cast ((cast AllMotionRectanglesResultsCacheSingleton.getInstance() : AutomaticCacheInterface)).get(frame) : MotionRectanglesResultsFrameCacheable);
         if (motionRectanglesResultsFrameCacheable != null) {
@@ -60,27 +74,27 @@ class MotionRectanglesImageInputOutput implements ImageIOInterface {
     }
 
     // throws Exception
-    public function save(motionRectangles : MotionRectangles, frame : Null<haxe.Int64>) : Void {
+    public function save_MotionRectangles_Long(motionRectangles : MotionRectangles, frame : Null<haxe.Int64>) : Void {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         final filePathStringBuffer : StringMaker = new StringMaker();
         filePathStringBuffer.append(ImageOutputData.SAVE_PATH);
-        filePathStringBuffer.append(LongUtil.fillIn(frame.toString()));
+        filePathStringBuffer.append(LongUtil.fillIn(Std.string(frame)));
         filePathStringBuffer.append("_");
         filePathStringBuffer.append(motionRectangles.getName());
         var filePathStringBuffer1 : StringMaker = new StringMaker();
-        filePathStringBuffer1.append(filePathStringBuffer.toString());
+        filePathStringBuffer1.append(Std.string(filePathStringBuffer));
         filePathStringBuffer1.append("_1");
         filePathStringBuffer1.append(MediaDataFactory.getInstance().JPG.getExtension());
         var filePathStringBuffer2 : StringMaker = new StringMaker();
-        filePathStringBuffer2.append(filePathStringBuffer.toString());
+        filePathStringBuffer2.append(Std.string(filePathStringBuffer));
         filePathStringBuffer2.append("_2");
         filePathStringBuffer2.append(MediaDataFactory.getInstance().JPG.getExtension());
         var filePathStringBuffer3 : StringMaker = new StringMaker();
-        filePathStringBuffer3.append(filePathStringBuffer.toString());
+        filePathStringBuffer3.append(Std.string(filePathStringBuffer));
         filePathStringBuffer3.append(MediaDataFactory.getInstance().JPG.getExtension());
-        this.logUtil.putF("Motion Image File Path 1: " + filePathStringBuffer1.toString(), this, commonStrings.SAVE);
-        this.logUtil.putF("Motion Image File Path 2: " + filePathStringBuffer2.toString(), this, commonStrings.SAVE);
-        this.logUtil.putF("Motion Image File Path 2: " + filePathStringBuffer3.toString(), this, commonStrings.SAVE);
+        this.logUtil.putF("Motion Image File Path 1: " + Std.string(filePathStringBuffer1), this, commonStrings.SAVE);
+        this.logUtil.putF("Motion Image File Path 2: " + Std.string(filePathStringBuffer2), this, commonStrings.SAVE);
+        this.logUtil.putF("Motion Image File Path 2: " + Std.string(filePathStringBuffer3), this, commonStrings.SAVE);
         var bufferedImageCacheables : haxe.ds.Vector<BufferedImageCacheable> = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.NUMBER_OF_IMAGES) null]);
         var imageComparisonInfo : ImageComparisonResult = motionRectangles.getImageComparisonResult();
         var originalBufferedImage : BufferedImage = imageComparisonInfo.getBufferedImages()[0];
@@ -110,11 +124,11 @@ class MotionRectanglesImageInputOutput implements ImageIOInterface {
         }
         final imagePersistanceUtil : ImagePersistanceUtil = ImagePersistanceUtil.getInstance();
         if (this.NUMBER_OF_IMAGES > 1) {
-            imagePersistanceUtil.saveWithImageIO(filePathStringBuffer1.toString(), bufferedImageCacheables[1].getBufferedImage());
+            imagePersistanceUtil.saveWithImageIO(Std.string(filePathStringBuffer1), bufferedImageCacheables[1].getBufferedImage());
         }
-        imagePersistanceUtil.saveWithImageIO(filePathStringBuffer2.toString(), bufferedImageCacheables[0].getBufferedImage());
+        imagePersistanceUtil.saveWithImageIO(Std.string(filePathStringBuffer2), bufferedImageCacheables[0].getBufferedImage());
         if (this.NUMBER_OF_IMAGES > 2) {
-            imagePersistanceUtil.saveWithImageIO(filePathStringBuffer3.toString(), bufferedImageCacheables[2].getBufferedImage());
+            imagePersistanceUtil.saveWithImageIO(Std.string(filePathStringBuffer3), bufferedImageCacheables[2].getBufferedImage());
         }
     }
 

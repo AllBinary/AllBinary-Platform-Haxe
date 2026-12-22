@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.template.util;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.globals.GLOBALS2;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -26,10 +26,39 @@ import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData;
 import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformTemplateCustomizerUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformTemplateCustomizerUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransformTemplateCustomizerUtil = new TransformTemplateCustomizerUtil();
+    #if cpp
+    private static var jvalue_instance : TransformTemplateCustomizerUtil;
+    private static function get_instance() : TransformTemplateCustomizerUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformTemplateCustomizerUtil
+    #else
+    private static final instance : TransformTemplateCustomizerUtil = new TransformTemplateCustomizerUtil()
+    #end
+    ;
     public static function getInstance() : TransformTemplateCustomizerUtil {
         return TransformTemplateCustomizerUtil.instance;
     }
@@ -58,20 +87,20 @@ class TransformTemplateCustomizerUtil {
     public function getPageNameHack(viewName : String, storeName : String) : String {
         final SPACE : String = CommonSeps.getInstance().SPACE;
         final ONE_EMPTY_STRING_ARRAY : haxe.ds.Vector<String> = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([viewName + SPACE]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([storeName + SPACE]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.CUSTOMIZER_NAME]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.BODY_VIEWNAMEKEY]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.TITLE_VIEWNAMEKEY]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.GLOBALS_NEW]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.GLOBALS_INSERT]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.GLOBALS_DELETE]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.GLOBALS_EDIT]), ONE_EMPTY_STRING_ARRAY);
-        hashMap.put(haxe.ds.Vector.fromArrayCopy([this.GLOBALS_UPDATE]), ONE_EMPTY_STRING_ARRAY);
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([viewName + SPACE] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([storeName + SPACE] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.CUSTOMIZER_NAME] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.BODY_VIEWNAMEKEY] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.TITLE_VIEWNAMEKEY] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.GLOBALS_NEW] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.GLOBALS_INSERT] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.GLOBALS_DELETE] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.GLOBALS_EDIT] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
+        hashMap.put(haxe.ds.Vector.fromArrayCopy(([this.GLOBALS_UPDATE] : Array<String>)), ONE_EMPTY_STRING_ARRAY);
         var replace : Replace = null;
         var rootViewName : String = replace.all(viewName);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, this, "getPageNameHack");
         }
         return rootViewName;

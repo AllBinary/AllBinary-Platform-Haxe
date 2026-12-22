@@ -20,9 +20,10 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 
 class ColorFillPaintable extends ColorFillBasePaintable {
-    public final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    public final displayInfoSingleton : DisplayInfoSingleton;
     public function new(basicColor : BasicColor) {
         super(basicColor);
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
     }
 
     public override function paint(graphics : Graphics) : Void {

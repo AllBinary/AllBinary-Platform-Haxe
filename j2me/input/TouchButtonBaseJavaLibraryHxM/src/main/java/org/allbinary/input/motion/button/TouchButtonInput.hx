@@ -26,13 +26,16 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class TouchButtonInput extends Input implements GameKeyEventSourceInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance();
+    public final logUtil : LogUtil;
+    private final gameKeyEventFactory : GameKeyEventFactory;
     private final TOUCH_BUTTON_SOURCE_ID : Int;
-    private var gameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
+    private var gameKeyEvent : GameKeyEvent;
     public function new(id : Int, name : String) {
         super(id, name);
+        this.logUtil = LogUtil.getInstance();
+        this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
         this.TOUCH_BUTTON_SOURCE_ID = this.gameKeyEventFactory.TOUCH_BUTTON_SOURCE_ID;
+        this.gameKeyEvent = GameKeyEvent.NONE;
         final inputFactory : InputFactory = InputFactory.getInstance();
         inputFactory.add(this.getId(), this);
     }

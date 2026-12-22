@@ -22,6 +22,8 @@ import org.allbinary.business.user.commerce.shipping.modules.ShippingInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ShippingMethods implements ShippingMethodsInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -30,7 +32,7 @@ class ShippingMethods implements ShippingMethodsInterface {
     private var defaultShippingMethodInterface : ShippingInterface;
     public function new(abeClientInformation : AbeClientInformationInterface, storeFrontInterface : StoreFrontInterface) {
         this.defaultShippingMethodInterface = new ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getDefaultInstance();
-        this.shippingVector = new ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstance();
+        this.shippingVector = new ShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstanceFor();
     }
 
     public function get() : BasicArrayList {
@@ -48,10 +50,10 @@ class ShippingMethods implements ShippingMethodsInterface {
             }
         }
         var error : String = "Error Finding Shipping: " + name;
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SHIPPINGERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SHIPPINGERROR)) {
             this.logUtil.putF(this.commonStrings.EXCEPTION, this, "getShippingInterface(String name)");
         }
-        throw new haxe.Exception(error);
+        throw new jre.lang.JavaException(error);
     }
 
     // throws Exception

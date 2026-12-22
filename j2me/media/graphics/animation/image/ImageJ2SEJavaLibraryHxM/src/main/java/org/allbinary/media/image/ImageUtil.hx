@@ -30,8 +30,35 @@ import org.allbinary.string.CommonStrings;
 import org.microemu.device.j2se.J2SEImmutableImage;
 import org.microemu.device.j2se.J2SEMutableImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageUtil {
-    private static final instance : ImageUtil = new ImageUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageUtil;
+    private static function get_instance() : ImageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageUtil
+    #else
+    private static final instance : ImageUtil = new ImageUtil()
+    #end
+    ;
     public static function getInstance() : ImageUtil {
         return ImageUtil.instance;
     }
@@ -75,8 +102,8 @@ class ImageUtil {
         var bufferedImage : BufferedImage = null;
         for (index in 0...size) {
             bufferedImage = bufferedImageArray[index];
-            final newWidth : Int = jre.lang.JavaNumber.toInt((bufferedImage.getWidth() * percent));
-            final newHeight : Int = jre.lang.JavaNumber.toInt((bufferedImage.getHeight() * percent));
+            final newWidth : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(bufferedImage.getWidth()) *percent));
+            final newHeight : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(bufferedImage.getHeight()) *percent));
             scaledBufferedImageArray[index] = this.createBufferedImage(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -136,8 +163,8 @@ class ImageUtil {
         final d_newHeight : Float = newHeight;
         final widthRatio : Float = d_newWidth / width;
         final heightRatio : Float = d_newHeight / height;
-        final dx2 : Int = Std.int((newWidth - width));
-        final dy2 : Int = Std.int((newHeight - height));
+        final dx2 : Int = jre.lang.JavaMath.d2i((newWidth - width));
+        final dy2 : Int = jre.lang.JavaMath.d2i((newHeight - height));
         final dx : Int = Std.int(dx2 / 2);
         final dy : Int = Std.int(dy2 / 2);
         final dx4 : Int = Std.int(dx2 / 4);

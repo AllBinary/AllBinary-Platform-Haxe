@@ -32,18 +32,25 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABStack;
 
 class MyCanvas extends Canvas implements DisplayableInterface implements MyCommandInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final canvasStrings : CanvasStrings = CanvasStrings.getInstance();
-    public final stringUtil : StringUtil = StringUtil.getInstance();
-    public final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
+    public final canvasStrings : CanvasStrings;
+    public final stringUtil : StringUtil;
+    public final displayInfo : DisplayInfoSingleton;
     private final name : String;
     private final childNameList : BasicArrayList;
     private final commandStack : ABStack<Any>;
-    private var commandListener : CommandListener = NullCommandListener.NULL_COMMAND_LISTENER;
+    private var commandListener : CommandListener;
     private var paused : Bool = false;
     public function new(name : String, childNameList : BasicArrayList) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.canvasStrings = CanvasStrings.getInstance();
+        this.stringUtil = StringUtil.getInstance();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
+        this.commandListener = NullCommandListener.NULL_COMMAND_LISTENER;
+        this.touchME = new TouchJ2ME();
         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
         this.displayInfo.update(this, this.canvasStrings.CONSTRUCTOR);
         this.name = name;
@@ -165,7 +172,7 @@ class MyCanvas extends Canvas implements DisplayableInterface implements MyComma
     public function keyReleasedByDevice(keyCode : Int, deviceId : Int) : Void {
     }
 
-    private final touchME : TouchJ2ME = new TouchJ2ME();
+    private final touchME : TouchJ2ME;
     public override function pointerDragged(x : Int, y : Int) : Void {
         this.touchME.pointerDragged(x, y);
     }

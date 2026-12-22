@@ -20,6 +20,8 @@ import org.allbinary.logic.control.search.SearchRequest;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.string.CommonStrings;
 import views.generic.inventory.InventorySearch;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventoryViewFactory {
     public function new() {
@@ -31,7 +33,7 @@ class InventoryViewFactory {
         try {
             return new InventorySearch(searchRequest);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 logUtil.put(commonStrings.EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e);
             }

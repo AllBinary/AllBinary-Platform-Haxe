@@ -15,16 +15,23 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.string.CommonStrings;
 
 class TagHelperFactory implements TagHelperFactoryInterface {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.getInstanceFor_HashMap_PageContext(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception, LicensingException
-    public function getInstance(hashMap : HashMap, pageContext : PageContext) : Any {
-        throw new haxe.Exception();
+    public function getInstanceFor_HashMap_PageContext(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Any {
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

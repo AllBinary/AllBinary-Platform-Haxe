@@ -19,6 +19,7 @@ package org.allbinary.business.init.db;
 class InventoryDbInitInfo extends DbInitInfo {
     private static final INITFILE : String = "inventorydbinitdata.dat";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InventoryDbInitInfo);
         if (args.length == 0) {
             super(INITFILE, true);
             this._newInventoryDbInitInfo0();

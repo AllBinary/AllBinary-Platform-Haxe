@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.entry.EntryData;
 import org.allbinary.data.tables.TableMappingInterface;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -33,7 +33,7 @@ class UserDomNode implements DomNodeInterface {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-        var hashMap : HashMap = this.dataMappingInterface.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.dataMappingInterface.toHashMap();
         hashMap.put(EntryData.getInstance().LASTMODIFIED, EMPTY_STRING);
         hashMap.put(EntryData.getInstance().ENCRYPTION, EMPTY_STRING);
         hashMap.put(UserData.PASSWORD, EMPTY_STRING);

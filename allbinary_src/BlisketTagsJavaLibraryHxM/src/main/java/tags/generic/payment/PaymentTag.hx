@@ -27,23 +27,23 @@ class PaymentTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             this.setName("Basic Payment View");
             this.setObjectFile("views.generic.payment.ValidationView");
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(PaymentData.VIEW) == 0 || this.getCommand().compareTo(PaymentData.CHANGE) == 0 || this.getCommand().compareTo(PaymentData.ADDNEW) == 0) {
-                } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
-                } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), PaymentData.VIEW) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), PaymentData.CHANGE) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), PaymentData.ADDNEW) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.INSERT) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.DELETE) == 0) {
                     return this.EVAL_BODY_INCLUDE;
-                } else if (this.getCommand().compareTo(PaymentData.SELECT) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), PaymentData.SELECT) == 0) {
                     return this.EVAL_BODY_INCLUDE;
                 } else {
-                    throw new haxe.Exception("No Such View Command: " + this.getCommand());
+                    throw new jre.lang.JavaException("No Such View Command: " + this.getCommand());
                 }
                 return super.doStartTag();
             }
-            throw new haxe.Exception("Command Null");
+            throw new jre.lang.JavaException("Command Null");
         } catch (e : LicensingException) {
             AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e);
             return SKIP_BODY;

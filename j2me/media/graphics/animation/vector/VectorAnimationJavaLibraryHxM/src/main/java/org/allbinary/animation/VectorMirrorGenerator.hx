@@ -62,7 +62,7 @@ class VectorMirrorGenerator {
     }
 
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], Int)) {
+        if (args.length == 2 && (args[0] == null || jre.lang.JavaObject.isArray(args[0])) && Std.isOfType(args[1], Int)) {
             return this.getInstanceFor_intArrayArrayArray_int(args[0], args[1]);
         }
         if (args.length == 2) {

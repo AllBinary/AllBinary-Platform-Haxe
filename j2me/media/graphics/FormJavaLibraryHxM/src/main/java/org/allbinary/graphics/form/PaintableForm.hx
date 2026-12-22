@@ -11,8 +11,36 @@ import org.allbinary.graphics.form.item.ABCustomItem;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PaintableForm extends ABCustomForm {
-    private static var NULL_PAINTABLE_FORM : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PAINTABLE_FORM = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PAINTABLE_FORM : Any;
+    private static function get_NULL_PAINTABLE_FORM() : Any { ensureJavaStaticFields(); return jvalue_NULL_PAINTABLE_FORM; }
+    private static function set_NULL_PAINTABLE_FORM(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_PAINTABLE_FORM = v; }
+    private static var NULL_PAINTABLE_FORM(get, set) : Any
+    #else
+    private static var NULL_PAINTABLE_FORM : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullPaintableForm() : PaintableForm {
         if (PaintableForm.NULL_PAINTABLE_FORM == NullUtil.getInstance().NULL_OBJECT) {
             PaintableForm.NULL_PAINTABLE_FORM = new PaintableForm(StringUtil.getInstance().EMPTY_STRING, haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]), BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE);
@@ -20,13 +48,16 @@ class PaintableForm extends ABCustomForm {
         return (cast PaintableForm.NULL_PAINTABLE_FORM : PaintableForm);
     }
 
-    public final canvasStrings : CanvasStrings = CanvasStrings.getInstance();
-    public var rectangle : Rectangle = RectangleFactory.SINGLETON;
+    public final canvasStrings : CanvasStrings;
+    public var rectangle : Rectangle;
     public var x : Int = 0;
     public var y : Int = 0;
-    public var formType : FormType = FormTypeFactory.getInstance().NULL_FORM_TYPE;
+    public var formType : FormType;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, items, backgroundBasicColor, foregroundBasicColor);
+        this.canvasStrings = CanvasStrings.getInstance();
+        this.rectangle = RectangleFactory.SINGLETON;
+        this.formType = FormTypeFactory.getInstance().NULL_FORM_TYPE;
         this.setSelectedIndex(0);
     }
 

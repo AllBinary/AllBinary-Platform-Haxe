@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.configuration.profile.actions.script;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.swing.tree.DefaultMutableTreeNode;
@@ -33,13 +33,31 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class GenericProfileActionScript extends DefaultMutableTreeNode implements ProfileActionScriptNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil;
+    private var commonStrings : CommonStrings;
     private var genericProfileActionJPanel : GenericProfileActionJPanel;
     private var profileActionConditionInterfaceVector : BasicArrayList = null;
     private static final NAME : String = "Root";
-    public function new(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) {
-        super(NAME);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GenericProfileActionScript);
+        if (args.length == 2) {
+            final genericProfileActionJPanel : GenericProfileActionJPanel = args[0];
+            final node : Node = args[1];
+            super(NAME);
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+            this._newGenericProfileActionScript0(genericProfileActionJPanel, node);
+        }
+        else if (args.length == 1) {
+            final genericProfileActionJPanel : GenericProfileActionJPanel = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+            this._newGenericProfileActionScript1(genericProfileActionJPanel);
+        }
+    }
+
+    private function _newGenericProfileActionScript0(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) : Void {
         this.genericProfileActionJPanel = genericProfileActionJPanel;
         this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
         var actionScriptNode : Node = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes());
@@ -52,13 +70,11 @@ class GenericProfileActionScript extends DefaultMutableTreeNode implements Profi
                 }
             }
         } else {
-            throw new haxe.Exception("Profile Action Script Node Null");
+            throw new jre.lang.JavaException("Profile Action Script Node Null");
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(genericProfileActionJPanel : GenericProfileActionJPanel) {
-        super();
+    private function _newGenericProfileActionScript1(genericProfileActionJPanel : GenericProfileActionJPanel) : Void {
         this.genericProfileActionJPanel = genericProfileActionJPanel;
         this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
     }
@@ -75,9 +91,9 @@ class GenericProfileActionScript extends DefaultMutableTreeNode implements Profi
         this.remove(profileActionScriptNodeInterface);
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        this.logUtil.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 

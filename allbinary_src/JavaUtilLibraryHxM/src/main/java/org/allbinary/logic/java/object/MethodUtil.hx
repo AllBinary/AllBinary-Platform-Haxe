@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.java.anyType;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 import org.allbinary.logic.string.StringMaker;
 
 class MethodUtil {

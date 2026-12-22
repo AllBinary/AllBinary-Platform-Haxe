@@ -20,9 +20,10 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
 class WaypointPathRunnable extends WaypointPathRunnableBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public override function run() : Void {

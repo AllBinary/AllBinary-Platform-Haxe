@@ -23,19 +23,24 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor {
-    private var trackedStrings : TrackedStrings = TrackedStrings.getInstance();
-    private var gitProcessHelper : GitProcessHelper = GitProcessHelper.getInstance();
+    private var trackedStrings : TrackedStrings;
+    private var gitProcessHelper : GitProcessHelper;
     private var includesString : String;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor);
         if (args.length == 1) {
             final filterStringBasicArrayList : BasicArrayList = args[0];
             super(filterStringBasicArrayList);
+        this.trackedStrings = TrackedStrings.getInstance();
+        this.gitProcessHelper = GitProcessHelper.getInstance();
             this._newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor0(filterStringBasicArrayList);
         }
         else if (args.length == 2) {
             final filterStringBasicArrayList : BasicArrayList = args[0];
             final includesString : String = args[1];
             super(filterStringBasicArrayList);
+        this.trackedStrings = TrackedStrings.getInstance();
+        this.gitProcessHelper = GitProcessHelper.getInstance();
             this._newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor1(filterStringBasicArrayList, includesString);
         }
     }
@@ -49,10 +54,10 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends Includ
     }
 
     public override function visit(...args : Dynamic) : Dynamic {
-        if (args.length == 1) {
+        if (args.length == 1 && Std.isOfType(args[0], AbFile)) {
             return this.visit_AbFile(args[0]);
         }
-        if (args.length == 2) {
+        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], String)) {
             return this.visit_AbFile_String(args[0], args[1]);
         }
         return super.visit(...args);
@@ -63,7 +68,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends Includ
             return true;
         }
         if (this.includesString == null || file.getAbsolutePath().indexOf(this.includesString) >= 0) {
-            return super.visit(file);
+            return super.visit_AbFile(file);
         } else {
             return false;
         }
@@ -71,7 +76,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends Includ
 
     public override function visit_AbFile_String(file : AbFile, fileNameString : String) : Null<Bool> {
         final filePath : String = file.getPath();
-        if (super.visit(file, fileNameString)) {
+        if (super.visit_AbFile_String(file, fileNameString)) {
             if (!(StringTools.contains(filePath, this.trackedStrings.APPLICATION) || StringTools.contains(filePath, this.trackedStrings.APP) || StringTools.contains(filePath, this.trackedStrings.HTML_TEMP))) {
                 if (!(StringTools.contains(filePath, this.trackedStrings.TARGET_PATH_WINDOWS) || StringTools.contains(filePath, this.trackedStrings.TARGET_PATH_UNIX))) {
                     if (this.gitProcessHelper.isTracked(file)) {

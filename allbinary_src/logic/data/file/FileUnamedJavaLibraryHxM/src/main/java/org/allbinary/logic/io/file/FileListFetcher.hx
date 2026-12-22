@@ -23,8 +23,35 @@ import org.allbinary.logic.io.file.filter.VisitorFileFilter;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileListFetcher {
-    private static final instance : FileListFetcher = new FileListFetcher();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileListFetcher();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : FileListFetcher;
+    private static function get_instance() : FileListFetcher { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileListFetcher
+    #else
+    private static final instance : FileListFetcher = new FileListFetcher()
+    #end
+    ;
     public static function getInstance() : FileListFetcher {
         return FileListFetcher.instance;
     }
@@ -34,7 +61,7 @@ class FileListFetcher {
         if (args.length == 1) {
             return this.getFiles_String(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String)) {
+        if (args.length == 2 && Std.isOfType(args[0], String) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
             return this.getFiles_String_StringArray(args[0], args[1]);
         }
         if (args.length == 2) {
@@ -103,7 +130,7 @@ class FileListFetcher {
     }
 
     public function getTrackedFiles(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String)) {
+        if (args.length == 2 && Std.isOfType(args[0], String) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
             return this.getTrackedFiles_String_StringArray(args[0], args[1]);
         }
         if (args.length == 2) {

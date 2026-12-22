@@ -20,12 +20,15 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.validate.ValidationInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ThemeCustomizerView extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_ThemeCustomizerView : LogUtil;
     public var validationInterface : ValidationInterface = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_ThemeCustomizerView = LogUtil.getInstance();
     }
 
     // throws Exception
@@ -34,13 +37,13 @@ class ThemeCustomizerView extends HttpStoreComponentView {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_ThemeCustomizerView.put(commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

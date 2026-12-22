@@ -18,15 +18,15 @@ package org.osgi.framework;
 
 class BaseServiceReference implements ServiceReference {
     public function getProperty(key : String) : Any {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function getPropertyKeys() : haxe.ds.Vector<String> {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function compareTo(o : Any) : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

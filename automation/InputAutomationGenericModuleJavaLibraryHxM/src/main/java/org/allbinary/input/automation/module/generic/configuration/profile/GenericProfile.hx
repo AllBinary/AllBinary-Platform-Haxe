@@ -27,27 +27,38 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class GenericProfile {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var name : String = null;
     private var vector : BasicArrayList;
     private var genericProfileActions : GenericProfileActions = null;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GenericProfile);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newGenericProfile0(node);
+        }
+        else if (args.length == 1) {
+            final name : String = args[0];
+            this._newGenericProfile1(name);
+        }
+    }
+
+    private function _newGenericProfile0(node : Node) : Void {
         this.setName(DomNodeHelper.getTextNodeValue(node));
         this.vector = new BasicArrayListD();
         var nodeList : NodeList = node.getChildNodes();
         this.logUtil.putF("Name: " + this.getName() + " Child Nodes: " + nodeList.getLength(), this, "Contructor");
         for (index in 0...nodeList.getLength()) {
             var profileNode : Node = nodeList.item(index);
-            if (profileNode.getNodeName().compareTo(GenericProfileDataWorkerData.NAME) == 0) {
+            if (jre.lang.JavaObject.compareTo(profileNode.getNodeName(), GenericProfileDataWorkerData.NAME) == 0) {
                 var genericProfileDataWorkerType : GenericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode);
-                this.logUtil.putF("Adding GenericProfileDataWorkerType: " + genericProfileDataWorkerType.toString(), this, "Contructor");
+                this.logUtil.putF("Adding GenericProfileDataWorkerType: " + Std.string(genericProfileDataWorkerType), this, "Contructor");
                 this.vector.add(genericProfileDataWorkerType);
             }
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String) {
+    private function _newGenericProfile1(name : String) : Void {
         this.setName(name);
         this.vector = new BasicArrayListD();
     }

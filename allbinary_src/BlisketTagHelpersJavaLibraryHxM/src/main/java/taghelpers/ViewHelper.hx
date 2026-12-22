@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
@@ -26,14 +26,16 @@ import org.allbinary.logic.visual.transform.data.TransformDocumentInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ViewHelper implements TransformInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
     private var componentInterface : TransformInterface;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
-        this.componentInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext);
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
+        this.componentInterface = TransformFactory.getInstance().getInstanceFor(this.abeClientInformation, hashMap, pageContext);
     }
 
     public var NO_TYPE : Int = 0;
@@ -41,18 +43,25 @@ class ViewHelper implements TransformInterface {
         return this.NO_TYPE;
     }
 
+    public function view(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.view_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: view");
+    }
+
     // throws Exception
-    public function view() : String {
+    public function view_() : String {
         try {
             return this.componentInterface.view();
         } catch (e : haxe.Exception) {
             var error : String = "Failed to View: ";
             if (this.componentInterface != null) {
-                error += Type.getClassName(Type.getClass(this.componentInterface));
+                error += std.Type.getClassName(std.Type.getClass(this.componentInterface));
             } else {
                 error += "Unknown";
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
@@ -62,15 +71,15 @@ class ViewHelper implements TransformInterface {
     // throws Exception
     public function toXmlDoc() : Document {
         try {
-            throw new haxe.Exception("Hmm: " + this.componentInterface.getTransformDocumentInterface().getDoc());
+            throw new jre.lang.JavaException("Hmm: " + this.componentInterface.getTransformDocumentInterface().getDoc());
         } catch (e : haxe.Exception) {
             var error : String = "Failed to View: ";
             if (this.componentInterface != null) {
-                error += Type.getClassName(Type.getClass(this.componentInterface));
+                error += std.Type.getClassName(std.Type.getClass(this.componentInterface));
             } else {
                 error += "Unknown";
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;

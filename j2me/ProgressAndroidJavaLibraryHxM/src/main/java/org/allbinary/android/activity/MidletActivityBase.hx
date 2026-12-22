@@ -48,18 +48,18 @@ class MidletActivityBase extends Activity implements GameFeatureListenerInterfac
     }
 
     public override function getRootView() : View {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public override function getView() : View {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public override function setKeyInputView(keyInputView : View) : Void {
     }
 
     public override function onGenericMotionEvent(event : MotionEvent) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

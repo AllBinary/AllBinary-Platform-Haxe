@@ -31,15 +31,19 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.util.BasicArrayList;
 
 class HighScoresPaintable extends Paintable implements ColorChangeListener implements UpdateMyFontInterface {
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfoSingleton : DisplayInfoSingleton;
     private var myFontProcessor : MyFontProcessor;
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE;
-    private var highScores : HighScores = NullHighScoresSingletonFactory.getInstance();
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var basicColor : BasicColor;
+    private var highScores : HighScores;
+    private var anchor : Int;
     private var charHeight : Int = 0;
     public function new() {
         super();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.basicColor = BasicColorFactory.getInstance().WHITE;
+        this.highScores = NullHighScoresSingletonFactory.getInstance();
+        this.anchor = Anchor.TOP_LEFT;
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {

@@ -18,8 +18,35 @@ package org.allbinary.image.opengles;
 import org.allbinary.image.ImageCache;
 
 //ImageCacheOpenGLESJavaLibrary
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLImageCacheFactory {
-    private static final IMAGE_CACHE : ImageCache = new OpenGLImageCache();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_IMAGE_CACHE = new OpenGLImageCache();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_IMAGE_CACHE : ImageCache;
+    private static function get_IMAGE_CACHE() : ImageCache { ensureJavaStaticFields(); return jvalue_IMAGE_CACHE; }
+    private static var IMAGE_CACHE(get, never) : ImageCache
+    #else
+    private static final IMAGE_CACHE : ImageCache = new OpenGLImageCache()
+    #end
+    ;
     public static function getInstance() : ImageCache {
         return OpenGLImageCacheFactory.IMAGE_CACHE;
     }

@@ -18,8 +18,35 @@ package org.allbinary.android;
 import android.os.Parcelable;
 import android.os.Parcel;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullParcelable implements Parcelable {
-    public static final NULL_PARCELABLE : NullParcelable = new NullParcelable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PARCELABLE = new NullParcelable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PARCELABLE : NullParcelable;
+    private static function get_NULL_PARCELABLE() : NullParcelable { ensureJavaStaticFields(); return jvalue_NULL_PARCELABLE; }
+    public static var NULL_PARCELABLE(get, never) : NullParcelable
+    #else
+    public static final NULL_PARCELABLE : NullParcelable = new NullParcelable()
+    #end
+    ;
     public function describeContents() : Int {
         throw new jre.lang.JavaException();
     }

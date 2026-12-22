@@ -24,8 +24,10 @@ interface ProfileActionScriptConditionInterface extends ProfileActionScriptNodeI
 
     function removeProcessor(profileActionProcessorInterface : ProfileActionScriptProcessorInterface) : Void;
 
+    function shouldProcess(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function shouldProcess(frame : Null<haxe.Int64>) : Bool;
+    function shouldProcess_Long(frame : Null<haxe.Int64>) : Bool;
 
 }
 

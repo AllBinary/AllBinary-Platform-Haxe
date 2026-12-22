@@ -49,13 +49,14 @@ class AllBinaryOrientationSensor extends AllBinarySensor {
     public static final NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor()
     #end
     ;
-    private var listener : CompleteMotionGestureInputEventListenerInterface = NoCompleteMotionGestureInputEventListener.getInstance();
+    private var listener : CompleteMotionGestureInputEventListenerInterface;
     public function setListener(completeMotionGestureInputEventListenerInterface : CompleteMotionGestureInputEventListenerInterface) : Void {
         this.listener = completeMotionGestureInputEventListenerInterface;
     }
 
     public function new() {
         super();
+        this.listener = NoCompleteMotionGestureInputEventListener.getInstance();
     }
 
     // throws Exception

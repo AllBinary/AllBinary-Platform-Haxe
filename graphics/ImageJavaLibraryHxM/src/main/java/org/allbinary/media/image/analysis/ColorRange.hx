@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.analysis;
 
-//import java.awt.*;
+//import java.awt.Color;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 
@@ -110,7 +110,7 @@ class ColorRange implements ColorRangeInterface {
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE);
         stringBuffer.append("getMaxBlue(): ");
         stringBuffer.appendint(this.getMaxBlue());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

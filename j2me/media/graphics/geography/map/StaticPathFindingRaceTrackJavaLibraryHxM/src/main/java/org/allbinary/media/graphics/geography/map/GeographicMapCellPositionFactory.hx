@@ -22,21 +22,48 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashtable = StdUtil.getInstance().createHashtable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_hashtable : ABHashtable<Any, Any>;
+    private static function get_hashtable() : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashtable; }
+    private static var hashtable(get, never) : ABHashtable<Any, Any>
+    #else
+    private static final hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable()
+    #end
+    ;
     // throws Exception
-    public override function getInstance(geographicMapInterface : BasicGeographicMap) : BasicGeographicMapCellPositionFactory {
+    public override function getInstanceFor(geographicMapInterface : BasicGeographicMap) : BasicGeographicMapCellPositionFactory {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         final allBinaryTiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         var geographicMapCellPositionFactoryCanBeNull : Any = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId());
         if (geographicMapCellPositionFactoryCanBeNull == null) {
-            this.logUtil.putF(new StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(Std.int(Std.int(allBinaryTiledLayer.getDataId()))).toString(), this, commonStrings.GET_INSTANCE);
+            this.logUtil.putF(Std.string(new StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaObject.intValue(allBinaryTiledLayer.getDataId())))), this, commonStrings.GET_INSTANCE);
             geographicMapCellPositionFactoryCanBeNull = new BasicGeographicMapCellPositionFactory(geographicMapInterface);
             GeographicMapCellPositionFactory.hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull);
             return (cast geographicMapCellPositionFactoryCanBeNull : BasicGeographicMapCellPositionFactory);
         } else {
-            this.logUtil.putF(new StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(Std.int(Std.int(allBinaryTiledLayer.getDataId()))).toString(), this, commonStrings.GET_INSTANCE);
+            this.logUtil.putF(Std.string(new StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaObject.intValue(allBinaryTiledLayer.getDataId())))), this, commonStrings.GET_INSTANCE);
             return (cast geographicMapCellPositionFactoryCanBeNull : BasicGeographicMapCellPositionFactory);
         }
     }
@@ -47,6 +74,7 @@ class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFact
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

@@ -49,9 +49,10 @@ class OneRowSpriteIndexedAnimationFactory extends BaseImageAnimationFactory {
         return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory);
     }
 
-    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
+    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil;
     public function new(image : Image, sequenceArray : haxe.ds.Vector<Int>, width : Int, height : Int, dx : Int, dy : Int, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+        this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
     }
 
     public function init(dx : Int, dy : Int) : Void {

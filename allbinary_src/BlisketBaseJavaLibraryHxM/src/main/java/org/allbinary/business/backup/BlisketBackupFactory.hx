@@ -32,9 +32,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BlisketBackupFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BlisketBackupFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : BlisketBackupFactory = new BlisketBackupFactory();
+    #if cpp
+    private static var jvalue_instance : BlisketBackupFactory;
+    private static function get_instance() : BlisketBackupFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BlisketBackupFactory
+    #else
+    private static final instance : BlisketBackupFactory = new BlisketBackupFactory()
+    #end
+    ;
     public static function getInstance() : BlisketBackupFactory {
         return BlisketBackupFactory.instance;
     }
@@ -49,7 +76,19 @@ class BlisketBackupFactory {
         return this.directory.search(file, true);
     }
 
-    public function backup() : Void {
+    public function backup(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.backup_();
+            return null;
+        }
+        if (args.length == 2) {
+            this.backup_BasicArrayList_String(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: backup");
+    }
+
+    public function backup_() : Void {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "backup()");
             var stringBuffer : StringMaker = new StringMaker();
@@ -163,7 +202,7 @@ class BlisketBackupFactory {
         }
     }
 
-    public function backup(fileBasicArrayList : BasicArrayList, zipFile : String) : Void {
+    public function backup_BasicArrayList_String(fileBasicArrayList : BasicArrayList, zipFile : String) : Void {
         try {
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.delete(0, stringBuffer.length());

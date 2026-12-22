@@ -30,8 +30,35 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RTSLayerUtil {
-    private static final instance : RTSLayerUtil = new RTSLayerUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RTSLayerUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : RTSLayerUtil;
+    private static function get_instance() : RTSLayerUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RTSLayerUtil
+    #else
+    private static final instance : RTSLayerUtil = new RTSLayerUtil()
+    #end
+    ;
     public static function getInstance() : RTSLayerUtil {
         return RTSLayerUtil.instance;
     }
@@ -81,13 +108,13 @@ class RTSLayerUtil {
 
     private final MAX_RELOAD_TIME : haxe.Int64 = jre.lang.JavaNumber.toInt64(Integer.MAX_VALUE) / 100000;
     public function getCostExponential(cost : haxe.Int64) : haxe.Int64 {
-        return ((cost * cost * cost) / (cost * 1000));
+        return (jre.lang.JavaMath.ldiv((cost * cost * cost), (cost * 1000)));
     }
 
     private function getWeaponPropertiesCost(weaponProperties : WeaponProperties) : Int {
-        var cost : haxe.Int64 = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1));
+        var cost : haxe.Int64 = (weaponProperties.getDamage() + weaponProperties.getRange() + ((jre.lang.JavaMath.ldiv(this.MAX_RELOAD_TIME, weaponProperties.getReloadTime())) >> 1));
         cost = this.getCostExponential(cost);
-        return haxe.Int64.toInt(cost);
+        return (cost).low;
     }
 
     public function getCost(rtsLayer : RTSLayer) : Int {

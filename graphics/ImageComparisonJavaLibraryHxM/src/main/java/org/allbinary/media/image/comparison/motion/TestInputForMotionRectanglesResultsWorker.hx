@@ -17,7 +17,7 @@ package org.allbinary.media.image.comparison.motion;
 
 //import java.awt.Rectangle;
 //import java.awt.event.InputEvent;
-//import java.awt.event.KeyEvent;
+import jre.awt.event.KeyEvent;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.input.automation.robot.InputRobotFactory;
@@ -80,7 +80,7 @@ class TestInputForMotionRectanglesResultsWorker implements MotionRectanglesResul
                     var inputTypeNameString : String = (cast inputTypeNameArray[index] : String);
                     var inputRobotInterface : InputRobotInterface = (cast robotHashtable.get(inputTypeNameString) : InputRobotInterface);
                     inputRobotInterface.mouseMoveToTarget(rectangle);
-                    if (inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0) {
+                    if (jre.lang.JavaObject.compareTo(inputRobotInterface.getName(), TempInputRobotNames.DX_NAME) == 0) {
                         inputRobotInterface.mousePress(InputEvent.BUTTON1_MASK);
                         Sys.sleep(haxe.Int64.toInt(300) / 1000);
                         inputRobotInterface.mouseRelease(InputEvent.BUTTON1_MASK);

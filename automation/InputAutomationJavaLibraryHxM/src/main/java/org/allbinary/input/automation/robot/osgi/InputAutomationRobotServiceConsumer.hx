@@ -21,7 +21,7 @@ import org.allbinary.osgi.service.InputAutomationServiceConsumer;
 
 class InputAutomationRobotServiceConsumer extends InputAutomationServiceConsumer {
     public function new(bundleContext : BundleContext) {
-        super(InputAutomationRobotServiceInterface.getName(), bundleContext, new InputAutomationRobotOSGIServiceVisitor());
+        super(std.Type.getClassName(InputAutomationRobotServiceInterface), bundleContext, new InputAutomationRobotOSGIServiceVisitor());
     }
 
 }

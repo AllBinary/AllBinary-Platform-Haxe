@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.actions.script.condition.processors.output;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -27,42 +27,58 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements ImageActionScriptOutputInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_ImageActionScriptOutput : LogUtil;
     private static final NAME : String = "Captures";
-    private var saved : Bool = false;
-    private var display : Bool = false;
+    private var saved : Bool;
+    private var display : Bool;
     private var imageTypes : ImageTypes = null;
     private var actionScriptOutputJPanel : ImageActionScriptOutputJPanel;
-    public function new(node : Node) {
-        super(NAME, node);
-        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ImageActionScriptOutput);
+        if (args.length == 1) {
+            final node : Node = args[0];
+            super(NAME, node);
+        this.logUtil_ImageActionScriptOutput = LogUtil.getInstance();
+        this.saved = false;
+        this.display = false;
+            this._newImageActionScriptOutput0(node);
+        }
+        else if (args.length == 0) {
+            super(NAME);
+        this.logUtil_ImageActionScriptOutput = LogUtil.getInstance();
+        this.saved = false;
+        this.display = false;
+            this._newImageActionScriptOutput1();
+        }
+    }
+
+    private function _newImageActionScriptOutput0(node : Node) : Void {
+        this.logUtil_ImageActionScriptOutput.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         var actionNode : Node = DomSearchHelper.getNode(ImageActionScriptOutputData.NAME, node.getChildNodes());
         if (actionNode != null) {
             var nodeList : NodeList = actionNode.getChildNodes();
             for (index in 0...nodeList.getLength()) {
                 var childNode : Node = nodeList.item(index);
-                if (childNode.getNodeName().compareTo(ImageActionScriptOutputData.SAVE) == 0) {
+                if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ImageActionScriptOutputData.SAVE) == 0) {
                     var booleanString : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setSaved(booleanString);
-                } else if (childNode.getNodeName().compareTo(ImageActionScriptOutputData.DISPLAY) == 0) {
+                    this.setSaved(jre.lang.JavaObject.booleanValue(booleanString));
+                } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ImageActionScriptOutputData.DISPLAY) == 0) {
                     var booleanString : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setSaved(booleanString);
-                } else if (childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPES) == 0) {
+                    this.setSaved(jre.lang.JavaObject.booleanValue(booleanString));
+                } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ImageActionScriptOutputData.TYPES) == 0) {
                     this.setImageTypes(new ImageTypes(childNode));
                 } else {
-                    throw new haxe.Exception("Action Script Output Unknown Node");
+                    throw new jre.lang.JavaException("Action Script Output Unknown Node");
                 }
             }
         } else {
-            throw new haxe.Exception("Action Script Output Node Null");
+            throw new jre.lang.JavaException("Action Script Output Node Null");
         }
         this.setAllowsChildren(false);
         this.actionScriptOutputJPanel = new ImageActionScriptOutputJPanel(this);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super(NAME);
+    private function _newImageActionScriptOutput1() : Void {
         this.setImageTypes(new ImageTypes());
         this.setAllowsChildren(false);
         this.actionScriptOutputJPanel = new ImageActionScriptOutputJPanel(this);
@@ -72,16 +88,16 @@ class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements 
         return this.actionScriptOutputJPanel;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(ImageActionScriptOutputData.DISPLAY, Std.string(this.isDisplay()));
         hashMap.put(ImageActionScriptOutputData.SAVE, Std.string(this.isSaved()));
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil_ImageActionScriptOutput.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = super.toXmlNode(document);
         var newNode : Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, this.toHashMap());
         newNode.appendChild(this.getImageTypes().toXmlNode(document));
@@ -90,11 +106,11 @@ class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements 
     }
 
     // throws Exception
-    public function process(frame : Null<haxe.Int64>) : Void {
+    public override function process(frame : Null<haxe.Int64>) : Void {
         ImageActionScriptOutputProcessor.process(this, frame);
     }
 
-    public function showDialog() : Void {
+    public override function showDialog() : Void {
         this.actionScriptOutputJPanel.getCapturedImageActionJDialog().setVisible(true);
     }
 
@@ -121,12 +137,12 @@ class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements 
         stringBuffer.append(" Is Display: ");
         stringBuffer.appendboolean(this.isDisplay());
         stringBuffer.append(" ");
-        stringBuffer.append(this.getImageTypes().toString());
-        return stringBuffer.toString();
+        stringBuffer.append(Std.string(this.getImageTypes()));
+        return Std.string(stringBuffer);
     }
 
     public function log() : Void {
-        this.logUtil.putF(this.future_toString(), this, "log");
+        this.logUtil_ImageActionScriptOutput.putF(this.future_toString(), this, "log");
     }
 
     public function getImageTypes() : ImageTypes {

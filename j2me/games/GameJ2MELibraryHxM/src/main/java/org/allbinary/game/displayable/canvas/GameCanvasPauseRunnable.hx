@@ -22,10 +22,11 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class GameCanvasPauseRunnable extends GameRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final allBinaryGameCanvas : AllBinaryGameCanvas;
     public function new(allBinaryGameCanvas : AllBinaryGameCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
 

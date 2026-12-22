@@ -21,15 +21,43 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.LogUtil;
 
 //This is mainly for network communications.
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageThreadPool extends ThreadPool {
-    public final logUtil_ImageThreadPool : LogUtil = LogUtil.getInstance();
-    private static final instance : ThreadPool = new ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil_ImageThreadPool : LogUtil;
+    #if cpp
+    private static var jvalue_instance : ThreadPool;
+    private static function get_instance() : ThreadPool { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ThreadPool
+    #else
+    private static final instance : ThreadPool = new ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
+    #end
+    ;
     public static function getInstance() : ThreadPool {
         return ImageThreadPool.instance;
     }
 
     public function new(poolName : String, numThreads : Int, priority : Int) {
         super(poolName, numThreads, priority);
+        this.logUtil_ImageThreadPool = LogUtil.getInstance();
     }
 
     // synchronized

@@ -15,12 +15,39 @@
 // Generated Code Do Not Modify
 package org.allbinary.image;
 
-//import java.io.InputStream;
-//import javax.microedition.lcdui.Image;
+import jre.io.InputStream;
+import javax.microedition.lcdui.Image;
 
 //ImageCacheBaseAndroidJavaLibrary
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageFactory {
-    private static final instance : ImageFactory = new ImageFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageFactory;
+    private static function get_instance() : ImageFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageFactory
+    #else
+    private static final instance : ImageFactory = new ImageFactory()
+    #end
+    ;
     public static function getInstance() : ImageFactory {
         return ImageFactory.instance;
     }
@@ -35,14 +62,24 @@ class ImageFactory {
         return Image.createImageWH(width, height);
     }
 
+    public function createImageFromInputStream(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.createImageFromInputStream_Any_InputStream(args[0], args[1]);
+        }
+        if (args.length == 1) {
+            return this.createImageFromInputStream_InputStream(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: createImageFromInputStream");
+    }
+
     // throws Exception
-    public function createImageFromInputStream(key : Any, inputStream : InputStream) : Image {
+    public function createImageFromInputStream_Any_InputStream(key : Any, inputStream : InputStream) : Image {
         final image : Image = Image.createImageFromInputStream(inputStream);
         return image;
     }
 
     // throws Exception
-    public function createImageFromInputStream(inputStream : InputStream) : Image {
+    public function createImageFromInputStream_InputStream(inputStream : InputStream) : Image {
         return Image.createImageFromInputStream(inputStream);
     }
 

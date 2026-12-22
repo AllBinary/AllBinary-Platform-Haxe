@@ -50,10 +50,10 @@ class MathUtil {
             return value;
         }
         var accumulated : Int = value >> 1;
-        var result : Int = (accumulated + (Std.int(value / accumulated))) >> 1;
+        var result : Int = (accumulated + (jre.lang.JavaMath.idiv(value, accumulated))) >> 1;
         do {
             accumulated = result;
-            result = (accumulated + (Std.int(value / accumulated))) >> 1;
+            result = (accumulated + (jre.lang.JavaMath.idiv(value, accumulated))) >> 1;
         } while (accumulated > result);
         return accumulated;
     }

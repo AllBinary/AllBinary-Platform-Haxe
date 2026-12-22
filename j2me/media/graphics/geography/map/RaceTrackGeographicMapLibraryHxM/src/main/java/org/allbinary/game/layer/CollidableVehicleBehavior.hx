@@ -24,9 +24,10 @@ import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior;
 import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
 
 class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior {
-    public var totalImpactVelocity : haxe.Int64 = 0;
+    public var totalImpactVelocity : haxe.Int64;
     public function new(collidable : Bool) {
         super(collidable);
+        this.totalImpactVelocity = 0;
     }
 
     // throws Exception

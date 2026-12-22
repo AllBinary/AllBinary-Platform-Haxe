@@ -49,13 +49,14 @@ class CollidableNeverCollideBehaviorFactory extends CollidableBaseBehaviorFactor
         return CollidableNeverCollideBehaviorFactory.instanceC;
     }
 
-    private final instance : CollidableNeverCollideBehavior = new CollidableNeverCollideBehavior(false);
+    private final instance : CollidableNeverCollideBehavior;
     public override function createBehavior() : CollidableBaseBehavior {
         return this.instance;
     }
 
     public function new() {
         super();
+        this.instance = new CollidableNeverCollideBehavior(false);
     }
 }
 

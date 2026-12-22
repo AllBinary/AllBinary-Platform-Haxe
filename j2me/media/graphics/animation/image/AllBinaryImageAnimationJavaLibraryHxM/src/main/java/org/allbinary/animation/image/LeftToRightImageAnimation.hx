@@ -25,6 +25,7 @@ class LeftToRightImageAnimation extends ImageSegmentAnimation {
     private var currentWidth : Int;
     public function new(image : Image, sequenceArray : haxe.ds.Vector<Int>, animationBehavior : AnimationBehavior) {
         super(image, sequenceArray, animationBehavior);
+        this.anchor_LeftToRightImageAnimation = Anchor.TOP_LEFT;
         this.currentWidth = 0;
         if (this.getSequence()[0] == -1) {
             this.setFrame(this.getSize() - 1);
@@ -58,7 +59,7 @@ class LeftToRightImageAnimation extends ImageSegmentAnimation {
         this.currentWidth = jre.lang.JavaNumber.divide(this.getDrawWidth() * this.getFrame(), this.getSize());
     }
 
-    private var anchor_LeftToRightImageAnimation : Int = Anchor.TOP_LEFT;
+    private var anchor_LeftToRightImageAnimation : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor_LeftToRightImageAnimation);
     }

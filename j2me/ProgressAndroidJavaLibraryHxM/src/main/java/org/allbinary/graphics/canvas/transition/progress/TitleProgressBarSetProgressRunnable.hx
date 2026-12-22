@@ -20,14 +20,15 @@ import org.allbinary.logic.communication.log.LogUtil;
 import android.app.Activity;
 
 class TitleProgressBarSetProgressRunnable extends ProgressRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new(midletActivity : Activity, progressCanvas : ProgressCanvas) {
         super(midletActivity, progressCanvas);
+        this.logUtil = LogUtil.getInstance();
     }
 
     public override function run() : Void {
         try {
-            this.midletActivity.onSetProgress(Std.int(this.progressCanvas.getValue()), this.progressCanvas.getText());
+            this.midletActivity.onSetProgress(jre.lang.JavaNumber.toInt(this.progressCanvas.getValue()), this.progressCanvas.getText());
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);

@@ -51,10 +51,12 @@ class VirtualKeyboardEventHandler extends BasicEventHandler {
     ;
     public function new() {
         super();
+        this.SHOW_EVENT = new VirtualKeyboardEvent(BooleanFactory.getInstance().TRUE);
+        this.HIDE_EVENT = new VirtualKeyboardEvent(BooleanFactory.getInstance().FALSE);
     }
 
-    public final SHOW_EVENT : VirtualKeyboardEvent = new VirtualKeyboardEvent(BooleanFactory.getInstance().TRUE);
-    public final HIDE_EVENT : VirtualKeyboardEvent = new VirtualKeyboardEvent(BooleanFactory.getInstance().FALSE);
+    public final SHOW_EVENT : VirtualKeyboardEvent;
+    public final HIDE_EVENT : VirtualKeyboardEvent;
     public static function getInstance() : VirtualKeyboardEventHandler {
         return VirtualKeyboardEventHandler.gameKeyEventHandler;
     }

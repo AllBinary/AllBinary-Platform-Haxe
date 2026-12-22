@@ -16,7 +16,7 @@
 package org.allbinary.input.automation.module;
 
 //import javax.help.HelpSet;
-//import javax.swing.*;
+//import javax.swing.JPanel;
 import org.allbinary.thread.RunnableInterface;
 
 class InputAutomationModuleFactoryInterface {
@@ -33,7 +33,7 @@ class InputAutomationModuleFactoryInterface {
     }
 
     // throws Exception
-    public function getInstance() : RunnableInterface {
+    public function getInstanceFor() : RunnableInterface {
         return null;
     }
 

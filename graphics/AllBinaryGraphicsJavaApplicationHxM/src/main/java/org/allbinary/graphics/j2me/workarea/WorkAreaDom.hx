@@ -28,20 +28,20 @@ class WorkAreaDom {
     private var name : String = null;
     private var canvasNodeList : BasicArrayList = null;
     public function new(document : Document) {
-        var workAreaNodeList : NodeList = document.getElementsByTagName(this.WORKAREA);
+        var workAreaNodeList : NodeList = document.getElementsByTagName(WorkAreaDom.WORKAREA);
         if (workAreaNodeList != null) {
             var numberOfworkAreas : Int = workAreaNodeList.getLength();
             if (numberOfworkAreas == 1) {
                 var numberOfNodes : Int = workAreaNodeList.getLength();
-                var nameNode : Node = DomHelper.getInstance().searchNodeList(this.NAME, workAreaNodeList.item(0).getChildNodes());
+                var nameNode : Node = DomHelper.getInstance().searchNodeList(WorkAreaDom.NAME, workAreaNodeList.item(0).getChildNodes());
                 var nameTextNode : Node = nameNode.getFirstChild();
                 this.name = nameTextNode.getNodeValue();
             } else {
-                throw new haxe.Exception("Wrong Number of WorkAreas: " + numberOfworkAreas);
+                throw new jre.lang.JavaException("Wrong Number of WorkAreas: " + numberOfworkAreas);
             }
             this.canvasNodeList = DomHelper.getInstance().getChildrenWithoutTextNodes(WorkAreaDom.FRAMES, workAreaNodeList.item(0).getChildNodes());
         } else {
-            throw new haxe.Exception("workArea Node Not Found");
+            throw new jre.lang.JavaException("workArea Node Not Found");
         }
     }
 

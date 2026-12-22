@@ -22,179 +22,182 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicItemValidation extends Validation {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final MAXWEIGHT : Int = 14;
     private final MAXPRICE : Int = 14;
     private var itemInterface : ItemInterface;
     public function new(itemInterface : ItemInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.itemInterface = itemInterface;
     }
 
-    public function isValid() : Null<Bool> {
+    public override function isValid_() : Null<Bool> {
         try {
-            if (this.itemInterface.getId() == null || this.itemInterface.getId().length() < 1 || this.itemInterface.getId().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getId() == null || jre.lang.JavaString.length(this.itemInterface.getId()) < 1 || jre.lang.JavaString.length(this.itemInterface.getId()) > AbSqlData.MAXNUM) {
                 return false;
             }
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             if (this.itemInterface.getId() != null && !stringValidationUtil.isNumber(this.itemInterface.getId())) {
                 return false;
             }
-            if (this.itemInterface.getNumber() == null || this.itemInterface.getNumber().length() < 1 || this.itemInterface.getNumber().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getNumber() == null || jre.lang.JavaString.length(this.itemInterface.getNumber()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNumber()) > AbSqlData.MAXNUM) {
                 return false;
             }
             if (this.itemInterface.getNumber() != null && !stringValidationUtil.isNumber(this.itemInterface.getNumber())) {
                 return false;
             }
-            if (this.itemInterface.getInBaskets() == null || this.itemInterface.getInBaskets().length() < 1 || this.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getInBaskets() == null || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) < 1 || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) > AbSqlData.MAXNUM) {
                 return false;
             }
             if (this.itemInterface.getInBaskets() != null && !stringValidationUtil.isNumber(this.itemInterface.getInBaskets())) {
                 return false;
             }
-            if (this.itemInterface.getWeight() == null || this.itemInterface.getWeight().length() < 1 || this.itemInterface.getWeight().length() > this.MAXWEIGHT) {
+            if (this.itemInterface.getWeight() == null || jre.lang.JavaString.length(this.itemInterface.getWeight()) < 1 || jre.lang.JavaString.length(this.itemInterface.getWeight()) > this.MAXWEIGHT) {
                 return false;
             }
             if (this.itemInterface.getWeight() != null && !stringValidationUtil.isNumber(this.itemInterface.getWeight())) {
                 return false;
             }
-            if (this.itemInterface.getEnabled() == null || this.itemInterface.getEnabled().length() < 1 || this.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getEnabled() == null || jre.lang.JavaString.length(this.itemInterface.getEnabled()) < 1 || jre.lang.JavaString.length(this.itemInterface.getEnabled()) > AbSqlData.MAXSTRING) {
                 return false;
             }
-            if (this.itemInterface.getNewOrUsed() == null || this.itemInterface.getNewOrUsed().length() < 1 || this.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getNewOrUsed() == null || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING) {
                 return false;
             }
-            if (this.itemInterface.getSummary() == null || this.itemInterface.getSummary().length() < 1 || this.itemInterface.getSummary().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getSummary() == null || jre.lang.JavaString.length(this.itemInterface.getSummary()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSummary()) > AbSqlData.MAXSTRING) {
                 return false;
             }
-            if (this.itemInterface.getDescription() == null || this.itemInterface.getDescription().length() < 1 || this.itemInterface.getDescription().length() > AbSqlData.MAXBLOB) {
+            if (this.itemInterface.getDescription() == null || jre.lang.JavaString.length(this.itemInterface.getDescription()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDescription()) > AbSqlData.MAXBLOB) {
                 return false;
             }
-            if (this.itemInterface.getKeywords() == null || this.itemInterface.getKeywords().length() < 1 || this.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getKeywords() == null || jre.lang.JavaString.length(this.itemInterface.getKeywords()) < 1 || jre.lang.JavaString.length(this.itemInterface.getKeywords()) > AbSqlData.MAXSTRING) {
                 return false;
             }
-            if (this.itemInterface.getCategory() == null || this.itemInterface.getCategory().length() < 1 || this.itemInterface.getCategory().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getCategory() == null || jre.lang.JavaString.length(this.itemInterface.getCategory()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCategory()) > AbSqlData.MAXSTRING) {
                 return false;
             }
-            if (this.itemInterface.getType() == null || this.itemInterface.getType().length() < 1 || this.itemInterface.getType().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getType() == null || jre.lang.JavaString.length(this.itemInterface.getType()) < 1 || jre.lang.JavaString.length(this.itemInterface.getType()) > AbSqlData.MAXSTRING) {
                 return false;
             }
             if (this.itemInterface.getPrice() == null || !this.itemInterface.getPrice().isValid()) {
                 return false;
             }
-            if (this.itemInterface.getCustoms() == null || this.itemInterface.getCustoms().length() < 1 || this.itemInterface.getCustoms().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getCustoms() == null || jre.lang.JavaString.length(this.itemInterface.getCustoms()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCustoms()) > AbSqlData.MAXNUM) {
                 return false;
             }
-            if (this.itemInterface.getDownloads() == null || this.itemInterface.getDownloads().length() < 1 || this.itemInterface.getDownloads().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getDownloads() == null || jre.lang.JavaString.length(this.itemInterface.getDownloads()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDownloads()) > AbSqlData.MAXNUM) {
                 return false;
             }
-            if (this.itemInterface.getGroups() == null || this.itemInterface.getGroups().length() < 1 || this.itemInterface.getGroups().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getGroups() == null || jre.lang.JavaString.length(this.itemInterface.getGroups()) < 1 || jre.lang.JavaString.length(this.itemInterface.getGroups()) > AbSqlData.MAXNUM) {
                 return false;
             }
-            if (this.itemInterface.getOptions() == null || this.itemInterface.getOptions().length() < 1 || this.itemInterface.getOptions().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getOptions() == null || jre.lang.JavaString.length(this.itemInterface.getOptions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getOptions()) > AbSqlData.MAXNUM) {
                 return false;
             }
-            if (this.itemInterface.getPermissions() == null || this.itemInterface.getPermissions().length() < 1 || this.itemInterface.getPermissions().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getPermissions() == null || jre.lang.JavaString.length(this.itemInterface.getPermissions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getPermissions()) > AbSqlData.MAXNUM) {
                 return false;
             }
-            if (this.itemInterface.getSpecials() == null || this.itemInterface.getSpecials().length() < 1 || this.itemInterface.getSpecials().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getSpecials() == null || jre.lang.JavaString.length(this.itemInterface.getSpecials()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSpecials()) > AbSqlData.MAXNUM) {
                 return false;
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public override function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
-            if (this.itemInterface.getId() == null || this.itemInterface.getId().length() < 1 || this.itemInterface.getId().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getId() == null || jre.lang.JavaString.length(this.itemInterface.getId()) < 1 || jre.lang.JavaString.length(this.itemInterface.getId()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Id is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             if (this.itemInterface.getId() != null && !stringValidationUtil.isNumber(this.itemInterface.getId())) {
                 stringBuffer.append("Id is invalid. Must be > 0.<br />");
             }
-            if (this.itemInterface.getNumber() == null || this.itemInterface.getNumber().length() < 1 || this.itemInterface.getNumber().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getNumber() == null || jre.lang.JavaString.length(this.itemInterface.getNumber()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNumber()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Number of items is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getNumber() != null && !stringValidationUtil.isNumber(this.itemInterface.getNumber())) {
                 stringBuffer.append("Number of items value is not a valid number.<br />");
             }
-            if (this.itemInterface.getInBaskets() == null || this.itemInterface.getInBaskets().length() < 1 || this.itemInterface.getInBaskets().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getInBaskets() == null || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) < 1 || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Number in baskets is invalid. Must be < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getInBaskets() != null && !stringValidationUtil.isNumber(this.itemInterface.getInBaskets())) {
                 stringBuffer.append("In Baskets value is not a valid number.<br />");
             }
-            if (this.itemInterface.getWeight() == null || this.itemInterface.getWeight().length() < 1 || this.itemInterface.getWeight().length() > this.MAXWEIGHT) {
+            if (this.itemInterface.getWeight() == null || jre.lang.JavaString.length(this.itemInterface.getWeight()) < 1 || jre.lang.JavaString.length(this.itemInterface.getWeight()) > this.MAXWEIGHT) {
                 stringBuffer.append("Weight value is invalid. Must be < " + this.MAXWEIGHT + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getWeight() != null && !stringValidationUtil.isNumber(this.itemInterface.getWeight())) {
                 stringBuffer.append("Weight value is not a valid number.<br />");
             }
-            if (this.itemInterface.getEnabled() == null || this.itemInterface.getEnabled().length() < 1 || this.itemInterface.getEnabled().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getEnabled() == null || jre.lang.JavaString.length(this.itemInterface.getEnabled()) < 1 || jre.lang.JavaString.length(this.itemInterface.getEnabled()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("For Sale value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getNewOrUsed() == null || this.itemInterface.getNewOrUsed().length() < 1 || this.itemInterface.getNewOrUsed().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getNewOrUsed() == null || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("New Or Used value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getSummary() == null || this.itemInterface.getSummary().length() < 1 || this.itemInterface.getSummary().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getSummary() == null || jre.lang.JavaString.length(this.itemInterface.getSummary()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSummary()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("Summary value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getDescription() == null || this.itemInterface.getDescription().length() < 1 || this.itemInterface.getDescription().length() > AbSqlData.MAXBLOB) {
+            if (this.itemInterface.getDescription() == null || jre.lang.JavaString.length(this.itemInterface.getDescription()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDescription()) > AbSqlData.MAXBLOB) {
                 stringBuffer.append("Description value is invalid. Must be < " + AbSqlData.MAXBLOB + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getKeywords() == null || this.itemInterface.getKeywords().length() < 1 || this.itemInterface.getKeywords().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getKeywords() == null || jre.lang.JavaString.length(this.itemInterface.getKeywords()) < 1 || jre.lang.JavaString.length(this.itemInterface.getKeywords()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("Keywords value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getCategory() == null || this.itemInterface.getCategory().length() < 1 || this.itemInterface.getCategory().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getCategory() == null || jre.lang.JavaString.length(this.itemInterface.getCategory()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCategory()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("Category value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
-            if (this.itemInterface.getType() == null || this.itemInterface.getType().length() < 1 || this.itemInterface.getType().length() > AbSqlData.MAXSTRING) {
+            if (this.itemInterface.getType() == null || jre.lang.JavaString.length(this.itemInterface.getType()) < 1 || jre.lang.JavaString.length(this.itemInterface.getType()) > AbSqlData.MAXSTRING) {
                 stringBuffer.append("Type value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getPrice() == null || !this.itemInterface.getPrice().isValid()) {
                 stringBuffer.append("Price value is invalid. Must be < " + this.MAXPRICE + " and > 0 in length.<br />");
             }
-            if (this.itemInterface.getCustoms() == null || this.itemInterface.getCustoms().length() < 1 || this.itemInterface.getCustoms().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getCustoms() == null || jre.lang.JavaString.length(this.itemInterface.getCustoms()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCustoms()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Custom items value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
-            if (this.itemInterface.getDownloads() == null || this.itemInterface.getDownloads().length() < 1 || this.itemInterface.getDownloads().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getDownloads() == null || jre.lang.JavaString.length(this.itemInterface.getDownloads()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDownloads()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Downloadable item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
-            if (this.itemInterface.getGroups() == null || this.itemInterface.getGroups().length() < 1 || this.itemInterface.getGroups().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getGroups() == null || jre.lang.JavaString.length(this.itemInterface.getGroups()) < 1 || jre.lang.JavaString.length(this.itemInterface.getGroups()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Group item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
-            if (this.itemInterface.getOptions() == null || this.itemInterface.getOptions().length() < 1 || this.itemInterface.getOptions().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getOptions() == null || jre.lang.JavaString.length(this.itemInterface.getOptions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getOptions()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Option item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
-            if (this.itemInterface.getPermissions() == null || this.itemInterface.getPermissions().length() < 1 || this.itemInterface.getPermissions().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getPermissions() == null || jre.lang.JavaString.length(this.itemInterface.getPermissions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getPermissions()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Permission item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
-            if (this.itemInterface.getSpecials() == null || this.itemInterface.getSpecials().length() < 1 || this.itemInterface.getSpecials().length() > AbSqlData.MAXNUM) {
+            if (this.itemInterface.getSpecials() == null || jre.lang.JavaString.length(this.itemInterface.getSpecials()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSpecials()) > AbSqlData.MAXNUM) {
                 stringBuffer.append("Special item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }
     }
 
-    public function toValidationInfoDoc() : Document {
+    public override function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : Document) : Node {
+    public override function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 

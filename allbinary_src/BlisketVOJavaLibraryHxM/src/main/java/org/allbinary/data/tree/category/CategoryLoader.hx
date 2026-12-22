@@ -29,13 +29,16 @@ import org.allbinary.logic.io.path.AbPath;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_CategoryLoader : LogUtil;
     public function new(categoryFactoryInterface : CategoryFactoryInterface) {
         super(categoryFactoryInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
-            this.logUtil.putF(this.commonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
+        this.logUtil_CategoryLoader = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
+            this.logUtil_CategoryLoader.putF(this.commonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
         }
     }
 
@@ -48,7 +51,7 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
                     if (!rootAbFile.isDirectory()) {
                         rootAbFile.mkdirs();
                         if (!rootAbFile.isDirectory()) {
-                            throw new haxe.Exception("Could Not Create Directory");
+                            throw new jre.lang.JavaException("Could Not Create Directory");
                         }
                         this.save(categoryInterface);
                     }
@@ -58,92 +61,115 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
                 var document : Document = DomDocumentHelper.create(cryptFileReader.get(fileAbPath));
                 return document;
             } else {
-                throw new haxe.Exception("Null Category");
+                throw new jre.lang.JavaException("Null Category");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 try {
                     categoryInterface.log();
                 } catch (e2 : haxe.Exception) {
-                    this.logUtil.put("Could Not Log Category", this, "getDoc", e);
+                    this.logUtil_CategoryLoader.put("Could Not Log Category", this, "getDoc", e);
                 }
-                this.logUtil.put(this.commonStrings.FAILURE, this, "getDoc", e);
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, "getDoc", e);
             }
             return null;
         }
     }
 
+    public function get(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], CategoryInterface)) {
+            return this.get_CategoryInterface(args[0]);
+        }
+        if (args.length == 1) {
+            return this.get_Document(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: get");
+    }
+
     // synchronized
-    public function get(categoryInterface : CategoryInterface) : CategoryInterface {
+    public function get_CategoryInterface(categoryInterface : CategoryInterface) : CategoryInterface {
         try {
             var document : Document = this.getDoc(categoryInterface);
             var categoryNode : Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes());
             return this.addProperties(categoryInterface, categoryNode.getChildNodes());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
     }
 
     // synchronized
-    public function get(document : Document) : CategoryInterface {
+    public function get_Document(document : Document) : CategoryInterface {
         try {
             var categoryNode : Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes());
             var loadedCategoryInterface : CategoryInterface = this.categoryFactoryInterface.getRootInstanceFromNode(categoryNode);
             return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
     }
 
+    public function getAll(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], CategoryInterface)) {
+            return this.getAll_CategoryInterface(args[0]);
+        }
+        if (args.length == 1) {
+            return this.getAll_Document(args[0]);
+        }
+        if (args.length == 2) {
+            return this.getAll_CategoryInterface_NodeList(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getAll");
+    }
+
     // synchronized
-    public function getAll(categoryInterface : CategoryInterface) : CategoryInterface {
+    public function getAll_CategoryInterface(categoryInterface : CategoryInterface) : CategoryInterface {
         try {
             var document : Document = this.getDoc(categoryInterface);
             return this.getAll(document);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
     }
 
     // synchronized
-    private function getAll(document : Document) : CategoryInterface {
+    private function getAll_Document(document : Document) : CategoryInterface {
         try {
             var categoryNode : Node = DomSearchHelper.getNode(CategoryData.getInstance().NAME, document.getChildNodes());
             var loadedCategoryInterface : CategoryInterface = this.categoryFactoryInterface.getRootInstanceFromNode(categoryNode);
             return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
     }
 
     // synchronized
-    private function getAll(parentCategoryInterface : CategoryInterface, categoryNodeList : NodeList) : CategoryInterface {
+    private function getAll_CategoryInterface_NodeList(parentCategoryInterface : CategoryInterface, categoryNodeList : NodeList) : CategoryInterface {
         try {
             if (categoryNodeList != null) {
                 for (index in 0...categoryNodeList.getLength()) {
                     var categoryNode : Node = categoryNodeList.item(index);
-                    if (categoryNode != null && categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0) {
-                        var categoryInterface : CategoryInterface = (cast this.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode) : CategoryInterface);
+                    if (categoryNode != null && jre.lang.JavaObject.compareTo(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0) {
+                        var categoryInterface : CategoryInterface = (cast this.categoryFactoryInterface.getInstanceFor(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode) : CategoryInterface);
                         parentCategoryInterface.addChild(categoryInterface);
                     }
                 }
             }
             return parentCategoryInterface;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
@@ -155,7 +181,7 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
             if (categoryNodeList != null) {
                 for (index in 0...categoryNodeList.getLength()) {
                     var categoryNode : Node = categoryNodeList.item(index);
-                    if (categoryNode != null && categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0) {
+                    if (categoryNode != null && jre.lang.JavaObject.compareTo(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0) {
                         var categoryPropertiesInterface : CategoryPropertiesInterface = (cast new CategoryProperties(categoryNode) : CategoryPropertiesInterface);
                         loadedCategoryInterface.addChildProperty(categoryPropertiesInterface);
                     }
@@ -163,8 +189,8 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
             }
             return loadedCategoryInterface;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }

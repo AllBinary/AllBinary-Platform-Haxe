@@ -19,6 +19,7 @@ package org.allbinary.business.init.db;
 class HistoryDbInitInfo extends DbInitInfo {
     private static final INITFILE : String = "historydbinitdata.dat";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(HistoryDbInitInfo);
         if (args.length == 0) {
             super(INITFILE, true);
             this._newHistoryDbInitInfo0();

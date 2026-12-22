@@ -32,9 +32,36 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLCapabilities {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OpenGLCapabilities();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : OpenGLCapabilities = new OpenGLCapabilities();
+    #if cpp
+    private static var jvalue_instance : OpenGLCapabilities;
+    private static function get_instance() : OpenGLCapabilities { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OpenGLCapabilities
+    #else
+    private static final instance : OpenGLCapabilities = new OpenGLCapabilities()
+    #end
+    ;
     public static function getInstance() : OpenGLCapabilities {
         return OpenGLCapabilities.instance;
     }
@@ -95,7 +122,8 @@ class OpenGLCapabilities {
             final stringBuffer : StringMaker = new StringMaker();
             this.glVersionString = gl.glGetString(javax.microedition.khronos.opengles.GL10.GL10Fields.GL_VERSION);
             final GL_SHADING_LANGUAGE_VERSION : Int = 0x8b8c;
-            this.glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
+            final fixedES : Bool = this.glVersionString != null && (StringTools.startsWith(this.glVersionString, "OpenGL ES-CM 1.") || StringTools.startsWith(this.glVersionString, "OpenGL ES-CL 1.") || StringTools.startsWith(this.glVersionString, "OpenGL ES 1."));
+            this.glShaderVersionString = (fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE_VERSION));
             if (this.glShaderVersionString == null) {
                 this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
             }
@@ -105,7 +133,7 @@ class OpenGLCapabilities {
                     if (startIndex >= 0) {
                         this.glShaderVersionString = this.glShaderVersionString.substring(startIndex + 1);
                     }
-                    this.shaderVersion = Std.parseInt(StringTools.replace(this.glShaderVersionString, jre.lang.JavaString.text(CommonSeps.getInstance().PERIOD), jre.lang.JavaString.text(StringUtil.getInstance().EMPTY_STRING)));
+                    this.shaderVersion = jre.lang.Integer.parseInt(StringTools.replace(this.glShaderVersionString, jre.lang.JavaString.text(CommonSeps.getInstance().PERIOD), jre.lang.JavaString.text(StringUtil.getInstance().EMPTY_STRING)));
                 }
             } catch (e : haxe.Exception) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -142,6 +170,14 @@ class OpenGLCapabilities {
                 this.glVersion = this.VERSION_1_0;
             } else if (this.glVersionString.indexOf(" 1.1") >= 0) {
                 this.glVersion = this.VERSION_1_1;
+            } else if (StringTools.startsWith(this.glVersionString, "OpenGL ES 2.0")) {
+                this.glVersion = this.VERSION_2_0;
+            } else if (StringTools.startsWith(this.glVersionString, "OpenGL ES 3.0")) {
+                this.glVersion = this.VERSION_3_0;
+            } else if (StringTools.startsWith(this.glVersionString, "OpenGL ES 3.1")) {
+                this.glVersion = this.VERSION_3_1;
+            } else if (StringTools.startsWith(this.glVersionString, "OpenGL ES 3.2")) {
+                this.glVersion = this.VERSION_3_2;
             } else {
                 this.glVersion = this.VERSION_UNK;
             }

@@ -1,14 +1,16 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.system.os.env;
 
-//import java.io.BufferedReader;
-//import java.io.InputStreamReader;
-//import java.util.Properties;
+import jre.io.BufferedReader;
+import jre.io.InputStreamReader;
+import jre.util.Properties;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.os.GenericOperatingSystem;
 import org.allbinary.logic.system.os.OperatingSystemFactory;
 import org.allbinary.logic.system.os.OperatingSystems;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class RuntimeEnvironmentVariables {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -37,25 +39,25 @@ class RuntimeEnvironmentVariables {
             var operatingSystems : OperatingSystems = OperatingSystems.getInstance();
             if (Reflect.compare(osName, operatingSystems.LINUX) == 0) {
                 process = Runtime.getRuntime().exec(linuxCommand);
-            } else if (osName.indexOf(operatingSystems.WINDOWS) >= 0) {
+            } else if (osName.indexOf(jre.lang.JavaString.text(operatingSystems.WINDOWS)) >= 0) {
                 process = Runtime.getRuntime().exec(windowsCommand);
             } else if (Reflect.compare(osName, operatingSystems.SOLARIS) == 0) {
                 process = Runtime.getRuntime().exec(solarisCommand);
             } else {
-                throw new haxe.Exception();
+                throw new jre.lang.JavaException();
             }
             var processInputStreamReader : InputStreamReader = new InputStreamReader(process.getInputStream());
             var bufferedReader : BufferedReader = new BufferedReader(processInputStreamReader);
             var keyValuePair : String = null;
             while (((keyValuePair = bufferedReader.readLine())) != null) {
-                var index : Int = keyValuePair.indexOf("=".code);
+                var index : Int = keyValuePair.indexOf(String.fromCharCode("=".code));
                 var key : String = keyValuePair.substring(0, index);
                 var value : String = keyValuePair.substring(index + 1);
                 environmentVariables.put(key, value);
             }
             return environmentVariables;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e);
             }
             return null;
@@ -66,7 +68,7 @@ class RuntimeEnvironmentVariables {
         try {
             return System.getProperty("java.io.tmpdir");
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getTempDir()", e);
             }
             return null;
@@ -77,7 +79,7 @@ class RuntimeEnvironmentVariables {
         try {
             return System.getProperty("java.library.path");
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getLibraryPath()", e);
             }
             return null;
@@ -88,7 +90,7 @@ class RuntimeEnvironmentVariables {
         try {
             return System.getProperty("java.class.path");
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getClassPath()", e);
             }
             return null;
@@ -100,7 +102,7 @@ class RuntimeEnvironmentVariables {
             var existingPath : String = this.getLibraryPath();
             System.setProperty("java.library.path", libPath + ":" + existingPath);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateLibraryPath()", e);
             }
         }
@@ -110,7 +112,7 @@ class RuntimeEnvironmentVariables {
         try {
             return System.getProperty("user.home");
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserHome()", e);
             }
             return null;
@@ -121,7 +123,7 @@ class RuntimeEnvironmentVariables {
         try {
             return System.getProperty("user.dir");
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserDir()", e);
             }
             return null;
@@ -131,7 +133,7 @@ class RuntimeEnvironmentVariables {
     public function set() : Void {
         try {
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e);
             }
         }
@@ -145,16 +147,16 @@ class RuntimeEnvironmentVariables {
             var osName : String = operatingSystemInterface.getName();
             var windowsCommand : String = "cmd.exe /c set" + var_ + "=" + val;
             if (Reflect.compare(osName, operatingSystems.LINUX) == 0) {
-                throw new haxe.Exception();
-            } else if (osName.indexOf(operatingSystems.WINDOWS) >= 0) {
+                throw new jre.lang.JavaException();
+            } else if (osName.indexOf(jre.lang.JavaString.text(operatingSystems.WINDOWS)) >= 0) {
                 process = Runtime.getRuntime().exec(windowsCommand);
             } else if (Reflect.compare(osName, operatingSystems.SOLARIS) == 0) {
-                throw new haxe.Exception();
+                throw new jre.lang.JavaException();
             } else {
-                throw new haxe.Exception();
+                throw new jre.lang.JavaException();
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().OSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setVariable()", e);
             }
         }

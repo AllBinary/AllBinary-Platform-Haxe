@@ -24,8 +24,35 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.java.bool.BooleanUtil;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InitInfo {
-    private static final instance : InitInfo = new InitInfo();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InitInfo();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InitInfo;
+    private static function get_instance() : InitInfo { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InitInfo
+    #else
+    private static final instance : InitInfo = new InitInfo()
+    #end
+    ;
     public static function getInstance() : InitInfo {
         return InitInfo.instance;
     }

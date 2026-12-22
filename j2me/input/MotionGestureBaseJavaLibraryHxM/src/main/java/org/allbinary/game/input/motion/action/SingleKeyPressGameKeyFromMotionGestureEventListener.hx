@@ -26,7 +26,7 @@ import org.allbinary.logic.util.event.EventStrings;
 import org.allbinary.string.CommonStrings;
 
 class SingleKeyPressGameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEventListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public override function onEvent(eventObject : AllBinaryEventObject) : Void {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
@@ -44,6 +44,7 @@ class SingleKeyPressGameKeyFromMotionGestureEventListener extends CompleteMotion
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

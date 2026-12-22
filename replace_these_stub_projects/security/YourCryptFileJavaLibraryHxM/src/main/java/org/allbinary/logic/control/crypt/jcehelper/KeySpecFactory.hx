@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.crypt.jcehelper;
 
-//import java.security.spec.KeySpec;
+import jre.security.spec.KeySpec;
 
 class KeySpecFactory {
     public static final DES : String = "DES";

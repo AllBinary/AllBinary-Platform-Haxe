@@ -25,10 +25,12 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class BasicMenuInputProcessor extends PlayerGameInput implements BaseMotionGestureEventListener {
-    public final motionGestureEventList : BasicArrayList = new BasicArrayListD();
-    private var canvas : Canvas = NullCanvas.NULL_CANVAS;
+    public final motionGestureEventList : BasicArrayList;
+    private var canvas : Canvas;
     public function new(gameKeyEventList : BasicArrayList, playerInputId : Int, gameCanvas : Canvas) {
         super(gameKeyEventList, new BasicArrayListD(), playerInputId);
+        this.motionGestureEventList = new BasicArrayListD();
+        this.canvas = NullCanvas.NULL_CANVAS;
         this.canvas = gameCanvas;
     }
 

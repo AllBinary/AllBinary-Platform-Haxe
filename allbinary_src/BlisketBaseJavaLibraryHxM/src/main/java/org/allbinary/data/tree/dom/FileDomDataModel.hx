@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tree.dom;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tables.TableMappingInterface;
 import org.allbinary.logic.io.file.AbFile;
 import org.w3c.dom.Document;
@@ -30,7 +30,7 @@ class FileDomDataModel implements DomNodeInterface {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var tableMappingInterface : TableMappingInterface = (cast new FileTableMapping(this.file) : TableMappingInterface);
-        var hashMap : HashMap = tableMappingInterface.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = tableMappingInterface.toHashMap();
         return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap);
     }
 

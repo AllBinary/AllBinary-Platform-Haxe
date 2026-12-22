@@ -17,8 +17,35 @@ package org.allbinary.game.layer.unit;
 
 import org.allbinary.string.CommonLabels;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UnitWaypointStrings {
-    private static final instance : UnitWaypointStrings = new UnitWaypointStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new UnitWaypointStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : UnitWaypointStrings;
+    private static function get_instance() : UnitWaypointStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : UnitWaypointStrings
+    #else
+    private static final instance : UnitWaypointStrings = new UnitWaypointStrings()
+    #end
+    ;
     public static function getInstance() : UnitWaypointStrings {
         return UnitWaypointStrings.instance;
     }

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.ai.path;
 
-//import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.direction.Direction;
 import org.allbinary.direction.DirectionFactory;
 import org.allbinary.math.AngleIncrementInfo;
@@ -33,7 +33,7 @@ class BasicDirectionAIHelper {
         var keyDirection : Int = -1;
         final directionAngle : Int = this.angleInfo.getAngleIncrementInfo().getFrameAngle(frame);
         final angle : Int = this.angleInfo.getAngle();
-        final degrees : Int = Math.abs(directionAngle - angle);
+        final degrees : Int = jre.lang.JavaMath.iabs(directionAngle - angle);
         if (degrees < 180) {
             if (angle > directionAngle) {
                 keyDirection = Canvas.LEFT;
@@ -51,9 +51,9 @@ class BasicDirectionAIHelper {
     }
 
     private function getAIKeyPressed(frame : Null<Int>) : Int {
-        final angle : Int = Std.int(this.angleInfo.getAngleIncrementInfo().getFrameAngle(Std.int(frame)));
+        final angle : Int = (((jre.lang.JavaNumber.toInt(this.angleInfo.getAngleIncrementInfo().getFrameAngle(jre.lang.JavaNumber.toInt(frame)))) << 16) >> 16);
         if (this.angleInfo.getAngle() != angle) {
-            return this.turnAI(Std.int(frame));
+            return this.turnAI(jre.lang.JavaNumber.toInt(frame));
         } else {
             return Canvas.UP;
         }

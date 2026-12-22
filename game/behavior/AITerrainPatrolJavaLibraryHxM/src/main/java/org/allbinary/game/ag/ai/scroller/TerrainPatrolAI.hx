@@ -28,11 +28,13 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 
 class TerrainPatrolAI extends PacePatrolAI {
-    private final terrainEventListener : TerrainEventListener = new TerrainEventListener();
-    private final DOWN : Angle = AngleFactory.getInstance().DOWN;
+    private final terrainEventListener : TerrainEventListener;
+    private final DOWN : Angle;
     private final CLIFF : BasicTerrainInfo;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(hashtable, ownerLayerInterface, gameInput);
+        this.terrainEventListener = new TerrainEventListener();
+        this.DOWN = AngleFactory.getInstance().DOWN;
         this.CLIFF = new BasicTerrainInfo(this.DOWN);
         TerrainEventHandler.getInstance(ownerLayerInterface).addListener(this.terrainEventListener);
         this.terrainEventListener.onTerrainEvent(TerrainEventCircularStaticPool.getInstance().getNext(this.CLIFF));

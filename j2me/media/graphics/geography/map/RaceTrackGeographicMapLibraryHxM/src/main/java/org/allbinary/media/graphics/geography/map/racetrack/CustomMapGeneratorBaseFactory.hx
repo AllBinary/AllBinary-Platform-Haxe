@@ -16,8 +16,35 @@
 package org.allbinary.media.graphics.geography.map.racetrack;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CustomMapGeneratorBaseFactory {
-    private static final instance : CustomMapGeneratorBaseFactory = new CustomMapGeneratorBaseFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CustomMapGeneratorBaseFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CustomMapGeneratorBaseFactory;
+    private static function get_instance() : CustomMapGeneratorBaseFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CustomMapGeneratorBaseFactory
+    #else
+    private static final instance : CustomMapGeneratorBaseFactory = new CustomMapGeneratorBaseFactory()
+    #end
+    ;
     public static function getInstance() : CustomMapGeneratorBaseFactory {
         return CustomMapGeneratorBaseFactory.instance;
     }

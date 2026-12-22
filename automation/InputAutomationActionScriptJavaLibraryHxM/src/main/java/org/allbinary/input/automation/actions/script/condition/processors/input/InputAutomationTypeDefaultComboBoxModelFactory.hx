@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import java.util.Set;
-//import javax.swing.*;
+import jre.util.Set;
+//import javax.swing.DefaultComboBoxModel;
 import org.allbinary.input.automation.robot.InputRobotFactory;
 
 class InputAutomationTypeDefaultComboBoxModelFactory {
@@ -26,7 +26,7 @@ class InputAutomationTypeDefaultComboBoxModelFactory {
     // throws Exception
     public static function getInstance() : DefaultComboBoxModel {
         var defaultComboBoxModel : DefaultComboBoxModel = new DefaultComboBoxModel();
-        var set : Set = InputRobotFactory.getInstance().get().keySet();
+        var set : Set<Dynamic> = InputRobotFactory.getInstance().get().keySet();
         final nameArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = nameArray.length;
         for (index in 0...size) {

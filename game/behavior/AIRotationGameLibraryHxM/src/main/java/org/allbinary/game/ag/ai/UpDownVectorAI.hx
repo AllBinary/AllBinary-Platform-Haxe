@@ -25,9 +25,10 @@ import org.allbinary.logic.math.BasicDecimal;
 
 class UpDownVectorAI extends BasicAI {
     private final velocityInterface : BasicVelocityProperties;
-    private var index : Int = 0;
+    private var index : Int;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.index = 0;
         final velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface = (cast this.getOwnerLayerInterface() : VelocityInterfaceCompositeInterface);
         this.velocityInterface = velocityInterfaceCompositeInterface.getVelocityProperties();
         this.velocityInterface.getVelocityYBasicDecimalP().setint(0);

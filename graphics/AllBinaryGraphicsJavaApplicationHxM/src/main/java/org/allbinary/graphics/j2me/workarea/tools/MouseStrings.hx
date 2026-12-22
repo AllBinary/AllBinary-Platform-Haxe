@@ -17,8 +17,35 @@ package org.allbinary.graphics.j2me.workarea.tools;
 
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MouseStrings {
-    private static final instance : MouseStrings = new MouseStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MouseStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : MouseStrings;
+    private static function get_instance() : MouseStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MouseStrings
+    #else
+    private static final instance : MouseStrings = new MouseStrings()
+    #end
+    ;
     public static function getInstance() : MouseStrings {
         return MouseStrings.instance;
     }

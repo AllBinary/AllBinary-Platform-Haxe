@@ -19,7 +19,7 @@ import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway
 import org.allbinary.data.tree.dom.DomNodeInterface;
 
 interface PaymentGatewayDomNodeFactoryInterface {
-    function getInstance(paymentGatewayInterface : PaymentGatewayInterface) : DomNodeInterface;
+    function getInstanceFor(paymentGatewayInterface : PaymentGatewayInterface) : DomNodeInterface;
 
 }
 

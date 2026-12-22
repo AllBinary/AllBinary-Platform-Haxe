@@ -23,11 +23,14 @@ import org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGate
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.admin.payment.gateway.PaymentGatewayViewAbstract;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class SelectNewView extends PaymentGatewayViewAbstract {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_SelectNewView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_SelectNewView = LogUtil.getInstance();
     }
 
     // throws Exception
@@ -38,8 +41,8 @@ class SelectNewView extends PaymentGatewayViewAbstract {
             var allGatewaysLessExisting : BasicArrayList = BasicPaymentTypeUtil.getInstance().difference(existingGateways);
             return new PaymentGatewaysView(this.getTransformInfoInterface(), allGatewaysLessExisting).view();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_SelectNewView.put(this.commonStrings.EXCEPTION, this, "view", e);
             }
             throw e;
         }

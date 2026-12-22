@@ -17,8 +17,35 @@ package org.allbinary.data.tables;
 
 import org.allbinary.string.CommonPhoneStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TableDataFactory {
-    private static final instance : TableDataFactory = new TableDataFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TableDataFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TableDataFactory;
+    private static function get_instance() : TableDataFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TableDataFactory
+    #else
+    private static final instance : TableDataFactory = new TableDataFactory()
+    #end
+    ;
     public static function getInstance() : TableDataFactory {
         return TableDataFactory.instance;
     }

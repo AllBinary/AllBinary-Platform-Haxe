@@ -20,12 +20,14 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class StartIntermissionProcessor extends Processor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private var gameCanvas : AllBinaryGameCanvas;
     private final WAIT : haxe.Int64 = 5000;
     public function new(gameCanvas : AllBinaryGameCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
         this.gameCanvas = gameCanvas;
     }
 

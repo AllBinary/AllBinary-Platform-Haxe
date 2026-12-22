@@ -19,9 +19,10 @@ import org.allbinary.game.layer.CollidableCompositeLayer;
 
 class DestroyableSimpleBehavior extends DestroyableBaseBehavior {
     public final ownerLayer : CollidableCompositeLayer;
-    private var destroyed : Bool = false;
+    private var destroyed : Bool;
     public function new(ownerLayer : CollidableCompositeLayer) {
         super();
+        this.destroyed = false;
         this.ownerLayer = ownerLayer;
     }
 

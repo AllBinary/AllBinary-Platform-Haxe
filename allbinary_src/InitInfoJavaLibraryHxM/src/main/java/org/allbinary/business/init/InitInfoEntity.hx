@@ -120,7 +120,14 @@ class InitInfoEntity extends InitSql {
         }
     }
 
-    public override function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         if (super.createTable(this.tableData)) {
             return this.tableName_InitInfoEntity + this.CREATED_SUCCESS;
         } else {

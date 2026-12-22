@@ -24,7 +24,7 @@ import org.allbinary.business.advertisement.search.AdvertisementSearchInterface;
 class AdvertisementCampaigns implements AdvertisementCampaignsInterface {
     private var advertisementsVector : BasicArrayList;
     public function new(vector : BasicArrayList) {
-        this.advertisementsVector = this.advertisementsVector;
+        // this.advertisementsVector = this.advertisementsVector; (assigns the value to itself)
     }
 
     public function add(advertisementInterface : AdvertisementInterface) : Void {

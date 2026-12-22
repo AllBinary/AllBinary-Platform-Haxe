@@ -21,20 +21,47 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SpriteSplitterUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SpriteSplitterUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : SpriteSplitterUtil = new SpriteSplitterUtil();
+    #if cpp
+    private static var jvalue_instance : SpriteSplitterUtil;
+    private static function get_instance() : SpriteSplitterUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SpriteSplitterUtil
+    #else
+    private static final instance : SpriteSplitterUtil = new SpriteSplitterUtil()
+    #end
+    ;
     public static function getInstance() : SpriteSplitterUtil {
         return SpriteSplitterUtil.instance;
     }
 
     private final commonSeps : CommonSeps = CommonSeps.getInstance();
     private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final ANIMATIONS_LABELS : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(["Row Total:", "Column Total:", "Column Total:", "Row Total:", "Column Total:", "Row Total:"]);
+    public final ANIMATIONS_LABELS : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy((["Row Total:", "Column Total:", "Column Total:", "Row Total:", "Column Total:", "Row Total:"] : Array<String>));
     public final DIRECTIONAL_ANIMATIONS : String = "Directional DLRU";
     public final HORIZONTAL_ANIMATIONS : String = "Horizontal Animations";
     public final HORIZONTAL_SPRITE : String = "Horizontal A=R=Y F=C=X";
-    private final ROW_NAME : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(["idle", "walk", "attack", "defeat"]);
+    private final ROW_NAME : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy((["idle", "walk", "attack", "defeat"] : Array<String>));
     private final _ROW : String = "_row";
     // throws Exception
     public function process(imageProcessorInput : ImageProcessorInput, totalFrames : Int, totalAnimations : Int, widthReduction : Int, heightReduction : Int, increaseWidth : Int, increaseHeight : Int, spriteType : String, visitor : ImageProcessedVisitor) : Void {
@@ -45,8 +72,8 @@ class SpriteSplitterUtil {
             bufferedImage = bufferedImageArray[index];
             this.logUtil.putF(spriteType, this, this.commonStrings.RUN);
             if (spriteType == this.HORIZONTAL_SPRITE) {
-                final cellHeight : Int = bufferedImage.getHeight() / totalAnimations;
-                final cellWidth : Int = bufferedImage.getWidth() / totalFrames;
+                final cellHeight : Int = jre.lang.JavaNumber.divide(bufferedImage.getHeight(), totalAnimations);
+                final cellWidth : Int = jre.lang.JavaNumber.divide(bufferedImage.getWidth(), totalFrames);
                 final columns : Int = totalFrames;
                 final rows : Int = totalAnimations;
                 generatedBufferedImageArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...rows) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...columns) null])]);
@@ -64,7 +91,7 @@ class SpriteSplitterUtil {
                         if (increaseWidth != 0 || increaseHeight != 0) {
                             generatedBufferedImageArray[index2][index3] = imageUtil.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], cellWidth + increaseWidth, cellHeight + increaseHeight, false, true);
                         }
-                        nameEnding = new StringMaker().appendint(index2).append(this.commonSeps.UNDERSCORE).appendint(index3).toString();
+                        nameEnding = Std.string(new StringMaker().appendint(index2).append(this.commonSeps.UNDERSCORE).appendint(index3));
                         visitor.visit(generatedBufferedImageArray[index2][index3], nameEnding, index);
                     }
                 }
@@ -79,7 +106,7 @@ class SpriteSplitterUtil {
                     final tempBufferedImageArray : haxe.ds.Vector<BufferedImage> = haxe.ds.Vector.fromArrayCopy([for (index in 0...columns) null]);
                     for (index3 in 0...columns) {
                         tempBufferedImageArray[index3] = generatedBufferedImageArray[index2][index3];
-                        nameEnding = new StringMaker().appendint(index2).append(this.commonSeps.UNDERSCORE).appendint(1).append(this._ROW).toString();
+                        nameEnding = Std.string(new StringMaker().appendint(index2).append(this.commonSeps.UNDERSCORE).appendint(1).append(this._ROW));
                     }
                     final generatedBufferedImage : BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties);
                     visitor.visit(generatedBufferedImage, nameEnding, index);
@@ -87,8 +114,8 @@ class SpriteSplitterUtil {
             } else if (spriteType == HORIZONTAL_ANIMATIONS) {
             } else if (spriteType == this.DIRECTIONAL_ANIMATIONS) {
                 final totalFrames2 : Int = 4;
-                final cellHeight : Int = bufferedImage.getHeight() / totalFrames2;
-                final cellWidth : Int = bufferedImage.getWidth() / totalAnimations;
+                final cellHeight : Int = jre.lang.JavaNumber.divide(bufferedImage.getHeight(), totalFrames2);
+                final cellWidth : Int = jre.lang.JavaNumber.divide(bufferedImage.getWidth(), totalAnimations);
                 final columns : Int = totalAnimations;
                 final rows : Int = totalFrames2;
                 generatedBufferedImageArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...rows) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...columns) null])]);
@@ -104,7 +131,7 @@ class SpriteSplitterUtil {
                         if (increaseWidth != 0 || increaseHeight != 0) {
                             generatedBufferedImageArray[index2][index3] = ImageUtil.getInstance().createBufferedImageAllowTranslate(generatedBufferedImageArray[index2][index3], cellWidth + increaseWidth, cellHeight + increaseHeight, false, true);
                         }
-                        nameEnding = new StringMaker().append(this.commonStrings.DIRECTION_NAME[index2]).append(this.commonSeps.UNDERSCORE).appendint(index3).toString();
+                        nameEnding = Std.string(new StringMaker().append(this.commonStrings.DIRECTION_NAME[index2]).append(this.commonSeps.UNDERSCORE).appendint(index3));
                         visitor.visit(generatedBufferedImageArray[index2][index3], nameEnding, index);
                     }
                 }
@@ -119,7 +146,7 @@ class SpriteSplitterUtil {
                     final tempBufferedImageArray : haxe.ds.Vector<BufferedImage> = haxe.ds.Vector.fromArrayCopy([for (index in 0...columns) null]);
                     for (index3 in 0...columns) {
                         tempBufferedImageArray[index3] = generatedBufferedImageArray[index2][index3];
-                        nameEnding = new StringMaker().append(this.commonStrings.DIRECTION_NAME[index2]).append(this.commonSeps.UNDERSCORE).appendint(1).append(this._ROW).toString();
+                        nameEnding = Std.string(new StringMaker().append(this.commonStrings.DIRECTION_NAME[index2]).append(this.commonSeps.UNDERSCORE).appendint(1).append(this._ROW));
                     }
                     final generatedBufferedImage : BufferedImage = ImageUnifierUtil.getInstance().getImage(tempBufferedImageArray, imageUnifierProperties);
                     visitor.visit(generatedBufferedImage, nameEnding, index);

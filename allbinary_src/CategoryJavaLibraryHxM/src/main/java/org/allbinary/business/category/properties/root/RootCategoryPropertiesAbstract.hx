@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.properties.root;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.category.CategoryData;
@@ -43,37 +43,49 @@ class RootCategoryPropertiesAbstract implements RootCategoryPropertiesInterface 
 
     // throws Exception
     public function setValue(value : String) : Void {
-        throw new haxe.Exception("No Value Allowed");
+        throw new jre.lang.JavaException("No Value Allowed");
+    }
+
+    public function setRootFilePath(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+            this.setRootFilePath_AbPath(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.setRootFilePath_String(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setRootFilePath");
     }
 
     // throws Exception
-    public function setRootFilePath(value : AbPath) : Void {
-        throw new haxe.Exception();
+    public function setRootFilePath_AbPath(value : AbPath) : Void {
+        throw new jre.lang.JavaException();
     }
 
     // throws Exception
-    public function setRootFilePath(value : String) : Void {
-        throw new haxe.Exception("No Value Allowed");
+    public function setRootFilePath_String(value : String) : Void {
+        throw new jre.lang.JavaException("No Value Allowed");
     }
 
     // throws Exception
     public function getRootFilePath() : AbPath {
-        throw new haxe.Exception("No Value Allowed");
+        throw new jre.lang.JavaException("No Value Allowed");
     }
 
     // throws Exception
     public function isRealRoot() : Bool {
-        throw new haxe.Exception("No A Real Root");
+        throw new jre.lang.JavaException("No A Real Root");
     }
 
     // throws Exception
     public function isRoot() : Bool {
-        throw new haxe.Exception("Root but not implemented");
+        throw new jre.lang.JavaException("Root but not implemented");
     }
 
     // throws Exception
     public function getWebAppPath(categoryHierarchyInterface : CategoryHierarchyInterface) : String {
-        throw new haxe.Exception("Not Root");
+        throw new jre.lang.JavaException("Not Root");
     }
 
     public function getPath(categoryHierarchyInterface : CategoryHierarchyInterface) : AbPath {
@@ -88,8 +100,8 @@ class RootCategoryPropertiesAbstract implements RootCategoryPropertiesInterface 
         return true;
     }
 
-    public function toHashMap() : HashMap {
-        var categoryHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var categoryHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         categoryHashMap.put(CategoryData.getInstance().NAME, this.category);
         return categoryHashMap;
     }

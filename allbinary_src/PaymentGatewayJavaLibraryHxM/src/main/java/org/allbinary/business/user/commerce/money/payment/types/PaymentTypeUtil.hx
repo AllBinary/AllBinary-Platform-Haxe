@@ -36,12 +36,21 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentTypeUtil {
     public final logUtil : LogUtil = LogUtil.getInstance();
     private static final instance : PaymentTypeUtil = new PaymentTypeUtil();
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        return true;
+    }
+    #else
     static function __init__() {
     }
+    #end
     public static function getInstance() : PaymentTypeUtil {
         return PaymentTypeUtil.instance;
     }
@@ -79,16 +88,16 @@ class PaymentTypeUtil {
         var size : Int = this.paymentTypeVector.size();
         for (i in 0...size) {
             var paymentType : PaymentType = (cast this.paymentTypeVector.get(i) : PaymentType);
-            if (paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0) {
+            if (jre.lang.JavaObject.compareTo(paymentType.getBasicPaymentType().getName(), paymentTypeString) == 0) {
                 return paymentType;
             }
         }
-        throw new haxe.Exception("Unknown PaymentType: " + paymentTypeString);
+        throw new jre.lang.JavaException("Unknown PaymentType: " + paymentTypeString);
     }
 
     // throws Exception
     public function initDefault(storeName : String) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
             this.logUtil.putF("initDefault Payment: " + this.defaultName, this, "initDefault");
         }
         if (StringValidationUtil.getInstance().isEmpty(this.defaultName)) {
@@ -106,7 +115,7 @@ class PaymentTypeUtil {
                 var node : Node = nodeList.item(index);
                 var defaultPaymentGatewayNode : Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes());
                 var defaultPaymentGatewayNodeValue : String = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                     this.logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, this, "initDefault");
                 }
                 if (!StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)) {
@@ -118,14 +127,14 @@ class PaymentTypeUtil {
 
     // throws Exception
     public function getDefault(storeName : String) : PaymentType {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
             this.logUtil.putF(this.commonStrings.START, this, "getDefault");
         }
         this.initDefault(storeName);
         if (!StringValidationUtil.getInstance().isEmpty(this.defaultName)) {
             return this.get(this.defaultName);
         }
-        throw new haxe.Exception("No Default: " + this.defaultName);
+        throw new jre.lang.JavaException("No Default: " + this.defaultName);
     }
 
     public function isContain(paymentType : PaymentType) : Bool {

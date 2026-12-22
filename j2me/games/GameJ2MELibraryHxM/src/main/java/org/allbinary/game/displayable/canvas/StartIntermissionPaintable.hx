@@ -32,8 +32,8 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 
 class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
-    public final fontDebugFactory : FontDebugFactory = FontDebugFactory.getInstance();
-    public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
+    public final fontDebugFactory : FontDebugFactory;
+    public final basicSetColorUtil : BasicColorSetUtil;
     public final gameCanvas : AllBinaryGameCanvas;
     public final stringArray : haxe.ds.Vector<String>;
     public final fontSize : Int;
@@ -41,16 +41,23 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     public final lastWidth : haxe.ds.Vector<Int>;
     private final updateMyFontProcessor : MyFontProcessor;
     private var myFontProcessor : MyFontProcessor;
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK;
+    private var basicColor : BasicColor;
     private var color : Int;
-    public var lineYOffsetArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_INT_ARRAY;
-    private var hasChanged : Bool = true;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    public var lineYOffsetArray : haxe.ds.Vector<Int>;
+    private var hasChanged : Bool;
+    private var anchor : Int;
     public var fontHeightP : Int = 0;
     public function new(gameCanvas : AllBinaryGameCanvas, stringArray : haxe.ds.Vector<String>, basicColor : BasicColor, font : Font) {
         super();
+        this.fontDebugFactory = FontDebugFactory.getInstance();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.basicColor = BasicColorFactory.getInstance().BLACK;
+        this.lineYOffsetArray = NullUtil.getInstance().NULL_INT_ARRAY;
+        this.hasChanged = true;
+        this.anchor = Anchor.TOP_LEFT;
+        this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
         this.gameCanvas = gameCanvas;
         this.stringArray = stringArray;
         this.lastWidth = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.stringArray.length) 0]);
@@ -89,7 +96,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     }
 
     private final BEGIN_LEVEL : String = "Begin Level ";
-    private final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
+    private final EMPTY_STRING : String;
     public override function update_() : Void {
         var level : Int = this.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel();
         this.stringArray[0] = Std.string(new StringMaker().append(this.BEGIN_LEVEL).appendint(level));

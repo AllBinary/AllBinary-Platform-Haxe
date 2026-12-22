@@ -20,7 +20,7 @@ import org.allbinary.business.user.commerce.money.payment.types.TenderType;
 
 interface PaymentTransactionInterfaceFactoryInterface {
     // throws Exception
-    function getInstance(orderHistory : OrderHistory) : PaymentTransactionInterface;
+    function getInstanceFor(orderHistory : OrderHistory) : PaymentTransactionInterface;
 
     // throws Exception
     function getSaleTransaction(tenderType : TenderType) : PaymentTransactionInterface;

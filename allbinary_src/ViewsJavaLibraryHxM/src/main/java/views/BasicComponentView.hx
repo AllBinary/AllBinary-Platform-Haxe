@@ -27,6 +27,8 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicComponentView implements TransformInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -35,7 +37,7 @@ class BasicComponentView implements TransformInterface {
     private var transformDocumentInterface : TransformDocumentInterface = null;
     private var transformInfoInterface : TransformInfoInterface = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
         }
         this.setTransformInfoInterface(transformInfoInterface);
@@ -77,14 +79,21 @@ class BasicComponentView implements TransformInterface {
         return this.getTransformDocumentInterface().getDoc();
     }
 
+    public function view(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.view_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: view");
+    }
+
     // throws Exception
-    public function view() : String {
+    public function view_() : String {
         try {
             var success : String = XmlDocumentHelper.toString(this.getDoc());
             var result : String = new BasicTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;

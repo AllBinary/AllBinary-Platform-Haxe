@@ -56,13 +56,14 @@ class FeaturedResourceRelativeRelationshipFactory extends FeaturedResourceFactor
     ;
     public function new() {
         super();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
     }
 
     public static function getInstance() : FeaturedResourceRelativeRelationshipFactory {
         return FeaturedResourceRelativeRelationshipFactory.INSTANCE;
     }
 
-    private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
+    private final basicArrayListUtil : BasicArrayListUtil;
     // throws Exception
     public function getRelativeRelationshipList(resource : String, layer : AllBinaryLayer) : BasicArrayList {
         final featureReleaseList : BasicArrayList = this.getList();

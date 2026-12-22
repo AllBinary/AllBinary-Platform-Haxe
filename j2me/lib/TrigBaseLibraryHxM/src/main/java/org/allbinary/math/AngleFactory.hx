@@ -72,26 +72,26 @@ class AngleFactory {
         this.angleArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.TOTAL_ANGLE) null]);
         this.NOT_ANGLE = new NamedAngle(this.NEGATIVE_ONE, CommonStrings.getInstance().EMPTY);
         final commonPhoneStrings : CommonPhoneStrings = CommonPhoneStrings.getInstance();
-        final total : Int = this.angleArray.length;
+        final total : Int = (((this.angleArray.length) << 16) >> 16);
         this.UP = new NamedAngle(0, commonPhoneStrings.UP);
         this.angleArray[0] = this.UP;
         for (index in 1...90) {
-            this.angleArray[index] = new Angle(index);
+            this.angleArray[index] = new Angle((((index) << 16) >> 16));
         }
         this.RIGHT = new NamedAngle(90, commonPhoneStrings.RIGHT);
         this.angleArray[90] = this.RIGHT;
         for (index in 91...180) {
-            this.angleArray[index] = new Angle(index);
+            this.angleArray[index] = new Angle((((index) << 16) >> 16));
         }
         this.DOWN = new NamedAngle(180, commonPhoneStrings.DOWN);
         this.angleArray[180] = this.DOWN;
         for (index in 181...270) {
-            this.angleArray[index] = new Angle(index);
+            this.angleArray[index] = new Angle((((index) << 16) >> 16));
         }
         this.LEFT = new NamedAngle(270, commonPhoneStrings.LEFT);
         this.angleArray[270] = this.LEFT;
         for (index in 271...total) {
-            this.angleArray[index] = new Angle(index);
+            this.angleArray[index] = new Angle((((index) << 16) >> 16));
         }
     }
 

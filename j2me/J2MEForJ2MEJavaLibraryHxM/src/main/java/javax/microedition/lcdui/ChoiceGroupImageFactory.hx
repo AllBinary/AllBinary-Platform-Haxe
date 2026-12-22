@@ -17,8 +17,35 @@ package javax.microedition.lcdui;
 
 import org.allbinary.MIDPUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ChoiceGroupImageFactory {
-    private static final instance : ChoiceGroupImageFactory = new ChoiceGroupImageFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ChoiceGroupImageFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ChoiceGroupImageFactory;
+    private static function get_instance() : ChoiceGroupImageFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ChoiceGroupImageFactory
+    #else
+    private static final instance : ChoiceGroupImageFactory = new ChoiceGroupImageFactory()
+    #end
+    ;
     public static function getInstance() : ChoiceGroupImageFactory {
         return ChoiceGroupImageFactory.instance;
     }

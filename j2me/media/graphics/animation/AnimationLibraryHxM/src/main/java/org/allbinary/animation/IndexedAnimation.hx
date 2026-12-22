@@ -20,11 +20,13 @@ import org.allbinary.logic.math.PrimitiveIntUtil;
 import org.allbinary.string.CommonStrings;
 
 class IndexedAnimation extends Animation implements IndexedAnimationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     public final animationBehaviorP : AnimationBehavior;
     public function new(animationBehavior : AnimationBehavior) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
         this.animationBehaviorP = animationBehavior;
     }
 

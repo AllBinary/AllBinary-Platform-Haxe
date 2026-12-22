@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway.transaction;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontFactory;
@@ -40,10 +40,40 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PaymentTransactionInterfaceRequestFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PaymentTransactionInterfaceRequestFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : PaymentTransactionInterfaceRequestFactory = new PaymentTransactionInterfaceRequestFactory();
+    #if cpp
+    private static var jvalue_instance : PaymentTransactionInterfaceRequestFactory;
+    private static function get_instance() : PaymentTransactionInterfaceRequestFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PaymentTransactionInterfaceRequestFactory
+    #else
+    private static final instance : PaymentTransactionInterfaceRequestFactory = new PaymentTransactionInterfaceRequestFactory()
+    #end
+    ;
     public static function getInstance() : PaymentTransactionInterfaceRequestFactory {
         return PaymentTransactionInterfaceRequestFactory.instance;
     }
@@ -53,16 +83,16 @@ class PaymentTransactionInterfaceRequestFactory {
 
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     // throws Exception
-    public function getInstance(transformInfoInterface : TransformInfoInterface) : PaymentTransactionInterface {
+    public function getInstanceFor(transformInfoInterface : TransformInfoInterface) : PaymentTransactionInterface {
         try {
             var httpTransformInfoInterface : TransformInfoHttpInterface = (cast transformInfoInterface : TransformInfoHttpInterface);
             var pageContext : PageContext = httpTransformInfoInterface.getPageContext();
             var httpServletRequest : HttpServletRequest = (cast pageContext.getRequest() : HttpServletRequest);
-            var command : String = httpServletRequest.getParameter(org.allbinary.globals.GLOBALS2.ADMINCOMMAND);
-            if (command != null && Reflect.compare(command, org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
+            var command : String = httpServletRequest.getParameter(GLOBALS2.ADMINCOMMAND);
+            if (command != null && Reflect.compare(command, GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
                 return this.generateFromTestData(transformInfoInterface);
             } else {
-                var propertiesHashMap : HashMap = httpTransformInfoInterface.getPropertiesHashMap();
+                var propertiesHashMap : HashMap<Dynamic, Dynamic> = httpTransformInfoInterface.getPropertiesHashMap();
                 var weblisketSession : WeblisketSession = new WeblisketSession(propertiesHashMap, pageContext);
                 var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName());
                 var order : OrderInterface = weblisketSession.getOrder();
@@ -73,14 +103,14 @@ class PaymentTransactionInterfaceRequestFactory {
                 orderPaymentInfo.setTransactionType(Std.string(TransactionTypeFactory.getInstance().SALE));
                 orderPaymentInfo.setTenderType(Std.string(TenderTypeFactory.getInstance().CREDITCARD));
                 orderReview.setPaymentInfo(orderPaymentInfo);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                     this.logUtil.putF(orderReview.getId(), this, "getPaymentTransactionInterface()");
                 }
-                var paymentTransactionInterface : PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview);
+                var paymentTransactionInterface : PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstanceFor(orderReview);
                 return paymentTransactionInterface;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getPaymentTransactionInterface()", e);
             }
             throw e;
@@ -91,7 +121,7 @@ class PaymentTransactionInterfaceRequestFactory {
     private function generateFromTestData(transformInfoInterface : TransformInfoInterface) : PaymentTransactionInterface {
         try {
             var httpTransformInfoInterface : TransformInfoHttpInterface = (cast transformInfoInterface : TransformInfoHttpInterface);
-            var propertiesHashMap : HashMap = httpTransformInfoInterface.getPropertiesHashMap();
+            var propertiesHashMap : HashMap<Dynamic, Dynamic> = httpTransformInfoInterface.getPropertiesHashMap();
             var pageContext : PageContext = httpTransformInfoInterface.getPageContext();
             var weblisketSession : WeblisketSession = new WeblisketSession(propertiesHashMap, pageContext);
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName());
@@ -147,10 +177,10 @@ class PaymentTransactionInterfaceRequestFactory {
                 orderReview.setId(orderId);
             }
             orderReview.setPaymentInfo(payment);
-            var paymentTransactionInterface : PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstance(orderReview);
+            var paymentTransactionInterface : PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance().getInstanceFor(orderReview);
             return paymentTransactionInterface;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "generatePaymentTransactionInterfaceFromTestData()", e);
             }
             throw e;

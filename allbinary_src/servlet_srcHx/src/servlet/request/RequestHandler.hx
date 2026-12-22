@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package servlet.request;
 
-//import java.io.*;
+import jre.io.PrintWriter;
+import jre.io.IOException;
 //import java.net.*;
 //import javax.servlet.*;
 //import javax.servlet.http.*;
@@ -23,9 +24,12 @@ import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.workflow.WorkFlowInterface;
 import org.allbinary.logic.control.workflow.RequestWorkFlowFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import abcs.globals.URLGLOBALS;
 
 class RequestHandler extends HttpServlet {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     // throws ServletException
     public function init(config : ServletConfig) : Void {
         super.init(config);
@@ -46,15 +50,15 @@ class RequestHandler extends HttpServlet {
             out.flush();
             out.close();
         } catch (e : LicensingException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SERVLETERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SERVLETERROR)) {
                 this.logUtil.put("Servlet LicensingException", this, "processRequest()", e);
             }
-            response.sendRedirect(abcs.globals.URLGLOBALS.LICENSEERRORPAGE);
+            response.sendRedirect(URLGLOBALS.LICENSEERRORPAGE);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SERVLETERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SERVLETERROR)) {
                 this.logUtil.put("Servlet Exception", this, "processRequest()", e);
             }
-            response.sendRedirect(abcs.globals.URLGLOBALS.ERRORPAGE);
+            response.sendRedirect(URLGLOBALS.ERRORPAGE);
         }
     }
 
@@ -74,6 +78,7 @@ class RequestHandler extends HttpServlet {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

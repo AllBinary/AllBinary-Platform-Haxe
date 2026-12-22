@@ -25,10 +25,11 @@ import org.allbinary.graphics.draw.KeyValueDrawString;
 
 class WaypointInfoHudPaintable extends SelectionHudPaintable {
     private final keyvalueDrawString : KeyValueDrawString;
-    public var rtsLayerP : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    public var rtsLayerP : PathFindingLayerInterface;
     private var textLine2Y : Int = 0;
     public function new() {
         super();
+        this.rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
         this.keyvalueDrawString = new KeyValueDrawString("Owner: ", this.textX);
     }
 

@@ -22,10 +22,11 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 @:allow(org.allbinary.thread) class ConcurrentImageLoadingProcessor extends BaseImageLoadingProcessor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final runnable : ABRunnable;
     public function new(imageCache : ImageCache) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.runnable = new CILP_ImageCacheRunnable_0qxk62g(this, imageCache);
     }
 

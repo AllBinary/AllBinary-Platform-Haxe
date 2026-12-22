@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.game.test;
 
-//import javax.swing.*;
+//import javax.swing.JPanel;
 import org.allbinary.input.automation.module.AbstractInputAutomationFactory;
 import org.allbinary.input.automation.module.InputAutomationModuleData;
 import org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel;
@@ -28,17 +28,17 @@ class TestModuleFactory extends AbstractInputAutomationFactory {
         super(NAME, new BlankModuleConfigurationJPanel());
     }
 
-    public function getName() : String {
+    public override function getName() : String {
         return TestModuleFactory.NAME;
     }
 
-    public function getConfigurationJPanel() : JPanel {
+    public override function getConfigurationJPanel() : JPanel {
         return this.blankModuleConfigurationJPanel;
     }
 
     // throws Exception
     // synchronized
-    public function getInstance() : RunnableInterface {
+    public override function getInstanceFor() : RunnableInterface {
         return null;
     }
 

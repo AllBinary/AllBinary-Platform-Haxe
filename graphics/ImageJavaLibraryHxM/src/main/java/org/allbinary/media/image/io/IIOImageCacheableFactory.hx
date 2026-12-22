@@ -22,7 +22,7 @@ class IIOImageCacheableFactory implements CacheableInterfaceFactoryInterface {
     public function new() {
     }
 
-    public function getInstance(key : Any) : CacheableInterface {
+    public function getInstanceFor(key : Any) : CacheableInterface {
         return new IIOImageCacheable((cast key : String));
     }
 

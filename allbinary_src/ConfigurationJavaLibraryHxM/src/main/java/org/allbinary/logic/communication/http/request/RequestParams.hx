@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request;
 
-//import java.util.HashMap;
-//import java.util.Map;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Map;
+import jre.util.Set;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -30,40 +30,53 @@ import org.w3c.dom.Node;
 
 //Note: if request is destroyed or messed up this will not work. Use fileRequestParams
 class RequestParams {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var map : Map;
-    public function new() {
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var map : Map<Dynamic, Dynamic>;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(RequestParams);
+        if (args.length == 0) {
+            this._newRequestParams0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+            this._newRequestParams1(request);
+        }
+        else if (args.length == 1) {
+            final pageContext : PageContext = args[0];
+            this._newRequestParams2(pageContext);
+        }
+    }
+
+    private function _newRequestParams0() : Void {
         this.logUtil.putF("New RequestParams Size: 0", this, this.commonStrings.CONSTRUCTOR);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : HttpServletRequest) {
+    private function _newRequestParams1(request : HttpServletRequest) : Void {
         this.map = request.getParameterMap();
         this.logUtil.putF("RequestParams Size: " + this.getMap().keySet().size(), this, this.commonStrings.CONSTRUCTOR);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(pageContext : PageContext) {
+    private function _newRequestParams2(pageContext : PageContext) : Void {
         this.map = pageContext.getRequest().getParameterMap();
         this.logUtil.putF("Request Params Size: " + this.getMap().keySet().size(), this, this.commonStrings.CONSTRUCTOR);
     }
 
-    public function setMap(map : Map) : Void {
+    public function setMap(map : Map<Dynamic, Dynamic>) : Void {
         this.map = map;
     }
 
-    public function getMap() : Map {
+    public function getMap() : Map<Dynamic, Dynamic> {
         return this.map;
     }
 
-    private final KEY : String = "Key: ";
-    private final VALUE : String = " Value: ";
+    private var KEY : String = "Key: ";
+    private var VALUE : String = " Value: ";
     public function toXmlNode(document : Document) : Node {
         try {
             final node : Node = document.createElement(RequestData.REQUEST);
             final stringBuffer : StringMaker = new StringMaker();
-            final keys : Set = this.map.keySet();
+            final keys : Set<Dynamic> = this.map.keySet();
             final keyArray : haxe.ds.Vector<Any> = keys.toArray();
             final size : Int = keyArray.length;
             for (i in 0...size) {
@@ -85,9 +98,9 @@ class RequestParams {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        var keys : Set = this.map.keySet();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        var keys : Set<Dynamic> = this.map.keySet();
         var keyArray : haxe.ds.Vector<Any> = keys.toArray();
         var size : Int = keyArray.length;
         var stringBuffer : StringMaker = new StringMaker();

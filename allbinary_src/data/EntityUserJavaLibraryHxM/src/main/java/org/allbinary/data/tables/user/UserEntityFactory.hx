@@ -17,6 +17,8 @@ package org.allbinary.data.tables.user;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEntityFactory {
     public function new() {
@@ -25,10 +27,10 @@ class UserEntityFactory {
     public static function getInstance() : UserEntity {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            return (cast new org.allbinary.data.tables.user.UserEntity() : UserEntity);
+            return (cast new UserEntity() : UserEntity);
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 logUtil.put(commonStrings.EXCEPTION, "UserEntityFactory", commonStrings.GET_INSTANCE, e);
             }
             return null;

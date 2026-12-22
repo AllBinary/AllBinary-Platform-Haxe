@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 
 interface RequestMapInterface {
-    function getRequestHashMap() : HashMap;
+    function getRequestHashMap() : HashMap<Dynamic, Dynamic>;
 
 }
 

@@ -21,10 +21,11 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class LayerManagerEvent extends AllBinaryEventObject {
-    private var layerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var layerInterface : AllBinaryLayer;
     private final crud : String;
     public function new(layerManager : LayerManager, crud : String) {
         super(layerManager);
+        this.layerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
         this.crud = crud;
     }
 

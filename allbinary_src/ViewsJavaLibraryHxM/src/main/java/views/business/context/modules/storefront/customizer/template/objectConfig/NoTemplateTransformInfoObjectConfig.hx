@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.business.context.modules.storefront.customizer.template.objectConfig;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
@@ -28,34 +28,56 @@ import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjec
 import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData;
 import org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class NoTemplateTransformInfoObjectConfig extends TransformInfoObjectConfig {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new(transformInfoInterface : TransformInfoInterface) {
-        super(transformInfoInterface);
+    public var logUtil_NoTemplateTransformInfoObjectConfig : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(NoTemplateTransformInfoObjectConfig);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            super(transformInfoInterface);
+        this.logUtil_NoTemplateTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newNoTemplateTransformInfoObjectConfig0(transformInfoInterface);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final document : Document = args[1];
+            super(transformInfoInterface, document);
+        this.logUtil_NoTemplateTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newNoTemplateTransformInfoObjectConfig1(transformInfoInterface, document);
+        }
+        else if (args.length == 3) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final name : String = args[1];
+            final type : String = args[2];
+            super(transformInfoInterface, name, type);
+        this.logUtil_NoTemplateTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newNoTemplateTransformInfoObjectConfig2(transformInfoInterface, name, type);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, document : Document) {
-        super(transformInfoInterface, document);
+    private function _newNoTemplateTransformInfoObjectConfig0(transformInfoInterface : TransformInfoInterface) : Void {
+    }
+
+    private function _newNoTemplateTransformInfoObjectConfig1(transformInfoInterface : TransformInfoInterface, document : Document) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, name : String, type : String) {
-        super(transformInfoInterface, name, type);
+    private function _newNoTemplateTransformInfoObjectConfig2(transformInfoInterface : TransformInfoInterface, name : String, type : String) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
     // throws Exception
     public function generate(objectConfigDocument : Document) : Document {
         var docString : String = XmlDocumentHelper.toString(objectConfigDocument);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Initial ObjectConfig: " + docString, this, "generate()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_NoTemplateTransformInfoObjectConfig.putF("Initial ObjectConfig: " + docString, this, "generate()");
         }
         var storeName : String = this.getTransformInfoInterface().getStoreName();
         var viewName : String = this.getTransformInfoInterface().getName();
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final VARKEY : String = TransformInfoObjectConfigData.getInstance().VARKEY;
         hashMap.put(VARKEY + StoreFrontData.getInstance().NAME, storeName);
         hashMap.put(VARKEY + TransformInfoData.getInstance().OWNER, viewName);
@@ -63,8 +85,8 @@ class NoTemplateTransformInfoObjectConfig extends TransformInfoObjectConfig {
         hashMap.put(VARKEY + TransformInfoData.getInstance().PARTIAL, pageName);
         var replace : Replace = new Replace(hashMap);
         var newObjectConfigDocument : Document = DomDocumentHelper.create(replace.all(docString));
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), this, "generate()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_NoTemplateTransformInfoObjectConfig.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), this, "generate()");
         }
         return newObjectConfigDocument;
     }

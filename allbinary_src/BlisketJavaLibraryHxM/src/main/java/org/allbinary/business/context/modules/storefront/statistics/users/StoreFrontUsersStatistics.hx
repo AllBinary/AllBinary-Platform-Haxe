@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context.modules.storefront.statistics.users;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -28,7 +28,7 @@ import org.allbinary.logic.StdUtil;
 
 class StoreFrontUsersStatistics implements StoreFrontUsersStatisticsInterface {
     private var totalNumberOfUsers : Null<haxe.Int64>;
-    private var totalUsersByRoleHashMap : HashMap;
+    private var totalUsersByRoleHashMap : HashMap<Dynamic, Dynamic>;
     public function new(storeFrontInterface : StoreFrontInterface) {
         this.totalUsersByRoleHashMap = StdUtil.getInstance().createHashMap();
         final userEntityInterface : UserEntityInterface = UserEntityFactory.getInstance();
@@ -48,7 +48,7 @@ class StoreFrontUsersStatistics implements StoreFrontUsersStatisticsInterface {
         if (numberOfUsersForRoleLong == null) {
             numberOfUsersForRoleLong = 0;
         }
-        return haxe.Int64.ofInt(numberOfUsersForRoleLong) + 1;
+        return jre.lang.JavaNumber.toInt64(numberOfUsersForRoleLong) + 1;
     }
 
     public function getNumberOfUsers() : Null<haxe.Int64> {
@@ -60,10 +60,17 @@ class StoreFrontUsersStatistics implements StoreFrontUsersStatisticsInterface {
         return totalForRole;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(StoreFrontUsersStatisticsData.getInstance().NUMBEROFUSERS, Std.string(this.getNumberOfUsers()));
-        var setOfUserRoles : Set = this.totalUsersByRoleHashMap.keySet();
+        var setOfUserRoles : Set<Dynamic> = this.totalUsersByRoleHashMap.keySet();
         var nextUserRole : UserRole = null;
         final userRoleArray : haxe.ds.Vector<Any> = setOfUserRoles.toArray();
         final size : Int = userRoleArray.length;
@@ -75,7 +82,14 @@ class StoreFrontUsersStatistics implements StoreFrontUsersStatisticsInterface {
         return hashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         return null;
     }
 

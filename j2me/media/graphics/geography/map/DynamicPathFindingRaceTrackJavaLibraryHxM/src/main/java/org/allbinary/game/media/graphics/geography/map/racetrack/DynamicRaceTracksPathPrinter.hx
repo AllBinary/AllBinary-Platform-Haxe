@@ -27,7 +27,7 @@ import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
 import org.allbinary.media.graphics.geography.pathfinding.PathGenerator;
 
 class DynamicRaceTracksPathPrinter extends RaceTracksPathPrinter {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function printAllPaths(raceTrackGeographicMapInterfaceFactoryInterface : RaceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo : PathFindingInfo, size : Int) : Void {
         try {
             for (index in 0...size) {
@@ -44,6 +44,7 @@ class DynamicRaceTracksPathPrinter extends RaceTracksPathPrinter {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

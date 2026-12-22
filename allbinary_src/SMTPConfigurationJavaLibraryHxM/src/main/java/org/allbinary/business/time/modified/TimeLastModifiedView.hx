@@ -24,12 +24,23 @@ import org.w3c.dom.Node;
 
 class TimeLastModifiedView implements DomNodeInterface {
     private var timeLastModified : TimeLastModified = null;
-    public function new(timeLastModified : TimeLastModified) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TimeLastModifiedView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeLastModified" : Std.isOfType(args[0], TimeLastModified))) {
+            final timeLastModified : TimeLastModified = args[0];
+            this._newTimeLastModifiedView0(timeLastModified);
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            this._newTimeLastModifiedView1(node);
+        }
+    }
+
+    private function _newTimeLastModifiedView0(timeLastModified : TimeLastModified) : Void {
         this.setTimeLastModified(timeLastModified);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newTimeLastModifiedView1(node : Node) : Void {
         this.setTimeLastModified(new TimeLastModified(DomNodeHelper.getTextNodeValue(node)));
     }
 

@@ -17,8 +17,35 @@ package org.allbinary.game.input.form;
 
 import org.allbinary.game.identification.BasicGroupFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullRTSFormInputFactory {
-    private static final SINGLETON : RTSFormInput = new RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : RTSFormInput;
+    private static function get_SINGLETON() : RTSFormInput { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : RTSFormInput
+    #else
+    private static final SINGLETON : RTSFormInput = new RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
+    #end
+    ;
     public static function getInstance() : RTSFormInput {
         return NullRTSFormInputFactory.SINGLETON;
     }

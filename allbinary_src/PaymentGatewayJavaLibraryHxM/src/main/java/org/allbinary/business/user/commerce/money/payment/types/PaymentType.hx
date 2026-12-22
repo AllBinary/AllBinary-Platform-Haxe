@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.types;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData;
@@ -24,18 +24,31 @@ import org.allbinary.business.user.commerce.money.payment.gateway.transaction.Pa
 import org.allbinary.logic.StdUtil;
 
 class PaymentType {
-    private final basicPaymentType : BasicPaymentType;
-    private final paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface;
-    private final paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface;
-    public function new(basicPaymentType : BasicPaymentType) {
+    private var basicPaymentType : BasicPaymentType;
+    private var paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface;
+    private var paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(PaymentType);
+        if (args.length == 1) {
+            final basicPaymentType : BasicPaymentType = args[0];
+            this._newPaymentType0(basicPaymentType);
+        }
+        else if (args.length == 3) {
+            final basicPaymentType : BasicPaymentType = args[0];
+            final paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface = args[1];
+            final paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface = args[2];
+            this._newPaymentType1(basicPaymentType, paymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface);
+        }
+    }
+
+    private function _newPaymentType0(basicPaymentType : BasicPaymentType) : Void {
         this.basicPaymentType = basicPaymentType;
         this.paymentTransactionInterfaceFactoryInterface = null;
         this.paymentProcessorInterfaceFactoryInterface = null;
         PaymentTypeUtil.getInstance().add(this);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(basicPaymentType : BasicPaymentType, paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface) {
+    private function _newPaymentType1(basicPaymentType : BasicPaymentType, paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface) : Void {
         this.basicPaymentType = basicPaymentType;
         this.paymentTransactionInterfaceFactoryInterface = paymentTransactionInterfaceFactoryInterface;
         this.paymentProcessorInterfaceFactoryInterface = paymentProcessorInterfaceFactoryInterface;
@@ -45,7 +58,7 @@ class PaymentType {
     // throws Exception
     public function getPaymentTransactionInterfaceFactoryInterface() : PaymentTransactionInterfaceFactoryInterface {
         if (this.paymentTransactionInterfaceFactoryInterface == null) {
-            throw new haxe.Exception("PaymentTransactionInterfaceFactoryInterface is Null");
+            throw new jre.lang.JavaException("PaymentTransactionInterfaceFactoryInterface is Null");
         }
         return this.paymentTransactionInterfaceFactoryInterface;
     }
@@ -53,7 +66,7 @@ class PaymentType {
     // throws Exception
     public function getPaymentProcessorInterfaceFactoryInterface() : PaymentProcessorInterfaceFactoryInterface {
         if (this.paymentProcessorInterfaceFactoryInterface == null) {
-            throw new haxe.Exception("PaymentProcessorInterfaceFactoryInterface is Null");
+            throw new jre.lang.JavaException("PaymentProcessorInterfaceFactoryInterface is Null");
         }
         return this.paymentProcessorInterfaceFactoryInterface;
     }
@@ -62,22 +75,22 @@ class PaymentType {
         var vector : BasicArrayList = new BasicArrayListD();
         vector.addAllList(this.getBasicPaymentType().toVector());
         if (this.paymentTransactionInterfaceFactoryInterface != null) {
-            vector.add(Type.getClassName(Type.getClass(this.paymentTransactionInterfaceFactoryInterface)));
+            vector.add(std.Type.getClassName(std.Type.getClass(this.paymentTransactionInterfaceFactoryInterface)));
         }
         if (this.paymentProcessorInterfaceFactoryInterface != null) {
-            vector.add(Type.getClassName(Type.getClass(this.paymentProcessorInterfaceFactoryInterface)));
+            vector.add(std.Type.getClassName(std.Type.getClass(this.paymentProcessorInterfaceFactoryInterface)));
         }
         return vector;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.putAll(this.getBasicPaymentType().toHashMap());
         if (this.paymentTransactionInterfaceFactoryInterface != null) {
-            hashMap.put(Std.string(PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE), Type.getClassName(Type.getClass(this.paymentTransactionInterfaceFactoryInterface)));
+            hashMap.put(Std.string(PaymentGatewayData.PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE), std.Type.getClassName(std.Type.getClass(this.paymentTransactionInterfaceFactoryInterface)));
         }
         if (this.paymentProcessorInterfaceFactoryInterface != null) {
-            hashMap.put(Std.string(PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE), Type.getClassName(Type.getClass(this.paymentProcessorInterfaceFactoryInterface)));
+            hashMap.put(Std.string(PaymentGatewayData.PAYMENTPROCESSORINTERFACEFACTORYINTERFACE), std.Type.getClassName(std.Type.getClass(this.paymentProcessorInterfaceFactoryInterface)));
         }
         return hashMap;
     }

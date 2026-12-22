@@ -23,8 +23,35 @@ import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
-    private static final instanceC : SimulatedBuildingPropertiesFactory = new SimulatedBuildingPropertiesFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new SimulatedBuildingPropertiesFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instanceC : SimulatedBuildingPropertiesFactory;
+    private static function get_instanceC() : SimulatedBuildingPropertiesFactory { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : SimulatedBuildingPropertiesFactory
+    #else
+    private static final instanceC : SimulatedBuildingPropertiesFactory = new SimulatedBuildingPropertiesFactory()
+    #end
+    ;
     public static function getInstance() : SimulatedBuildingPropertiesFactory {
         return SimulatedBuildingPropertiesFactory.instanceC;
     }

@@ -17,6 +17,8 @@ package org.allbinary.data.tables.user.commerce.money.payment.gateway;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewayEntityFactory {
     public function new() {
@@ -26,10 +28,10 @@ class PaymentGatewayEntityFactory {
     public static function getInstance() : PaymentGatewayEntity {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            return new org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntity();
+            return new PaymentGatewayEntity();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 logUtil.put(commonStrings.EXCEPTION, "PaymentGatewayEntityFactory", commonStrings.GET_INSTANCE, e);
             }
             throw e;

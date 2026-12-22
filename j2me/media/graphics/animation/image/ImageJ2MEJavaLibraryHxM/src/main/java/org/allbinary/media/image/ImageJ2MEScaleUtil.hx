@@ -17,8 +17,35 @@ package org.allbinary.media.image;
 
 import javax.microedition.lcdui.Image;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageJ2MEScaleUtil {
-    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageJ2MEScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageJ2MEScaleUtil;
+    private static function get_instance() : ImageJ2MEScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageJ2MEScaleUtil
+    #else
+    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageJ2MEScaleUtil {
         return ImageJ2MEScaleUtil.instance;
     }
@@ -45,8 +72,8 @@ class ImageJ2MEScaleUtil {
         final originalData : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...image.getWidth() * image.getHeight()) 0]);
         image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
         final scaledData : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...width * height) 0]);
-        final heightRatioFactor : Int = Std.int((8 * sourceHeight) / height);
-        final widthRatioFactor : Int = Std.int((8 * sourceWidth) / width);
+        final heightRatioFactor : Int = jre.lang.JavaMath.idiv((8 * sourceHeight), height);
+        final widthRatioFactor : Int = jre.lang.JavaMath.idiv((8 * sourceWidth), width);
         var scaledIndex : Int = scaledData.length - 1;
         var dx : Int = 0;
         var dy : Int = 0;

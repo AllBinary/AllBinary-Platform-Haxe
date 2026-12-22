@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.system.security.licensing.registration;
 
-//import java.io.DataInputStream;
-//import java.io.InputStream;
-//import java.io.OutputStream;
+import jre.io.DataInputStream;
+import jre.io.InputStream;
+import jre.io.OutputStream;
 import org.allbinary.logic.io.AbDataOutputStream;
 import org.allbinary.logic.io.FileStreamFactory;
 import org.allbinary.logic.io.StreamUtil;
@@ -28,9 +28,36 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RegistrationConfiguration {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new RegistrationConfiguration();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : RegistrationConfiguration = new RegistrationConfiguration();
+    #if cpp
+    private static var jvalue_SINGLETON : RegistrationConfiguration;
+    private static function get_SINGLETON() : RegistrationConfiguration { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : RegistrationConfiguration
+    #else
+    private static final SINGLETON : RegistrationConfiguration = new RegistrationConfiguration()
+    #end
+    ;
     private var registrationCode : String = "No Registration Code";
     public final NAME : String = "registrationid";
     private final FILE : String = "Registration.dat";
@@ -57,28 +84,33 @@ class RegistrationConfiguration {
         var fileInputStream : InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
         var dataInputStream : DataInputStream = new DataInputStream(fileInputStream);
         this.setRegistrationCode(dataInputStream.readUTF());
-        PreLogUtil.put(new StringMaker().append("Read Configuration: ").append(this.toString()).toString(), this, "read");
+        PreLogUtil.put(Std.string(new StringMaker().append("Read Configuration: ").append(Std.string(this))), this, "read");
     }
 
     // throws Exception
     public function write() : Void {
         var dataOutputStream : AbDataOutputStream = null;
-        try {
-            this.logUtil.putF(new StringMaker().append("Write Configuration: ").append(this.toString()).toString(), this, "write");
+        var jfin_N66840 : Int = 0; var jfinExc_N66840 : Dynamic = null;
+        do {
+            try {
+            {
+            this.logUtil.putF(Std.string(new StringMaker().append("Write Configuration: ").append(Std.string(this))), this, "write");
             var fileInputStreamFactory : FileStreamFactory = FileStreamFactory.getInstance();
             var fileOutputStream : OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
             dataOutputStream = new AbDataOutputStream(fileOutputStream);
             dataOutputStream.writeUTF(this.getRegistrationCode());
             dataOutputStream.flush();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66840 : Dynamic) { jfin_N66840 = 1; jfinExc_N66840 = jfinx_N66840; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
         }
+        if (jfin_N66840 == 1) throw jfinExc_N66840;
     }
 
     public function toString() : String {
-        return new StringMaker().append("Registration Code: ").append(this.getRegistrationCode()).toString();
+        return Std.string(new StringMaker().append("Registration Code: ").append(this.getRegistrationCode()));
     }
 
     public function setRegistrationCode(registrationCode : String) : Void {

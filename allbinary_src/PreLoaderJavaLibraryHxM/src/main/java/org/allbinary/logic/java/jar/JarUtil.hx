@@ -17,7 +17,7 @@ package org.allbinary.logic.java.jar;
 
 import jre.io.IOException;
 import jre.net.URL;
-//import java.net.URLConnection;
+import jre.net.URLConnection;
 //import java.util.jar.JarEntry;
 //import java.util.jar.JarInputStream;
 

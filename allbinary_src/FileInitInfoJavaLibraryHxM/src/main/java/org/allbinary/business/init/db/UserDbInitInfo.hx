@@ -19,6 +19,7 @@ package org.allbinary.business.init.db;
 class UserDbInitInfo extends DbInitInfo {
     private static final INITFILE : String = "userdbinitdata.dat";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserDbInitInfo);
         if (args.length == 0) {
             super(INITFILE, true);
             this._newUserDbInitInfo0();

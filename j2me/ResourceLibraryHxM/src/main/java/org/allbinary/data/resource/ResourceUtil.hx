@@ -96,16 +96,16 @@ class ResourceUtil {
         final commonSeps : CommonSeps = CommonSeps.getInstance();
         final index : Int = resource.indexOf(jre.lang.JavaString.text(commonSeps.COLON));
         final resourcePath : String = resource.substring(index + startIndex);
-        var inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(resourcePath);
+        var inputStream : InputStream = jre.lang.JavaClass.getResourceAsStream(std.Type.getClass(resource), resourcePath);
         if (inputStream != null) {
             return inputStream;
         }
         final classLoader : ClassLoader = (cast ResourceUtil.classLoader : ClassLoader);
-        inputStream = jre.lang.ClassLoader.getSystemResourceAsStream(resourcePath);
+        inputStream = classLoader.getResourceAsStream(resourcePath);
         if (inputStream != null) {
             return inputStream;
         }
-        inputStream = jre.lang.ClassLoader.getSystemResourceAsStream(resourcePath);
+        inputStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath);
         if (inputStream != null) {
             return inputStream;
         }

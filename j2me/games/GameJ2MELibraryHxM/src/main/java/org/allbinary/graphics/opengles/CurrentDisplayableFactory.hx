@@ -134,8 +134,11 @@ class CurrentDisplayableFactory {
     }
 
     private function update() : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68350 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN68350 { ::jre::lang::JavaMonitor lock; ~JScopeN68350() { lock->leave(); } } jscopeN68350{ {0} }', jmonitorN68350);
+        #end
             final commonSeps : CommonSeps = CommonSeps.getInstance();
             final features : Features = Features.getInstance();
             final stringMaker : StringMaker = new StringMaker();

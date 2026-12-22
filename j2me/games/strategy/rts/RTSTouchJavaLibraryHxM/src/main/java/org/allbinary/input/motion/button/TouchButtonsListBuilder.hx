@@ -19,7 +19,7 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class TouchButtonsListBuilder extends BaseTouchInput {
-    private final baseTouchInputList : BasicArrayList = new BasicArrayListD();
+    private final baseTouchInputList : BasicArrayList;
     public function addList(list : BasicArrayList) : Void {
         final size : Int = this.baseTouchInputList.size();
         var baseTouchInput : BaseTouchInput = null;
@@ -35,6 +35,7 @@ class TouchButtonsListBuilder extends BaseTouchInput {
 
     public function new() {
         super();
+        this.baseTouchInputList = new BasicArrayListD();
     }
 }
 

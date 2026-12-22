@@ -37,18 +37,47 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
 //TTF
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TrueTypeFontUtil extends TrueTypeFontUtilBase {
-    private static final instance : TrueTypeFontUtil = new TrueTypeFontUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TrueTypeFontUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TrueTypeFontUtil;
+    private static function get_instance() : TrueTypeFontUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TrueTypeFontUtil
+    #else
+    private static final instance : TrueTypeFontUtil = new TrueTypeFontUtil()
+    #end
+    ;
     public static function getInstance() : TrueTypeFontUtil {
         return TrueTypeFontUtil.instance;
     }
 
-    private final preResourceImageUtil : PreResourceImageUtil = PreResourceImageUtil.getInstance();
+    private final preResourceImageUtil : PreResourceImageUtil;
     private final widthFloatArray : haxe.ds.Vector<Float> = null;
-    public var fontImage : OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE;
+    public var fontImage : OpenGLESImage;
     private final widthScale : Float;
     public function new() {
         super(2);
+        this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+        this.fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
         if (AvianUtil.isAvian()) {
             this.widthFloatArray = haxe.ds.Vector.fromArrayCopy(([1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 961.0, 961.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 952.0, 952.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0] : Array<Float>));
         } else {
@@ -64,17 +93,17 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
                 final openGLCapabilities : OpenGLCapabilities = OpenGLCapabilities.getInstance();
                 if (openGLCapabilities.isTextureSizeValid(1024) && this.scale == 2) {
                     final FONT_ATLAS_1024 : String = "/font_1024.png";
-                    final image : Image = Image.createImageFromInputStream(jre.lang.ClassLoader.getSystemResourceAsStream(FONT_ATLAS_1024));
+                    final image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024));
                     image.setName(canvasStrings.FONT_ATLAS);
                     this.fontImage = (cast this.preResourceImageUtil.encapsulate(image) : OpenGLESImage);
                 } else if (openGLCapabilities.isTextureSizeValid(512)) {
                     final FONT_ATLAS_512 : String = "/font_512.png";
-                    final image : Image = Image.createImageFromInputStream(jre.lang.ClassLoader.getSystemResourceAsStream(FONT_ATLAS_512));
+                    final image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
                     image.setName(canvasStrings.FONT_ATLAS);
                     this.fontImage = (cast this.preResourceImageUtil.encapsulate(image) : OpenGLESImage);
                 } else {
                     final FONT_ATLAS_512 : String = "/font_512.png";
-                    final image : Image = Image.createImageFromInputStream(jre.lang.ClassLoader.getSystemResourceAsStream(FONT_ATLAS_512));
+                    final image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
                     image.setName(canvasStrings.FONT_ATLAS);
                     this.fontImage = (cast this.preResourceImageUtil.encapsulate(image) : OpenGLESImage);
                 }
@@ -168,7 +197,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
                 _characterWidth[index] = (Std.int(fontSize / 4));
             } else {
                 final shortPatternIndex : Int = jre.lang.JavaString.indexOfValue(this.shortPattern, this.characterArray[0]);
-                final w : Int = Std.int((this.widthFloatArray[shortPatternIndex] / 75.0)) + 19;
+                final w : Int = jre.lang.JavaMath.d2i((this.widthFloatArray[shortPatternIndex] / 75.0)) + 19;
                 _characterWidth[index] = w;
                 if (this.characterArray[0] == ".".code || this.characterArray[0] == "1".code) {
                     _characterWidth[index] += 4;

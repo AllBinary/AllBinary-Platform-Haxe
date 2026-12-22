@@ -25,7 +25,14 @@ class AutoValidationInventoryView extends InventoryView implements ValidationCom
         super(transformInfoInterface);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         return true;
     }
 
@@ -37,7 +44,14 @@ class AutoValidationInventoryView extends InventoryView implements ValidationCom
         return null;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         return null;
     }
 

@@ -17,9 +17,37 @@ package admin.tags;
 
 //import javax.servlet.jsp.tagext.Tag;
 import org.allbinary.logic.string.StringMaker;
+import tags.HelperTag;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ParentInventoryTagHelper {
-    private static final instance : ParentInventoryTagHelper = new ParentInventoryTagHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ParentInventoryTagHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ParentInventoryTagHelper;
+    private static function get_instance() : ParentInventoryTagHelper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ParentInventoryTagHelper
+    #else
+    private static final instance : ParentInventoryTagHelper = new ParentInventoryTagHelper()
+    #end
+    ;
     public static function getInstance() : ParentInventoryTagHelper {
         return ParentInventoryTagHelper.instance;
     }
@@ -27,15 +55,15 @@ class ParentInventoryTagHelper {
     // throws Exception
     public function isValid(tagClass : Any, parentTag : Tag) : Void {
         if (parentTag == null) {
-            throw new haxe.Exception("Must have parent tag.");
-        } else if (!(Std.isOfType(parentTag, tags.HelperTag))) {
+            throw new jre.lang.JavaException("Must have parent tag.");
+        } else if (!(Std.isOfType(parentTag, HelperTag))) {
             var stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Must have at least a ");
             stringBuffer.append("tags.HelperTag");
             stringBuffer.append(" as parent");
             stringBuffer.append("and not: ");
-            stringBuffer.append(Type.getClassName(Type.getClass(parentTag)));
-            throw new haxe.Exception(Std.string(stringBuffer));
+            stringBuffer.append(std.Type.getClassName(std.Type.getClass(parentTag)));
+            throw new jre.lang.JavaException(Std.string(stringBuffer));
         }
     }
 

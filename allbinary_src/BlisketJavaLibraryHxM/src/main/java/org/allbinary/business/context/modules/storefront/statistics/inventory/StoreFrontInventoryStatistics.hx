@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context.modules.storefront.statistics.inventory;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -35,7 +35,7 @@ class StoreFrontInventoryStatistics implements StoreFrontInventoryStatisticsInte
         final size : Int = itemVector.size();
         for (index in 0...size) {
             var itemInterface : ItemInterface = (cast itemVector.get(index) : ItemInterface);
-            var numberInStock : Int = Std.int(Std.string(itemInterface.getNumber()));
+            var numberInStock : Int = jre.lang.JavaObject.intValue(Std.string(itemInterface.getNumber()));
             this.totalNumberOfItems = this.totalNumberOfItems + haxe.Int64.ofInt(numberInStock);
             var itemPriceMoney : Money = itemInterface.getPrice();
             itemPriceMoney.multiply(numberInStock);
@@ -51,14 +51,28 @@ class StoreFrontInventoryStatistics implements StoreFrontInventoryStatisticsInte
         return this.totalInventorySaleValueMoney;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(StoreFrontInventoryStatisticsData.getInstance().NUMBEROFITEMS, Std.string(this.getNumber()));
         hashMap.put(StoreFrontInventoryStatisticsData.getInstance().TOTALVALUE, Std.string(this.getTotal()));
         return hashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         return null;
     }
 

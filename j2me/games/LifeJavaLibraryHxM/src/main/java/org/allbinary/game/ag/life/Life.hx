@@ -16,7 +16,27 @@
 package org.allbinary.game.ag.life;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Life implements LifeInterface {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NO_LIFE = Life.createLife();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static function createLife() : Life {
         try {
             return new Life(0, 0);
@@ -25,7 +45,14 @@ class Life implements LifeInterface {
         }
     }
 
-    public static final NO_LIFE : Life = Life.createLife();
+    #if cpp
+    private static var jvalue_NO_LIFE : Life;
+    private static function get_NO_LIFE() : Life { ensureJavaStaticFields(); return jvalue_NO_LIFE; }
+    public static var NO_LIFE(get, never) : Life
+    #else
+    public static final NO_LIFE : Life = Life.createLife()
+    #end
+    ;
     private var lives : Int;
     private var startLives : Int;
     private var maxlives : Int;
@@ -53,7 +80,7 @@ class Life implements LifeInterface {
     public function add(lives : Int) : Void {
         if (!this.reachedLimit()) {
             if (this.lives + lives <= this.getMaxlives()) {
-                this.lives = (this.lives + lives);
+                this.lives = ((((this.lives + lives)) << 16) >> 16);
             } else {
                 this.lives = this.getMaxlives();
             }
@@ -83,7 +110,7 @@ class Life implements LifeInterface {
     public function deaths(lives : Int) : Void {
         if (!this.reachedLimit()) {
             if (this.lives - lives >= 0) {
-                this.lives = (this.lives - lives);
+                this.lives = ((((this.lives - lives)) << 16) >> 16);
             } else {
                 this.lives = 0;
             }

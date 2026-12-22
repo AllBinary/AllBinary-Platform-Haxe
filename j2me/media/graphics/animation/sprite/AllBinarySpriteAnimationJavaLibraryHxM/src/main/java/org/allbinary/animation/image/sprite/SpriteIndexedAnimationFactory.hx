@@ -45,10 +45,12 @@ class SpriteIndexedAnimationFactory extends BaseImageAnimationFactory implements
         return new SpriteIndexedAnimationFactory(image, BasicColorUtil.getInstance().ZERO_ARRAY, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
     }
 
-    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
-    private var basicColorArray : haxe.ds.Vector<BasicColor> = BasicColorUtil.getInstance().ZERO_ARRAY;
+    private final animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil;
+    private var basicColorArray : haxe.ds.Vector<BasicColor>;
     public function new(image : Image, basicColorArray : haxe.ds.Vector<BasicColor>, sequenceArray : haxe.ds.Vector<Int>, width : Int, height : Int, dx : Int, dy : Int, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+        this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
+        this.basicColorArray = BasicColorUtil.getInstance().ZERO_ARRAY;
         this.basicColorArray = basicColorArray;
     }
 

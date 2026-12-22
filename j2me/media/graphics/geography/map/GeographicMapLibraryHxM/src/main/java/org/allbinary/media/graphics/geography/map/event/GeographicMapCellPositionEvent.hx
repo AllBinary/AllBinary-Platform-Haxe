@@ -23,9 +23,10 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
 class GeographicMapCellPositionEvent extends AllBinaryEventObject {
-    private var geographicMapCellPosition : CellPosition = CellPositionFactory.getInstance().NONE;
+    private var geographicMapCellPosition : CellPosition;
     public function new(anyType : Any, geographicMapCellPosition : CellPosition) {
         super(anyType);
+        this.geographicMapCellPosition = CellPositionFactory.getInstance().NONE;
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
 

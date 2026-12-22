@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.customizers;
 
-//import java.util.Arrays;
+import jre.util.Arrays;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder;
@@ -36,13 +36,17 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CustomizersView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_CustomizersView : LogUtil;
+    public final commonStrings_CustomizersView : CommonStrings;
     public final customizersVector : BasicArrayList;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_CustomizersView = LogUtil.getInstance();
+        this.commonStrings_CustomizersView = CommonStrings.getInstance();
         this.customizersVector = TransformInfoEntityBuilder.getInstance().getNames(this.getWeblisketSession().getStoreName());
     }
 
@@ -53,7 +57,7 @@ class CustomizersView extends HttpStoreComponentView implements DomNodeInterface
             final size : Int = this.customizersVector.size();
             for (index in 0...size) {
                 final viewName : String = (cast this.customizersVector.get(index) : String);
-                if (viewName.indexOf(CustomizerTransformInfoData.NAME) > 0 && viewName.indexOf(GLOBALS2.EDIT) > 0 && viewName.indexOf(BodyData.getInstance().VIEWNAMEKEY) > 0 && viewName.indexOf(TitleData.getInstance().VIEWNAMEKEY) > 0) {
+                if (viewName.indexOf(jre.lang.JavaString.text(CustomizerTransformInfoData.NAME)) > 0 && viewName.indexOf(jre.lang.JavaString.text(GLOBALS2.EDIT)) > 0 && viewName.indexOf(jre.lang.JavaString.text(BodyData.getInstance().VIEWNAMEKEY)) > 0 && viewName.indexOf(jre.lang.JavaString.text(TitleData.getInstance().VIEWNAMEKEY)) > 0) {
                     unsortedCustomizerViewVector.add(viewName);
                 }
             }
@@ -66,8 +70,8 @@ class CustomizersView extends HttpStoreComponentView implements DomNodeInterface
             }
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_CustomizersView.put(this.commonStrings_CustomizersView.FAILURE, this, "toXmlNode", e);
             }
             return null;
         }
@@ -78,13 +82,13 @@ class CustomizersView extends HttpStoreComponentView implements DomNodeInterface
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_CustomizersView.put(this.commonStrings_CustomizersView.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

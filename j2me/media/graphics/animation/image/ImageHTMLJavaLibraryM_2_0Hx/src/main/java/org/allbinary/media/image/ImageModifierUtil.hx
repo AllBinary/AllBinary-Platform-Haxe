@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.string.CommonStrings;
@@ -25,12 +25,12 @@ import org.allbinary.logic.string.StringMaker;
 import org.microemu.device.playn.PlaynImage;
 import org.microemu.device.ResourceCallbackStrings;
 import playn.core.Callback;
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 import playn.html.HTMLPlaynUtil;
 
-class ImageModifierUtil {
+@:allow(org.allbinary.media.image) class ImageModifierUtil {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public static function getInstanceOrCreate() : ImageModifierUtil {
         return new ImageModifierUtil();
@@ -63,7 +63,7 @@ class ImageModifierUtil {
         final htmlImage : PlaynImage = (cast image : PlaynImage);
         final canvasImage : ImageImpl = (cast htmlImage.getImage() : ImageImpl);
         final originalPlaynImage : CoreImage = (cast ((cast originalImage : PlaynImage)).getImage() : CoreImage);
-        final canvas : Canvas = this.playnUtil.getCanvas(canvasImage);
+        final canvas : CoreCanvas = this.playnUtil.getCanvas(canvasImage);
         canvas.clear();
         canvas.setAlpha(alpha);
         canvas.draw(originalPlaynImage, 0, 0);
@@ -74,7 +74,7 @@ class ImageModifierUtil {
         final alphaFloat : Float = alphaF / 255.0;
         final htmlImage : PlaynImage = (cast image : PlaynImage);
         final canvasImage : ImageImpl = (cast htmlImage.getImage() : ImageImpl);
-        final canvas : Canvas = this.playnUtil.getCanvas(canvasImage);
+        final canvas : CoreCanvas = this.playnUtil.getCanvas(canvasImage);
         canvas.setAlpha(alphaFloat);
     }
 
@@ -95,19 +95,7 @@ class ImageModifierUtil {
             if (image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == this.resourceCallbackStrings.FROM_DATA) {
                 this.copy(imageArray, index, image, image3);
             } else {
-                final callback : Callback = /* anonymous class body:
-                    public function onSuccess(resource : Any) : Void {
-                        final logUtil : LogUtil = LogUtil.getInstance();
-                        logUtil.putF(resourceCallbackStrings.DONE + image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE);
-                        copy(imageArray, index, image, image3);
-                    }
-
-                    public function onFailure(e : haxe.Exception) : Void {
-                        final logUtil : LogUtil = LogUtil.getInstance();
-                        logUtil.put(new StringMaker().append(commonStrings.EXCEPTION_LABEL).append(resourceCallbackStrings.ERROR).append(image.getName()).toString(), this, resourceCallbackStrings.HANDLE_IMAGE, e);
-                    }
-
-*/ new Callback();
+                final callback : Callback = new ImageModifierUtil_ImageCopyCallback(this, this, imageArray, index, image, image3);
                 image3.addCallback(callback);
             }
         } else {
@@ -117,7 +105,7 @@ class ImageModifierUtil {
 
     public function copy(imageArray : haxe.ds.Vector<Image>, index : Int, image : Image, image3 : CoreImage) : Void {
         try {
-            final image2 : Image = Image.createImageWH(Std.int(image3.width()), Std.int(image3.height()));
+            final image2 : Image = Image.createImageWH(jre.lang.JavaNumber.toInt(image3.width()), jre.lang.JavaNumber.toInt(image3.height()));
             final graphics : Graphics = image2.getGraphics();
             graphics.drawImage(image, 0, 0, Anchor.TOP_LEFT);
             imageArray[index] = image2;

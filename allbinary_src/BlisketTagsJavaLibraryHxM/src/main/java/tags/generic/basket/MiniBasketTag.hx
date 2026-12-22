@@ -19,6 +19,7 @@ package tags.generic.basket;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.StoreValidationTransformTag;
+import org.allbinary.globals.GLOBALS2;
 
 class MiniBasketTag extends StoreValidationTransformTag {
     public function new() {
@@ -26,18 +27,18 @@ class MiniBasketTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             this.setName("Mini Basket View");
             this.setObjectFile("views.generic.basket.mini.ValidationView");
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.VIEW) == 0) {
                 } else {
-                    throw new haxe.Exception("No Such View Command: " + this.getCommand());
+                    throw new jre.lang.JavaException("No Such View Command: " + this.getCommand());
                 }
                 return super.doStartTag();
             }
-            throw new haxe.Exception("Command Null");
+            throw new jre.lang.JavaException("Command Null");
         } catch (e : LicensingException) {
             AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e);
             return SKIP_BODY;

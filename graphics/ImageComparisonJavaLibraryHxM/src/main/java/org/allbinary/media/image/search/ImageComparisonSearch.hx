@@ -84,7 +84,7 @@ class ImageComparisonSearch {
     }
 
     public function toString() : String {
-        return "ImageComparisonInfo: " + " Number Of Matching Pixels: " + this.pixelsThatMatch + "\nNumber Of Non-Matching Pixels: " + this.getNonMatchingPixelVector().size() + "\nNumber Of Pixels Ignored: " + this.pixelsIgnored + "\nMatching Percentage: " + this.getMatchingPercent();
+        return "ImageComparisonInfo: " + " Number Of Matching Pixels: " + this.pixelsThatMatch + "\nNumber Of Non-Matching Pixels: " + this.getNonMatchingPixelVector().size() + "\nNumber Of Pixels Ignored: " + this.pixelsIgnored + "\nMatching Percentage: " + jre.lang.JavaString.fstr(this.getMatchingPercent());
     }
 
     public function getBufferedImages() : haxe.ds.Vector<BufferedImage> {

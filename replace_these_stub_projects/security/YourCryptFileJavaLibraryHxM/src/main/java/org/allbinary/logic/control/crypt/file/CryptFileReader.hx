@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.crypt.file;
 
-//import java.io.InputStream;
+import jre.io.InputStream;
 import org.allbinary.logic.io.path.AbPath;
 
 class CryptFileReader {

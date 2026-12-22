@@ -62,7 +62,7 @@ class ImageCreationUtil {
 
     // throws Exception
     public function createImage(width : Int, height : Int, maxScaleX : Float, maxScaleY : Float) : Image {
-        final image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(this)), Std.int((width * maxScaleX)) + 1, Std.int((height * maxScaleY)) + 1);
+        final image : Image = GameFeatureImageCacheFactory.getInstance().get(std.Type.getClassName(std.Type.getClass(this)), jre.lang.JavaMath.d2i((width * maxScaleX)) + 1, jre.lang.JavaMath.d2i((height * maxScaleY)) + 1);
         return image;
     }
 

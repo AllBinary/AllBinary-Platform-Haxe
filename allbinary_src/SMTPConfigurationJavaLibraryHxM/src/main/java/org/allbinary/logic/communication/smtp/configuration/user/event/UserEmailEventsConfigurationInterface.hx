@@ -15,14 +15,14 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user.event;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.UserInterface;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
 interface UserEmailEventsConfigurationInterface {
-    function getEventConfigurationHashMap() : HashMap;
+    function getEventConfigurationHashMap() : HashMap<Dynamic, Dynamic>;
 
     function addUserEmailEventConfiguration(userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) : Void;
 

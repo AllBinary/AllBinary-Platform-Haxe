@@ -18,6 +18,8 @@ package org.allbinary.business.user.commerce.inventory.order;
 import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //Retrieves a single order for a user
 class OrderHistoryFactory {
@@ -28,11 +30,11 @@ class OrderHistoryFactory {
     public static function getInstance(id : String) : OrderHistory {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            var orderHistoryEntityInterface : OrderHistoryEntity = new org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity();
+            var orderHistoryEntityInterface : OrderHistoryEntity = new OrderHistoryEntity();
             return (cast orderHistoryEntityInterface.getOrder(id) : OrderHistory);
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 logUtil.put(commonStrings.EXCEPTION, "OrderHistoryFactory", commonStrings.GET_INSTANCE, e);
             }
             return null;

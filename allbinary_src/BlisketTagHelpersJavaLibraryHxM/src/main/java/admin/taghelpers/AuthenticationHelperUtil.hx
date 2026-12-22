@@ -26,17 +26,46 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonLabels;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AuthenticationHelperUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AuthenticationHelperUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : AuthenticationHelperUtil = new AuthenticationHelperUtil();
+    #if cpp
+    private static var jvalue_instance : AuthenticationHelperUtil;
+    private static function get_instance() : AuthenticationHelperUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AuthenticationHelperUtil
+    #else
+    private static final instance : AuthenticationHelperUtil = new AuthenticationHelperUtil()
+    #end
+    ;
     public static function getInstance() : AuthenticationHelperUtil {
         return AuthenticationHelperUtil.instance;
     }
 
     // throws Exception
     public function isAuthorized(authenticationHelper : AuthenticationHelper, filePath : String) : Bool {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
             this.logUtil.putF(CommonLabels.getInstance().START + filePath, this, "isAuthorized()");
         }
         var endIndex : Int = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath);
@@ -46,12 +75,12 @@ class AuthenticationHelperUtil {
         var userRole : UserRole = authenticationHelper.getRole();
         var basicUserRole : BasicUserRole = userRole.getBasicUserRole();
         if (userRoles.contains(basicUserRole)) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Authorized", this, "isAuthorized()");
             }
             return true;
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Not Authorized: " + Std.string(basicUserRole), this, "isAuthorized()");
             }
             return false;

@@ -17,11 +17,13 @@ package views.admin.inventory.listings;
 
 
 interface ProductListingInterface {
-    // throws Exception
-    function generateAll() : String;
+    function generateAll(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function generateAll(storeName : String) : String;
+    function generateAll_() : String;
+
+    // throws Exception
+    function generateAll_String(storeName : String) : String;
 
 }
 

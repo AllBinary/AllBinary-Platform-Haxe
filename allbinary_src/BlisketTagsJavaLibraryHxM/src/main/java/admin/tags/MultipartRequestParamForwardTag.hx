@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.JspTagException;
@@ -48,7 +48,7 @@ class MultipartRequestParamForwardTag extends CustomTagSupport {
         try {
             var parentTag : HelperTag = (cast this.getParent() : HelperTag);
             ParentInventoryTagHelper.getInstance().isValid(this, parentTag);
-            var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             hashMap.put(AbTagData.PARENT, parentTag);
             var multipartRequestParamForwardHelper : MultipartRequestParamForwardHelper = new MultipartRequestParamForwardHelper(parentTag, this.page, this.command, this.paramVector, this.pageContext);
             multipartRequestParamForwardHelper.forward();

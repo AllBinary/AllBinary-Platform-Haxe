@@ -56,7 +56,7 @@ class AllBinaryPreloaderActivator implements BundleActivator {
         var serviceReference : ServiceReference = serviceRegistration.getReference();
         serviceReference = AllBinaryPreloaderActivator.context.getServiceReference(CRYPT_REGISTRY_NAME);
         if (serviceReference == null) {
-            throw new haxe.Exception("No Such Service Reference");
+            throw new jre.lang.JavaException("No Such Service Reference");
         }
     }
 

@@ -19,8 +19,35 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.string.StringUtil;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogFactory {
-    public static final LOG : Log = new Log(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_LOG = new Log(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_LOG : Log;
+    private static function get_LOG() : Log { ensureJavaStaticFields(); return jvalue_LOG; }
+    public static var LOG(get, never) : Log
+    #else
+    public static final LOG : Log = new Log(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
+    #end
+    ;
     public static function getInstanceD() : Log {
         final stringUtil : StringUtil = StringUtil.getInstance();
         final nullUtil : NullUtil = NullUtil.getInstance();

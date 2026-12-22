@@ -16,8 +16,35 @@
 package org.allbinary.media.image;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageStrings {
-    private static final instance : ImageStrings = new ImageStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageStrings;
+    private static function get_instance() : ImageStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageStrings
+    #else
+    private static final instance : ImageStrings = new ImageStrings()
+    #end
+    ;
     public static function getInstance() : ImageStrings {
         return ImageStrings.instance;
     }

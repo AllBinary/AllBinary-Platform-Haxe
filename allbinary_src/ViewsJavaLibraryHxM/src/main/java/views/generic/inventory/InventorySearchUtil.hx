@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.generic.inventory;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
 import org.allbinary.business.user.commerce.inventory.InventoryData;
@@ -46,9 +46,38 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InventorySearchUtil {
-    private static final instance : InventorySearchUtil = new InventorySearchUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InventorySearchUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InventorySearchUtil;
+    private static function get_instance() : InventorySearchUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InventorySearchUtil
+    #else
+    private static final instance : InventorySearchUtil = new InventorySearchUtil()
+    #end
+    ;
     public static function getInstance() : InventorySearchUtil {
         return InventorySearchUtil.instance;
     }
@@ -63,7 +92,7 @@ class InventorySearchUtil {
         var storeFrontInterface : StoreFrontInterface = searchRequest.getStoreFront();
         var inventorySearchUtil : InventoryColumnUtil = InventoryColumnUtil.getInstance();
         var column : BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface.getCategoryPath(), basicItemData.ID);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("Number Of Items Found: " + column.size(), this, "search");
         }
         var subStoreVector : BasicArrayList = storeFrontInterface.getSubStores();
@@ -73,7 +102,7 @@ class InventorySearchUtil {
             var substoreIdColumn : BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, basicItemData.ID);
             column.addAllList(substoreIdColumn);
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("Number Of Items Found Including SubStores: " + column.size(), this, "search");
         }
         return column;
@@ -84,7 +113,7 @@ class InventorySearchUtil {
         inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_PAGES, this.commonPhoneStrings.ZERO));
         inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS, this.commonPhoneStrings.ZERO));
         var success : String = XmlDocumentHelper.toString(viewDocumentInterface.getDoc());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("No Results Xml: " + success, this, "search");
         }
         return success;
@@ -94,11 +123,11 @@ class InventorySearchUtil {
         try {
             var inventoryEntityInterface : InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance();
             var searchParams : SearchParams = searchRequest.getParams();
-            var startPage : Int = Std.int(searchParams.getStartPageInt());
-            var endPage : Int = Std.int(searchParams.getEndPageInt());
-            var pageLength : Int = Std.int(searchParams.getLengthInt());
+            var startPage : Int = jre.lang.JavaObject.intValue(searchParams.getStartPageInt());
+            var endPage : Int = jre.lang.JavaObject.intValue(searchParams.getEndPageInt());
+            var pageLength : Int = jre.lang.JavaObject.intValue(searchParams.getLengthInt());
             var savedPagesInRange : Int = 0;
-            var columnValueHashMap : HashMap = searchParams.get();
+            var columnValueHashMap : HashMap<Dynamic, Dynamic> = searchParams.get();
             var keyword : String = new Replace("-", CommonSeps.getInstance().SPACE).all((cast columnValueHashMap.get(basicItemData.KEYWORDS) : String));
             if (StringValidationUtil.getInstance().isEmpty(keyword)) {
                 return null;
@@ -136,7 +165,7 @@ class InventorySearchUtil {
                             itemNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), BasketData.ITEMTOTALINBASKET, this.commonPhoneStrings.ONE));
                             inventoryNode.appendChild(itemNode.cloneNode(true));
                         }
-                        currentPage = (Std.int((numberOfResults + 1) / pageLength)) - 1;
+                        currentPage = (jre.lang.JavaMath.idiv((numberOfResults + 1), pageLength)) - 1;
                         numberOfResultsOnCurrentPage++;
                         if (lastPage < currentPage) {
                             if (currentPage >= startPage && currentPage <= endPage) {
@@ -203,7 +232,7 @@ class InventorySearchUtil {
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, "search", e);
             }
             return null;

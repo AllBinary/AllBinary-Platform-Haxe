@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 
 interface TransformInfoFactoryInterface {
     // throws Exception
-    function getInstance(databaseHashMap : HashMap, propertiesHashMap : HashMap, pageContext : PageContext) : TransformInfoInterface;
+    function getInstanceFor(databaseHashMap : HashMap<Dynamic, Dynamic>, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : TransformInfoInterface;
 
 }
 

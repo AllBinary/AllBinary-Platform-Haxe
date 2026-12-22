@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.servlet.file;
 
-//import java.io.IOException;
-//import java.io.InputStream;
-//import java.util.HashMap;
+import jre.io.IOException;
+import jre.io.InputStream;
+import jre.util.HashMap;
 //import javax.servlet.ServletException;
 //import javax.servlet.http.HttpServlet;
 //import javax.servlet.http.HttpServletRequest;
@@ -36,21 +36,26 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.servlet.BlisketServletUtil;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DownloadFileServlet extends HttpServlet {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private final DOWNLOAD : String = "download";
     private final DEFAULT_BUFFER_SIZE : Int = 16384;
     // throws ServletException, IOException
     public function processRequest(request : HttpServletRequest, response : HttpServletResponse) : Void {
         var inputStream : InputStream = null;
-        try {
+        var jfin_N66428 : Int = 0; var jfinExc_N66428 : Dynamic = null;
+        do {
+            try {
+            try {
             BlisketServletUtil.getInstance().init(request);
             var requestPath : String = request.getRequestURI();
             if (requestPath == null) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
-                return;
+                { jfin_N66428 = 2; break; }
             }
             var beginIndex : Int = requestPath.indexOf(this.DOWNLOAD);
             var filePath : String = StringUtil.getInstance().EMPTY_STRING;
@@ -62,10 +67,10 @@ class DownloadFileServlet extends HttpServlet {
             var file : AbFile = AbFile.createAbFile(URLGLOBALS.getWebappPath() + filePath);
             if (!file.exists()) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
-                return;
+                { jfin_N66428 = 2; break; }
             }
-            var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var authenticationHelper : AuthenticationHelper = (cast new AuthenticationHelperFactory().getInstance(hashMap, request) : AuthenticationHelper);
+            var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var authenticationHelper : AuthenticationHelper = (cast new AuthenticationHelperFactory().getInstanceFor(hashMap, request) : AuthenticationHelper);
             if (authenticationHelper.isAuthenticated()) {
                 if (AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath)) {
                     inputStream = CloudStreamUtil.getInstance().getFile(file);
@@ -90,17 +95,20 @@ class DownloadFileServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Please Login");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e);
             }
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66428 : Dynamic) { jfin_N66428 = 1; jfinExc_N66428 = jfinx_N66428; }
+        } while (false);
         {
             StreamUtil.getInstance().close(response.getOutputStream());
             if (!StreamUtil.getInstance().close(inputStream)) {
             }
         }
+        if (jfin_N66428 == 1) throw jfinExc_N66428;
+        if (jfin_N66428 == 2) return;
     }
 
     // throws ServletException, IOException
@@ -119,6 +127,8 @@ class DownloadFileServlet extends HttpServlet {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
     }
 }
 

@@ -21,8 +21,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SubDirectory {
-    private static final instance : SubDirectory = new SubDirectory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SubDirectory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SubDirectory;
+    private static function get_instance() : SubDirectory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SubDirectory
+    #else
+    private static final instance : SubDirectory = new SubDirectory()
+    #end
+    ;
     public static function getInstance() : SubDirectory {
         return SubDirectory.instance;
     }
@@ -32,13 +59,13 @@ class SubDirectory {
     }
 
     public function search(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile)) {
             return this.search_FileFilter_AbFile(args[0], args[1]);
         }
         if (args.length == 1) {
             return this.search_AbFile(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile)) {
             return this.search_String_AbFile(args[0], args[1]);
         }
         if (args.length == 2) {

@@ -17,8 +17,35 @@ package org.allbinary.logic.communication.log;
 
 
 //NoPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogUtil {
-    private static final instance : LogUtil = new LogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogUtil;
+    private static function get_instance() : LogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogUtil
+    #else
+    private static final instance : LogUtil = new LogUtil()
+    #end
+    ;
     public static function getInstance() : LogUtil {
         return LogUtil.instance;
     }
@@ -27,17 +54,17 @@ class LogUtil {
     }
 
     public function putL(log : Log) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
     }
 
-    public function putF(specialMessage : String, className : String, functionName : String) : Void {
+    public function putFS(specialMessage : String, className : String, functionName : String) : Void {
     }
 
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

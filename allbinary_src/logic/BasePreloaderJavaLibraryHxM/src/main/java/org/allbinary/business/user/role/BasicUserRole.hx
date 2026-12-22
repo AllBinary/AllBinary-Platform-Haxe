@@ -24,6 +24,7 @@ class BasicUserRole implements Serializable {
     private var sessionTimeout : haxe.Int64;
     private var sessionInactivityTimeout : haxe.Int64;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicUserRole);
         if (args.length == 4) {
             final aRole : String = args[0];
             final a_int_RoleId : Int = args[1];

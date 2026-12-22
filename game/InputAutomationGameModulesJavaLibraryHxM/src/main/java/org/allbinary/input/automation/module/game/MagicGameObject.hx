@@ -25,12 +25,12 @@ class MagicGameObject extends MeteredGameObject implements MagicGameObjectInterf
         super(bufferedImage, minX, maxX, y);
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE);
         stringBuffer.append(this.MP_LABEL);
         stringBuffer.append(super.toString());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

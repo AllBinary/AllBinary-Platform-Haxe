@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.style.css.property;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomData;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -25,21 +25,34 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CssProperty implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var propertyName : String;
     private var cssPropertyValues : CssPropertyValues;
-    public function new(name : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CssProperty);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final name : String = args[0];
+            this._newCssProperty0(name);
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            this._newCssProperty1(node);
+        }
+    }
+
+    private function _newCssProperty0(name : String) : Void {
         this.propertyName = name;
         this.cssPropertyValues = new CssPropertyValues();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newCssProperty1(node : Node) : Void {
         var propertyNode : Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes());
         this.propertyName = DomNodeHelper.getTextNodeValue(propertyNode);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().STYLE)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE)) {
             this.logUtil.putF("Name: " + this.getName(), this, "CssProperty()");
         }
         var propertyValuesNode : Node = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes());
@@ -50,16 +63,16 @@ class CssProperty implements DomNodeInterface {
         return this.propertyName;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(CssPropertyData.getInstance().NAME, this.propertyName);
         return hashMap;
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("CssView HashMap: " + Std.string(hashMap), this, "toXmlNode()");
         }
         var node : Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, this.propertyName);

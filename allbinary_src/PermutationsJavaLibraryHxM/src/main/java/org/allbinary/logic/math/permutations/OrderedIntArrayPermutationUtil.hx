@@ -18,8 +18,35 @@ package org.allbinary.logic.math.permutations;
 import org.allbinary.logic.util.visitor.Visitor;
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OrderedIntArrayPermutationUtil {
-    private static final instance : OrderedIntArrayPermutationUtil = new OrderedIntArrayPermutationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OrderedIntArrayPermutationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OrderedIntArrayPermutationUtil;
+    private static function get_instance() : OrderedIntArrayPermutationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OrderedIntArrayPermutationUtil
+    #else
+    private static final instance : OrderedIntArrayPermutationUtil = new OrderedIntArrayPermutationUtil()
+    #end
+    ;
     public static function getInstance() : OrderedIntArrayPermutationUtil {
         return OrderedIntArrayPermutationUtil.instance;
     }

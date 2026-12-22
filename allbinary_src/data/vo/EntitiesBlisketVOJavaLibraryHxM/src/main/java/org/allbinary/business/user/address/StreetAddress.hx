@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.address;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomSearchHelper;
@@ -29,9 +29,11 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StreetAddress {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var id : String;
     private var name : String;
     private var street : String;
@@ -39,12 +41,43 @@ class StreetAddress {
     private var state : String;
     private var code : String;
     private var country : String;
-    private var isDefault : Bool = false;
-    public function new() {
+    private var isDefaultField : Bool = false;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(StreetAddress);
+        if (args.length == 0) {
+            this._newStreetAddress0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newStreetAddress1(node);
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "StreetAddress" : Std.isOfType(args[0], StreetAddress))) {
+            final streetAddress : StreetAddress = args[0];
+            this._newStreetAddress2(streetAddress);
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+            this._newStreetAddress3(request);
+        }
+        else if (args.length == 6) {
+            final name : String = args[0];
+            final street : String = args[1];
+            final city : String = args[2];
+            final state : String = args[3];
+            final code : String = args[4];
+            final country : String = args[5];
+            this._newStreetAddress4(name, street, city, state, code, country);
+        }
+        else if (args.length == 1) {
+            final address : HashMap<Dynamic, Dynamic> = args[0];
+            this._newStreetAddress5(address);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newStreetAddress0() : Void {
+    }
+
+    private function _newStreetAddress1(node : Node) : Void {
         final nameNode : Node = DomSearchHelper.getNode(StreetAddressData.NAME, node.getChildNodes());
         this.name = DomNodeHelper.getTextNodeValue(nameNode);
         final streetNode : Node = DomSearchHelper.getNode(StreetAddressData.STREET, node.getChildNodes());
@@ -60,8 +93,7 @@ class StreetAddress {
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(streetAddress : StreetAddress) {
+    private function _newStreetAddress2(streetAddress : StreetAddress) : Void {
         this.id = streetAddress.getId();
         this.name = streetAddress.getName();
         this.street = streetAddress.getStreet();
@@ -69,12 +101,11 @@ class StreetAddress {
         this.state = streetAddress.getState();
         this.code = streetAddress.getCode();
         this.country = streetAddress.getCountry();
-        this.isDefault = streetAddress.isDefault();
+        this.isDefaultField = streetAddress.isDefault();
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : HttpServletRequest) {
+    private function _newStreetAddress3(request : HttpServletRequest) : Void {
         this.setId(request.getParameter(StreetAddressData.ID));
         this.setName(request.getParameter(StreetAddressData.NAME));
         this.setStreet(request.getParameter(StreetAddressData.STREET));
@@ -85,8 +116,7 @@ class StreetAddress {
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String, street : String, city : String, state : String, code : String, country : String) {
+    private function _newStreetAddress4(name : String, street : String, city : String, state : String, code : String, country : String) : Void {
         this.name = name;
         this.street = street;
         this.city = city;
@@ -96,8 +126,7 @@ class StreetAddress {
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(address : HashMap) {
+    private function _newStreetAddress5(address : HashMap<Dynamic, Dynamic>) : Void {
         this.id = (cast address.get(StreetAddressData.ID) : String);
         this.name = (cast address.get(StreetAddressData.NAME) : String);
         this.street = (cast address.get(StreetAddressData.STREET) : String);
@@ -107,15 +136,15 @@ class StreetAddress {
         this.country = (cast address.get(StreetAddressData.COUNTRY) : String);
         var def : String = (cast address.get(StreetAddressData.DEFAULT) : String);
         if (def != null && Reflect.compare(def, StreetAddressData.DEFAULT) == 0) {
-            this.isDefault = true;
+            this.isDefaultField = true;
         } else {
-            this.isDefault = false;
+            this.isDefaultField = false;
         }
         this.log();
     }
 
     private function log() : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("Created Address: \n" + this.toHashMap(), this, "log");
         }
     }
@@ -177,12 +206,12 @@ class StreetAddress {
     }
 
     public function isDefault() : Bool {
-        return this.isDefault;
+        return this.isDefaultField;
     }
 
     public function isEmpty() : Null<Bool> {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-        if (this.getName() == null && this.getName().compareTo(EMPTY_STRING) == 0 && this.getStreet() == null && this.getStreet().compareTo(EMPTY_STRING) == 0 && this.getCity() == null && this.getCity().compareTo(EMPTY_STRING) == 0 && this.getState() == null && this.getState().compareTo(EMPTY_STRING) == 0 && this.getCode() == null && this.getCode().compareTo(EMPTY_STRING) == 0 && this.getCountry() == null && this.getCountry().compareTo(EMPTY_STRING) == 0) {
+        if (this.getName() == null && jre.lang.JavaObject.compareTo(this.getName(), EMPTY_STRING) == 0 && this.getStreet() == null && jre.lang.JavaObject.compareTo(this.getStreet(), EMPTY_STRING) == 0 && this.getCity() == null && jre.lang.JavaObject.compareTo(this.getCity(), EMPTY_STRING) == 0 && this.getState() == null && jre.lang.JavaObject.compareTo(this.getState(), EMPTY_STRING) == 0 && this.getCode() == null && jre.lang.JavaObject.compareTo(this.getCode(), EMPTY_STRING) == 0 && this.getCountry() == null && jre.lang.JavaObject.compareTo(this.getCountry(), EMPTY_STRING) == 0) {
             return true;
         }
         return false;
@@ -190,7 +219,7 @@ class StreetAddress {
 
     public function isValid() : Null<Bool> {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-        if (this.getName() == null || this.getName().compareTo(EMPTY_STRING) == 0 || this.getStreet() == null || this.getStreet().compareTo(EMPTY_STRING) == 0 || this.getCity() == null || this.getCity().compareTo(EMPTY_STRING) == 0 || this.getState() == null || this.getState().compareTo(EMPTY_STRING) == 0 || this.getCode() == null || this.getCode().compareTo(EMPTY_STRING) == 0 || this.getCountry() == null || this.getCountry().compareTo(EMPTY_STRING) == 0) {
+        if (this.getName() == null || jre.lang.JavaObject.compareTo(this.getName(), EMPTY_STRING) == 0 || this.getStreet() == null || jre.lang.JavaObject.compareTo(this.getStreet(), EMPTY_STRING) == 0 || this.getCity() == null || jre.lang.JavaObject.compareTo(this.getCity(), EMPTY_STRING) == 0 || this.getState() == null || jre.lang.JavaObject.compareTo(this.getState(), EMPTY_STRING) == 0 || this.getCode() == null || jre.lang.JavaObject.compareTo(this.getCode(), EMPTY_STRING) == 0 || this.getCountry() == null || jre.lang.JavaObject.compareTo(this.getCountry(), EMPTY_STRING) == 0) {
             return false;
         }
         return true;
@@ -237,7 +266,7 @@ class StreetAddress {
             node.appendChild(this.toXmlNode(document));
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "toValidationInfoNode", e);
             }
@@ -245,8 +274,8 @@ class StreetAddress {
         }
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(StreetAddressData.ID, this.id);
         hashMap.put(StreetAddressData.NAME, this.name);
         hashMap.put(StreetAddressData.STREET, this.street);
@@ -260,8 +289,8 @@ class StreetAddress {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var stringUtil : StringUtil = StringUtil.getInstance();
-        var hashMap : HashMap = this.toHashMap();
-        var keySet : Set = hashMap.keySet();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var keyArray : haxe.ds.Vector<Any> = keySet.toArray();
         var size : Int = keyArray.length;
         var node : Node = document.createElement(StreetAddressData.ADDRESS);

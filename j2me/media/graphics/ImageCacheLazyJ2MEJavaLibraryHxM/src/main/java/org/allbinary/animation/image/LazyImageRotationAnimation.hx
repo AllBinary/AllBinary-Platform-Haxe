@@ -34,15 +34,17 @@ import org.allbinary.media.ScaleProperties;
 import org.allbinary.util.CircularIndexUtil;
 
 @:allow(org.allbinary.animation.image) class LazyImageRotationAnimation extends RotationAnimation {
-    public final logUtil_LazyImageRotationAnimation : LogUtil = LogUtil.getInstance();
+    public final logUtil_LazyImageRotationAnimation : LogUtil;
     public final layoutIndex : Int;
     public final instanceId : Int;
     public final animationInterfaceFactoryInterface : BaseImageAnimationFactory;
     private final NULL_INDEX_ANIMATION : IndexedAnimation;
     private var animation : IndexedAnimation;
-    public var scaleProperties : ScaleProperties = ScaleProperties.instance;
+    public var scaleProperties : ScaleProperties;
     public function new(layoutIndex : Int, instanceId : Int, scaleProperties : ScaleProperties, animationInterfaceFactoryInterface : BaseImageAnimationFactory, animationBehavior : AnimationBehavior) {
         super(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
+        this.logUtil_LazyImageRotationAnimation = LogUtil.getInstance();
+        this.scaleProperties = ScaleProperties.instance;
         this.layoutIndex = layoutIndex;
         this.instanceId = instanceId;
         this.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface;

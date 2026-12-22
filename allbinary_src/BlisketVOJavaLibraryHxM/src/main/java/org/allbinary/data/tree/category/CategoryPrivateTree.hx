@@ -24,12 +24,14 @@ import org.allbinary.logic.control.crypt.file.CryptFileWriter;
 import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryPrivateTree {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public var categoryFactoryInterface : CategoryFactoryInterface;
     public function new(categoryFactoryInterface : CategoryFactoryInterface) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)");
         }
@@ -39,29 +41,37 @@ class CategoryPrivateTree {
     // throws Exception
     // synchronized
     public function save(categoryInterface : CategoryInterface) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("Saving Category File: " + categoryInterface.getFilePath(), this, "save()");
         }
         var document : Document = new CategoryComponent(categoryInterface).toXmlDoc();
         var cryptFileWriter : CryptFileWriter = new CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION);
         cryptFileWriter.write(categoryInterface.getFilePath(), document);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("end", this, "save()");
         }
     }
 
+    public function delete(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.delete_CategoryInterface(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: delete");
+    }
+
     // throws Exception
     // synchronized
-    public function delete(categoryInterface : CategoryInterface) : Void {
+    public function delete_CategoryInterface(categoryInterface : CategoryInterface) : Void {
         if (categoryInterface.isLeaf()) {
             var categoryFile : AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath());
             if (categoryFile.delete()) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.putF("Removed: " + categoryInterface.getFilePath(), this, "delete(CategoryInterface)");
                 }
             }
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF("Not a leaf unable to remove", this, "delete(CategoryInterface)");
             }
         }

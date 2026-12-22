@@ -26,6 +26,7 @@ class AllBinaryAndroidGameInitializationUtil {
         final licenseInitInfoUtil : LicenseInitInfoUtil = LicenseInitInfoUtil.getInstance();
         resourceUtil.addResource(licenseInitInfoUtil.INITFILENAME, Std.string(androidResources.raw.licenseinitdata));
         resourceUtil.addResource(PartnerIdentifierFileUtil.getInstance().FILE_NAME, Std.string(androidResources.raw.partner));
+        resourceUtil.addResource(licenseInitInfoUtil.ABOUT, Std.string(androidResources.raw.about));
     }
 
     public function new() {

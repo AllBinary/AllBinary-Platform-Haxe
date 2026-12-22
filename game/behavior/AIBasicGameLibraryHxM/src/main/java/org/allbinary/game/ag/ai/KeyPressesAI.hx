@@ -23,10 +23,11 @@ import org.allbinary.game.ai.BasicAI;
 import org.allbinary.util.ABHashtable;
 
 class KeyPressesAI extends BasicAI {
-    private var on : Bool = true;
+    private var on : Bool;
     public var keys : haxe.ds.Vector<Null<Int>>;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.on = true;
         this.keys = haxe.ds.Vector.fromArrayCopy([for (index in 0...hashtable.size()) null]);
         var objectArray : haxe.ds.Vector<Any> = HashtableUtil.getInstance().getKeysAsArray(hashtable);
         var size : Int = objectArray.length;

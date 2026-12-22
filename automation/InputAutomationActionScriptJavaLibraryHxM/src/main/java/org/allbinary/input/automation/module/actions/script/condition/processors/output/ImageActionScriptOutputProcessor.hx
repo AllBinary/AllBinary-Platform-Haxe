@@ -32,7 +32,7 @@ class ImageActionScriptOutputProcessor {
     public static function process(imageActionScriptOutputInterface : ImageActionScriptOutputInterface, frame : Null<haxe.Int64>) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        logUtil.putF("Start - Processing at: " + imageActionScriptOutputInterface.toString(), "ImageActionScriptOutputProcessor", commonStrings.PROCESS);
+        logUtil.putF("Start - Processing at: " + Std.string(imageActionScriptOutputInterface), "ImageActionScriptOutputProcessor", commonStrings.PROCESS);
         final imageTypes : ImageTypes = imageActionScriptOutputInterface.getImageTypes();
         final vector : BasicArrayList = imageTypes.getVector();
         final size : Int = vector.size();

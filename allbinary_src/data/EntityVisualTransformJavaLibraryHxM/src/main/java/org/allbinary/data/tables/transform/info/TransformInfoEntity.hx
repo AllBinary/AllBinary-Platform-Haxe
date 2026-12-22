@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -35,31 +35,35 @@ import org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase;
 import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "transforminfo";
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil_TransformInfoEntity : LogUtil;
+    public final tableName_TransformInfoEntity : String = "transforminfo";
+    private final abeClientInformation : AbeClientInformationInterface;
     private final transformInfoFactoryInterface : TransformInfoFactoryInterface;
     private final transformInfoObjectConfigAndManipulatorFactoryInterface : TransformInfoObjectConfigAndManipulatorFactoryBase;
     private final transformInfoObjectConfigGeneratorFactoryInterface : TransformInfoObjectConfigGeneratorFactoryInterface;
     public function new(transformInfoObjectConfigGeneratorFactoryInterface : TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface : TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface : TransformInfoFactoryInterface) {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_TransformInfoEntity = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
+        this.setTableName(this.tableName_TransformInfoEntity);
         this.transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface;
         this.transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface;
         this.transformInfoFactoryInterface = transformInfoFactoryInterface;
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransformInfoEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransformInfoEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
@@ -67,34 +71,34 @@ class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterf
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(TransformInfoData.getInstance().NAME, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransformInfoEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
 
     // throws Exception
-    public function get(name : String, propertiesHashMap : HashMap, pageContext : PageContext) : TransformInfoInterface {
+    public function get(name : String, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : TransformInfoInterface {
         var transformInfoData : TransformInfoData = TransformInfoData.getInstance();
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(transformInfoData.NAME, name);
-        var hashMap : HashMap = super.getRow(keysAndValues);
+        var hashMap : HashMap<Dynamic, Dynamic> = super.getRow(keysAndValues);
         if (hashMap != null) {
             var anyType : Any = hashMap.get(transformInfoData.OBJECTCONFIG);
             if (anyType != null) {
                 var string : String = (cast anyType : String);
-                hashMap.put(transformInfoData.OBJECTCONFIG, Encoder.decode(string));
+                hashMap.put(transformInfoData.OBJECTCONFIG, jre.lang.JavaString.fromAny(Encoder.decode(string)));
             }
             var objectData : Any = hashMap.get(transformInfoData.DATA);
             if (objectData != null) {
                 var string : String = (cast objectData : String);
-                hashMap.put(transformInfoData.DATA, Encoder.decode(string));
+                hashMap.put(transformInfoData.DATA, jre.lang.JavaString.fromAny(Encoder.decode(string)));
             }
-            return this.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext);
+            return this.transformInfoFactoryInterface.getInstanceFor(hashMap, propertiesHashMap, pageContext);
         } else {
             return null;
         }
@@ -107,8 +111,8 @@ class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterf
         var size : Int = objectConfigColumnVector.size();
         for (i in 0...size) {
             var objectConfigString : String = (cast objectConfigColumnVector.get(i) : String);
-            objectConfigString = Encoder.decode(objectConfigString);
-            objectConfigVector.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(this.abeClientInformation, (cast this : TransformInfoInterface), DomDocumentHelper.create(objectConfigString)));
+            objectConfigString = jre.lang.JavaString.fromAny(Encoder.decode(objectConfigString));
+            objectConfigVector.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstanceFor(this.abeClientInformation, (cast this : TransformInfoInterface), DomDocumentHelper.create(objectConfigString)));
         }
         return objectConfigVector;
     }
@@ -129,7 +133,7 @@ class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterf
         var transformInfoData : TransformInfoData = TransformInfoData.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.sqlStrings.CREATE_TABLE);
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_TransformInfoEntity);
         stringBuffer.append(this.sqlStrings.START);
         stringBuffer.append(transformInfoData.NAME);
         stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
@@ -160,15 +164,22 @@ class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterf
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(TransformInfoData.getInstance().NAME, (cast updatedValues.get(TransformInfoData.getInstance().NAME) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 

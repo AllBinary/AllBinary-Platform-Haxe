@@ -31,15 +31,17 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.util.BasicArrayListD;
 
 class ScrollMapPlayerGameInput extends PlayerGameInput {
-    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
     private final border : Int = 150;
     private final inputList : BasicArrayList;
-    public final isSingleKeyProcessing : Bool = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+    public final isSingleKeyProcessing : Bool;
     private final geographicMapInterface : BasicGeographicMap;
     private var maxBottom : Int = 0;
     private var maxRight : Int = 0;
     public function new(geographicMapInterface : BasicGeographicMap, list : BasicArrayList, playerInputId : Int) {
         super(list, new BasicArrayListD(), playerInputId);
+        this.inputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
         this.scrollMapEvent = new ScrollMapEvent(this);
         this.initInputProcessors();
         this.geographicMapInterface = geographicMapInterface;

@@ -23,8 +23,35 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullVehicleLayer implements VehicleLayerInterface {
-    public static final NULL_VEHICLE_LAYER : NullVehicleLayer = new NullVehicleLayer();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_VEHICLE_LAYER = new NullVehicleLayer();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_VEHICLE_LAYER : NullVehicleLayer;
+    private static function get_NULL_VEHICLE_LAYER() : NullVehicleLayer { ensureJavaStaticFields(); return jvalue_NULL_VEHICLE_LAYER; }
+    public static var NULL_VEHICLE_LAYER(get, never) : NullVehicleLayer
+    #else
+    public static final NULL_VEHICLE_LAYER : NullVehicleLayer = new NullVehicleLayer()
+    #end
+    ;
     public function getName() : String {
         throw new jre.lang.JavaException();
     }

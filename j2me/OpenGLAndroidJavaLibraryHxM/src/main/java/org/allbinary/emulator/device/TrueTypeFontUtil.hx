@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.emulator.device;
 
-//import java.io.File;
-//import java.io.FileOutputStream;
-//import javax.microedition.khronos.opengles.GL10;
-//import javax.microedition.lcdui.Image;
+import jre.io.File;
+import jre.io.FileOutputStream;
+import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.lcdui.Image;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -36,18 +36,48 @@ import org.microemu.android.device.AndroidImageInterface;
 import org.microemu.android.device.AndroidImmutableImage;
 
 //TTF
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TrueTypeFontUtil extends TrueTypeFontUtilBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TrueTypeFontUtil = new TrueTypeFontUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TrueTypeFontUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instance : TrueTypeFontUtil;
+    private static function get_instance() : TrueTypeFontUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TrueTypeFontUtil
+    #else
+    private static final instance : TrueTypeFontUtil = new TrueTypeFontUtil()
+    #end
+    ;
     public static function getInstance() : TrueTypeFontUtil {
         return TrueTypeFontUtil.instance;
     }
 
-    public final preResourceImageUtil : PreResourceImageUtil = PreResourceImageUtil.getInstance();
+    public final preResourceImageUtil : PreResourceImageUtil;
     private final realFontSize : Int = 18;
-    public var fontImage : OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE;
+    public var fontImage : OpenGLESImage;
     public function new() {
         super(1);
+        this.logUtil = LogUtil.getInstance();
+        this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+        this.fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
     }
 
     public function saveFontAtlasAsFile() : Void {
@@ -80,14 +110,14 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
             final paint : Paint = new Paint();
             paint.setTypeface(typeface);
             paint.setTextSize(this.realFontSize);
-            paint.setAlpha(Std.int(basicColor.alpha));
-            paint.setColor(Std.int(basicColor));
+            paint.setAlpha(jre.lang.JavaNumber.toInt(basicColor.alpha));
+            paint.setColor(jre.lang.JavaObject.intValue(basicColor));
             var biggestHeight : Int = 0;
             final bounds : Rect = new Rect();
             var x : Int = 0;
             var y : Int = 0;
             for (index in 0...this.size) {
-                this.characterArray[0] = this.pattern.charAt(index);
+                this.characterArray[0] = jre.lang.JavaString.charAt(this.pattern, index);
                 paint.getTextBounds(this.characterArray, 0, 1, bounds);
                 this._characterWidth[index] = bounds.right;
                 if (bounds.bottom - bounds.top > biggestHeight) {
@@ -139,7 +169,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         paint.setARGB(255, 255, 255, 255);
         final bounds : Rect = new Rect();
         for (index in 0...this.size) {
-            this.characterArray[0] = this.pattern.charAt(index);
+            this.characterArray[0] = jre.lang.JavaString.charAt(this.pattern, index);
             paint.getTextBounds(this.characterArray, 0, 1, bounds);
             if (index < this.lastCapIndex) {
                 if (this.characterArray[0] == "1".code) {

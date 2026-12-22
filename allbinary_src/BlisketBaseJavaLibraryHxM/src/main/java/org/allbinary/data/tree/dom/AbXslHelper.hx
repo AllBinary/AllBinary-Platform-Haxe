@@ -15,30 +15,70 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tree.dom;
 
-//import java.io.ByteArrayOutputStream;
+import jre.io.ByteArrayOutputStream;
 //import javax.xml.transform.stream.StreamResult;
 //import javax.xml.transform.stream.StreamSource;
 import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.logic.io.path.AbPath;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbXslHelper {
-    private static final instance : AbXslHelper = new AbXslHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbXslHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AbXslHelper;
+    private static function get_instance() : AbXslHelper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbXslHelper
+    #else
+    private static final instance : AbXslHelper = new AbXslHelper()
+    #end
+    ;
     public static function getInstance() : AbXslHelper {
         return AbXslHelper.instance;
     }
 
+    public function translate(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], AbFile)) {
+            return this.translate_AbFile_AbFile(args[0], args[1]);
+        }
+        if (args.length == 2 && Std.isOfType(args[0], AbPath) && Std.isOfType(args[1], AbPath)) {
+            return this.translate_AbPath_AbPath(args[0], args[1]);
+        }
+        if (args.length == 2) {
+            return this.translate_String_String(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: translate");
+    }
+
     // throws Exception
-    public function translate(xslFile : AbFile, xmlFile : AbFile) : String {
+    public function translate_AbFile_AbFile(xslFile : AbFile, xmlFile : AbFile) : String {
         return this.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath());
     }
 
     // throws Exception
-    public function translate(xslPath : AbPath, xmlPath : AbPath) : String {
+    public function translate_AbPath_AbPath(xslPath : AbPath, xmlPath : AbPath) : String {
         return this.translate(xslPath.getPath(), xmlPath.getPath());
     }
 
     // throws Exception
-    public function translate(xsltFilePath : String, xmlFilePath : String) : String {
+    public function translate_String_String(xsltFilePath : String, xmlFilePath : String) : String {
         try {
             final outputStream : ByteArrayOutputStream = new ByteArrayOutputStream();
             return Std.string(XslHelper.getInstance().translate(new StreamSource(xsltFilePath), new StreamSource(xmlFilePath), new StreamResult(outputStream)));

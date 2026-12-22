@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.java.anyType;
 
-//import java.lang.reflect.Constructor;
+import jre.lang.reflect.Constructor;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 

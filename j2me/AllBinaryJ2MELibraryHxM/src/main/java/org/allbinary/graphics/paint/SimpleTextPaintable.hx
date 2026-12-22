@@ -25,18 +25,22 @@ import org.allbinary.graphics.font.UpdateMyFontInterface;
 import org.allbinary.graphics.font.UpdateMyFontProcessor;
 
 class SimpleTextPaintable extends Paintable implements UpdateMyFontInterface {
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfoSingleton : DisplayInfoSingleton;
     private final updateMyFontProcessor : MyFontProcessor;
     private var myFontProcessor : MyFontProcessor;
     private var text : String;
     private var basicColor : BasicColor;
-    private var topScoresWidth : Int = 0;
-    private var fontHeight : Int = 0;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var topScoresWidth : Int;
+    private var fontHeight : Int;
+    private var anchor : Int;
     public function new(text : String, basicColor : BasicColor) {
         super();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.topScoresWidth = 0;
+        this.fontHeight = 0;
+        this.anchor = Anchor.TOP_LEFT;
         this.text = text;
         this.basicColor = basicColor;
     }

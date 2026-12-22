@@ -23,7 +23,7 @@ import org.allbinary.media.ScaleProperties;
 class RotationAnimationFactory implements AnimationInterfaceFactoryInterface implements ProceduralAnimationInterfaceFactoryInterface {
     public static function createFactory() : RotationAnimationFactory {
         final totalAngle : Int = AngleFactory.getInstance().TOTAL_ANGLE;
-        return new RotationAnimationFactory(totalAngle, jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity()))));
+        return new RotationAnimationFactory(totalAngle, (((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity())))) << 16) >> 16));
     }
 
     private var totalAngle : Int;

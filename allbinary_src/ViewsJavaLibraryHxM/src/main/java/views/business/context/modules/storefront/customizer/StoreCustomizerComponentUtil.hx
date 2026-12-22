@@ -23,10 +23,39 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfo;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class StoreCustomizerComponentUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new StoreCustomizerComponentUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : StoreCustomizerComponentUtil = new StoreCustomizerComponentUtil();
+    #if cpp
+    private static var jvalue_instance : StoreCustomizerComponentUtil;
+    private static function get_instance() : StoreCustomizerComponentUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : StoreCustomizerComponentUtil
+    #else
+    private static final instance : StoreCustomizerComponentUtil = new StoreCustomizerComponentUtil()
+    #end
+    ;
     public static function getInstance() : StoreCustomizerComponentUtil {
         return StoreCustomizerComponentUtil.instance;
     }
@@ -34,9 +63,20 @@ class StoreCustomizerComponentUtil {
     public function new() {
     }
 
+    public function generate(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.generate_AbeClientInformationInterface_TransformInfoInterface(args[0], args[1]);
+        }
+        if (args.length == 3) {
+            this.generate_AbeClientInformationInterface_TransformInfoInterface_BasicArrayList(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: generate");
+    }
+
     // throws Exception
-    public function generate(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : String {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    public function generate_AbeClientInformationInterface_TransformInfoInterface(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : String {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), this, "generateModifiedViews()");
         }
         final customizerUtil : CustomizerUtil = CustomizerUtil.getInstance();
@@ -45,7 +85,7 @@ class StoreCustomizerComponentUtil {
         for (index in 0...size) {
             var nextTransformInfoInterface : TransformInfo = (cast allCustomizedViews.get(index) : TransformInfo);
             var allViewsToBeModified : BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), this, "generateModifiedViews()");
             }
             this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified);
@@ -54,13 +94,13 @@ class StoreCustomizerComponentUtil {
     }
 
     // throws Exception
-    private function generate(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, allViewsToBeModifiedVector : BasicArrayList) : Void {
+    private function generate_AbeClientInformationInterface_TransformInfoInterface_BasicArrayList(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, allViewsToBeModifiedVector : BasicArrayList) : Void {
         final customizerUtil : CustomizerUtil = CustomizerUtil.getInstance();
         final size : Int = allViewsToBeModifiedVector.size();
         for (index in 0...size) {
             var nextTransformInfoInterface : TransformInfo = (cast allViewsToBeModifiedVector.get(index) : TransformInfo);
             var specifiedTransformInfoInterface : TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), this, "generateModifiedViews()");
             }
             TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface);

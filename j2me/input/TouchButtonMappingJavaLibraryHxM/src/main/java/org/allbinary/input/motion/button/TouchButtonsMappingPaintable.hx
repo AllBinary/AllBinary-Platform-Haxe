@@ -23,12 +23,15 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class TouchButtonsMappingPaintable extends Paintable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public var foregroundColor : Int;
-    private var paintableTable : haxe.ds.Vector<haxe.ds.Vector<Paintable>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) null])]);
-    private var touchButtonLocationHelper : TouchButtonLocationHelper = new TouchButtonLocationHelper();
+    private var paintableTable : haxe.ds.Vector<haxe.ds.Vector<Paintable>>;
+    private var touchButtonLocationHelper : TouchButtonLocationHelper;
     public function new(basicColor : BasicColor) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.paintableTable = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) null])]);
+        this.touchButtonLocationHelper = new TouchButtonLocationHelper();
         this.foregroundColor = jre.lang.JavaObject.intValue(basicColor);
         this.init();
     }

@@ -15,8 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.canvas;
 
-//import java.awt.*;
-//import java.util.HashMap;
+//import java.awt.Color;
+import jre.awt.Dimension;
+//import java.awt.Graphics;
+import jre.util.HashMap;
 //import javax.swing.tree.DefaultMutableTreeNode;
 //import javax.swing.tree.MutableTreeNode;
 import org.allbinary.animation.VectorExplosionGenerator;
@@ -50,24 +52,94 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.w3c.dom.Node;
+//import java.awt.GridLayout;
+import jre.awt.event.KeyEvent;
+//import java.awt.event.KeyListener;
+//import java.awt.event.MouseEvent;
+//import java.awt.event.MouseListener;
+//import java.awt.event.MouseMotionListener;
+//import javax.swing.JPanel;
 
-class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseListener implements java.awt.event.MouseMotionListener implements java.awt.event.KeyListener implements MyGraphicItemEventListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
+class CanvasJPanel extends JPanel implements MouseListener implements MouseMotionListener implements KeyListener implements MyGraphicItemEventListener {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_gridColor = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().WHITE));
+            jvalue_backgroundColor = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().CLEAR_COLOR));
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public var logUtil : LogUtil;
     private static var frame : Int = 0;
-    private final guiLog : GuiLog = GuiLog.getInstance();
-    private final gameInputStrings : GameInputStrings = GameInputStrings.getInstance();
-    private var selectedTool : GraphicItemInterface = null;
-    private var graphicItemHashMap : HashMap = null;
+    private var guiLog : GuiLog;
+    private var gameInputStrings : GameInputStrings;
+    private var selectedTool : GraphicItemInterface;
+    private var graphicItemHashMap : HashMap<Dynamic, Dynamic> = null;
     private var canvasDimension : IntegerDimension = null;
-    private var angle : Float = 0.0;
+    private var angle : Float;
     private var canvasTreeNode : DefaultMutableTreeNode = null;
     private var frameLabel : CanvasTreeLabel = null;
     private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = null;
-    private static final gridColor : Color = new Color(Std.int(BasicColorFactory.getInstance().WHITE));
-    private static final backgroundColor : Color = new Color(Std.int(BasicColorFactory.getInstance().CLEAR_COLOR));
-    private final grid : Grid;
-    public function new(workAreaJTreeJPanel : WorkAreaJTreeJPanel, dimension : Dimension, x : Int, y : Int) {
-        super();
+    #if cpp
+    private static var jvalue_gridColor : Color;
+    private static function get_gridColor() : Color { ensureJavaStaticFields(); return jvalue_gridColor; }
+    private static var gridColor(get, never) : Color
+    #else
+    private static final gridColor : Color = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().WHITE))
+    #end
+    ;
+    #if cpp
+    private static var jvalue_backgroundColor : Color;
+    private static function get_backgroundColor() : Color { ensureJavaStaticFields(); return jvalue_backgroundColor; }
+    private static var backgroundColor(get, never) : Color
+    #else
+    private static final backgroundColor : Color = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().CLEAR_COLOR))
+    #end
+    ;
+    private var grid : Grid;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CanvasJPanel);
+        if (args.length == 4) {
+            final workAreaJTreeJPanel : WorkAreaJTreeJPanel = args[0];
+            final dimension : Dimension = args[1];
+            final x : Int = args[2];
+            final y : Int = args[3];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.guiLog = GuiLog.getInstance();
+        this.gameInputStrings = GameInputStrings.getInstance();
+        this.selectedTool = null;
+        this.angle = 0.0;
+            this._newCanvasJPanel0(workAreaJTreeJPanel, dimension, x, y);
+        }
+        else if (args.length == 3) {
+            final workAreaJTreeJPanel : WorkAreaJTreeJPanel = args[0];
+            final dimension : Dimension = args[1];
+            final canvasDom : CanvasDom = args[2];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.guiLog = GuiLog.getInstance();
+        this.gameInputStrings = GameInputStrings.getInstance();
+        this.selectedTool = null;
+        this.angle = 0.0;
+            this._newCanvasJPanel1(workAreaJTreeJPanel, dimension, canvasDom);
+        }
+    }
+
+    private function _newCanvasJPanel0(workAreaJTreeJPanel : WorkAreaJTreeJPanel, dimension : Dimension, x : Int, y : Int) : Void {
         this.grid = new Grid();
         try {
             this.workAreaJTreeJPanel = workAreaJTreeJPanel;
@@ -82,9 +154,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(workAreaJTreeJPanel : WorkAreaJTreeJPanel, dimension : Dimension, canvasDom : CanvasDom) {
-        super();
+    private function _newCanvasJPanel1(workAreaJTreeJPanel : WorkAreaJTreeJPanel, dimension : Dimension, canvasDom : CanvasDom) : Void {
         this.grid = new Grid(canvasDom.getGrid());
         try {
             this.workAreaJTreeJPanel = workAreaJTreeJPanel;
@@ -132,40 +202,52 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     }
 
     private function initComponents() : Void {
-        setLayout(new java.awt.GridLayout(1, 1));
+        setLayout(new GridLayout(1, 1));
     }
 
     // throws Exception
     public function setCanvasSize(x : Int, y : Int) : Void {
-        this.grid.isGridPossible = true;
+        this.grid.isGridPossibleField = true;
         if (x <= 0) {
-            this.grid.isGridPossible = false;
+            this.grid.isGridPossibleField = false;
             throw new GraphicsException("X Size Error: " + x, this, "setWorkAreaSize");
         }
         if (y <= 0) {
-            this.grid.isGridPossible = false;
+            this.grid.isGridPossibleField = false;
             throw new GraphicsException("Y Size Error: " + y, this, "setWorkAreaSize");
         }
         if (x > this.getWidth()) {
-            this.grid.isGridPossible = false;
+            this.grid.isGridPossibleField = false;
         }
         if (y > this.getHeight()) {
-            this.grid.isGridPossible = false;
+            this.grid.isGridPossibleField = false;
         }
         this.setCanvasDimension(new IntegerDimension(x, y));
         this.grid.isChanged = true;
     }
 
-    public function setGrid(point : GPoint) : Void {
+    public function setGrid(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.setGrid_GPoint(args[0]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.setGrid_int_int(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setGrid");
+    }
+
+    public function setGrid_GPoint(point : GPoint) : Void {
         this.setGrid(point.getX(), point.getY());
     }
 
-    public function setGrid(xSize : Int, ySize : Int) : Void {
+    public function setGrid_int_int(xSize : Int, ySize : Int) : Void {
         try {
-            if (xSize >= getCanvasDimension().getWidth() / 2 || xSize < 1) {
+            if (xSize >= jre.lang.JavaNumber.divide(getCanvasDimension().getWidth(), 2) || xSize < 1) {
                 throw new GraphicsException("X Size Error: " + xSize + " WorkArea X: " + getCanvasDimension().getWidth(), this, "setGrid");
             }
-            if (ySize >= getCanvasDimension().getHeight() / 2 || ySize < 1) {
+            if (ySize >= jre.lang.JavaNumber.divide(getCanvasDimension().getHeight(), 2) || ySize < 1) {
                 throw new GraphicsException("Y Size Error" + ySize + " WorkArea Y: " + getCanvasDimension().getHeight(), this, "setGrid");
             }
             this.grid.grid = PointFactory.getInstance().createXY(xSize, ySize);
@@ -176,8 +258,8 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
 
     // throws Exception
     public function setDefaultGrid() : Void {
-        var xPixelsPerWorkAreaPixel : Int = this.getWidth() / this.getCanvasDimension().getWidth();
-        var yPixelsPerWorkAreaPixel : Int = this.getHeight() / this.getCanvasDimension().getHeight();
+        var xPixelsPerWorkAreaPixel : Int = jre.lang.JavaNumber.divide(this.getWidth(), this.getCanvasDimension().getWidth());
+        var yPixelsPerWorkAreaPixel : Int = jre.lang.JavaNumber.divide(this.getHeight(), this.getCanvasDimension().getHeight());
         this.setGrid(1, 1);
         this.grid.isChanged = true;
     }
@@ -203,7 +285,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
             var graphicItem : GraphicItemInterface = (cast this.getGraphicItemHashMap().get(graphicItemNode) : GraphicItemInterface);
             if (graphicItem.getName() == LinesGraphicItem.getStaticName()) {
                 while (graphicItem.getPointsInterface().getSize() > 2) {
-                    var newGraphicItem : GraphicItemInterface = GraphicItemFactory.getInstance().getInstance(graphicItem.getName()).getInstance(this);
+                    var newGraphicItem : GraphicItemInterface = GraphicItemFactory.getInstance().getInstanceFor(graphicItem.getName()).getInstanceFor(this);
                     var pointOne : GPoint = GPoint.getInstance(graphicItem.removePoint());
                     var pointTwo : GPoint = GPoint.getInstance(graphicItem.removePoint());
                     if (pointOne != null && pointTwo != null) {
@@ -248,7 +330,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         final size : Int = graphicItemArray.length;
         for (index in 0...size) {
             var item : GraphicItemInterface = (cast this.getGraphicItemHashMap().get(graphicItemArray[index]) : GraphicItemInterface);
-            var basicArrayList : BasicArrayList = VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width);
+            var basicArrayList : BasicArrayList = VectorMirrorGenerator.getInstance().getInstanceFor(item.getPointsInterface().getPoints(), width);
             var newPoints : Points = new Points();
             newPoints.addPoints(basicArrayList);
             item.setPointsInterface(newPoints);
@@ -265,7 +347,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     public function setNewTool() : Void {
         try {
             StatusFactory.getInstance().setStatus("Tool Selected");
-            this.selectedTool = ToolFactory.getInstance().getSelectedToolFactory().getInstance(this);
+            this.selectedTool = ToolFactory.getInstance().getSelectedToolFactory().getInstanceFor(this);
             var newNode : MutableTreeNode = this.selectedTool.getTreeNode();
             this.getGraphicItemHashMap().put(newNode, this.selectedTool);
             this.canvasTreeNode.add(newNode);
@@ -284,7 +366,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     }
 
     // throws Exception
-    public function duplicateGraphicItemHashMap(hashMap : HashMap) : Void {
+    public function duplicateGraphicItemHashMap(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         final mutableTreeNodeArray : haxe.ds.Vector<Any> = hashMap.keySet().toArray();
         final size : Int = mutableTreeNodeArray.length;
         for (index in 0...size) {
@@ -294,12 +376,12 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         }
     }
 
-    public function getGraphicItemHashMap() : HashMap {
+    public function getGraphicItemHashMap() : HashMap<Dynamic, Dynamic> {
         return this.graphicItemHashMap;
     }
 
     public function getXPixelsPerWorkAreaPixel() : Int {
-        var x : Int = this.getGrid().grid.getX() * (this.getWidth() - 10) / this.getCanvasDimension().getWidth();
+        var x : Int = jre.lang.JavaNumber.divide(this.getGrid().grid.getX() * (this.getWidth() - 10), this.getCanvasDimension().getWidth());
         if (this.getGrid().getZoom() == 1) {
             return 1;
         } else {
@@ -308,7 +390,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     }
 
     public function getYPixelsPerWorkAreaPixel() : Int {
-        var y : Int = this.getGrid().grid.getY() * (this.getHeight() - 10) / this.getCanvasDimension().getHeight();
+        var y : Int = jre.lang.JavaNumber.divide(this.getGrid().grid.getY() * (this.getHeight() - 10), this.getCanvasDimension().getHeight());
         if (this.getGrid().getZoom() == 1) {
             return 1;
         } else {
@@ -331,8 +413,8 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     }
 
     public function drawGrid(graphics : Graphics) : Void {
-        var xAdjust : Int = (this.getWidth() % this.getXPixelsPerWorkAreaPixel()) / 2;
-        var yAdjust : Int = (this.getHeight() % this.getYPixelsPerWorkAreaPixel()) / 2;
+        var xAdjust : Int = jre.lang.JavaNumber.divide((this.getWidth() % this.getXPixelsPerWorkAreaPixel()), 2);
+        var yAdjust : Int = jre.lang.JavaNumber.divide((this.getHeight() % this.getYPixelsPerWorkAreaPixel()), 2);
         var xLeft : Int = xAdjust;
         var yUpper : Int = yAdjust;
         var xRight : Int = this.getWidth() - xAdjust;
@@ -387,7 +469,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.grid.isChanged = true;
     }
 
-    public function mouseClicked(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseClicked(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_CLICKED_LABEL + this.logMouseEvent(mouseEvent));
         if (this.getSelectedTool() != null && this.getSelectedTool().isActive()) {
             var graphicItem : GraphicItemInterface = this.getSelectedTool();
@@ -406,15 +488,15 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.workAreaJTreeJPanel.repaint();
     }
 
-    public function mouseEntered(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseEntered(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent));
     }
 
-    public function mouseExited(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseExited(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent));
     }
 
-    public function mousePressed(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mousePressed(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + this.logMouseEvent(mouseEvent));
         if (this.getSelectedTool() != null) {
             var graphicItem : GraphicItemInterface = this.getSelectedTool();
@@ -425,7 +507,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.repaint();
     }
 
-    public function mouseReleased(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseReleased(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + this.logMouseEvent(mouseEvent));
         var graphicItem : GraphicItemInterface = this.getSelectedTool();
         if (graphicItem != null) {
@@ -436,7 +518,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.repaint();
     }
 
-    public function mouseDragged(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseDragged(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + this.logMouseEvent(mouseEvent));
         var graphicItem : GraphicItemInterface = this.getSelectedTool();
         if (graphicItem != null) {
@@ -447,7 +529,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.repaint();
     }
 
-    public function mouseMoved(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseMoved(mouseEvent : MouseEvent) : Void {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + this.logMouseEvent(mouseEvent));
         if (this.getSelectedTool() != null && this.getSelectedTool().isActive()) {
             var graphicItem : GraphicItemInterface = this.getSelectedTool();
@@ -458,17 +540,17 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.repaint();
     }
 
-    private function logMouseEvent(mouseEvent : java.awt.event.MouseEvent) : String {
+    private function logMouseEvent(mouseEvent : MouseEvent) : String {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(PositionStrings.getInstance().X_LABEL);
-        stringBuffer.appendint(Std.int(mouseEvent.getX() / this.getXPixelsPerWorkAreaPixel()));
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(mouseEvent.getX(), this.getXPixelsPerWorkAreaPixel())));
         stringBuffer.append(CommonSeps.getInstance().SPACE);
         stringBuffer.append(PositionStrings.getInstance().Y_LABEL);
-        stringBuffer.appendint(Std.int(mouseEvent.getY() / this.getYPixelsPerWorkAreaPixel()));
+        stringBuffer.appendint(jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(mouseEvent.getY(), this.getYPixelsPerWorkAreaPixel())));
         return Std.string(stringBuffer);
     }
 
-    public function keyPressed(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyPressed(keyEvent : KeyEvent) : Void {
         StatusFactory.getInstance().setStatus("Key Pressed");
         try {
             final graphicItemArray : haxe.ds.Vector<Any> = this.graphicItemHashMap.keySet().toArray();
@@ -503,10 +585,10 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         this.repaint();
     }
 
-    public function keyReleased(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyReleased(keyEvent : KeyEvent) : Void {
     }
 
-    public function keyTyped(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyTyped(keyEvent : KeyEvent) : Void {
     }
 
     public function delete(evt : MyGraphicItemEvent) : Void {
@@ -534,8 +616,19 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
         }
     }
 
+    public function duplicate(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.duplicate_();
+        }
+        if (args.length == 1) {
+            this.duplicate_MyGraphicItemEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: duplicate");
+    }
+
     // throws Exception
-    public function duplicate() : CanvasJPanel {
+    public function duplicate_() : CanvasJPanel {
         var newCanvasJPanel : CanvasJPanel = new CanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), this.getCanvasDimension().getWidth(), this.getCanvasDimension().getHeight());
         newCanvasJPanel.setGrid(this.getGrid().getGrid());
         newCanvasJPanel.setAngle(this.getAngle());
@@ -547,7 +640,7 @@ class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseLis
     }
 
     // throws Exception
-    public function duplicate(event : MyGraphicItemEvent) : Void {
+    public function duplicate_MyGraphicItemEvent(event : MyGraphicItemEvent) : Void {
         var treeNode : MutableTreeNode = event.getTreeNode();
         var graphicItem : GraphicItemInterface = (cast this.getGraphicItemHashMap().get(treeNode) : GraphicItemInterface);
         if (graphicItem != null) {

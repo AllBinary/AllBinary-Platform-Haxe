@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.file.upload;
 
-//import java.io.IOException;
+import jre.io.IOException;
 //import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.fileupload.FileItemFactory;
 import org.apache.commons.fileupload.FileItemIterator;

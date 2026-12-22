@@ -15,24 +15,24 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory;
 
 class TransformInfoHttpStoreNoManipulation extends TransformInfoHttpStore {
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super(propertiesHashMap, pageContext);
     }
 
     // throws Exception
-    public function setObjectConfigFile(value : String) : Void {
+    public override function setObjectConfigFile(value : String) : Void {
         this.setObjectConfigFileName(value);
-        this.setObjectConfigInterface(TransformInfoObjectConfigNoManipulationFactory.getInstance().getInstance(this, this.getObjectConfigFilePath()));
+        this.setObjectConfigInterface(TransformInfoObjectConfigNoManipulationFactory.getInstance().getInstanceFor(this, this.getObjectConfigFilePath()));
     }
 
     // throws Exception
-    public function setObjectConfig(value : String) : Void {
-        throw new haxe.Exception("Should not set from config");
+    public override function setObjectConfig(value : String) : Void {
+        throw new jre.lang.JavaException("Should not set from config");
     }
 
 }

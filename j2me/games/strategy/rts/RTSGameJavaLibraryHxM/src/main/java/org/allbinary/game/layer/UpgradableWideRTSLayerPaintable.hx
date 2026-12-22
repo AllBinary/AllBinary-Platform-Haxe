@@ -21,9 +21,10 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 
 class UpgradableWideRTSLayerPaintable extends RTSLayerCompositePaintable {
-    private var cost : String = StringUtil.getInstance().EMPTY_STRING;
+    private var cost : String;
     public function new(upgradableRTSLayerHudPaintable : UpgradableRTSLayerHudPaintable) {
         super(upgradableRTSLayerHudPaintable);
+        this.cost = StringUtil.getInstance().EMPTY_STRING;
     }
 
     public override function update(rtsLayer : RTSLayer) : Void {

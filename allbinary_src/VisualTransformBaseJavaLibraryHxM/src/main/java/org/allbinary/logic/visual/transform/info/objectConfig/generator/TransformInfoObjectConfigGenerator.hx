@@ -21,7 +21,7 @@ class TransformInfoObjectConfigGenerator implements TransformInfoObjectConfigGen
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     // throws Exception
     public function process(input : String) : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

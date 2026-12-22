@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.color;
 
-//import java.awt.*;
+//import java.awt.Color;
 import org.allbinary.logic.util.cache.CacheableInterface;
 
 class ColorCacheable implements CacheableInterface {
@@ -23,7 +23,7 @@ class ColorCacheable implements CacheableInterface {
     private var color : Color;
     public function new(key : Any) {
         this.key = key;
-        this.color = new Color(Std.int(((cast key : Null<Int>))));
+        this.color = new Color(jre.lang.JavaObject.intValue(((cast key : Null<Int>))));
     }
 
     public function getKey() : Any {

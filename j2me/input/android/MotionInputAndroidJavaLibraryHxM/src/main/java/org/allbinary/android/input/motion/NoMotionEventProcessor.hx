@@ -16,8 +16,35 @@
 package org.allbinary.android.input.motion;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoMotionEventProcessor extends MotionEventProcessor {
-    public static final SINGLETON : MotionEventProcessor = new MotionEventProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new MotionEventProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : MotionEventProcessor;
+    private static function get_SINGLETON() : MotionEventProcessor { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    public static var SINGLETON(get, never) : MotionEventProcessor
+    #else
+    public static final SINGLETON : MotionEventProcessor = new MotionEventProcessor()
+    #end
+    ;
     public static function getInstance() : MotionEventProcessor {
         return NoMotionEventProcessor.SINGLETON;
     }

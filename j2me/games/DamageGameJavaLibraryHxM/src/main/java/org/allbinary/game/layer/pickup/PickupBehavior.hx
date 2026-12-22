@@ -25,8 +25,36 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PickupBehavior implements PickupBehaviorInterface {
-    public static var NULL_PICKUP_BEHAVIOR : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PICKUP_BEHAVIOR = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PICKUP_BEHAVIOR : Any;
+    private static function get_NULL_PICKUP_BEHAVIOR() : Any { ensureJavaStaticFields(); return jvalue_NULL_PICKUP_BEHAVIOR; }
+    private static function set_NULL_PICKUP_BEHAVIOR(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_PICKUP_BEHAVIOR = v; }
+    public static var NULL_PICKUP_BEHAVIOR(get, set) : Any
+    #else
+    public static var NULL_PICKUP_BEHAVIOR : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : PickupBehavior {
         if (PickupBehavior.NULL_PICKUP_BEHAVIOR == NullUtil.getInstance().NULL_OBJECT) {
             PickupBehavior.NULL_PICKUP_BEHAVIOR = new PickupBehavior(CollidableCompositeLayer.getNullInstance(), 0);

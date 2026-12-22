@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.context.modules.storefront.statistics.orders.history;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.w3c.dom.Document;
@@ -29,7 +29,7 @@ class StoreFrontOrdersHistoryStatisticsView implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.storeFrontOrdersHistoryStatisticsInterface.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.storeFrontOrdersHistoryStatisticsInterface.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, StoreFrontOrdersHistoryStatisticsData.getInstance().NAME, hashMap);
         return node;
     }

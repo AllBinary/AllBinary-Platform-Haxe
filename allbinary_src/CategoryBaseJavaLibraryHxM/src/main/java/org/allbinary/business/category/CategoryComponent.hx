@@ -24,9 +24,10 @@ import org.w3c.dom.Document;
 class CategoryComponent extends CategoryView implements TransformInterface {
     public function new(categoryInterface : CategoryInterface) {
         super(categoryInterface);
+        this.NO_TYPE = 0;
     }
 
-    public var NO_TYPE : Int = 0;
+    public var NO_TYPE : Int;
     public function getTypeId() : Int {
         return this.NO_TYPE;
     }
@@ -50,8 +51,15 @@ class CategoryComponent extends CategoryView implements TransformInterface {
         return document;
     }
 
+    public function view(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.view_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: view");
+    }
+
     // throws Exception
-    public function view() : String {
+    public function view_() : String {
         return null;
     }
 

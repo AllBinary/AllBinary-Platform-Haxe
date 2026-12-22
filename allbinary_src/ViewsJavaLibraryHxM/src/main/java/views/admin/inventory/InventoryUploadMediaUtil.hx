@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.inventory;
 
-//import java.io.ByteArrayInputStream;
+import jre.io.ByteArrayInputStream;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
 import org.allbinary.business.user.commerce.inventory.item.ItemInterface;
 import org.allbinary.globals.URLGLOBALS;
@@ -30,6 +30,8 @@ import org.allbinary.logic.visual.media.MediaData;
 import org.allbinary.logic.visual.media.MediaTypeData;
 import org.allbinary.logic.visual.media.MediaUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventoryUploadMediaUtil {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -52,11 +54,11 @@ class InventoryUploadMediaUtil {
 
     // throws Exception
     public function saveFiles(byteArray : haxe.ds.Vector<Int>, fileName : String, mediaData : MediaData) : ItemInterface {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Start FileName: " + fileName, this, "saveFiles()");
         }
         if (StringValidationUtil.getInstance().isEmpty(fileName)) {
-            throw new haxe.Exception("Image File Name Was Null");
+            throw new jre.lang.JavaException("Image File Name Was Null");
         }
         var fileUtil : FileUtil = FileUtil.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
@@ -66,7 +68,7 @@ class InventoryUploadMediaUtil {
         var fullPath : String = Std.string(stringBuffer);
         var imageDirectoryFile : AbFile = AbFile.createAbFile(fullPath);
         if (!imageDirectoryFile.isDirectory()) {
-            throw new haxe.Exception("Unable to save file to non existant directory");
+            throw new jre.lang.JavaException("Unable to save file to non existant directory");
         }
         stringBuffer.delete(0, stringBuffer.length());
         stringBuffer.append(fullPath);
@@ -74,14 +76,14 @@ class InventoryUploadMediaUtil {
         stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP);
         stringBuffer.append(mediaData.getName());
         var originalImageFile : AbFile = AbFile.createAbFile(Std.string(stringBuffer));
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Saving Original Image: " + originalImageFile, this, "saveFiles()");
         }
         originalImageFile.createNewFile();
         fileUtil.write(new ByteArrayInputStream(byteArray), originalImageFile);
         var uploadMedia : UploadMediaSingleton = UploadMediaSingleton.getInstance();
         var isMediaSupported : Bool = uploadMedia.isWriterSupported(mediaData.getName()) || uploadMedia.isReaderSupported(mediaData.getName());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             stringBuffer.delete(0, stringBuffer.length());
             stringBuffer.append("Is Image Type: ");
             stringBuffer.append(mediaData.getName());
@@ -93,7 +95,7 @@ class InventoryUploadMediaUtil {
         this.setFileNames(fileName);
         if (isMediaSupported) {
             var isMediaResizable : Bool = uploadMedia.isWriterMedia(mediaData.getName(), MediaTypeData.getInstance().RESIZABLE_MEDIA);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append("Is ");
                 stringBuffer.append(Std.string(mediaData));
@@ -104,7 +106,7 @@ class InventoryUploadMediaUtil {
                 this.logUtil.putF(Std.string(stringBuffer), this, "saveFiles()");
             }
             if (isMediaResizable) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     this.logUtil.putF("Saving Small Image: " + this.itemInterface.getSmallImage(), this, "saveFiles()");
                 }
                 this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, mediaData, this.SMALLWIDTH, this.SMALLHEIGHT);
@@ -112,7 +114,7 @@ class InventoryUploadMediaUtil {
                 this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getLargeImage(), fullPath, mediaData, this.LARGEWIDTH, this.LARGEHEIGHT);
             } else {
                 var isConvertable : Bool = mediaData.isConvertableTo(defaultMediaData);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append("Converting: ");
                     stringBuffer.append(defaultMediaData.getName());
@@ -123,7 +125,7 @@ class InventoryUploadMediaUtil {
                     this.logUtil.putF(Std.string(stringBuffer), this, "saveFiles()");
                 }
                 if (isConvertable) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                         this.logUtil.putF("Saving Small Image: " + this.itemInterface.getSmallImage(), this, "saveFiles()");
                     }
                     this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, defaultMediaData, this.SMALLWIDTH, this.SMALLHEIGHT);
@@ -142,7 +144,7 @@ class InventoryUploadMediaUtil {
                 }
             }
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.END, this, "saveFiles()");
         }

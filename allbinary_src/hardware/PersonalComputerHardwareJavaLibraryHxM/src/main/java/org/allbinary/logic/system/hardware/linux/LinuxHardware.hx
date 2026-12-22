@@ -64,6 +64,7 @@ class LinuxHardware implements HardwareInterface {
     private var NAME : String = "Linux Hardware Profile";
     private var MINHARDWARE : Int = 5;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(LinuxHardware);
         if (args.length == 1) {
             final path : String = args[0];
             this._newLinuxHardware0(path);
@@ -119,7 +120,10 @@ class LinuxHardware implements HardwareInterface {
 
     // throws Exception
     private function init_LineNumberReader_String(lineNumberReader : LineNumberReader, filePath : String) : Void {
-        try {
+        var jfin_N68048 : Int = 0; var jfinExc_N68048 : Dynamic = null;
+        do {
+            try {
+            {
             this.componentInterfaceVector = new BasicArrayListD();
             this.videoInterfaceVector = new BasicArrayListD();
             this.hardDriveControllerInterfaceVector = new BasicArrayListD();
@@ -184,12 +188,14 @@ class LinuxHardware implements HardwareInterface {
             }
             lineNumberReader.close();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N68048 : Dynamic) { jfin_N68048 = 1; jfinExc_N68048 = jfinx_N68048; }
+        } while (false);
         {
             if (lineNumberReader != null) {
                 lineNumberReader.close();
             }
         }
+        if (jfin_N68048 == 1) throw jfinExc_N68048;
     }
 
     public function getMultimedia(index : Int) : MediaInterface {

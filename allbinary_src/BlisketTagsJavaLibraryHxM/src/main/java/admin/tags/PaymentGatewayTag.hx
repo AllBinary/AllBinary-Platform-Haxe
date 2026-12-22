@@ -15,17 +15,21 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.PaymentGatewayHelperFactory;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewayTag extends TableTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_PaymentGatewayTag : LogUtil;
     public function new() {
         super();
+        this.logUtil_PaymentGatewayTag = LogUtil.getInstance();
         this.setTagHelperFactory(new PaymentGatewayHelperFactory());
         this.setTagRequestHelperFactory(new PaymentGatewayHelperFactory());
     }
@@ -33,32 +37,32 @@ class PaymentGatewayTag extends TableTag {
     // throws LicensingException, Exception
     public function process() : String {
         try {
-            var anyType : Any = new PaymentGatewayHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod(commonStrings.PROCESS, null);
+            var anyType : Any = new PaymentGatewayHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.PROCESS);
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
-            this.logUtil.put("LicensingException", this, this.commonStrings.PROCESS, e);
+            this.logUtil_PaymentGatewayTag.put("LicensingException", this, this.commonStrings.PROCESS, e);
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_PaymentGatewayTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
             }
             throw e;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
                     var output : String = this.process();
                     {
                         this.pageContext.getOut().print(output + "<br />");
                     }
-                    if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
                         return this.SKIP_BODY;
                     } else {
                         return this.EVAL_BODY_INCLUDE;

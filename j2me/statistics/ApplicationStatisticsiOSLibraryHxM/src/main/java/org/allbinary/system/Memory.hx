@@ -25,7 +25,7 @@ class Memory {
         stringBuffer.append(Runtime.getRuntime().freeMemory());
         stringBuffer.append(" Total: ");
         stringBuffer.append(Runtime.getRuntime().totalMemory());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function new() {

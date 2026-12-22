@@ -24,7 +24,7 @@ class InputAutomationGenericModuleBundleActivator extends InputAutomationModuleB
     }
 
     // throws Exception
-    public function init() : Void {
+    public override function init() : Void {
         var inputAutomationGenericModuleServiceFactory : InputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory.getInstance();
         this.setInputAutomationModuleInterface(inputAutomationGenericModuleServiceFactory.getInputAutomationModuleInterfaceArray());
         this.setServiceFactory(inputAutomationGenericModuleServiceFactory);

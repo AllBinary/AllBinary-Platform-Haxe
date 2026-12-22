@@ -32,9 +32,10 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.HashtableUtil;
 
 class KeyValuePersistance extends BasicPersitance {
-    private final tsUtil : TsUtil = TsUtil.getInstance();
+    private final tsUtil : TsUtil;
     public function new(recordId : String) {
         super(recordId);
+        this.tsUtil = TsUtil.getInstance();
     }
 
     // throws Exception
@@ -45,7 +46,10 @@ class KeyValuePersistance extends BasicPersitance {
     // throws Exception
     public function loadAllSize(abeClientInformation : AbeClientInformationInterface, size : Int) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N66248 : Int = 0; var jfinExc_N66248 : Dynamic = null;
+        do {
+            try {
+            try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             final recordEnum : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             var hashtable : ABHashtable<String, String> = null;
@@ -78,19 +82,24 @@ class KeyValuePersistance extends BasicPersitance {
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66248 : Dynamic) { jfin_N66248 = 1; jfinExc_N66248 = jfinx_N66248; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.persistanceStrings.LOAD_ALL);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N66248 == 1) throw jfinExc_N66248;
     }
 
     // throws Exception
     public function save(abeClientInformation : AbeClientInformationInterface, hashtable : ABHashtable<Any, Any>) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N67693 : Int = 0; var jfinExc_N67693 : Dynamic = null;
+        do {
+            try {
+            try {
             this.logUtil.putF(Std.string(new StringMaker().append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable))), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             final byteArrayOutputStream : ByteArrayOutputStream = new ByteArrayOutputStream();
@@ -108,18 +117,20 @@ class KeyValuePersistance extends BasicPersitance {
                 outputStream.writeUTF(value);
             }
             final tsUtil : TsUtil = TsUtil.getInstance();
-            final savedGameBytes : haxe.ds.Vector<Int> = tsUtil.getByteArray(Std.string(byteArrayOutputStream));
+            final savedGameBytes : haxe.ds.Vector<Int> = tsUtil.getByteArray(byteArrayOutputStream.toString());
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67693 : Dynamic) { jfin_N67693 = 1; jfinExc_N67693 = jfinx_N67693; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.SAVE);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N67693 == 1) throw jfinExc_N67693;
     }
 
     public function get(index : Int) : ABHashtable<Any, Any> {

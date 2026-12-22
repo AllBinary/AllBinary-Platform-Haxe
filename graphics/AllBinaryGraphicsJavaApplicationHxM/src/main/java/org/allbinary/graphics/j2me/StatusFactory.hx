@@ -17,9 +17,36 @@ package org.allbinary.graphics.j2me;
 
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class StatusFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new StatusFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : StatusFactory = new StatusFactory();
+    #if cpp
+    private static var jvalue_instance : StatusFactory;
+    private static function get_instance() : StatusFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : StatusFactory
+    #else
+    private static final instance : StatusFactory = new StatusFactory()
+    #end
+    ;
     public static function getInstance() : StatusFactory {
         return StatusFactory.instance;
     }

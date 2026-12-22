@@ -95,7 +95,7 @@ class ImageSwtRotationUtil {
         var angle : Int = 0;
         final size : Int = bufferedImageArray.length;
         for (index in 0...size) {
-            angle = (Std.int(totalAngle / size)) * index;
+            angle = (jre.lang.JavaMath.idiv(totalAngle, size)) * index;
             bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle);
         }
         return bufferedImageArray;
@@ -108,8 +108,8 @@ class ImageSwtRotationUtil {
         if (size < columns) {
             columns = size;
         }
-        rows = (Std.int(size / columns));
-        if (size % columns != 0) {
+        rows = (jre.lang.JavaMath.idiv(size, columns));
+        if (jre.lang.JavaMath.irem(size, columns) != 0) {
             rows++;
         }
         final firstBufferedImage : Image = bufferedImageArray[0];

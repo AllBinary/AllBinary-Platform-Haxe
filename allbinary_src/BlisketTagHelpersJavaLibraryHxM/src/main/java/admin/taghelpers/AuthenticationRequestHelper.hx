@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -35,21 +35,40 @@ import org.allbinary.logic.communication.smtp.email.NewPasswordEmail;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AuthenticationRequestHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public var logUtil : LogUtil;
+    private var abeClientInformation : AbeClientInformationInterface;
     private var weblisketSession : WeblisketSession;
     private var request : HttpServletRequest;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AuthenticationRequestHelper);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : Std.isOfType(args[1], PageContext))) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final pageContext : PageContext = args[1];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
+            this._newAuthenticationRequestHelper0(hashMap, pageContext);
+        }
+        else if (args.length == 2) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final httpServletRequest : HttpServletRequest = args[1];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
+            this._newAuthenticationRequestHelper1(hashMap, httpServletRequest);
+        }
+    }
+
+    private function _newAuthenticationRequestHelper0(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
         this.weblisketSession = new WeblisketSession(hashMap, pageContext);
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap, httpServletRequest : HttpServletRequest) {
-        super();
+    private function _newAuthenticationRequestHelper1(hashMap : HashMap<Dynamic, Dynamic>, httpServletRequest : HttpServletRequest) : Void {
         this.weblisketSession = new WeblisketSession(hashMap, httpServletRequest);
         this.request = httpServletRequest;
     }
@@ -57,14 +76,14 @@ class AuthenticationRequestHelper extends TagHelper {
     // throws Exception
     private function generateNewPassword() : String {
         if (this.weblisketSession != null && this.weblisketSession.getId() != null) {
-            var startIndex : Int = this.weblisketSession.getId().length();
+            var startIndex : Int = jre.lang.JavaString.length(this.weblisketSession.getId());
             if (startIndex >= 8) {
                 return this.weblisketSession.getId().substring(startIndex - 8);
             } else {
-                throw new haxe.Exception("Error Generating New Password");
+                throw new jre.lang.JavaException("Error Generating New Password");
             }
         } else {
-            throw new haxe.Exception("No Session Available For Generating New Password");
+            throw new jre.lang.JavaException("No Session Available For Generating New Password");
         }
     }
 
@@ -72,14 +91,14 @@ class AuthenticationRequestHelper extends TagHelper {
         try {
             var userName : String = this.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME);
             var email : String = this.request.getParameter(UserData.MAINEMAIL);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Generating New Password For: " + userName, this, "newPassword()");
             }
             var userEntityInterface : UserEntityInterface = UserEntityFactory.getInstance();
             var userInterface : UserInterface = userEntityInterface.getUser(userName);
-            if (userInterface.getMainEmail().compareTo(email) != 0) {
-                if (userInterface.getSecondaryEmail() != null && userInterface.getSecondaryEmail().compareTo(email) != 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (jre.lang.JavaObject.compareTo(userInterface.getMainEmail(), email) != 0) {
+                if (userInterface.getSecondaryEmail() != null && jre.lang.JavaObject.compareTo(userInterface.getSecondaryEmail(), email) != 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.logUtil.putF("Requested Email Is Not In User Profile", this, "newPassword()");
                     }
                     return false;
@@ -87,15 +106,15 @@ class AuthenticationRequestHelper extends TagHelper {
             }
             var newPassword : String = this.generateNewPassword();
             userInterface.setPassword(newPassword);
-            var newPasswordHashMap : HashMap = userInterface.toPasswordHashMap();
+            var newPasswordHashMap : HashMap<Dynamic, Dynamic> = userInterface.toPasswordHashMap();
             UserEntityFactory.getInstance().update(userName, newPasswordHashMap);
             new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Generated New Password For: " + userName, this, "newPassword()");
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "newPassword()", e);
             }
             return false;
@@ -108,18 +127,18 @@ class AuthenticationRequestHelper extends TagHelper {
             var passwordString : String = this.request.getParameter(WeblisketSessionData.REMOVABLEPASSWORD);
             var newPassword : String = this.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD);
             var newReenteredPassword : String = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Changing Password For User: " + userName, this, "changePassword()");
             }
             var password : Password = new Password(newPassword);
-            if (!password.isValid()) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (!jre.lang.JavaObject.booleanValue(password.isValid())) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("New Password Is Not Valid", this, "changePassword()");
                 }
                 return false;
             }
             if (Reflect.compare(newPassword, newReenteredPassword) != 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("New Password Fields Do Not Match", this, "changePassword()");
                 }
                 return false;
@@ -129,20 +148,20 @@ class AuthenticationRequestHelper extends TagHelper {
             var userInterface : UserInterface = userEntityInterface.getUser(userName);
             var login : String = userEntityInterface.login(userName, passwordString);
             if (Reflect.compare(login, GLOBALS2.LOGINSUCCESS) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("Authentication Successful", this, "changePassword()");
                 }
-                var newPasswordHashMap : HashMap = password.toHashMap(null);
+                var newPasswordHashMap : HashMap<Dynamic, Dynamic> = password.toHashMap(null);
                 UserEntityFactory.getInstance().update(userName, newPasswordHashMap);
                 new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process();
                 return true;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Authentication Failed", this, "changePassword()");
             }
             return false;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put("Authentication Failed", this, "changePassword()", e);
             }
             return false;
@@ -154,7 +173,7 @@ class AuthenticationRequestHelper extends TagHelper {
             var userEntityInterface : UserEntityInterface = UserEntityFactory.getInstance();
             var userInterface : UserInterface = userEntityInterface.getUser(userName);
             if (userInterface.getRole() == null) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("Role is null: " + userInterface.getRole() + " Valid Roles: " + Std.string(roles), this, "isRoleValid()");
                 }
                 return false;
@@ -163,14 +182,14 @@ class AuthenticationRequestHelper extends TagHelper {
             final size : Int = basicUserRoleArray.length;
             for (index in 0...size) {
                 var nextRole : BasicUserRole = (cast basicUserRoleArray[index] : BasicUserRole);
-                if (userInterface.getRole().getBasicUserRole().equals(nextRole)) {
+                if (jre.lang.JavaObject.equals(userInterface.getRole().getBasicUserRole(), nextRole)) {
                     userInterface.validateSession((cast this.weblisketSession : WeblisketSessionInterface));
                     this.request.removeAttribute(WeblisketSessionData.REMOVABLEUSERNAME);
                     this.request.removeAttribute(WeblisketSessionData.REMOVABLEPASSWORD);
                     return true;
                 }
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Role is not valid: ");
                 stringBuffer.append(Std.string(userInterface.getRole()));
@@ -180,7 +199,7 @@ class AuthenticationRequestHelper extends TagHelper {
             }
             return false;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isRoleValid()", e);
             }
             return false;

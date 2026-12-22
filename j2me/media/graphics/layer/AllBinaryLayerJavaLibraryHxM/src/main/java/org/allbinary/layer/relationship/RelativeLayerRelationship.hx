@@ -21,9 +21,10 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.util.BasicArrayList;
 
 class RelativeLayerRelationship extends RelativeRelationship {
-    private var layer : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var layer : AllBinaryLayer;
     public function new(layer : AllBinaryLayer, point : GPoint, typesAllowedList : BasicArrayList) {
         super(point, typesAllowedList);
+        this.layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
         this.layer = layer;
     }
 

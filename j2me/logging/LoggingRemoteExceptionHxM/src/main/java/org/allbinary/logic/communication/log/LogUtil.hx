@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.log;
 
-//import java.io.IOException;
+import jre.io.IOException;
 import org.apache.xmlrpc.XmlRpcException;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.logic.string.StringMaker;
@@ -26,8 +26,35 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.ABHashtable;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogUtil {
-    private static final instance : LogUtil = new LogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogUtil;
+    private static function get_instance() : LogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogUtil
+    #else
+    private static final instance : LogUtil = new LogUtil()
+    #end
+    ;
     public static function getInstance() : LogUtil {
         return LogUtil.instance;
     }
@@ -54,35 +81,35 @@ class LogUtil {
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
     }
 
-    public function putF(specialMessage : String, className : String, functionName : String) : Void {
+    public function putFS(specialMessage : String, className : String, functionName : String) : Void {
     }
 
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         if (exception != null) {
-            if (Type.getClassName(Type.getClass(exception)).compareTo(XmlRpcException.getName()) == 0) {
+            if (jre.lang.JavaObject.compareTo(std.Type.getClassName(std.Type.getClass(exception)), std.Type.getClassName(XmlRpcException)) == 0) {
                 return;
             }
-            if (Type.getClassName(Type.getClass(exception)).compareTo(IOException.getName()) == 0) {
+            if (jre.lang.JavaObject.compareTo(std.Type.getClassName(std.Type.getClass(exception)), std.Type.getClassName(IOException)) == 0) {
                 return;
             }
             if (this.isFirstException || this.timeDelayHelper.isTimeTNT()) {
                 var className : String = CommonStrings.getInstance().EMPTY;
                 this.isFirstException = false;
-                if (anyType != null && Type.getClassName(Type.getClass(anyType)) != null) {
-                    className = Type.getClassName(Type.getClass(anyType));
+                if (anyType != null && std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+                    className = jre.lang.JavaString.fromAny(std.Type.getClassName(std.Type.getClass(anyType)));
                 }
                 final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
                 try {
                     trace("Eeeek");
                     if (this.abeClientInformation == null) {
-                        throw new haxe.Exception();
+                        throw new jre.lang.JavaException();
                     }
                     final hashtable : ABHashtable<Any, Any> = this.abeClientInformation.toHashtable();
                     this.stringBuffer.delete(0, this.stringBuffer.length());
                     this.stringBuffer.append(message);
                     this.stringBuffer.append(CommonSeps.getInstance().SPACE);
                     this.stringBuffer.append(SpecialMessageUtil.getInstance().get());
-                    hashtable.put(this.MESSAGE, this.stringBuffer.toString());
+                    hashtable.put(this.MESSAGE, Std.string(this.stringBuffer));
                     new XmlRpcRemoteLogClient(this.abeClientInformation).get(hashtable);
                 } catch (e : haxe.Exception) {
                     trace("Exception");

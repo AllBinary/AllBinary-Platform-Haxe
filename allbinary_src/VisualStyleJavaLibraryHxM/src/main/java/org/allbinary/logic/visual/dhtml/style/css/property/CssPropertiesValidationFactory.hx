@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.style.css.property;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.StdUtil;
@@ -27,12 +27,22 @@ class CssPropertiesValidationFactory {
     public function new() {
     }
 
+    public static function getInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], NodeList)) {
+            return CssPropertiesValidationFactory.getInstance_NodeList(args[0]);
+        }
+        if (args.length == 1) {
+            return CssPropertiesValidationFactory.getInstance_HashMap(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public static function getInstance(nodeList : NodeList) : BasicArrayList {
+    public static function getInstance_NodeList(nodeList : NodeList) : BasicArrayList {
         var propertiesVector : BasicArrayList = new BasicArrayListD();
         for (index in 0...nodeList.getLength()) {
             var node : Node = nodeList.item(index);
-            if (node.getNodeName().compareTo(CssPropertyData.getInstance().NAME) == 0) {
+            if (jre.lang.JavaObject.compareTo(node.getNodeName(), CssPropertyData.getInstance().NAME) == 0) {
                 var cssPropertyValidationInterface : ValidationInterface = (cast CssPropertyValidationFactory.getInstance(node) : ValidationInterface);
                 propertiesVector.add(cssPropertyValidationInterface);
             }
@@ -40,7 +50,7 @@ class CssPropertiesValidationFactory {
         return propertiesVector;
     }
 
-    public static function getInstance(hashMap : HashMap) : BasicArrayList {
+    public static function getInstance_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : BasicArrayList {
         var styles : BasicArrayList = new BasicArrayListD();
         return styles;
     }

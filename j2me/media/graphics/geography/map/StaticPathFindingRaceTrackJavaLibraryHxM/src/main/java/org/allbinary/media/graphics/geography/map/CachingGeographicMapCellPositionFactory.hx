@@ -29,7 +29,7 @@ class CachingGeographicMapCellPositionFactory extends BasicGeographicMapCellPosi
         final cellPositionKey : String = CellPosition.toStringColRow(i_column, i_row);
         var cellPositionCanBeNull : Any = hashtable.get(cellPositionKey);
         if (cellPositionCanBeNull == null) {
-            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance(this.geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height);
+            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstanceFor(this.geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height);
             this.geographicMapCellPositionArray[i_row][i_column] = (cast cellPositionCanBeNull : GeographicMapCellPosition);
             hashtable.put(cellPositionKey, cellPositionCanBeNull);
         }

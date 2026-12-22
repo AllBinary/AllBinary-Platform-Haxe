@@ -15,53 +15,57 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.PaymentProcessHelperFactory;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.StoreValidationTransformTag;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentProcessTag extends StoreValidationTransformTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_PaymentProcessTag : LogUtil;
     public function new() {
         super();
+        this.logUtil_PaymentProcessTag = LogUtil.getInstance();
     }
 
     // throws LicensingException, Exception
     public function process() : String {
         try {
-            var anyType : Any = new PaymentProcessHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod(commonStrings.PROCESS, null);
+            var anyType : Any = new PaymentProcessHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.PROCESS);
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
-                this.logUtil.put("LicensingException", this, this.commonStrings.PROCESS, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
+                this.logUtil_PaymentProcessTag.put("LicensingException", this, this.commonStrings.PROCESS, e);
             }
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                this.logUtil_PaymentProcessTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
             }
             throw e;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
-            if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
+            if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0) {
                 this.pageContext.getOut().print(this.process() + "<br />");
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
                     return this.SKIP_BODY;
                 } else {
                     return this.EVAL_BODY_INCLUDE;
                 }
             } else {
-                throw new haxe.Exception("No Such Payment Processing Command");
+                throw new jre.lang.JavaException("No Such Payment Processing Command");
             }
         } catch (e : haxe.Exception) {
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e);

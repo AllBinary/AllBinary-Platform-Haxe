@@ -19,8 +19,35 @@ package org.allbinary.media.image;
 //import java.awt.Image;
 //import java.awt.image.BufferedImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageJ2SERotationUtil {
-    private static final instance : ImageJ2SERotationUtil = new ImageJ2SERotationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageJ2SERotationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageJ2SERotationUtil;
+    private static function get_instance() : ImageJ2SERotationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageJ2SERotationUtil
+    #else
+    private static final instance : ImageJ2SERotationUtil = new ImageJ2SERotationUtil()
+    #end
+    ;
     public static function getInstance() : ImageJ2SERotationUtil {
         return ImageJ2SERotationUtil.instance;
     }
@@ -77,8 +104,8 @@ class ImageJ2SERotationUtil {
         if (size < columns) {
             columns = size;
         }
-        rows = (Std.int(size / columns));
-        if (size % columns != 0) {
+        rows = (jre.lang.JavaMath.idiv(size, columns));
+        if (jre.lang.JavaMath.irem(size, columns) != 0) {
             rows++;
         }
         final firstBufferedImage : BufferedImage = bufferedImageArray[0];

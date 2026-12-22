@@ -31,19 +31,30 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.HttpContextView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import views.ValidationOnlyTempUtil;
 
 class AddValidationStoreFrontView extends HttpContextView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_AddValidationStoreFrontView : LogUtil;
     public var newStoreFrontInterface : StoreFrontInterface;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_AddValidationStoreFrontView = LogUtil.getInstance();
         this.newStoreFrontInterface = (cast new StoreFront((cast this.getPageContext().getRequest() : HttpServletRequest)) : StoreFrontInterface);
         if (this.newStoreFrontInterface.getName() == null) {
             this.newStoreFrontInterface.setName(this.getWeblisketSession().getStoreName());
         }
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var valid : Null<Bool> = true;
             if (this.newStoreFrontInterface.isValid() == false) {
@@ -57,8 +68,8 @@ class AddValidationStoreFrontView extends HttpContextView implements ValidationC
             }
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_AddValidationStoreFrontView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
@@ -73,7 +84,14 @@ class AddValidationStoreFrontView extends HttpContextView implements ValidationC
         return Std.string(stringBuffer);
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             if (this.newStoreFrontInterface.isValid() == false) {
@@ -87,8 +105,8 @@ class AddValidationStoreFrontView extends HttpContextView implements ValidationC
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_AddValidationStoreFrontView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }
@@ -103,8 +121,8 @@ class AddValidationStoreFrontView extends HttpContextView implements ValidationC
     }
 
     // throws Exception
-    public function view() : String {
-        return views.ValidationOnlyTempUtil.getInstance().view(this);
+    public override function view_() : String {
+        return ValidationOnlyTempUtil.getInstance().view(this);
     }
 
     // throws Exception

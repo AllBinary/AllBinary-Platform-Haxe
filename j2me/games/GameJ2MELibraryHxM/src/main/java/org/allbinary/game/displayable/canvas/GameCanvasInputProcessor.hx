@@ -32,21 +32,29 @@ import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.logic.string.StringMaker;
 
 class GameCanvasInputProcessor extends InputProcessor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final allBinaryGameCanvas : AllBinaryGameCanvas;
-    private final downGameKeyEventHandler : DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance();
-    private final upGameKeyEventHandler : UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance();
-    private final downKeyEventHandler : DownKeyEventHandler = DownKeyEventHandler.getInstance();
-    private final smallIntegerSingletonFactory : SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
-    private final inputToGameKeyMapping : InputToGameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping();
+    private final downGameKeyEventHandler : DownGameKeyEventHandler;
+    private final upGameKeyEventHandler : UpGameKeyEventHandler;
+    private final downKeyEventHandler : DownKeyEventHandler;
+    private final smallIntegerSingletonFactory : SmallIntegerSingletonFactory;
+    private final inputToGameKeyMapping : InputToGameKeyMapping;
     public function new(allBinaryGameCanvas : AllBinaryGameCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.downGameKeyEventHandler = DownGameKeyEventHandler.getInstance();
+        this.upGameKeyEventHandler = UpGameKeyEventHandler.getInstance();
+        this.downKeyEventHandler = DownKeyEventHandler.getInstance();
+        this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
+        this.inputToGameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping();
+        this.NONE = GameKeyFactory.getInstance().NONE;
+        this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
         this.inputToGameKeyMapping.init(this.allBinaryGameCanvas);
     }
 
-    private final NONE : GameKey = GameKeyFactory.getInstance().NONE;
-    private final gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance();
+    private final NONE : GameKey;
+    private final gameKeyEventFactory : GameKeyEventFactory;
     public override function keyPressedByDevice(keyCode : Int, deviceId : Int) : Void {
         try {
             final gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this.allBinaryGameCanvas, keyCode);

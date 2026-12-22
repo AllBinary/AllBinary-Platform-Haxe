@@ -36,9 +36,37 @@ import org.allbinary.game.configuration.feature.MainFeatureFactory;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.io.NullCloseable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OpenGLConfiguration {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jvalue_instance : Any;
+    private static function get_instance() : Any { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : Any
+    #else
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getInstance() : OpenGLConfiguration {
         if (OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT) {
             OpenGLConfiguration.instance = new OpenGLConfiguration();
@@ -122,7 +150,10 @@ class OpenGLConfiguration {
     // throws Exception
     public function write() : Void {
         var closeable : Closeable = NullCloseable.NULL_CLOSEABLE;
-        try {
+        var jfin_N69039 : Int = 0; var jfinExc_N69039 : Dynamic = null;
+        do {
+            try {
+            try {
             PreLogUtil.put("Write Configuration: " + Std.string(this), this, "write");
             final fileInputStreamFactory : FileStreamFactory = FileStreamFactory.getInstance();
             final fileOutputStream : OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
@@ -141,10 +172,12 @@ class OpenGLConfiguration {
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N69039 : Dynamic) { jfin_N69039 = 1; jfinExc_N69039 = jfinx_N69039; }
+        } while (false);
         {
             StreamUtil.getInstance().close(closeable);
         }
+        if (jfin_N69039 == 1) throw jfinExc_N69039;
     }
 
     // throws Exception

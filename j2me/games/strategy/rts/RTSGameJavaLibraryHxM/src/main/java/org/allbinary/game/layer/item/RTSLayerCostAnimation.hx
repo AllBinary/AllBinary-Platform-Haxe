@@ -33,19 +33,23 @@ import org.allbinary.logic.math.PrimitiveLongUtil;
 import org.allbinary.logic.util.event.EventStrings;
 
 class RTSLayerCostAnimation extends Animation implements TechEventListenerInterface implements UpdateMyFontInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final primitiveLongUtil : PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
+    public final logUtil : LogUtil;
+    private final primitiveLongUtil : PrimitiveLongUtil;
     private final DOLLAR : String = "$";
     private final image : Image;
     private final layerInterfaceFactoryInterface : CostLayerInterfaceFactoryInterface;
     private var myFontProcessor : MyFontProcessor;
-    private var costString : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_CHAR_ARRAY;
+    private var costString : haxe.ds.Vector<Int>;
     private var len : Int = 0;
     private var adjustedCostX : Int = 0;
-    private var fontHeight : Int = 0;
+    private var fontHeight : Int;
     public function new(image : Image, layerInterfaceFactoryInterface : CostLayerInterfaceFactoryInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.costString = NullUtil.getInstance().NULL_CHAR_ARRAY;
+        this.fontHeight = 0;
         this.image = image;
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface;
         this.update();

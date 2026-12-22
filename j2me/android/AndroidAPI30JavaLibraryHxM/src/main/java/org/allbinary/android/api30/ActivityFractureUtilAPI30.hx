@@ -22,8 +22,35 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import org.allbinary.android.api5.ActivityFractureUtilAPI5;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ActivityFractureUtilAPI30 extends ActivityFractureUtilAPI5 {
-    private static final instance30 : ActivityFractureUtilAPI30 = new ActivityFractureUtilAPI30();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance30 = new ActivityFractureUtilAPI30();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance30 : ActivityFractureUtilAPI30;
+    private static function get_instance30() : ActivityFractureUtilAPI30 { ensureJavaStaticFields(); return jvalue_instance30; }
+    private static var instance30(get, never) : ActivityFractureUtilAPI30
+    #else
+    private static final instance30 : ActivityFractureUtilAPI30 = new ActivityFractureUtilAPI30()
+    #end
+    ;
     public static function getInstance() : ActivityFractureUtilAPI30 {
         return ActivityFractureUtilAPI30.instance30;
     }

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.bundle.logic.system.loader;
 
-//import java.io.ByteArrayInputStream;
-//import java.io.InputStream;
+import jre.io.ByteArrayInputStream;
+import jre.io.InputStream;
 import org.allbinary.globals.Globals;
 import org.allbinary.globals.URLGLOBALS;
 import org.allbinary.gui.dialog.BasicTextJDialog;
@@ -36,7 +36,7 @@ class CryptService {
     private final commonStrings : CommonStrings = CommonStrings.getInstance();
     private final abCryptUtil : AbCryptUtil = AbCryptUtil.getInstance();
     public function new() {
-        Globals.getInstance().init(Type.getClass(this).getClassLoader(), "./");
+        Globals.getInstance().init(jre.lang.ClassLoader.getSystemClassLoader(), "./");
         this.logUtil.putF("Set Globals: " + URLGLOBALS.getWebappPath(), this, this.commonStrings.CONSTRUCTOR);
     }
 

@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.health;
 
-//import javax.microedition.khronos.opengles.GL10;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.lcdui.Graphics;
 import min3d.core.ColorBufferList;
 import min3d.core.Number3dBufferList;
 import min3d.objectPrimitives.Rectangle;
@@ -30,11 +30,13 @@ import org.allbinary.view.ViewPositionBase;
 
 class HealthBarThreedAnimation extends HealthBarAnimation {
     private var rectangle : Rectangle;
-    private final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
+    private final basicColorFactory_HealthBarThreedAnimation : BasicColorFactory;
     public function new(layerInterface : AllBinaryLayer, location : Int) {
         super(layerInterface, location);
-        this.basicColor = this.basicColorFactory.GREEN;
-        this.colorP = Std.int(this.basicColor);
+        this.basicColorFactory_HealthBarThreedAnimation = BasicColorFactory.getInstance();
+        this.object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor();
+        this.basicColor = this.basicColorFactory_HealthBarThreedAnimation.GREEN;
+        this.colorP = jre.lang.JavaObject.intValue(this.basicColor);
         this.rectangle = new Rectangle(0, 0, 1, 1, this.basicColor);
         this.rectangle.setDoubleSidedEnabled(true);
         this.rectangle.setNormalsEnabled(false);
@@ -60,8 +62,8 @@ class HealthBarThreedAnimation extends HealthBarAnimation {
         var segsW : Int = 1;
         var row : Int = 0;
         var col : Int = 0;
-        var w : Float = Std.int(width / segsW);
-        var h : Float = Std.int(height / segsH);
+        var w : Float = jre.lang.JavaMath.idiv(width, segsW);
+        var h : Float = jre.lang.JavaMath.idiv(height, segsH);
         var width5 : Float = width / 2.0;
         var height5 : Float = height / 2.0;
         var index : Int = 0;
@@ -72,20 +74,20 @@ class HealthBarThreedAnimation extends HealthBarAnimation {
         }
     }
 
-    public function onHealthChange(newX2 : Int) : Void {
+    public override function onHealthChange(newX2 : Int) : Void {
         super.onHealthChange(newX2);
         this.updateColor();
         this.updateSize();
     }
 
-    private final object3dProcessor : Object3dProcessor = Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor();
-    public function paintThreedXYZ(graphics : Graphics, x : Int, y : Int, z : Int) : Void {
+    private final object3dProcessor : Object3dProcessor;
+    public override function paintThreedXYZ(graphics : Graphics, x : Int, y : Int, z : Int) : Void {
         final openGLESGraphics : OpenGLESGraphics = (cast graphics : OpenGLESGraphics);
         final gl : GL10 = openGLESGraphics.getGl10();
         final viewPosition : ViewPositionBase = this.allbinaryLayer.getViewPosition();
         final positionNumber3d : Number3d = this.rectangle.getPosition();
-        positionNumber3d.x = -(viewPosition.getX());
-        positionNumber3d.z = -(viewPosition.getY());
+        positionNumber3d.x = -(jre.lang.JavaNumber.toFloat(viewPosition.getX()));
+        positionNumber3d.z = -(jre.lang.JavaNumber.toFloat(viewPosition.getY()));
         positionNumber3d.y = viewPosition.getZ() + this.allbinaryLayer.getHeight();
         this.object3dProcessor.drawObject(gl, this.rectangle);
     }

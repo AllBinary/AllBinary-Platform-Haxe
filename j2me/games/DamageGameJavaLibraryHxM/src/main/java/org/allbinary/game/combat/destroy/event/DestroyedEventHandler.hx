@@ -57,9 +57,10 @@ class DestroyedEventHandler extends BasicEventHandler {
         return DestroyedEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer) : Void {

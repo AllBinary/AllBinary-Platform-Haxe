@@ -26,19 +26,24 @@ import org.allbinary.logic.math.PrimitiveLongSingleton;
 import org.allbinary.logic.math.PrimitiveLongUtil;
 
 class VelocityWidget extends BasicHud {
-    private final KILOMETERS_PER_HOUR_STR : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([" ".code, "k".code, "m".code, "/".code, "h".code] : Array<Int>));
+    private final KILOMETERS_PER_HOUR_STR : haxe.ds.Vector<Int>;
     private final totalChars : Int;
     private var velocity : Int;
     private var maxVelocity : Int;
-    private var string : haxe.ds.Vector<Int> = PrimitiveLongSingleton.getInstance().ZERO;
-    private var totalDigits : Int = 1;
+    private var string : haxe.ds.Vector<Int>;
+    private var totalDigits : Int;
     private final powerOfTenVelocity : Int;
     private final primitiveLongUtil : PrimitiveLongUtil;
-    private var offset : Int = 0;
-    private var offset2 : Int = 0;
+    private var offset : Int;
+    private var offset2 : Int;
     public function new(powerOfTenVelocity : Int, location : Int, direction : Int, basicColor : BasicColor) {
         super(location, direction, 2, basicColor);
+        this.KILOMETERS_PER_HOUR_STR = haxe.ds.Vector.fromArrayCopy(([" ".code, "k".code, "m".code, "/".code, "h".code] : Array<Int>));
         this.totalChars = this.KILOMETERS_PER_HOUR_STR.length;
+        this.string = PrimitiveLongSingleton.getInstance().ZERO;
+        this.totalDigits = 1;
+        this.offset = 0;
+        this.offset2 = 0;
         this.powerOfTenVelocity = powerOfTenVelocity;
         this.maxVelocity = powerOfTenVelocity;
         this.velocity = 0;

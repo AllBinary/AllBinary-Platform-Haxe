@@ -37,10 +37,39 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TaxFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TaxFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TaxFactory = new TaxFactory();
+    #if cpp
+    private static var jvalue_instance : TaxFactory;
+    private static function get_instance() : TaxFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TaxFactory
+    #else
+    private static final instance : TaxFactory = new TaxFactory()
+    #end
+    ;
     public static function getInstance() : TaxFactory {
         return TaxFactory.instance;
     }
@@ -51,7 +80,7 @@ class TaxFactory {
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, storeFrontInterface : StoreFrontInterface) : TaxModuleInterface {
+    public function getInstanceFor(abeClientInformation : AbeClientInformationInterface, storeFrontInterface : StoreFrontInterface) : TaxModuleInterface {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(URLGLOBALS.getMainPath());
         stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH);
@@ -73,14 +102,14 @@ class TaxFactory {
                 final classNameNode : Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList);
                 if (classNameNode != null) {
                     final className : String = DomNodeHelper.getTextNodeValue(classNameNode);
-                    return (cast AbeFactory.getInstance().getInstance(abeClientInformation, className) : TaxModuleInterface);
+                    return (cast AbeFactory.getInstance().getInstanceFor(abeClientInformation, className) : TaxModuleInterface);
                 } else {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAX)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                         this.logUtil.putF("Class Node Null", this, this.commonStrings.GET_INSTANCE);
                     }
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAX)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                     this.logUtil.putF("Tax Name Node Node Children", this, this.commonStrings.GET_INSTANCE);
                 }
             }

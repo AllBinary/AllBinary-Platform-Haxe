@@ -23,6 +23,7 @@ import org.allbinary.logic.system.security.licensing.LicensingException;
 //Warning you must have sql root access
 class DynamicInitDb extends InitDb {
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(DynamicInitDb);
         if (args.length == 1) {
             final abeClientInformation : AbeClientInformationInterface = args[0];
             super();

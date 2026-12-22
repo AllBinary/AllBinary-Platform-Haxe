@@ -27,10 +27,11 @@ class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
     private final image : Image;
     private final text : String;
     private var myFontProcessor : MyFontProcessor;
-    private var fontHeight : Int = 0;
+    private var fontHeight : Int;
     public function new(text : String, image : Image) {
         super();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.fontHeight = 0;
         this.text = text;
         this.image = image;
     }

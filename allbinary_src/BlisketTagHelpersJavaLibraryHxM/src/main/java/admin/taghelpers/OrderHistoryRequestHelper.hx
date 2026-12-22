@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.user.commerce.inventory.order.OrderData;
@@ -29,16 +29,20 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
 import org.allbinary.string.CommonPhoneStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderHistoryRequestHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil : LogUtil;
+    private final abeClientInformation : AbeClientInformationInterface;
     private var request : HttpServletRequest;
     private var id : String = null;
     private var groupId : String = null;
     private var status : String = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.getFormData();
     }
@@ -49,7 +53,17 @@ class OrderHistoryRequestHelper extends TagHelper {
         this.status = this.request.getParameter(OrderHistoryData.STATUS);
     }
 
-    public function setOrderStatus() : String {
+    public function setOrderStatus(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.setOrderStatus_();
+        }
+        if (args.length == 1) {
+            return this.setOrderStatus_String(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setOrderStatus");
+    }
+
+    public function setOrderStatus_() : String {
         try {
             if (Reflect.compare(this.groupId, CommonPhoneStrings.getInstance().ZERO) != 0) {
                 if (OrderItemsEntityFactory.getInstance().isEverythingShipped(this.id)) {
@@ -60,20 +74,20 @@ class OrderHistoryRequestHelper extends TagHelper {
             }
             var success : String = "Status successfully set to: " + this.status;
             OrderHistoryEntityFactory.getInstance().setStatus(this.id, this.status);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Success", this, "setOrderStatus()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set order status";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e);
             }
             return error;
         }
     }
 
-    public function setOrderStatus(newStatus : String) : String {
+    public function setOrderStatus_String(newStatus : String) : String {
         try {
             if (newStatus == null) {
                 newStatus = this.status;
@@ -82,13 +96,13 @@ class OrderHistoryRequestHelper extends TagHelper {
             OrderHistoryEntityFactory.getInstance().setStatus(this.id, newStatus);
             final orderHistory : OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(this.id);
             new OrderStatusEmail(this.abeClientInformation, orderHistory).process();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Success", this, "setOrderStatus()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view order table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus(newStatus)", e);
             }
             return error;

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.TagHelperFactoryInterface;
@@ -27,9 +27,12 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.PropertiesTag;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TableTag extends PropertiesTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_TableTag : LogUtil;
     private var enabled : String = null;
     private var tagHelperFactoryInterface : TagHelperFactoryInterface = null;
     private var tagRequestHelperFactoryInterface : TagHelperFactoryInterface = null;
@@ -38,8 +41,9 @@ class TableTag extends PropertiesTag {
     private var total : Null<Int> = null;
     public function new() {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_TableTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_TableTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
@@ -92,15 +96,15 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function drop() : String {
         try {
-            final anyType : Any = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("drop", null);
+            final anyType : Any = this.getTagHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "drop");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to drop table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e);
             }
             return error;
         }
@@ -109,15 +113,15 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function create() : String {
         try {
-            final anyType : Any = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("create", null);
+            final anyType : Any = this.getTagHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "create");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to create table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "create()", e);
             }
             return error;
         }
@@ -126,15 +130,15 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function restore() : String {
         try {
-            final anyType : Any = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("restore", null);
+            final anyType : Any = this.getTagHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "restore");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to restore backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "restore()", e);
             }
             return error;
         }
@@ -143,15 +147,15 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function backup() : String {
         try {
-            final anyType : Any = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("backup", null);
+            final anyType : Any = this.getTagHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "backup");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to make backup";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "backup()", e);
             }
             return error;
         }
@@ -160,14 +164,14 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function insert() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.requestObject);
-            var method : Method = helperClass.getMethod("insert", null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.requestObject);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "insert");
             var result : String = (cast method.invoke(this.requestObject, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to insert";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "insert()", e);
             }
             return error;
         }
@@ -176,14 +180,14 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function delete() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.requestObject);
-            var method : Method = helperClass.getMethod(commonStrings.delete, null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.requestObject);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.delete);
             var result : String = (cast method.invoke(this.requestObject, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to delete";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;
         }
@@ -192,14 +196,14 @@ class TableTag extends PropertiesTag {
     // throws LicensingException
     public function update() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.requestObject);
-            var method : Method = helperClass.getMethod("update", null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.requestObject);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "update");
             var result : String = (cast method.invoke(this.requestObject, null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_TableTag.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
         }
@@ -208,78 +212,78 @@ class TableTag extends PropertiesTag {
     // throws JspTagException
     public function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var request : HttpServletRequest = (cast this.pageContext.getRequest() : HttpServletRequest);
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("TableTag Helper: ");
-                stringBuffer.append(Type.getClassName(Type.getClass(this.getTagHelperFactoryInterface())));
+                stringBuffer.append(std.Type.getClassName(std.Type.getClass(this.getTagHelperFactoryInterface())));
                 stringBuffer.append(" Request URI: ");
                 stringBuffer.append(request.getRequestURI());
-                this.logUtil.putF(Std.string(stringBuffer), this, this.tagStrings.DO_START_TAG);
+                this.logUtil_TableTag.putF(Std.string(stringBuffer), this, this.tagStrings.DO_START_TAG);
             }
             if (this.getTagRequestHelperFactoryInterface() != null) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                    this.logUtil.putF("TableTag RequestHelper: " + Type.getClassName(Type.getClass(this.getTagRequestHelperFactoryInterface())), this, this.tagStrings.DO_START_TAG);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    this.logUtil_TableTag.putF("TableTag RequestHelper: " + std.Type.getClassName(std.Type.getClass(this.getTagRequestHelperFactoryInterface())), this, this.tagStrings.DO_START_TAG);
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                    this.logUtil.putF("TableTag RequestHelper: null", this, this.tagStrings.DO_START_TAG);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    this.logUtil_TableTag.putF("TableTag RequestHelper: null", this, this.tagStrings.DO_START_TAG);
                 }
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF("TableTag this.getCommand(): " + this.getCommand(), this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_TableTag.putF("TableTag this.getCommand(): " + this.getCommand(), this, tagStrings.DO_START_TAG);
             }
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0 || this.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0 || this.getCommand().compareTo(commonStrings.DELETE) == 0 || this.getCommand().compareTo(commonStrings.UPDATE) == 0 || this.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0) {
-                        this.requestObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.INSERT) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), SqlStrings.getInstance().INSERT_INTO) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.DELETE) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.UPDATE) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), SqlStrings.getInstance().UPDATE) == 0) {
+                        this.requestObject = this.getTagRequestHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
                     }
-                    if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0 || this.getCommand().compareTo(SqlStrings.getInstance().INSERT_INTO) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.INSERT) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), SqlStrings.getInstance().INSERT_INTO) == 0) {
                         this.insert();
-                    } else if (this.getCommand().compareTo(commonStrings.DELETE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.DELETE) == 0) {
                         this.delete();
-                    } else if (this.getCommand().compareTo(commonStrings.UPDATE) == 0 || this.getCommand().compareTo(SqlStrings.getInstance().UPDATE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.UPDATE) == 0 || jre.lang.JavaObject.compareTo(this.getCommand(), SqlStrings.getInstance().UPDATE) == 0) {
                         this.update();
                     }
-                    if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.BACKUP) == 0) {
                         var output : String = this.backup();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
                         return SKIP_BODY;
-                    } else if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.RESTORE) == 0) {
                         this.getPropertiesHashMap().put("current", this.getCurrent());
                         this.getPropertiesHashMap().put("total", this.getTotal());
                         var output : String = this.restore();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
                         return SKIP_BODY;
-                    } else if (this.getCommand().compareTo(commonStrings.DROP) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.DROP) == 0) {
                         var output : String = this.drop();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
                         return SKIP_BODY;
-                    } else if (this.getCommand().compareTo(commonStrings.CREATE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.CREATE) == 0) {
                         var output : String = this.create();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
                         return SKIP_BODY;
-                    } else if (this.getCommand().compareTo(commonStrings.INSERT) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.INSERT) == 0) {
                         var output : String = this.insert();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
-                    } else if (this.getCommand().compareTo(commonStrings.DELETE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.DELETE) == 0) {
                         var output : String = this.delete();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
-                    } else if (this.getCommand().compareTo(commonStrings.UPDATE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.UPDATE) == 0) {
                         var output : String = this.update();
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />");
                         }
                     }

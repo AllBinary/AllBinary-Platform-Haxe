@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request;
 
-//import java.util.Enumeration;
-//import java.util.HashMap;
+import jre.util.Enumeration;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -26,16 +26,28 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 
 class AbeHttpRequestInfo {
-    private final NAME : String = "AbeHttpRequestInfo";
-    private final abeHttpRequestInfoData : AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance();
-    private final commonSeps : CommonSeps = CommonSeps.getInstance();
+    private var NAME : String = "AbeHttpRequestInfo";
+    private var abeHttpRequestInfoData : AbeHttpRequestInfoData = AbeHttpRequestInfoData.getInstance();
+    private var commonSeps : CommonSeps = CommonSeps.getInstance();
     private var httpUserAgent : String;
     private var remoteAddress : String;
     private var remoteHost : String;
     private var remoteHostByAddr : String;
     private var remotePort : String;
     private var requestedFilePath : String;
-    public function new(hashMap : HashMap) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AbeHttpRequestInfo);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap))) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newAbeHttpRequestInfo0(hashMap);
+        }
+        else if (args.length == 1) {
+            final httpServletRequest : HttpServletRequest = args[0];
+            this._newAbeHttpRequestInfo1(httpServletRequest);
+        }
+    }
+
+    private function _newAbeHttpRequestInfo0(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         var stringUtil : StringUtil = StringUtil.getInstance();
         this.httpUserAgent = stringUtil.getNonNull((cast hashMap.get(this.abeHttpRequestInfoData.HTTP_USER_AGENT) : String));
         this.remoteAddress = stringUtil.getNonNull((cast hashMap.get(this.abeHttpRequestInfoData.REMOTE_ADDRESS) : String));
@@ -45,11 +57,10 @@ class AbeHttpRequestInfo {
         this.requestedFilePath = stringUtil.getNonNull((cast hashMap.get(this.abeHttpRequestInfoData.REQUEST_FILE_PATH) : String));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(httpServletRequest : HttpServletRequest) {
+    private function _newAbeHttpRequestInfo1(httpServletRequest : HttpServletRequest) : Void {
         final stringUtil : StringUtil = StringUtil.getInstance();
         this.httpUserAgent = stringUtil.EMPTY_STRING;
-        var enumuration : Enumeration = httpServletRequest.getHeaderNames();
+        var enumuration : Enumeration<Dynamic> = httpServletRequest.getHeaderNames();
         while (enumuration.hasMoreElements()) {
             var key : String = (cast enumuration.nextElement() : String);
             var value : String = httpServletRequest.getHeader(key);
@@ -64,8 +75,8 @@ class AbeHttpRequestInfo {
         this.remotePort = Std.string(httpServletRequest.getRemotePort());
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(abeHttpRequestInfoData.HTTP_USER_AGENT, this.httpUserAgent);
         hashMap.put(abeHttpRequestInfoData.REMOTE_ADDRESS, this.remoteAddress);
         hashMap.put(abeHttpRequestInfoData.REMOTE_HOST, this.remoteHost);

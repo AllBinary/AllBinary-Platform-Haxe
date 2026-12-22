@@ -23,15 +23,44 @@ import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.logic.util.event.EventStrings;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicMapCellPositionEventHandler extends BasicEventHandler {
-    private static var instance : GeographicMapCellPositionEventHandler = new GeographicMapCellPositionEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GeographicMapCellPositionEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GeographicMapCellPositionEventHandler;
+    private static function get_instance() : GeographicMapCellPositionEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : GeographicMapCellPositionEventHandler) : GeographicMapCellPositionEventHandler { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : GeographicMapCellPositionEventHandler
+    #else
+    private static var instance : GeographicMapCellPositionEventHandler = new GeographicMapCellPositionEventHandler()
+    #end
+    ;
     public static function getInstance() : GeographicMapCellPositionEventHandler {
         return GeographicMapCellPositionEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(miniMapLayer : MiniMapLayer) : Void {
@@ -63,7 +92,7 @@ class GeographicMapCellPositionEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

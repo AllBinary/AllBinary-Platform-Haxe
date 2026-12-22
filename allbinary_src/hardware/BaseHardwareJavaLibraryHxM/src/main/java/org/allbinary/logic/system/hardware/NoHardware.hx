@@ -20,8 +20,35 @@ import org.allbinary.logic.system.hardware.components.interfaces.HardwareCompone
 import org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NoHardware implements HardwareInterface {
-    private static final instance : HardwareInterface = new NoHardware();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NoHardware();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HardwareInterface;
+    private static function get_instance() : HardwareInterface { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HardwareInterface
+    #else
+    private static final instance : HardwareInterface = new NoHardware()
+    #end
+    ;
     public static function getInstance() : HardwareInterface {
         return NoHardware.instance;
     }

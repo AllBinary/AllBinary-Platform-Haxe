@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.event;
 
-//import java.util.EventListener;
+import jre.util.EventListener;
 
 interface UserEmailEventListenerInterface extends EventListener {
     // throws Exception

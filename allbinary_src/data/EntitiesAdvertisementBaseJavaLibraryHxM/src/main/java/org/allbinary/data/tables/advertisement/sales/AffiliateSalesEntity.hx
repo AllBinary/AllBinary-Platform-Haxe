@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.advertisement.sales;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.DynamicObjectData;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.business.entry.EntryData;
@@ -25,24 +25,27 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.util.BasicArrayList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AffiliateSalesEntity extends AbSqlBean implements AffiliateSalesEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "affiliate";
+    public final logUtil_AffiliateSalesEntity : LogUtil;
+    public final tableName_AffiliateSalesEntity : String = "affiliate";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_AffiliateSalesEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_AffiliateSalesEntity);
     }
 
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(StoreFrontData.getInstance().NAME, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AffiliateSalesEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AffiliateSalesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
@@ -57,21 +60,28 @@ class AffiliateSalesEntity extends AbSqlBean implements AffiliateSalesEntityInte
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         var returnStr : String = super.createTable(this.createTableStatement());
         return returnStr;
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(EntryData.getInstance().ID, (cast updatedValues.get(EntryData.getInstance().ID) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
 }

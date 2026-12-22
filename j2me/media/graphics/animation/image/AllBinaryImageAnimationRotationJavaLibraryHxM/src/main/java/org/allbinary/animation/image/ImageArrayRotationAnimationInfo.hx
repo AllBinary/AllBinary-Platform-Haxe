@@ -41,7 +41,7 @@ class ImageArrayRotationAnimationInfo {
     }
 
     public function getAngleInfoP() : AngleInfo {
-        return AngleInfo.getInstance(this.angleIncrement);
+        return AngleInfo.getInstance((((this.angleIncrement) << 16) >> 16));
     }
 
     public function setTotalAngle(totalAngle : Int) : Void {

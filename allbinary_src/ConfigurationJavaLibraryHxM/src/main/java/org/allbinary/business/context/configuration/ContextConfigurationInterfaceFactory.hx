@@ -22,8 +22,35 @@ import org.allbinary.logic.io.path.AbPath;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ContextConfigurationInterfaceFactory {
-    private static final instance : ContextConfigurationInterfaceFactory = new ContextConfigurationInterfaceFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ContextConfigurationInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ContextConfigurationInterfaceFactory;
+    private static function get_instance() : ContextConfigurationInterfaceFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ContextConfigurationInterfaceFactory
+    #else
+    private static final instance : ContextConfigurationInterfaceFactory = new ContextConfigurationInterfaceFactory()
+    #end
+    ;
     public static function getInstance() : ContextConfigurationInterfaceFactory {
         return ContextConfigurationInterfaceFactory.instance;
     }
@@ -31,20 +58,30 @@ class ContextConfigurationInterfaceFactory {
     public function new() {
     }
 
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Document)) {
+            return this.getInstanceFor_Document(args[0]);
+        }
+        if (args.length == 1) {
+            return this.getInstanceFor_String(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public function getInstance(document : Document) : ContextConfigurationInterface {
+    public function getInstanceFor_Document(document : Document) : ContextConfigurationInterface {
         final contextConfigurationData : ContextConfigurationData = ContextConfigurationData.getInstance();
         final contextConfigurationNode : Node = DomSearchHelper.getNode(contextConfigurationData.NAME, document.getChildNodes());
         return (cast new ContextConfigurationView(contextConfigurationNode).getContextConfigurationInterface() : ContextConfigurationInterface);
     }
 
     // throws Exception
-    public function getInstance(contextName : String) : ContextConfigurationInterface {
+    public function getInstanceFor_String(contextName : String) : ContextConfigurationInterface {
         final abPath : AbPath = ContextConfigurationPathUtil.getAbPath(contextName);
         final contextConfigurationData : ContextConfigurationData = ContextConfigurationData.getInstance();
         final documentString : String = new CryptFileReader(contextConfigurationData.UNCRYPTED_EXTENSION, contextConfigurationData.ENCRYPTED_EXTENSION).get(abPath);
         final document : Document = DomDocumentHelper.create(documentString);
-        return this.getInstance(document);
+        return this.getInstanceFor(document);
     }
 
 }

@@ -36,8 +36,8 @@ class PixelDelta implements CacheableInterface {
         return this.key;
     }
 
-    public static function getKey(point : GPoint, colorDelta : ColorDelta) : Any {
-        return new StringMaker().appendint(Std.int(TsUtil.getInstance().hashCode(point))).append(CommonSeps.getInstance().UNDERSCORE).append(colorDelta.getKey().toString()).toString();
+    public static function getKeyStatic(point : GPoint, colorDelta : ColorDelta) : Any {
+        return Std.string(new StringMaker().appendint(jre.lang.JavaNumber.toInt(TsUtil.getInstance().hashCode(point))).append(CommonSeps.getInstance().UNDERSCORE).append(Std.string(colorDelta.getKey())));
     }
 
     public function getPoint() : GPoint {
@@ -57,7 +57,7 @@ class PixelDelta implements CacheableInterface {
     }
 
     public function toString() : String {
-        return new StringMaker().append("PixelDelta: Point: ").append(this.point.toString()).append(CommonSeps.getInstance().SPACE).append(this.colorDelta.toString()).toString();
+        return Std.string(new StringMaker().append("PixelDelta: Point: ").append(Std.string(this.point)).append(CommonSeps.getInstance().SPACE).append(Std.string(this.colorDelta)));
     }
 
 }

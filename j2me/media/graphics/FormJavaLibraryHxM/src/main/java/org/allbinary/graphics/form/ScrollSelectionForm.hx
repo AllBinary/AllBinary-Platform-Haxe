@@ -105,16 +105,20 @@ class ScrollSelectionForm extends PaintableForm {
 
     private static final INSIDE_FORM : String = " inside form";
     private static final IS_IN_FORM : String = "isInForm";
-    private final rectangleCollisionUtil : RectangleCollisionUtil = RectangleCollisionUtil.getInstance();
+    private final rectangleCollisionUtil : RectangleCollisionUtil;
     public final border : Int;
     public final halfBorder : Int;
     private var buttonBasicColor : BasicColor;
-    public var scrollSelectionFormFormTypeItemIndexPaintable : ItemIndexPaintable = ItemIndexPaintable.getInstance();
-    private var formTypeItemIndexDx : ItemIndexDx = ItemIndexDx.getInstance();
-    public var paintable : ItemPaintable = ItemPaintableFactory.getInstance();
+    public var scrollSelectionFormFormTypeItemIndexPaintable : ItemIndexPaintable;
+    private var formTypeItemIndexDx : ItemIndexDx;
+    public var paintable : ItemPaintable;
     private final adjustedExtraBorder : Int;
     public function new(title : String, items : haxe.ds.Vector<ABCustomItem>, formPaintableFactory : ItemPaintableFactory, border : Int, adjustedExtraBorder : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, items, backgroundBasicColor, foregroundBasicColor);
+        this.rectangleCollisionUtil = RectangleCollisionUtil.getInstance();
+        this.scrollSelectionFormFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance();
+        this.formTypeItemIndexDx = ItemIndexDx.getInstance();
+        this.paintable = ItemPaintableFactory.getInstance();
         this.adjustedExtraBorder = adjustedExtraBorder;
         this.buttonBasicColor = foregroundBasicColor;
         this.border = border;

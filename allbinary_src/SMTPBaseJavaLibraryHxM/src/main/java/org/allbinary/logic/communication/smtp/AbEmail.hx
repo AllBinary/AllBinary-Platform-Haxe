@@ -15,15 +15,17 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.mail.internet.MimeMessage;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AbEmail implements EmailInterface {
     private var email : Email = null;
     public function new(server : String, from : String, to : String, subject : String, textBody : String, htmlAttachment : String, contentBase : String) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
             this.email = new Email(from, to, subject, server, textBody, htmlAttachment, contentBase, true);
         } else {
             this.email = new Email(from, to, subject, server, textBody, htmlAttachment, contentBase);
@@ -44,7 +46,7 @@ class AbEmail implements EmailInterface {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
         return this.email.toHashMap();
     }
 

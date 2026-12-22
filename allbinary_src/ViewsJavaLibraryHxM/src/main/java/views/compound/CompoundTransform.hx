@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.compound;
 
-//import java.io.InputStream;
+import jre.io.InputStream;
 //import javax.xml.transform.URIResolver;
 import org.allbinary.data.tree.dom.BasicUriResolver;
 import org.allbinary.data.tree.dom.StoreUriResolver;
@@ -25,16 +25,20 @@ import org.allbinary.logic.system.security.licensing.ServiceClientInformationInt
 import org.allbinary.logic.visual.transform.AbTransformer;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.compound.objectConfig.CompoundContextTransformInfoObjectConfig;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CompoundTransform extends AbTransformer {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
+    public final logUtil_CompoundTransform : LogUtil;
+    private final abeClientInformation : AbeClientInformationInterface;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_CompoundTransform = LogUtil.getInstance();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         this.setURIResolver((cast new StoreUriResolver(this.getTransformInfoInterface(), (cast this.getURIResolver() : BasicUriResolver)) : URIResolver));
         var objectConfig : CompoundContextTransformInfoObjectConfig = new CompoundContextTransformInfoObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc());
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("\nObjectConfig: \n" + Std.string(objectConfig), this, this.commonStrings.CONSTRUCTOR);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_CompoundTransform.putF("\nObjectConfig: \n" + Std.string(objectConfig), this, this.commonStrings.CONSTRUCTOR);
         }
         var templateInputStream : InputStream = objectConfig.createInputStream();
         this.setInputStream(templateInputStream);

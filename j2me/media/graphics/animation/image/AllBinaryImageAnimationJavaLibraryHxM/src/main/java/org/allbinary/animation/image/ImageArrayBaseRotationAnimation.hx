@@ -28,13 +28,16 @@ import org.allbinary.media.image.ImageModifierUtil;
 import org.allbinary.util.CircularIndexUtil;
 
 class ImageArrayBaseRotationAnimation extends RotationAnimation {
-    private final imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+    private final imageModifierUtil : ImageModifierUtil;
     private final originalImageArray : haxe.ds.Vector<Image>;
-    private var imageArray : haxe.ds.Vector<Image> = NullImage.NULL_IMAGE_ARRAY;
+    private var imageArray : haxe.ds.Vector<Image>;
     private var currentImage : Image;
     private var totalFrames : Int = 0;
     public function new(originalImageArray : haxe.ds.Vector<Image>, angleInfo : AngleInfo, animationBehavior : AnimationBehavior) {
         super(angleInfo, CircularIndexUtil.createInstance(jre.lang.JavaNumber.divide(360, angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior);
+        this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+        this.imageArray = NullImage.NULL_IMAGE_ARRAY;
+        this.anchor = Anchor.TOP_LEFT;
         this.originalImageArray = originalImageArray;
         this.setImageArray(this.imageModifierUtil.getImageArray(originalImageArray));
         this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()];
@@ -88,7 +91,7 @@ class ImageArrayBaseRotationAnimation extends RotationAnimation {
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames);
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawImage(this.currentImage, x, y, this.anchor);
     }

@@ -19,6 +19,7 @@ package org.allbinary.logic.system.security.licensing;
 class LicensingException extends jre.lang.JavaException {
     public static final serialVersionUID : haxe.Int64 = haxe.Int64.ofInt(1);
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(LicensingException);
         if (args.length == 0) {
             super();
             this._newLicensingException0();

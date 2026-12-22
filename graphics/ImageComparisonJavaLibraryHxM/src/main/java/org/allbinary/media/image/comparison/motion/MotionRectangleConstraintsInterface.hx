@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.comparison.motion;
 
-//import java.awt.*;
+import jre.awt.Dimension;
+//import java.awt.Rectangle;
 //import java.awt.image.BufferedImage;
 
 interface MotionRectangleConstraintsInterface {

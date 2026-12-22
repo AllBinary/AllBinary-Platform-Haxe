@@ -31,10 +31,11 @@ import org.allbinary.media.image.ImageToRotationImageArrayUtil;
 import org.allbinary.vector.VectorInfo;
 
 class VectorToImageArrayRotationAnimationFactory extends BaseImageAnimationFactory {
-    private var imageArray : haxe.ds.Vector<Image> = NullImage.NULL_IMAGE_ARRAY;
+    private var imageArray : haxe.ds.Vector<Image>;
     private var angleIncrement : Int = 0;
     public function new(vectorInfo : VectorInfo, basicColor : BasicColor, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(AnimationFrameToImageUtil.getInstance().getInstanceTranslate(vectorInfo.getWidth(), vectorInfo.getHeight(), VectorAnimation.createVectorAnimation(vectorInfo.getPoints(), basicColor, animationBehaviorFactory.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
+        this.imageArray = NullImage.NULL_IMAGE_ARRAY;
         this.init();
     }
 
@@ -48,9 +49,9 @@ class VectorToImageArrayRotationAnimationFactory extends BaseImageAnimationFacto
     // throws Exception
     public override function getInstanceFor(instanceId : Int) : Animation {
         if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
-            return new AdjustedImageArrayRotationAnimation(this.imageArray, AngleInfo.getInstance(this.getAngleIncrement()), jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
+            return new AdjustedImageArrayRotationAnimation(this.imageArray, AngleInfo.getInstance((((this.getAngleIncrement()) << 16) >> 16)), jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance());
         } else {
-            return AdjustedImageArrayRotationAnimation.createAnimation(this.imageArray, AngleInfo.getInstance(this.angleIncrement), jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE), this.animationBehaviorFactory.getOrCreateInstance());
+            return AdjustedImageArrayRotationAnimation.createAnimation(this.imageArray, AngleInfo.getInstance((((this.angleIncrement) << 16) >> 16)), jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE), this.animationBehaviorFactory.getOrCreateInstance());
         }
     }
 

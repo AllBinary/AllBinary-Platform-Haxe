@@ -15,12 +15,15 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.tools;
 
-//import java.awt.*;
+//import java.awt.Color;
+//import java.awt.Graphics;
 //import javax.swing.tree.MutableTreeNode;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom;
 import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension;
 import org.w3c.dom.Node;
+import jre.awt.event.KeyEvent;
+//import java.awt.event.MouseEvent;
 
 interface GraphicItemInterface {
     function getName() : String;
@@ -63,27 +66,29 @@ interface GraphicItemInterface {
 
     function removePoint() : GPoint;
 
-    function addPoint(point : GPoint) : Void;
+    function addPoint(...args : Dynamic) : Dynamic;
 
-    function mouseClicked(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
+    function addPoint_GPoint(point : GPoint) : Void;
 
-    function mouseEntered(mouseEvent : java.awt.event.MouseEvent) : Void;
+    function mouseClicked(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
 
-    function mouseExited(mouseEvent : java.awt.event.MouseEvent) : Void;
+    function mouseEntered(mouseEvent : MouseEvent) : Void;
 
-    function mousePressed(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
+    function mouseExited(mouseEvent : MouseEvent) : Void;
 
-    function mouseReleased(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
+    function mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
 
-    function mouseDragged(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
+    function mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
 
-    function mouseMoved(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
+    function mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
 
-    function keyPressed(keyEvent : java.awt.event.KeyEvent) : Void;
+    function mouseMoved(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void;
 
-    function keyReleased(keyEvent : java.awt.event.KeyEvent) : Void;
+    function keyPressed(keyEvent : KeyEvent) : Void;
 
-    function keyTyped(keyEvent : java.awt.event.KeyEvent) : Void;
+    function keyReleased(keyEvent : KeyEvent) : Void;
+
+    function keyTyped(keyEvent : KeyEvent) : Void;
 
     // throws Exception
     function duplicate() : GraphicItemInterface;

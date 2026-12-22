@@ -18,10 +18,10 @@ package org.allbinary.image.opengles;
 import javax.microedition.khronos.opengles.GL10;
 
 class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
-    public var translateX : Float = 0.0;
-    public var translateY : Float = 0.0;
-    public var translateX2 : Float = 0.0;
-    public var translateY2 : Float = 0.0;
+    public var translateX : Float;
+    public var translateY : Float;
+    public var translateX2 : Float;
+    public var translateY2 : Float;
     public override function translate(gl : GL10, openGLESImage : OpenGLESImage, x : Float, y : Float) : Void {
         openGLESImage.imageProcessor.translate(gl, this.translateX + (jre.lang.JavaNumber.toFloat(openGLESImage.openGLESImageProperties.scaleX) *x), this.translateY + (jre.lang.JavaNumber.toFloat(openGLESImage.openGLESImageProperties.scaleY) *y));
     }
@@ -32,6 +32,10 @@ class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
 
     public function new() {
         super();
+        this.translateX = 0.0;
+        this.translateY = 0.0;
+        this.translateX2 = 0.0;
+        this.translateY2 = 0.0;
     }
 }
 

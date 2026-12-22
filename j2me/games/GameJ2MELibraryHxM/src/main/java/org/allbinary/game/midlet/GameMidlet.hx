@@ -106,15 +106,15 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABHashtable;
 
 class GameMidlet extends ProgressMidlet implements CommandListener {
-    private final enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance();
-    public final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
-    public final features : Features = Features.getInstance();
-    public final midletStrings : MidletStrings = MidletStrings.getInstance();
-    public final myCommandsFactory : MyCommandsFactory = MyCommandsFactory.getInstance();
-    public final gameStrings : GameStrings = GameStrings.getInstance();
-    public final gameAdStateFactory : GameAdStateFactory = GameAdStateFactory.getInstance();
-    public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
-    public final tsUtil : TsUtil = TsUtil.getInstance();
+    private final enumerationUtil : EnumerationUtil;
+    public final basicColorFactory : BasicColorFactory;
+    public final features : Features;
+    public final midletStrings : MidletStrings;
+    public final myCommandsFactory : MyCommandsFactory;
+    public final gameStrings : GameStrings;
+    public final gameAdStateFactory : GameAdStateFactory;
+    public final gameStateFactory : GameStateFactory;
+    public final tsUtil : TsUtil;
     private final DISPLAYABLE : String = " Displayable: ";
     private final COMMAND_NAME : String = "command Name/Label: ";
     private final NO_COMMAND : String = "No Command";
@@ -122,20 +122,37 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
     private final COMMAND_ACTION : String;
     private final PAUSE_APP_BACKGROUND : String = "pauseAppBackground";
     private final UN_PAUSE_APP_BACKGROUND : String = "unPauseAppBackground";
-    private final aboutCommandProcessor : AboutCommandProcessor = AboutCommandProcessor.getInstance();
-    private final webCommandProcessor : WebCommandProcessor = WebCommandProcessor.getInstance();
-    private final gameMidletStateFactory : GameMidletStateFactory = GameMidletStateFactory.getInstance();
-    public final gameStartTimeHelper : TimeDelayHelper = new TimeDelayHelper(240);
-    private final fullScreenUtil : FullScreenUtil = FullScreenUtil.getInstance();
+    private final aboutCommandProcessor : AboutCommandProcessor;
+    private final webCommandProcessor : WebCommandProcessor;
+    private final gameMidletStateFactory : GameMidletStateFactory;
+    public final gameStartTimeHelper : TimeDelayHelper;
+    private final fullScreenUtil : FullScreenUtil;
     private final debugInterface : DebugInterface;
-    private var allbinaryGameCanvasRunnableInterface : GameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
-    private var thread : Thread = NullThread.NULL_THREAD;
+    private var allbinaryGameCanvasRunnableInterface : GameCanvasRunnableInterface;
+    private var thread : Thread;
     private var loadGameForm : CommandForm;
     private var isFullScreen : Bool = false;
     private var resized : Bool = false;
     public function new(clientInformationFactory : ClientInformationFactory) {
         super(clientInformationFactory);
+        this.enumerationUtil = EnumerationUtil.getInstance();
+        this.basicColorFactory = BasicColorFactory.getInstance();
+        this.features = Features.getInstance();
+        this.midletStrings = MidletStrings.getInstance();
+        this.myCommandsFactory = MyCommandsFactory.getInstance();
+        this.gameStrings = GameStrings.getInstance();
+        this.gameAdStateFactory = GameAdStateFactory.getInstance();
+        this.gameStateFactory = GameStateFactory.getInstance();
+        this.tsUtil = TsUtil.getInstance();
         this.COMMAND_ACTION = Std.string(new StringMaker().append("GameMidlet::").append(this.midletStrings.COMMAND_ACTION));
+        this.aboutCommandProcessor = AboutCommandProcessor.getInstance();
+        this.webCommandProcessor = WebCommandProcessor.getInstance();
+        this.gameMidletStateFactory = GameMidletStateFactory.getInstance();
+        this.gameStartTimeHelper = new TimeDelayHelper(240);
+        this.fullScreenUtil = FullScreenUtil.getInstance();
+        this.allbinaryGameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
+        this.thread = NullThread.NULL_THREAD;
+        this.startedBefore = false;
         SmallIntegerSingletonFactory.getInstance().initWithRange(0x291, 6);
         this.loadGameForm = CommandForm.getNullCommandForm();
         final progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance();
@@ -620,7 +637,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
         return this.resized;
     }
 
-    private var startedBefore : Bool = false;
+    private var startedBefore : Bool;
     public function isDemoLoading() : Bool {
         if (this.startedBefore) {
             return false;

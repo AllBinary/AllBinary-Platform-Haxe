@@ -19,8 +19,10 @@ package org.allbinary.graphics.j2me.workarea.tools.event;
 interface MyGraphicItemEventListener {
     function delete(evt : MyGraphicItemEvent) : Void;
 
+    function duplicate(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function duplicate(evt : MyGraphicItemEvent) : Void;
+    function duplicate_MyGraphicItemEvent(evt : MyGraphicItemEvent) : Void;
 
     function rotate(evt : MyGraphicItemEvent) : Void;
 

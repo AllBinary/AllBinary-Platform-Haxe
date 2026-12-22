@@ -24,10 +24,10 @@ class IncludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor {
     }
 
     public override function visit(...args : Dynamic) : Dynamic {
-        if (args.length == 1) {
+        if (args.length == 1 && Std.isOfType(args[0], AbFile)) {
             return this.visit_AbFile(args[0]);
         }
-        if (args.length == 2) {
+        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], String)) {
             return this.visit_AbFile_String(args[0], args[1]);
         }
         return super.visit(...args);
@@ -37,7 +37,7 @@ class IncludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor {
         if (this.getFilterStringBasicArrayList().size() == 0) {
             return false;
         }
-        return super.visit(file);
+        return super.visit_AbFile(file);
     }
 
     public override function visit_AbFile_String(file : AbFile, fileNameString : String) : Null<Bool> {

@@ -27,6 +27,7 @@ class BottomToTopImageAnimation extends ImageSegmentAnimation {
     private var currentHeight : Int = 0;
     public function new(image : Image, animationBehavior : AnimationBehavior) {
         super(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior);
+        this.anchor_BottomToTopImageAnimation = Anchor.TOP_LEFT;
         this.setFrame(this.getSize() - 1);
     }
 
@@ -50,7 +51,7 @@ class BottomToTopImageAnimation extends ImageSegmentAnimation {
         this.currentHeight = this.getDrawHeight() - this.startHeight;
     }
 
-    private var anchor_BottomToTopImageAnimation : Int = Anchor.TOP_LEFT;
+    private var anchor_BottomToTopImageAnimation : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y + this.startHeight, this.anchor_BottomToTopImageAnimation);
     }

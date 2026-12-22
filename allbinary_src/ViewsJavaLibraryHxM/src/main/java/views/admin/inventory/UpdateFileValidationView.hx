@@ -37,26 +37,39 @@ import org.allbinary.string.CommonStrings;
 import org.apache.commons.fileupload.FileItem;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UpdateFileValidationView extends InventoryItemView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_UpdateFileValidationView : LogUtil;
     private static final UPDATEPRODUCT : String = CommonStrings.getInstance().UPDATE;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_UpdateFileValidationView = LogUtil.getInstance();
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        if (args.length == 2) {
+            return this.isValid_String_long(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var command : String = (cast this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND) : String);
             if (command == null || Reflect.compare(command, UpdateFileValidationView.UPDATEPRODUCT) != 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Invalid AdminCommand=" + command, this, this.commonStrings.IS_VALID);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_UpdateFileValidationView.putF("Invalid AdminCommand=" + command, this, this.commonStrings.IS_VALID);
                 }
                 return false;
             }
             if (new BasicItemValidation(this.itemInterface).isValid() == false) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("BasicItem is not valid", this, this.commonStrings.IS_VALID);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_UpdateFileValidationView.putF("BasicItem is not valid", this, this.commonStrings.IS_VALID);
                 }
                 return false;
             }
@@ -68,8 +81,8 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
             var fullCategory : String = Std.string(stringBuffer);
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory);
             if (!categoryFile.isDirectory()) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings.IS_VALID);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_UpdateFileValidationView.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings.IS_VALID);
                 }
                 return false;
             }
@@ -89,8 +102,8 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.put("Exception in validation", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_UpdateFileValidationView.put("Exception in validation", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
@@ -104,8 +117,19 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        if (args.length == 4) {
+            this.validationInfo_StringMaker_String_String_long(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         var stringBuffer : StringMaker = new StringMaker();
         var command : String = (cast this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND) : String);
         if (command == null || Reflect.compare(command, UpdateFileValidationView.UPDATEPRODUCT) != 0) {
@@ -114,16 +138,16 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
         stringBuffer.append(new BasicItemValidation(this.itemInterface).validationInfo());
         var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName());
         var fullCategory : String = (cast URLGLOBALS.getWebappPath() : String) + storeFrontInterface.getCurrentHostNamePath() + this.itemInterface.getCategory();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Category: " + fullCategory, this, "validationInfo()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_UpdateFileValidationView.putF("Category: " + fullCategory, this, "validationInfo()");
         }
         try {
             if (InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.itemInterface.getId()) == null) {
                 stringBuffer.append("Item does not exist.<br>");
             }
         } catch (e : MoneyException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Existing Item With MoneyException", this, "validationInfo()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_UpdateFileValidationView.putF("Existing Item With MoneyException", this, "validationInfo()");
             }
         }
         var anyType : Any = this.getRequestHashMap().get(basicItemData.IMAGE);
@@ -138,7 +162,7 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
     }
 
     // throws Exception
-    private function isValid(fileName : String, size : haxe.Int64) : Null<Bool> {
+    private function isValid_String_long(fileName : String, size : haxe.Int64) : Null<Bool> {
         var fileData : FileData = FileData.getInstance();
         if (size > fileData.MINIMAGEFILESIZE) {
             if (size < fileData.MAXIMAGEFILESIZE) {
@@ -146,13 +170,13 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
                     return false;
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     var stringBuffer : StringMaker = new StringMaker();
                     stringBuffer.append("File Size To Large: ");
                     stringBuffer.appendlong(size);
                     stringBuffer.append(">");
-                    stringBuffer.appendint(Std.int(fileData.MAXIMAGEFILESIZE));
-                    this.logUtil.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
+                    stringBuffer.appendint(jre.lang.JavaNumber.toInt(fileData.MAXIMAGEFILESIZE));
+                    this.logUtil_UpdateFileValidationView.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
                 }
                 return false;
             }
@@ -161,23 +185,23 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
         return true;
     }
 
-    private function validationInfo(stringBuffer : StringMaker, fileName : String, fileItemFieldName : String, size : haxe.Int64) : Void {
+    private function validationInfo_StringMaker_String_String_long(stringBuffer : StringMaker, fileName : String, fileItemFieldName : String, size : haxe.Int64) : Void {
         var fileData : FileData = FileData.getInstance();
         if (size > fileData.MINIMAGEFILESIZE) {
             if (Reflect.compare(fileItemFieldName, basicItemData.IMAGE) == 0) {
                 if (size < fileData.MAXIMAGEFILESIZE) {
                     if (!StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)) {
                         stringBuffer.append("FileName must be >");
-                        stringBuffer.appendint(Std.int(fileData.MINLEN));
+                        stringBuffer.appendint(jre.lang.JavaNumber.toInt(fileData.MINLEN));
                         stringBuffer.append("and <");
-                        stringBuffer.appendint(Std.int(fileData.MAXLEN));
+                        stringBuffer.appendint(jre.lang.JavaNumber.toInt(fileData.MAXLEN));
                         stringBuffer.append("<br />");
                     }
                 } else {
                     stringBuffer.append("Image File Is Not The Right Size. ");
-                    stringBuffer.appendint(Std.int(fileData.MINIMAGEFILESIZE));
+                    stringBuffer.appendint(jre.lang.JavaNumber.toInt(fileData.MINIMAGEFILESIZE));
                     stringBuffer.append("< > ");
-                    stringBuffer.appendint(Std.int(fileData.MAXIMAGEFILESIZE));
+                    stringBuffer.appendint(jre.lang.JavaNumber.toInt(fileData.MAXIMAGEFILESIZE));
                     stringBuffer.append("<br />");
                 }
             }

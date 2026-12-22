@@ -19,8 +19,35 @@ import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ColorFromEventUtil {
-    private static final instance : ColorFromEventUtil = new ColorFromEventUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ColorFromEventUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ColorFromEventUtil;
+    private static function get_instance() : ColorFromEventUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ColorFromEventUtil
+    #else
+    private static final instance : ColorFromEventUtil = new ColorFromEventUtil()
+    #end
+    ;
     public static function getInstance() : ColorFromEventUtil {
         return ColorFromEventUtil.instance;
     }

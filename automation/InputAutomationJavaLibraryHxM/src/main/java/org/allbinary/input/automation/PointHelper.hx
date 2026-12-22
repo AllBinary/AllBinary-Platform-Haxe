@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation;
 
-//import java.awt.*;
+//import java.awt.Point;
+//import java.awt.Rectangle;
 
 class PointHelper {
     private static final two : Float = 2.0;
@@ -23,9 +24,9 @@ class PointHelper {
     }
 
     public static function getCenterPoint(rectangle : Rectangle) : Point {
-        var x : Float = rectangle.getX() + rectangle.getWidth() / PointHelper.two;
-        var y : Float = rectangle.getY() + rectangle.getHeight() / PointHelper.two;
-        return PointFactory.getInstance(Std.int(x), Std.int(y));
+        var x : Float = rectangle.getX() + jre.lang.JavaNumber.divide(rectangle.getWidth(), PointHelper.two);
+        var y : Float = rectangle.getY() + jre.lang.JavaNumber.divide(rectangle.getHeight(), PointHelper.two);
+        return PointFactory.getInstance(jre.lang.JavaMath.d2i(x), jre.lang.JavaMath.d2i(y));
     }
 
 }

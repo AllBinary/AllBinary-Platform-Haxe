@@ -45,21 +45,25 @@ import org.allbinary.thread.SecondaryThreadPool;
 
 class HighScoresCanvas extends GameCommandCanvas implements HighScoresResultsListener {
     public static final NAME : String = "HighScoresCanvas";
-    private var paintable : Paintable = NullPaintable.getInstance();
-    private final highScoreCommandsFactory : HighScoreCommandsFactory = HighScoreCommandsFactory.getInstance();
+    private var paintable : Paintable;
+    private final highScoreCommandsFactory : HighScoreCommandsFactory;
     private final waitPaintable : SimpleTextPaintable;
     private final highScoresPaintable : HighScoresPaintable;
     private final highScoresFactoryInterface : HighScoresFactoryInterface;
     public var colorFillPaintable : ColorFillBasePaintable;
-    private final highScoresHelper : HighScoresHelperBase = new HighScoresHelperBase();
+    private final highScoresHelper : HighScoresHelperBase;
     private final gameInfo : GameInfo;
     private final highScoresCanvasInputProcessor : HighScoresCanvasInputProcessor;
     private var currentCommand : Command;
-    public var hasPainted : Bool = false;
+    public var hasPainted : Bool;
     public function new(commandListener : CommandListener, allBinaryGameLayerManager : AllBinaryGameLayerManager, gameInfo : GameInfo, paintable : HighScoresPaintable, highScoresFactoryInterface : HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface : HighScoresCanvasInputProcessorFactoryInterface) {
         super(commandListener, HighScoresCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor());
+        this.paintable = NullPaintable.getInstance();
+        this.highScoreCommandsFactory = HighScoreCommandsFactory.getInstance();
         this.waitPaintable = new SimpleTextPaintable(this.commonStrings.PLEASE_WAIT_FOR_SERVER, BasicColorFactory.getInstance().WHITE);
+        this.highScoresHelper = new HighScoresHelperBase();
         this.currentCommand = this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[0];
+        this.hasPainted = false;
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.highScoresPaintable = paintable;
         this.highScoresFactoryInterface = highScoresFactoryInterface;

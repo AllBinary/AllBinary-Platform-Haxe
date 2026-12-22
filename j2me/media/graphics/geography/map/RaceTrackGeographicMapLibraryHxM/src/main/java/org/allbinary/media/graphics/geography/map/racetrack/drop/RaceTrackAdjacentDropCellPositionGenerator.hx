@@ -40,17 +40,50 @@ import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicM
 import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
-    private static var SINGLETON : RaceTrackAdjacentDropCellPositionGenerator = new RaceTrackAdjacentDropCellPositionGenerator();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new RaceTrackAdjacentDropCellPositionGenerator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : RaceTrackAdjacentDropCellPositionGenerator;
+    private static function get_SINGLETON() : RaceTrackAdjacentDropCellPositionGenerator { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : RaceTrackAdjacentDropCellPositionGenerator) : RaceTrackAdjacentDropCellPositionGenerator { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : RaceTrackAdjacentDropCellPositionGenerator
+    #else
+    private static var SINGLETON : RaceTrackAdjacentDropCellPositionGenerator = new RaceTrackAdjacentDropCellPositionGenerator()
+    #end
+    ;
     public static function getInstance() : DropCellPositionGeneratorInterface {
         return RaceTrackAdjacentDropCellPositionGenerator.SINGLETON;
     }
 
-    private final layerCoveringCellPositionsUtil : LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
-    private final groupCommonFactory : GroupCommonFactory = GroupCommonFactory.getInstance();
-    private var surroundingCellPositions : haxe.ds.Vector<GeographicMapCellPosition> = haxe.ds.Vector.fromArrayCopy([for (index in 0...4) null]);
+    private final layerCoveringCellPositionsUtil : LayerCoveringCellPositionsUtil;
+    private final groupCommonFactory : GroupCommonFactory;
+    private var surroundingCellPositions : haxe.ds.Vector<GeographicMapCellPosition>;
     public function new() {
         super();
+        this.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
+        this.groupCommonFactory = GroupCommonFactory.getInstance();
+        this.surroundingCellPositions = haxe.ds.Vector.fromArrayCopy([for (index in 0...4) null]);
+        this.hashtable = StdUtil.getInstance().createHashtable();
+        this.geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
     }
 
     // throws Exception
@@ -79,14 +112,14 @@ class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositi
         return nonRoadGeographicMapCellPosition;
     }
 
-    private final hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    private final hashtable : ABHashtable<Any, Any>;
     // throws Exception
     public override function update(allBinaryGameLayerManager : AllBinaryGameLayerManager, geographicMapInterface : BasicGeographicMap) : Void {
         this.hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager);
         super.update(allBinaryGameLayerManager, geographicMapInterface);
     }
 
-    private final geographicMapDirectionUtil : GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
+    private final geographicMapDirectionUtil : GeographicMapDirectionUtil;
     // throws Exception
     public override function drop(allBinaryLayerManager : AllBinaryLayerManager, index : Int) : Void {
         final geographicMapCellPosition : GeographicMapCellPosition = (cast this.list.get(index) : GeographicMapCellPosition);

@@ -30,7 +30,7 @@ class UserEmailEventListenerFactory {
         var classes : haxe.ds.Vector<Class<Dynamic>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
         classes[0] = UserInterface;
         params[0] = (cast userInterface : Any);
-        return (cast AbeFactory.getInstance().getInstance(abeClientInformation, userEmailEventConfigurationInterface.getEventListenerClassPath(), classes, params) : UserEmailEventListenerInterface);
+        return (cast AbeFactory.getInstance().getInstanceFor(abeClientInformation, userEmailEventConfigurationInterface.getEventListenerClassPath(), classes, params) : UserEmailEventListenerInterface);
     }
 
 }

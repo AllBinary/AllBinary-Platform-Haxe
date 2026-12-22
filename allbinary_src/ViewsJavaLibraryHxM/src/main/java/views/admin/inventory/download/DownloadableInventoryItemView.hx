@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package views.admin.inventory.download;
 
-//import java.io.ByteArrayInputStream;
-//import java.util.HashMap;
+import jre.io.ByteArrayInputStream;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -40,29 +40,47 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.apache.commons.fileupload.FileItem;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DownloadableInventoryItemView extends HttpStoreComponentView implements RequestMapInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
-    public final request : HttpServletRequest;
+    public var logUtil_DownloadableInventoryItemView : LogUtil;
+    public var basicItemData : BasicItemData;
+    public var request : HttpServletRequest;
     public var id : String = null;
     public var itemInterface : ItemInterface = null;
     public var downloadableItem : DownloadableItem = null;
-    private var requestHashMap : HashMap = null;
-    public function new(transformInfoInterface : TransformInfoInterface) {
-        super(transformInfoInterface);
+    private var requestHashMap : HashMap<Dynamic, Dynamic> = null;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(DownloadableInventoryItemView);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            super(transformInfoInterface);
+        this.logUtil_DownloadableInventoryItemView = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
+            this._newDownloadableInventoryItemView0(transformInfoInterface);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final empty : String = args[1];
+            super(transformInfoInterface);
+        this.logUtil_DownloadableInventoryItemView = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
+            this._newDownloadableInventoryItemView1(transformInfoInterface, empty);
+        }
+    }
+
+    private function _newDownloadableInventoryItemView0(transformInfoInterface : TransformInfoInterface) : Void {
         this.request = (cast this.getPageContext().getRequest() : HttpServletRequest);
         this.getFormData();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, empty : String) {
-        super(transformInfoInterface);
+    private function _newDownloadableInventoryItemView1(transformInfoInterface : TransformInfoInterface, empty : String) : Void {
         this.request = (cast this.getPageContext().getRequest() : HttpServletRequest);
     }
 
     public static var TYPE_ID : Int = 11;
-    public function getTypeId() : Int {
+    public override function getTypeId() : Int {
         return DownloadableInventoryItemView.TYPE_ID;
     }
 
@@ -81,13 +99,13 @@ class DownloadableInventoryItemView extends HttpStoreComponentView implements Re
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_DownloadableInventoryItemView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }
@@ -102,9 +120,9 @@ class DownloadableInventoryItemView extends HttpStoreComponentView implements Re
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(fullPath);
         stringBuffer.append(fileName);
-        this.logUtil.putF("FileName: " + fileName, this, "processFile()");
+        this.logUtil_DownloadableInventoryItemView.putF("FileName: " + fileName, this, "processFile()");
         final file : AbFile = AbFile.createAbFile(Std.string(stringBuffer));
-        this.logUtil.putF(file.getPath(), this, "processFiles()");
+        this.logUtil_DownloadableInventoryItemView.putF(file.getPath(), this, "processFiles()");
         file.createNewFile();
         var byteArray : haxe.ds.Vector<Int> = fileItem.get();
         FileUtil.getInstance().write(new ByteArrayInputStream(byteArray), file);
@@ -117,9 +135,9 @@ class DownloadableInventoryItemView extends HttpStoreComponentView implements Re
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(fullPath);
         stringBuffer.append(fileName);
-        this.logUtil.putF("FileName: " + fileName, this, "unzip()");
+        this.logUtil_DownloadableInventoryItemView.putF("FileName: " + fileName, this, "unzip()");
         final file : AbFile = AbFile.createAbFile(Std.string(stringBuffer));
-        this.logUtil.putF(file.getPath(), this, "unzip()");
+        this.logUtil_DownloadableInventoryItemView.putF(file.getPath(), this, "unzip()");
         ZipFileUtil.getInstance().unzip(fullPath, file, fileName);
     }
 
@@ -138,11 +156,11 @@ class DownloadableInventoryItemView extends HttpStoreComponentView implements Re
         return Std.string(stringBuffer);
     }
 
-    private function setRequestHashMap(requestHashMap : HashMap) : Void {
+    private function setRequestHashMap(requestHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.requestHashMap = requestHashMap;
     }
 
-    public function getRequestHashMap() : HashMap {
+    public function getRequestHashMap() : HashMap<Dynamic, Dynamic> {
         return this.requestHashMap;
     }
 

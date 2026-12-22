@@ -29,7 +29,19 @@ import org.w3c.dom.NodeList;
 
 class UserConfigurationView implements DomNodeInterface {
     private var userConfigurationInterface : UserConfigurationInterface;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newUserConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final userConfigurationInterface : UserConfigurationInterface = args[0];
+            this._newUserConfigurationView1(userConfigurationInterface);
+        }
+    }
+
+    private function _newUserConfigurationView0(node : Node) : Void {
         this.userConfigurationInterface = (cast new UserConfiguration() : UserConfigurationInterface);
         var childNodeList : NodeList = node.getChildNodes();
         var emailConfigurationNode : Node = DomSearchHelper.getNode(UserEmailConfigurationData.NAME, childNodeList);
@@ -44,8 +56,7 @@ class UserConfigurationView implements DomNodeInterface {
         this.userConfigurationInterface.setTimeLastModified(timeLastModifiedView.getTimeLastModified());
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userConfigurationInterface : UserConfigurationInterface) {
+    private function _newUserConfigurationView1(userConfigurationInterface : UserConfigurationInterface) : Void {
         this.userConfigurationInterface = userConfigurationInterface;
     }
 

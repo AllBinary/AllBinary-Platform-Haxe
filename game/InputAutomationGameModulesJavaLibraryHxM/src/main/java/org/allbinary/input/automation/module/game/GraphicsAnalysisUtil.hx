@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.game;
 
-//import java.awt.*;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 import org.allbinary.graphics.color.ColorCacheFactory;
 import org.allbinary.graphics.color.ColorCacheable;
@@ -29,15 +29,15 @@ class GraphicsAnalysisUtil {
     // throws Exception
     public static function getNominator(bufferedImage : BufferedImage, min_x : Null<Int>, max_x : Null<Int>, y : Null<Int>) : Float {
         {
-            var index : Int = Std.int(max_x);
-            while (index > Std.int(min_x)) {
-            var colorInteger : Null<Int> = Std.string(bufferedImage.getRGB(index, Std.int(y)));
+            var index : Int = jre.lang.JavaNumber.toInt(max_x);
+            while (index > jre.lang.JavaNumber.toInt(min_x)) {
+            var colorInteger : Null<Int> = Std.string(bufferedImage.getRGB(index, jre.lang.JavaNumber.toInt(y)));
             var automaticCacheInterface : AutomaticCacheInterface = ColorCacheFactory.getInstance();
             var colorCacheable : ColorCacheable = (cast automaticCacheInterface.get(colorInteger) : ColorCacheable);
             var color : Color = colorCacheable.getColor();
             if (color.getRed() < GraphicsAnalysisUtil.MAX && color.getGreen() < GraphicsAnalysisUtil.MAX && color.getBlue() < GraphicsAnalysisUtil.MAX) {
             } else {
-                return index - Std.int(min_x);
+                return index - jre.lang.JavaNumber.toInt(min_x);
             }
                 index -= 1;
             }

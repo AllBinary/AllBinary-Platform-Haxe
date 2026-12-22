@@ -94,20 +94,26 @@ class AbFileSystem {
 
     public function readAsString_String_byteArray(fileName : String, bytes : haxe.ds.Vector<Int>) : String {
         var closeable : Any = NullUtil.getInstance().NULL_OBJECT;
-        try {
+        var jfin_N66615 : Int = 0; var jfinExc_N66615 : Dynamic = null; var jfinRet_N66615 : Null<String> = null;
+        do {
+            try {
+            try {
             final idFile : InputStream = new FileInputStream(fileName);
             closeable = idFile;
             final size : Int = idFile.read(bytes);
             if (size > 0) {
-                return jre.lang.JavaString.fromBytes(bytes, 0, size);
+                { jfinRet_N66615 = jre.lang.JavaString.fromBytes(bytes, 0, size); jfin_N66615 = 2; break; }
             }
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "readAsString", e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66615 : Dynamic) { jfin_N66615 = 1; jfinExc_N66615 = jfinx_N66615; }
+        } while (false);
         {
             this.close(closeable);
         }
+        if (jfin_N66615 == 1) throw jfinExc_N66615;
+        if (jfin_N66615 == 2) return jfinRet_N66615;
         return StringUtil.getInstance().EMPTY_STRING;
     }
 

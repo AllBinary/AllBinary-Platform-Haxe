@@ -15,10 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea;
 
-//import java.awt.*;
-//import java.util.EventListener;
-//import java.util.HashMap;
-//import java.util.LinkedList;
+import jre.awt.Component;
+import jre.awt.Dimension;
+//import java.awt.GridBagLayout;
+import jre.util.EventListener;
+import jre.util.HashMap;
+import jre.util.LinkedList;
 //import javax.swing.*;
 //import javax.swing.tree.MutableTreeNode;
 import org.allbinary.dom.DomHelper;
@@ -36,19 +38,45 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+//import java.awt.GridBagConstraints;
+//import java.awt.GridLayout;
+//import java.awt.event.KeyAdapter;
+import jre.awt.event.KeyEvent;
+//import javax.swing.JPanel;
 
-class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implements MyCanvasEventListener implements EventListener implements Runnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var canvasJPanelList : LinkedList = null;
+@:allow(org.allbinary.graphics.j2me.workarea) class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implements MyCanvasEventListener implements EventListener implements Runnable {
+    public var logUtil : LogUtil;
+    private var canvasJPanelList : LinkedList<Dynamic> = null;
     private var canvasHolderJPanel : JPanel = null;
     private var name : String = null;
     private var selectedFrame : Int = 0;
-    private static var document : org.w3c.dom.Document = null;
+    private static var document : Document = null;
     private var propertiesJPanel : PropertiesJPanel = null;
     private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = null;
-    private var isPlaying : Bool = false;
-    public function new(name : String, dimension : Dimension, x : Int, y : Int) {
-        super();
+    private var isPlayingField : Bool;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(WorkAreaJPanel);
+        if (args.length == 4) {
+            final name : String = args[0];
+            final dimension : Dimension = args[1];
+            final x : Int = args[2];
+            final y : Int = args[3];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.isPlayingField = false;
+            this._newWorkAreaJPanel0(name, dimension, x, y);
+        }
+        else if (args.length == 2) {
+            final workAreaDom : WorkAreaDom = args[0];
+            final dimension : Dimension = args[1];
+            super();
+        this.logUtil = LogUtil.getInstance();
+        this.isPlayingField = false;
+            this._newWorkAreaJPanel1(workAreaDom, dimension);
+        }
+    }
+
+    private function _newWorkAreaJPanel0(name : String, dimension : Dimension, x : Int, y : Int) : Void {
         try {
             this.initComponents();
             this.name = name;
@@ -64,9 +92,7 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(workAreaDom : WorkAreaDom, dimension : Dimension) {
-        super();
+    private function _newWorkAreaJPanel1(workAreaDom : WorkAreaDom, dimension : Dimension) : Void {
         try {
             this.initComponents();
             this.name = workAreaDom.getName();
@@ -102,7 +128,7 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.gridwidth = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.fill = GridBagConstraints.BOTH;
         gridBagConstraints.weightx = .05;
         gridBagConstraints.weighty = .05;
         var toolJPanel : ToolJPanel = new ToolJPanel();
@@ -112,7 +138,7 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.gridwidth = 6;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.fill = GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1;
         gridBagConstraints.weighty = 1;
         gridBagLayout.setConstraints(this.canvasHolderJPanel, gridBagConstraints);
@@ -120,8 +146,8 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         gridBagConstraints = new GridBagConstraints();
         gridBagConstraints.gridx = 8;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.gridwidth = GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = GridBagConstraints.BOTH;
         gridBagConstraints.weightx = .1;
         gridBagConstraints.weighty = .1;
         this.propertiesJPanel = new PropertiesJPanel();
@@ -130,8 +156,8 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         MyCanvasEventService.addListener((cast this : MyCanvasEventListener));
     }
 
-    private function getCanvasHashMap() : HashMap {
-        final canvasJPanelHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    private function getCanvasHashMap() : HashMap<Dynamic, Dynamic> {
+        final canvasJPanelHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final size : Int = this.canvasJPanelList.size();
         for (index in 0...size) {
             final canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(index) : CanvasJPanel);
@@ -142,17 +168,17 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
 
     // synchronized
     public function play() : Void {
-        this.isPlaying = true;
+        this.isPlayingField = true;
     }
 
     // synchronized
     public function stop() : Void {
-        this.isPlaying = false;
+        this.isPlayingField = false;
     }
 
     // synchronized
     public function isPlaying() : Bool {
-        return this.isPlaying;
+        return this.isPlayingField;
     }
 
     public function getName() : String {
@@ -175,7 +201,27 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         super.setVisible(false);
     }
 
-    public function select() : Void {
+    public function select(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.select_();
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], Int)) {
+            this.select_int(args[0]);
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], MutableTreeNode)) {
+            this.select_MutableTreeNode(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.select_MyCanvasEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: select");
+    }
+
+    public function select_() : Void {
         super.setVisible(true);
         if (this.canvasHolderJPanel.getComponentCount() == 1) {
             final component : Component = this.canvasHolderJPanel.getComponent(0);
@@ -204,19 +250,31 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         }
     }
 
+    public function duplicate(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], MutableTreeNode)) {
+            this.duplicate_MutableTreeNode(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.duplicate_MyCanvasEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: duplicate");
+    }
+
     // throws Exception
-    private function duplicate(treeNode : MutableTreeNode) : Void {
-        var canvasJPanelHashMap : HashMap = this.getCanvasHashMap();
+    private function duplicate_MutableTreeNode(treeNode : MutableTreeNode) : Void {
+        var canvasJPanelHashMap : HashMap<Dynamic, Dynamic> = this.getCanvasHashMap();
         if (canvasJPanelHashMap.containsKey(treeNode)) {
             var frameInteger : Null<Int> = (cast canvasJPanelHashMap.get(treeNode) : Null<Int>);
-            var canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(Std.int(frameInteger)) : CanvasJPanel);
+            var canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(jre.lang.JavaNumber.toInt(frameInteger)) : CanvasJPanel);
             this.initDuplicate(canvasJPanel.duplicate());
         }
     }
 
     // throws Exception
     public function autoRotate(increments : Int, totalAngle : Int) : Void {
-        var incrementAngle : Int = (Std.int(totalAngle / increments));
+        var incrementAngle : Int = (jre.lang.JavaMath.idiv(totalAngle, increments));
         for (index in 1...increments) {
             var canvasJPanel : CanvasJPanel = (cast this.getCurrentFrame() : CanvasJPanel);
             var newCanvasJPanel : CanvasJPanel = canvasJPanel.duplicate();
@@ -230,8 +288,20 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         canvasJPanel.explodeAll();
     }
 
+    public function autoExplode(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.autoExplode_int_int(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.autoExplode_MyCanvasEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: autoExplode");
+    }
+
     // throws Exception
-    public function autoExplode(numberOfFrames : Int, explodeType : Int) : Void {
+    public function autoExplode_int_int(numberOfFrames : Int, explodeType : Int) : Void {
         for (index in 1...numberOfFrames) {
             var canvasJPanel : CanvasJPanel = (cast this.getCurrentFrame() : CanvasJPanel);
             var newCanvasJPanel : CanvasJPanel = canvasJPanel.duplicate();
@@ -249,7 +319,7 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
     }
 
     // synchronized
-    private function select(index : Int) : Void {
+    private function select_int(index : Int) : Void {
         if (index < this.canvasJPanelList.size()) {
             var canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(index) : CanvasJPanel);
             if (canvasJPanel != null) {
@@ -263,11 +333,11 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         }
     }
 
-    private function select(treeNode : MutableTreeNode) : Void {
-        var canvasJPanelHashMap : HashMap = this.getCanvasHashMap();
+    private function select_MutableTreeNode(treeNode : MutableTreeNode) : Void {
+        var canvasJPanelHashMap : HashMap<Dynamic, Dynamic> = this.getCanvasHashMap();
         var frameInteger : Null<Int> = (cast canvasJPanelHashMap.get(treeNode) : Null<Int>);
         if (frameInteger != null) {
-            this.select(Std.int(frameInteger));
+            this.select(jre.lang.JavaNumber.toInt(frameInteger));
         }
     }
 
@@ -295,75 +365,62 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
     }
 
     private function initComponents() : Void {
-        this.innerJPanel = new javax.swing.JPanel();
-        setLayout(new java.awt.GridLayout(1, 1));
-        this.innerJPanel.addKeyListener(/* anonymous class body:
-            public function keyTyped(evt : java.awt.event.KeyEvent) : Void {
-                innerJPanelKeyTyped(evt);
-            }
-
-            public function keyPressed(evt : java.awt.event.KeyEvent) : Void {
-                innerJPanelKeyPressed(evt);
-            }
-
-            public function keyReleased(evt : java.awt.event.KeyEvent) : Void {
-                innerJPanelKeyReleased(evt);
-            }
-
-*/ new java.awt.event.KeyAdapter());
+        this.innerJPanel = new JPanel();
+        setLayout(new GridLayout(1, 1));
+        this.innerJPanel.addKeyListener(new WorkAreaJPanel_Anon_initComponents_1(this));
         add(this.innerJPanel);
     }
 
-    private function innerJPanelKeyReleased(evt : java.awt.event.KeyEvent) : Void {
+    private function innerJPanelKeyReleased(evt : KeyEvent) : Void {
         StatusFactory.getInstance().setStatus("Key Pressed1");
     }
 
-    private function innerJPanelKeyPressed(evt : java.awt.event.KeyEvent) : Void {
+    private function innerJPanelKeyPressed(evt : KeyEvent) : Void {
         StatusFactory.getInstance().setStatus("Key Pressed2");
     }
 
-    private function innerJPanelKeyTyped(evt : java.awt.event.KeyEvent) : Void {
+    private function innerJPanelKeyTyped(evt : KeyEvent) : Void {
         StatusFactory.getInstance().setStatus("Key Pressed3");
     }
 
-    public function keyPressed(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyPressed(keyEvent : KeyEvent) : Void {
         this.getCurrentFrame().keyPressed(keyEvent);
     }
 
-    public function keyReleased(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyReleased(keyEvent : KeyEvent) : Void {
     }
 
-    public function keyTyped(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyTyped(keyEvent : KeyEvent) : Void {
     }
 
     public function delete(evt : MyCanvasEvent) : Void {
-        var canvasJPanelHashMap : HashMap = this.getCanvasHashMap();
+        var canvasJPanelHashMap : HashMap<Dynamic, Dynamic> = this.getCanvasHashMap();
         if (canvasJPanelHashMap.containsKey(evt.getTreeNode())) {
             this.canvasHolderJPanel.removeAll();
             var frameInt : Null<Int> = (cast canvasJPanelHashMap.get(evt.getTreeNode()) : Null<Int>);
-            this.canvasJPanelList.remove(Std.int(frameInt));
-            this.select(Std.int(frameInt));
+            this.canvasJPanelList.remove(jre.lang.JavaNumber.toInt(frameInt));
+            this.select(jre.lang.JavaNumber.toInt(frameInt));
         }
     }
 
     // throws Exception
-    public function duplicate(evt : MyCanvasEvent) : Void {
+    public function duplicate_MyCanvasEvent(evt : MyCanvasEvent) : Void {
         this.duplicate(evt.getTreeNode());
     }
 
-    public function select(evt : MyCanvasEvent) : Void {
+    public function select_MyCanvasEvent(evt : MyCanvasEvent) : Void {
         this.select(evt.getTreeNode());
         StatusFactory.getInstance().setStatus("Frame Selected");
     }
 
     public function rotate(evt : MyCanvasEvent) : Void {
-        var canvasJPanelHashMap : HashMap = this.getCanvasHashMap();
+        var canvasJPanelHashMap : HashMap<Dynamic, Dynamic> = this.getCanvasHashMap();
         var treeNode : MutableTreeNode = evt.getTreeNode();
         var frameInt : Null<Int> = (cast canvasJPanelHashMap.get(evt.getTreeNode()) : Null<Int>);
-        var canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(Std.int(frameInt)) : CanvasJPanel);
+        var canvasJPanel : CanvasJPanel = (cast this.canvasJPanelList.get(jre.lang.JavaNumber.toInt(frameInt)) : CanvasJPanel);
         if (canvasJPanel != null) {
             canvasJPanel.addAngle(evt.getAngle());
-            this.select(Std.int(frameInt));
+            this.select(jre.lang.JavaNumber.toInt(frameInt));
         }
         StatusFactory.getInstance().setStatus("Canvas Rotated");
     }
@@ -373,18 +430,30 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
     }
 
     // throws Exception
-    public function autoExplode(evt : MyCanvasEvent) : Void {
+    public function autoExplode_MyCanvasEvent(evt : MyCanvasEvent) : Void {
         this.autoExplode(10, 0);
     }
 
+    public function center(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.center_();
+            return null;
+        }
+        if (args.length == 1) {
+            this.center_MyCanvasEvent(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: center");
+    }
+
     // throws Exception
-    public function center() : Void {
+    public function center_() : Void {
         var canvasJPanel : CanvasJPanel = (cast this.getCurrentFrame() : CanvasJPanel);
         canvasJPanel.center();
     }
 
     // throws Exception
-    public function center(evt : MyCanvasEvent) : Void {
+    public function center_MyCanvasEvent(evt : MyCanvasEvent) : Void {
         this.center();
     }
 
@@ -409,6 +478,6 @@ class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface implement
         }
     }
 
-    private var innerJPanel : javax.swing.JPanel = null;
+    private var innerJPanel : JPanel = null;
 }
 

@@ -24,10 +24,12 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.ABHashtable;
 
 class MultiKeyPressesAI extends KeyPressesAI {
-    private final toggleTimeHelper : TimeDelayHelper = new TimeDelayHelper(600);
-    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+    private final toggleTimeHelper : TimeDelayHelper;
+    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(hashtable, ownerLayerInterface, gameInput);
+        this.toggleTimeHelper = new TimeDelayHelper(600);
+        this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
         this.update();
     }
 

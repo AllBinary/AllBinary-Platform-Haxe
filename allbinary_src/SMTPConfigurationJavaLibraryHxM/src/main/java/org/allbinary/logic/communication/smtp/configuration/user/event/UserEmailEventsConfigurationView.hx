@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user.event;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -26,12 +26,26 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEmailEventsConfigurationView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserEmailEventsConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newUserEmailEventsConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = args[0];
+            this._newUserEmailEventsConfigurationView1(userEmailEventsConfigurationInterface);
+        }
+    }
+
+    private function _newUserEmailEventsConfigurationView0(node : Node) : Void {
         this.userEmailEventsConfigurationInterface = (cast new UserEmailEventsConfiguration() : UserEmailEventsConfigurationInterface);
         var childNodeList : NodeList = node.getChildNodes();
         var emailEventConfigurationNodeVector : BasicArrayList = DomSearchHelper.getAllNodesNoThrow(UserEmailEventConfigurationData.NAME, childNodeList);
@@ -43,8 +57,7 @@ class UserEmailEventsConfigurationView implements DomNodeInterface {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface) {
+    private function _newUserEmailEventsConfigurationView1(userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface) : Void {
         this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface;
     }
 
@@ -56,9 +69,9 @@ class UserEmailEventsConfigurationView implements DomNodeInterface {
     public function toXmlNode(document : Document) : Node {
         var userEmailConfigurationMapping : UserEmailEventsConfigurationMapping = new UserEmailEventsConfigurationMapping(this.userEmailEventsConfigurationInterface);
         var node : Node = document.createElement(UserEmailEventsConfigurationData.NAME);
-        var emailEventHashMap : HashMap = this.getUserEmailEventsConfigurationInterface().getEventConfigurationHashMap();
-        var set : Set = emailEventHashMap.keySet();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        var emailEventHashMap : HashMap<Dynamic, Dynamic> = this.getUserEmailEventsConfigurationInterface().getEventConfigurationHashMap();
+        var set : Set<Dynamic> = emailEventHashMap.keySet();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Number Of Email Events Specified in file: " + set.size(), this, this.commonStrings.CONSTRUCTOR);
         }
         final eventNameArray : haxe.ds.Vector<Any> = set.toArray();

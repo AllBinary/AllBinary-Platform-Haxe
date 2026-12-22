@@ -33,9 +33,11 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserNameOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_UserNameOrderHistoryView : LogUtil;
     private var request : HttpServletRequest;
     private var userName : String;
     private var shipped : String;
@@ -46,6 +48,7 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
     private final ON : String = "on";
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_UserNameOrderHistoryView = LogUtil.getInstance();
         this.request = (cast this.getPageContext().getRequest() : HttpServletRequest);
         this.userName = this.request.getParameter(UserData.USERNAME);
         this.preprocessing = this.request.getParameter(OrderHistoryData.PREPROCESSINGNAME);
@@ -60,13 +63,13 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_UserNameOrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }
@@ -84,8 +87,8 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
                 var orderNode : Node = document.createElement(orderHistory.getPaymentMethod());
                 node.appendChild(orderHistory.toXmlNode(document));
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Attempt to View a users order history", this, "view");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_UserNameOrderHistoryView.putF("Attempt to View a users order history", this, "view");
             }
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
@@ -95,16 +98,23 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
             node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_UserNameOrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             return null;
         }
     }
 
-    public function isValid() : Null<Bool> {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Started", this, this.commonStrings.IS_VALID);
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_UserNameOrderHistoryView.putF("Started", this, this.commonStrings.IS_VALID);
         }
         if (UserName.getInstance().isValid(this.userName) == true) {
             return true;
@@ -120,7 +130,14 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
         return null;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         if (this.userName == null) {
             return "No User Name Specified<br />";
         }

@@ -30,15 +30,16 @@ class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
     private final total : Int;
     public function new(animationInterface : Animation, sourceLayerInterface : AllBinaryLayer, weaponLayerCircularStaticPool : WeaponLayerCircularPool, total : Int, weaponProperties : WeaponProperties, scoreableInterface : ScoreableInterface, relativeRelationship : RelativeRelationship) {
         super(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
+        this.TOTAL_ANGLE = jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE);
         this.total = total;
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool;
     }
 
-    private final TOTAL_ANGLE : Int = jre.lang.JavaNumber.toInt(AngleFactory.getInstance().TOTAL_ANGLE);
+    private final TOTAL_ANGLE : Int;
     // throws Exception
     public override function processScore(allbinaryLayerManager : AllBinaryLayerManager, angle : Int, otherAngle : Int, weaponProperties : WeaponProperties, scoreableInterface : ScoreableInterface) : Void {
-        final increment : Int = (Std.int((this.total - 1) / this.TOTAL_ANGLE));
-        final minAngle : Int = (angle - ((increment * this.total) >> 1));
+        final increment : Int = ((((jre.lang.JavaMath.idiv((this.total - 1), this.TOTAL_ANGLE))) << 16) >> 16);
+        final minAngle : Int = ((((angle - ((increment * this.total) >> 1))) << 16) >> 16);
         var next : Int = 0;
         var weaponLayer : WeaponLayer = null;
         for (index in 0...this.total) {

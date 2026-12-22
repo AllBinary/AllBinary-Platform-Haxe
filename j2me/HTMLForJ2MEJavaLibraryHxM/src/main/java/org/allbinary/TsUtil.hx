@@ -15,36 +15,74 @@
 // Generated Code Do Not Modify
 package org.allbinary;
 
-//import javax.microedition.lcdui.Displayable;
-//import javax.microedition.lcdui.Form;
-//import javax.microedition.rms.InvalidRecordIDException;
-//import javax.microedition.rms.RecordStore;
-//import javax.microedition.rms.RecordStoreException;
-//import javax.microedition.rms.RecordStoreNotOpenException;
+import javax.microedition.lcdui.Displayable;
+import javax.microedition.lcdui.Form;
+import javax.microedition.rms.InvalidRecordIDException;
+import javax.microedition.rms.RecordStore;
+import javax.microedition.rms.RecordStoreException;
+import javax.microedition.rms.RecordStoreNotOpenException;
 import org.allbinary.logic.NullUtil;
 
 //HTML
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TsUtil {
-    private static final instance : TsUtil = new TsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TsUtil;
+    private static function get_instance() : TsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TsUtil
+    #else
+    private static final instance : TsUtil = new TsUtil()
+    #end
+    ;
     public static function getInstance() : TsUtil {
         return TsUtil.instance;
     }
 
+    public function longBitsToDouble(bits : haxe.Int64) : Float {
+        return jre.lang.Double.longBitsToDouble(bits);
+    }
+
+    public function intBitsToFloat(bits : Int) : Float {
+        return jre.lang.Float.intBitsToFloat(bits);
+    }
+
     public function hashCode(anyType : Any) : Int {
-        return anyType.hashCode();
+        return jre.lang.JavaObject.hashCode(anyType);
     }
 
     // throws InterruptedException
     public function waitFor(any : Any, timeoutMillis : haxe.Int64) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     // throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
     public function getRecord(anyType : Any, recordId : Int) : haxe.ds.Vector<Int> {
         final recordStore : RecordStore = (cast anyType : RecordStore);
         var data : haxe.ds.Vector<Int> = null;
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN66272 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN66272 { ::jre::lang::JavaMonitor lock; ~JScopeN66272() { lock->leave(); } } jscopeN66272{ {0} }', jmonitorN66272);
+        #end
             data = haxe.ds.Vector.fromArrayCopy([for (index in 0...recordStore.getRecordSize(recordId)) 0]);
             recordStore.getRecord(recordId, data, 0);
         }
@@ -60,7 +98,7 @@ class TsUtil {
     }
 
     public function equalsNotstring(anyType : Any, object2 : Any) : Bool {
-        return anyType.equals(object2);
+        return jre.lang.JavaObject.equals(anyType, object2);
     }
 
     public function toNumberFromChar(value : Int) : Int {
@@ -72,7 +110,7 @@ class TsUtil {
     }
 
     public function getByteArray(string : String) : haxe.ds.Vector<Int> {
-        return haxe.io.Bytes.ofString(string);
+        return jre.lang.JavaString.getBytes(string);
     }
 
     public function isItemListener(owner : Displayable) : Bool {

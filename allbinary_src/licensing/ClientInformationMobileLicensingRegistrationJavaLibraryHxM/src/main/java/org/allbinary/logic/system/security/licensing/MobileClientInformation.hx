@@ -25,7 +25,7 @@ class MobileClientInformation extends AbeClientInformation {
     public static final DESC : String = "Mobile";
     public static final ANDROID_DESC : String = "Android" + MobileClientInformation.DESC;
     public function new(name : String, version : String, specialName : String, shortName : String) {
-        super(name, version, new StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get()).toString(), shortName);
+        super(name, version, Std.string(new StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get())), shortName);
         final string : String = this.getSpecialName();
         final number : String = string.substring(string.length - 1);
         if (Integer.getInteger(number) == null) {

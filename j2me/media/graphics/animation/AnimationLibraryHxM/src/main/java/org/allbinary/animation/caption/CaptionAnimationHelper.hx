@@ -26,12 +26,15 @@ import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
 class CaptionAnimationHelper extends CaptionAnimationHelperBase {
-    private final timeHelper : TimeDelayHelper = new TimeDelayHelper(620);
-    private final textAnimation : TextAnimation = new TextAnimation(StringUtil.getInstance().EMPTY_STRING, AnimationBehavior.getInstance());
+    private final timeHelper : TimeDelayHelper;
+    private final textAnimation : TextAnimation;
     private final captionAnimation : Animation;
-    private var animation : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+    private var animation : Animation;
     public function new(captionAnimation : Animation, captionDx : Int, captionDy : Int, dx : Int, dy : Int) {
         super();
+        this.timeHelper = new TimeDelayHelper(620);
+        this.textAnimation = new TextAnimation(StringUtil.getInstance().EMPTY_STRING, AnimationBehavior.getInstance());
+        this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         this.captionAnimation = new CaptionAnimation(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy);
     }
 

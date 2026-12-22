@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.configuration.profile.actions;
 
-//import java.io.DataOutputStream;
-//import java.io.File;
-//import java.io.FileInputStream;
-//import java.io.FileOutputStream;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.io.DataOutputStream;
+import jre.io.File;
+import jre.io.FileInputStream;
+import jre.io.FileOutputStream;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
@@ -37,27 +37,46 @@ import org.w3c.dom.NodeList;
 
 class GenericProfileActions implements DomNodeInterface implements DomDocumentMappingInterface {
     public static final DEFAULT_PROFILE_ACTIONS_PATH : String = GenericProfiles.DEFAULT_PROFILES_PATH + "actions/";
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonFileStrings : CommonDataFileStrings = CommonDataFileStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var commonFileStrings : CommonDataFileStrings = CommonDataFileStrings.getInstance();
     private var name : String = null;
     private var genericProfileActionsJPanel : GenericProfileActionsJPanel = null;
     private var actionsDefaultListModelHelper : DefaultListModelHelper = null;
-    private var hashMap : HashMap = null;
-    public function new(genericProfileActionsJPanel : GenericProfileActionsJPanel, name : String) {
+    private var hashMap : HashMap<Dynamic, Dynamic> = null;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GenericProfileActions);
+        if (args.length == 2) {
+            final genericProfileActionsJPanel : GenericProfileActionsJPanel = args[0];
+            final name : String = args[1];
+            this._newGenericProfileActions0(genericProfileActionsJPanel, name);
+        }
+        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "GenericProfileActionsJPanel" : Std.isOfType(args[0], GenericProfileActionsJPanel)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : Std.isOfType(args[2], String))) {
+            final genericProfileActionsJPanel : GenericProfileActionsJPanel = args[0];
+            final abPath : AbPath = args[1];
+            final name : String = args[2];
+            this._newGenericProfileActions1(genericProfileActionsJPanel, abPath, name);
+        }
+        else if (args.length == 3) {
+            final genericProfileActionsJPanel : GenericProfileActionsJPanel = args[0];
+            final fileInputStream : FileInputStream = args[1];
+            final name : String = args[2];
+            this._newGenericProfileActions2(genericProfileActionsJPanel, fileInputStream, name);
+        }
+    }
+
+    private function _newGenericProfileActions0(genericProfileActionsJPanel : GenericProfileActionsJPanel, name : String) : Void {
         this.setName(name);
         this.init(genericProfileActionsJPanel);
         this.load();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(genericProfileActionsJPanel : GenericProfileActionsJPanel, abPath : AbPath, name : String) {
+    private function _newGenericProfileActions1(genericProfileActionsJPanel : GenericProfileActionsJPanel, abPath : AbPath, name : String) : Void {
         this.setName(name);
         this.init(genericProfileActionsJPanel);
         this.load();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(genericProfileActionsJPanel : GenericProfileActionsJPanel, fileInputStream : FileInputStream, name : String) {
+    private function _newGenericProfileActions2(genericProfileActionsJPanel : GenericProfileActionsJPanel, fileInputStream : FileInputStream, name : String) : Void {
         this.setName(name);
         this.init(genericProfileActionsJPanel);
         this.fileInit(fileInputStream);
@@ -97,8 +116,8 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
     private function fileInit(fileInputStream : FileInputStream) : Void {
         var bytes : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...100000) 0]);
         var length : Int = fileInputStream.read(bytes);
-        var data : String = haxe.io.Bytes.ofData(bytes).toString();
-        var endIndex : Int = data.lastIndexOf(">".code);
+        var data : String = jre.lang.JavaString.fromBytes(bytes);
+        var endIndex : Int = data.lastIndexOf(String.fromCharCode(">".code));
         var document : Document = DomDocumentHelper.create(data.substring(0, endIndex + 1));
         var nameNodeList : NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME);
         this.logUtil.putF("Number Of Profiles Specified: " + nameNodeList.getLength(), this, "Contructor");
@@ -108,7 +127,7 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
             if (nodeList != null) {
                 this.initActions(nodeList);
             } else {
-                throw new haxe.Exception(GenericProfileActionData.NAME + " Name Node Node Children");
+                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Name Node Node Children");
             }
         }
         this.logUtil.putF("Loaded: " + this.getHashMap().size() + " Configuration Profile Action(s)", this, "Contructor");
@@ -124,7 +143,7 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
                 this.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction);
                 this.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName());
             } else {
-                throw new haxe.Exception(GenericProfileActionData.NAME + " Node Null");
+                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Node Null");
             }
         }
     }
@@ -154,16 +173,16 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
         this.save();
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        this.logUtil.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var node : Node = document.createElement(GenericProfileActionsData.NAME);
-        var set : Set = this.getHashMap().keySet();
+        var set : Set<Dynamic> = this.getHashMap().keySet();
         final actionNameArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = actionNameArray.length;
         for (index in 0...size) {
@@ -190,11 +209,11 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
         this.genericProfileActionsJPanel = genericProfileActionsJPanel;
     }
 
-    public function getHashMap() : HashMap {
+    public function getHashMap() : HashMap<Dynamic, Dynamic> {
         return this.hashMap;
     }
 
-    public function setHashMap(hashMap : HashMap) : Void {
+    public function setHashMap(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.hashMap = hashMap;
     }
 

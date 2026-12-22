@@ -21,12 +21,15 @@ import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserView extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_UserView : LogUtil;
     public var user : UserInterface = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_UserView = LogUtil.getInstance();
     }
 
     public function addDomNodeInterfaces() : Void {
@@ -34,13 +37,13 @@ class UserView extends HttpStoreComponentView {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_UserView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

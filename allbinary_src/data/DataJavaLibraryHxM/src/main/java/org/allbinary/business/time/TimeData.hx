@@ -16,8 +16,35 @@
 package org.allbinary.business.time;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TimeData {
-    private static final instance : TimeData = new TimeData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TimeData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TimeData;
+    private static function get_instance() : TimeData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TimeData
+    #else
+    private static final instance : TimeData = new TimeData()
+    #end
+    ;
     public static function getInstance() : TimeData {
         return TimeData.instance;
     }

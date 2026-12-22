@@ -21,9 +21,36 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.client.AbeLicenseClient;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbeLicenseInterfaceFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new AbeLicenseInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : AbeLicenseInterfaceFactory = new AbeLicenseInterfaceFactory();
+    #if cpp
+    private static var jvalue_SINGLETON : AbeLicenseInterfaceFactory;
+    private static function get_SINGLETON() : AbeLicenseInterfaceFactory { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : AbeLicenseInterfaceFactory
+    #else
+    private static final SINGLETON : AbeLicenseInterfaceFactory = new AbeLicenseInterfaceFactory()
+    #end
+    ;
     public static function getInstance() : AbeLicenseInterfaceFactory {
         return AbeLicenseInterfaceFactory.SINGLETON;
     }
@@ -61,7 +88,7 @@ class AbeLicenseInterfaceFactory {
             throw new LicensingException("License Server Connection Error");
         } catch (e : haxe.Exception) {
             this.logUtil.put("Licensing Failure", this, this.commonStrings.GET, e);
-            throw new LicensingException("Unknown License Failure: " + Type.getClassName(Type.getClass(this)));
+            throw new LicensingException("Unknown License Failure: " + std.Type.getClassName(std.Type.getClass(this)));
         }
     }
 

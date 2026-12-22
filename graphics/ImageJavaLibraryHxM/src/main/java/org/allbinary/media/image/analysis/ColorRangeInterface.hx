@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.analysis;
 
-//import java.awt.*;
+//import java.awt.Color;
 
 interface ColorRangeInterface {
     function getMinRed() : Int;

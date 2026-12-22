@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.properties;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.category.CategoryData;
 import org.allbinary.business.category.CategoryInterface;
 import org.allbinary.business.category.CategoryUtil;
@@ -32,22 +32,38 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryProperties implements CategoryPropertiesInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private static final MAXDEPTH : Int = 100;
     private var category : String;
-    public function new(name : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CategoryProperties);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final name : String = args[0];
+            this._newCategoryProperties0(name);
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newCategoryProperties1(node);
+        }
+        else if (args.length == 1) {
+            final categoryPropertiesHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newCategoryProperties2(categoryPropertiesHashMap);
+        }
+    }
+
+    private function _newCategoryProperties0(name : String) : Void {
         this.category = name;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newCategoryProperties1(node : Node) : Void {
         this.category = CategoryUtil.getNameFromNode(node);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(categoryPropertiesHashMap : HashMap) {
+    private function _newCategoryProperties2(categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.category = (cast categoryPropertiesHashMap.get(CategoryData.getInstance().NAME) : String);
     }
 
@@ -91,7 +107,7 @@ class CategoryProperties implements CategoryPropertiesInterface {
                 nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent();
                 depthIndex++;
                 if (depthIndex > CategoryProperties.MAXDEPTH) {
-                    throw new haxe.Exception("Probably Major Error");
+                    throw new jre.lang.JavaException("Probably Major Error");
                 }
             }
         }
@@ -102,7 +118,7 @@ class CategoryProperties implements CategoryPropertiesInterface {
             pathStringBuffer.append((cast list.get(index) : String));
         }
         pathStringBuffer.append(abPathData.SEPARATOR);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("path = " + Std.string(pathStringBuffer), this, "getPath");
         }
         return new AbPath(Std.string(pathStringBuffer), StringUtil.getInstance().EMPTY_STRING);
@@ -114,14 +130,21 @@ class CategoryProperties implements CategoryPropertiesInterface {
 
     // throws Exception
     public function getWebAppPath() : AbPath {
-        throw new haxe.Exception("Not Root");
+        throw new jre.lang.JavaException("Not Root");
     }
 
     public function setValue(value : String) : Void {
         this.category = value;
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         var returnBoolean : Null<Bool> = false;
         if (StringValidationUtil.getInstance().isValidRequired(this.category, 1, AbSqlData.MAXSTRING)) {
             returnBoolean = true;
@@ -129,13 +152,27 @@ class CategoryProperties implements CategoryPropertiesInterface {
         return returnBoolean;
     }
 
-    public function toHashMap() : HashMap {
-        var categoryHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var categoryHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         categoryHashMap.put(CategoryData.getInstance().NAME, this.category);
         return categoryHashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         var categoryVector : BasicArrayList = new BasicArrayListD();
         categoryVector.add(this.category);
         return categoryVector;
@@ -151,8 +188,15 @@ class CategoryProperties implements CategoryPropertiesInterface {
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         return null;
     }
 

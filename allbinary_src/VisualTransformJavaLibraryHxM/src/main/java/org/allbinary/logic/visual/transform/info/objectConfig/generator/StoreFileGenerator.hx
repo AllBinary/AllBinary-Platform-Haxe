@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info.objectConfig.generator;
 
-//import java.io.ByteArrayInputStream;
-//import java.io.InputStream;
-//import java.util.HashMap;
+import jre.io.ByteArrayInputStream;
+import jre.io.InputStream;
+import jre.util.HashMap;
 import org.allbinary.globals.URLGLOBALS;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
@@ -37,15 +37,19 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfosData;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings_StoreFileGenerator : CommonStrings;
     private final output : String;
     private final fileAbPath : AbPath;
     private final file : AbFile;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings_StoreFileGenerator = CommonStrings.getInstance();
         var httpTransformInfoInterface : TransformInfoHttpInterface = (cast transformInfoInterface : TransformInfoHttpInterface);
         var weblisketSession : WeblisketSession = new WeblisketSession(httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext());
         var stringBuffer : StringMaker = new StringMaker();
@@ -57,8 +61,8 @@ class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
         var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
         if (stringValidationUtil.isEmpty(fileName)) {
             var transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface = (cast transformInfoInterface : TransformInfoHttpStoreInterface);
-            fileName = transformInfoInterface.getName().substring(transformInfoHttpStoreInterface.getStoreName().length() + 1);
-            var outputMappingHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            fileName = transformInfoInterface.getName().substring(jre.lang.JavaString.length(transformInfoHttpStoreInterface.getStoreName()) + 1);
+            var outputMappingHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             outputMappingHashMap.put(TransformInfosData.getInstance().PREVIEW, "Preview");
             outputMappingHashMap.put(TransformInfosData.getInstance().SMALL_PREVIEW, "SmallPreview");
             outputMappingHashMap.put(CommonSeps.getInstance().SPACE, StringUtil.getInstance().EMPTY_STRING);
@@ -66,7 +70,7 @@ class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
             fileName = replace.all(fileName);
         }
         if (stringValidationUtil.isEmpty(fileName)) {
-            throw new haxe.Exception("TransformInfoObjectConfigGenerator FileName Not Specified");
+            throw new jre.lang.JavaException("TransformInfoObjectConfigGenerator FileName Not Specified");
         }
         var tempOutput : String = (cast httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().NAME) : String);
         if (stringValidationUtil.isEmpty(tempOutput)) {
@@ -74,7 +78,7 @@ class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
         }
         this.output = tempOutput;
         if (stringValidationUtil.isEmpty(this.output)) {
-            throw new haxe.Exception("TransformInfoObjectConfigGenerator Output=extension Not Specified");
+            throw new jre.lang.JavaException("TransformInfoObjectConfigGenerator Output=extension Not Specified");
         }
         stringBuffer = new StringMaker();
         stringBuffer.append(fileName);
@@ -83,27 +87,27 @@ class StoreFileGenerator extends TransformInfoObjectConfigGenerator {
         abPath = new AbPath(Std.string(abPath), Std.string(stringBuffer));
         this.fileAbPath = abPath;
         this.file = AbFile.createAbFileFromAbPath(this.fileAbPath);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("File: " + Std.string(this.fileAbPath), this, this.commonStrings.CONSTRUCTOR);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil.putF("File: " + Std.string(this.fileAbPath), this, this.commonStrings_StoreFileGenerator.CONSTRUCTOR);
         }
     }
 
     // throws Exception
-    public function process(input : String) : String {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Processing", this, this.commonStrings.PROCESS);
+    public override function process(input : String) : String {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil.putF("Processing", this, this.commonStrings_StoreFileGenerator.PROCESS);
         }
         if (!this.file.exists()) {
             this.file.createNewFile();
         }
         if (this.file.exists()) {
-            var inputStream : InputStream = new ByteArrayInputStream(haxe.io.Bytes.ofString(input));
+            var inputStream : InputStream = new ByteArrayInputStream(jre.lang.JavaString.getBytes(input));
             FileUtil.getInstance().write(inputStream, this.file);
         } else {
-            throw new haxe.Exception("Could Not Create: " + Std.string(this.fileAbPath));
+            throw new jre.lang.JavaException("Could Not Create: " + Std.string(this.fileAbPath));
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Processed", this, this.commonStrings.PROCESS);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil.putF("Processed", this, this.commonStrings_StoreFileGenerator.PROCESS);
         }
         return StringUtil.getInstance().EMPTY_STRING;
     }

@@ -25,10 +25,12 @@ import org.allbinary.math.AngleFactory;
 
 class BasicConstantVelocityMovement extends Movement implements VelocityInterfaceCompositeInterface {
     private var velocityProperties : BasicVelocityProperties;
-    private var speedBasicDecimal : BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;
-    private final axisMathVectorUtil : AxisMathVectorUtil = AxisMathVectorUtil.getInstance();
+    private var speedBasicDecimal : BasicDecimal;
+    private final axisMathVectorUtil : AxisMathVectorUtil;
     public function new(basicDecimal : BasicDecimal, velocityProperties : BasicVelocityProperties) {
         super();
+        this.speedBasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;
+        this.axisMathVectorUtil = AxisMathVectorUtil.getInstance();
         this.setSpeedBasicDecimal(basicDecimal);
         this.velocityProperties = velocityProperties;
     }

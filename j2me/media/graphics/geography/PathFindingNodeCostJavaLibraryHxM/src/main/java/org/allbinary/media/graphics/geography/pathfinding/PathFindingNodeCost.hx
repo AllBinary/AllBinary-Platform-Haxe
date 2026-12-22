@@ -22,10 +22,11 @@ import org.allbinary.string.CommonLabels;
 
 class PathFindingNodeCost extends PathFindingNode implements Comparable<PathFindingNodeCost> {
     public static final NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY : haxe.ds.Vector<haxe.ds.Vector<PathFindingNodeCost>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...0) null])]);
-    private final commonSeps : CommonSeps = CommonSeps.getInstance();
+    private final commonSeps : CommonSeps;
     public var pathFindingNodeCostInfoP : PathFindingNodeCostInfo;
     public function new(parent : Any, geographicMapCellPosition : GeographicMapCellPosition, pathFindingNodeCostInfo : PathFindingNodeCostInfo) {
         super(parent, geographicMapCellPosition);
+        this.commonSeps = CommonSeps.getInstance();
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
         if (this.geographicMapCellPosition == null) {
             throw new jre.lang.JavaException("No GeographicMapCellPosition");

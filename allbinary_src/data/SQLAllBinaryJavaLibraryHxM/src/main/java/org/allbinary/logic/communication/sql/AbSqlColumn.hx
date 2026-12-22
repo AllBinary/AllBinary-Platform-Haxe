@@ -21,9 +21,11 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.init.db.DbConnectionInfo;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AbSqlColumn extends AbSqlTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_AbSqlColumn : LogUtil;
     private final LARGEST_INT_VALUE_IN_COLUMN : String = "\nLargest Int Value in column: ";
     private final METHOD_GET_LARGETS_INTEGER_IN_COLUMN : String = "getLargestIntegerInColumn";
     private final METHOD_GET_COLUMN : String = "getColumn";
@@ -31,6 +33,7 @@ class AbSqlColumn extends AbSqlTable {
     private final INVALID_RESULT : String = "-1";
     public function new(databaseConnectionInfoInterface : DbConnectionInfo) {
         super(databaseConnectionInfoInterface);
+        this.logUtil_AbSqlColumn = LogUtil.getInstance();
     }
 
     public function getLargestIntegerInColumnWhere(columnName : String, key : String, value : String) : String {
@@ -55,18 +58,18 @@ class AbSqlColumn extends AbSqlTable {
                 }
             }
             var largestAsString : String = Std.string(largest);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL);
                 stringBuffer.append(sqlStatement);
                 stringBuffer.append(this.LARGEST_INT_VALUE_IN_COLUMN);
                 stringBuffer.append(largestAsString);
-                this.logUtil.putF(Std.string(stringBuffer), this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN);
+                this.logUtil_AbSqlColumn.putF(Std.string(stringBuffer), this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN);
             }
             return largestAsString;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
-                this.logUtil.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e);
             }
             return this.INVALID_RESULT;
         }
@@ -86,18 +89,18 @@ class AbSqlColumn extends AbSqlTable {
                 var field : String = Std.string(rset.getObject(columnName));
                 column.add(field);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL);
                 stringBuffer.append(sqlStatement);
                 stringBuffer.append(this.sqlStrings.COLUMN_VALUE);
                 stringBuffer.append(Std.string(column));
-                this.logUtil.putF(Std.string(stringBuffer), this, this.METHOD_GET_COLUMN);
+                this.logUtil_AbSqlColumn.putF(Std.string(stringBuffer), this, this.METHOD_GET_COLUMN);
             }
             return column;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
-                this.logUtil.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_COLUMN, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_COLUMN, e);
             }
             return column;
         }
@@ -124,18 +127,18 @@ class AbSqlColumn extends AbSqlTable {
                 field = Std.string(rset.getObject(columnName));
                 column.add(field);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL);
                 stringBuffer.append(sqlStatement);
                 stringBuffer.append(this.sqlStrings.COLUMN_VALUE);
                 stringBuffer.append(Std.string(column));
-                this.logUtil.putF(Std.string(stringBuffer), this, this.METHOD_GET_COLUMN_WHERE);
+                this.logUtil_AbSqlColumn.putF(Std.string(stringBuffer), this, this.METHOD_GET_COLUMN_WHERE);
             }
             return column;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
-                this.logUtil.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e);
             }
             return column;
         }

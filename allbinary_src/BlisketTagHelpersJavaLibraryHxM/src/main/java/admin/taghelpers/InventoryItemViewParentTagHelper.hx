@@ -23,8 +23,35 @@ import tags.HelperTag;
 import views.admin.inventory.InventoryItemView;
 import views.admin.inventory.download.DownloadableInventoryItemView;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InventoryItemViewParentTagHelper {
-    private static final instance : InventoryItemViewParentTagHelper = new InventoryItemViewParentTagHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InventoryItemViewParentTagHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InventoryItemViewParentTagHelper;
+    private static function get_instance() : InventoryItemViewParentTagHelper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InventoryItemViewParentTagHelper
+    #else
+    private static final instance : InventoryItemViewParentTagHelper = new InventoryItemViewParentTagHelper()
+    #end
+    ;
     public static function getInstance() : InventoryItemViewParentTagHelper {
         return InventoryItemViewParentTagHelper.instance;
     }
@@ -39,12 +66,12 @@ class InventoryItemViewParentTagHelper {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Must have ");
                 stringBuffer.append("InventoryItemView and not: ");
-                stringBuffer.append(Type.getClassName(Type.getClass(inventoryTag.getHelper())));
-                throw new haxe.Exception(Std.string(stringBuffer));
+                stringBuffer.append(std.Type.getClassName(std.Type.getClass(inventoryTag.getHelper())));
+                throw new jre.lang.JavaException(Std.string(stringBuffer));
             }
             return (cast viewObject : InventoryItemView);
         } else {
-            throw new haxe.Exception("Must have parent tag.");
+            throw new jre.lang.JavaException("Must have parent tag.");
         }
     }
 
@@ -58,12 +85,12 @@ class InventoryItemViewParentTagHelper {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Must have ");
                 stringBuffer.append("DownloadableInventoryItemView and not: ");
-                stringBuffer.append(Type.getClassName(Type.getClass(inventoryTag.getHelper())));
-                throw new haxe.Exception(Std.string(stringBuffer));
+                stringBuffer.append(std.Type.getClassName(std.Type.getClass(inventoryTag.getHelper())));
+                throw new jre.lang.JavaException(Std.string(stringBuffer));
             }
             return (cast viewObject : DownloadableInventoryItemView);
         } else {
-            throw new haxe.Exception("Must have parent tag.");
+            throw new jre.lang.JavaException("Must have parent tag.");
         }
     }
 
@@ -77,12 +104,12 @@ class InventoryItemViewParentTagHelper {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Must have ");
                 stringBuffer.append("specific TYPE_ID and not: ");
-                stringBuffer.append(Type.getClassName(Type.getClass(inventoryTag.getHelper())));
-                throw new haxe.Exception(Std.string(stringBuffer));
+                stringBuffer.append(std.Type.getClassName(std.Type.getClass(inventoryTag.getHelper())));
+                throw new jre.lang.JavaException(Std.string(stringBuffer));
             }
             return (cast viewObject : RequestMapInterface);
         } else {
-            throw new haxe.Exception("Must have parent tag.");
+            throw new jre.lang.JavaException("Must have parent tag.");
         }
     }
 
@@ -93,8 +120,8 @@ class InventoryItemViewParentTagHelper {
             stringBuffer.append("Must have ");
             stringBuffer.append("ValidationViewHelper");
             stringBuffer.append("and not: ");
-            stringBuffer.append(Type.getClassName(Type.getClass(helperObject)));
-            throw new haxe.Exception(Std.string(stringBuffer));
+            stringBuffer.append(std.Type.getClassName(std.Type.getClass(helperObject)));
+            throw new jre.lang.JavaException(Std.string(stringBuffer));
         }
     }
 

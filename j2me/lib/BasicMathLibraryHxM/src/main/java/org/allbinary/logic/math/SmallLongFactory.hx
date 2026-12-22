@@ -112,7 +112,7 @@ class SmallLongFactory {
         if (index + haxe.Int64.ofInt(this.NEGATIVE_MAX) > haxe.Int64.ofInt(this.INTEGER_ARRAY.length - 1)) {
             return this.INTEGER_ARRAY[-1 + this.NEGATIVE_MAX];
         }
-        return this.INTEGER_ARRAY[(haxe.Int64.toInt(index)) + this.NEGATIVE_MAX];
+        return this.INTEGER_ARRAY[((index).low) + this.NEGATIVE_MAX];
     }
 
     public function getString(index : Int) : String {

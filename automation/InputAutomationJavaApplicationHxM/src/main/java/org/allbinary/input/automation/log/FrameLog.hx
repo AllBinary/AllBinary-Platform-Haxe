@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.log;
 
-//import java.io.File;
-//import java.io.FileOutputStream;
+import jre.io.File;
+import jre.io.FileOutputStream;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.input.automation.ImageOutputData;
@@ -25,9 +25,9 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 
 class FrameLog {
-    private static var frameBytes : haxe.ds.Vector<Int> = "Frame: ".getBytes();
-    private static var info : haxe.ds.Vector<Int> = "Info: \n".getBytes();
-    private static var actions : haxe.ds.Vector<Int> = "Actions: \n".getBytes();
+    private static var frameBytes : haxe.ds.Vector<Int> = jre.lang.JavaString.getBytes("Frame: ");
+    private static var info : haxe.ds.Vector<Int> = jre.lang.JavaString.getBytes("Info: \n");
+    private static var actions : haxe.ds.Vector<Int> = jre.lang.JavaString.getBytes("Actions: \n");
     private final frame : Null<haxe.Int64>;
     private var infoStringBuffer : StringMaker = new StringMaker();
     private var actionsStringBuffer : StringMaker = new StringMaker();
@@ -55,18 +55,18 @@ class FrameLog {
     public function write() : Void {
         var filePathStringBuffer : StringMaker = new StringMaker();
         filePathStringBuffer.append(ImageOutputData.SAVE_PATH);
-        filePathStringBuffer.append(LongUtil.fillIn(this.frame.toString()));
+        filePathStringBuffer.append(LongUtil.fillIn(Std.string(this.frame)));
         filePathStringBuffer.append(".txt");
-        var filePath : String = filePathStringBuffer.toString();
+        var filePath : String = Std.string(filePathStringBuffer);
         var fileOutputStream : FileOutputStream = new FileOutputStream(new File(filePath));
         fileOutputStream.write(FrameLog.frameBytes);
-        fileOutputStream.write(haxe.io.Bytes.ofString(getFrame().toString()));
+        fileOutputStream.write(jre.lang.JavaString.getBytes(Std.string(getFrame())));
         fileOutputStream.write("\n".code);
         fileOutputStream.write(FrameLog.info);
-        fileOutputStream.write(haxe.io.Bytes.ofString(this.infoStringBuffer.toString()));
+        fileOutputStream.write(jre.lang.JavaString.getBytes(Std.string(this.infoStringBuffer)));
         fileOutputStream.write("\n".code);
         fileOutputStream.write(FrameLog.actions);
-        fileOutputStream.write(haxe.io.Bytes.ofString(this.actionsStringBuffer.toString()));
+        fileOutputStream.write(jre.lang.JavaString.getBytes(Std.string(this.actionsStringBuffer)));
         fileOutputStream.close();
     }
 

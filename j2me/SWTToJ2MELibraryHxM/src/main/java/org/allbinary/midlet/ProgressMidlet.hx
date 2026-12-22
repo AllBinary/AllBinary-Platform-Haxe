@@ -24,10 +24,11 @@ import org.allbinary.thread.ThreadPool;
 
 //SWTForJ2ME
 class ProgressMidlet extends AllBinaryMidlet {
-    public final logUtil_ProgressMidlet : LogUtil = LogUtil.getInstance();
+    public final logUtil_ProgressMidlet : LogUtil;
     public final abeClientInformation : AbeClientInformationInterface;
     public function new(clientInformationFactory : ClientInformationFactory) {
         super();
+        this.logUtil_ProgressMidlet = LogUtil.getInstance();
         this.preInit();
         this.abeClientInformation = clientInformationFactory.getInstanceFor();
     }

@@ -25,6 +25,8 @@ import org.allbinary.logic.java.anyType.InterfaceUtil;
 import org.allbinary.string.CommonSeps;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryView implements DomNodeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -41,7 +43,7 @@ class CategoryView implements DomNodeInterface {
     public function toXmlNode(document : Document) : Node {
         var node : Node = document.createElement(CategoryData.getInstance().NAME);
         var childCategoryVector : BasicArrayList = this.categoryInterface.getChildNodes();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Number Of Children: " + childCategoryVector.size(), this, "toXmlNode");
         }
         var size : Int = childCategoryVector.size();
@@ -54,8 +56,8 @@ class CategoryView implements DomNodeInterface {
                 var categoryInterface : CategoryInterface = (cast anyType : CategoryInterface);
                 categoryPropertiesInterface = categoryInterface.getProperties();
             } else {
-                var isImpl : String = InterfaceUtil.viewAll(Type.getClass(anyType), CommonSeps.getInstance().NEW_LINE);
-                throw new haxe.Exception("CategoryView found unknown object.\n" + "Show Testing:" + isImpl);
+                var isImpl : String = InterfaceUtil.viewAll(std.Type.getClass(anyType), CommonSeps.getInstance().NEW_LINE);
+                throw new jre.lang.JavaException("CategoryView found unknown object.\n" + "Show Testing:" + isImpl);
             }
             var childCategoryNode : Node = new CategoryPropertiesView(categoryPropertiesInterface).toXmlNode(document);
             node.appendChild(childCategoryNode);

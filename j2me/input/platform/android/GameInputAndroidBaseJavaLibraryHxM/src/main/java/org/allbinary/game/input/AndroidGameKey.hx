@@ -10,7 +10,7 @@ class AndroidGameKey extends Input {
         inputFactory.inputIntegerArray[this.getId()] = this;
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         return "AndroidGameKey: " + super.toString();
     }
 

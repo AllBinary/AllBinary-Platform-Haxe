@@ -47,7 +47,7 @@ class CaptionIndexedAnimation extends IndexedAnimation {
         this.dy = dy;
         this.time = time;
         this.END_EVENT = new AllBinaryEventObject(this);
-        var timePerFrame : Int = Std.int(this.time / this.getSize());
+        var timePerFrame : Int = jre.lang.JavaMath.idiv(this.time, this.getSize());
         this.timeDelayHelper = new TimeDelayHelper(timePerFrame);
         this.player = player;
         this.player.start();

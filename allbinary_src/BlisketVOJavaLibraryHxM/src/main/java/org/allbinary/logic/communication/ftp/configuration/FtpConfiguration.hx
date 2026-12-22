@@ -15,18 +15,28 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.ftp.configuration;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 
 class FtpConfiguration implements FtpConfigurationInterface {
     private var ftpServer : String;
     private var ftpPath : String;
     private var ftpUserName : String;
     private var ftpPassword : String;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(FtpConfiguration);
+        if (args.length == 0) {
+            this._newFtpConfiguration0();
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newFtpConfiguration1(hashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newFtpConfiguration0() : Void {
+    }
+
+    private function _newFtpConfiguration1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.ftpServer = (cast hashMap.get(FtpConfigurationData.SERVER) : String);
         this.ftpPath = (cast hashMap.get(FtpConfigurationData.PATH) : String);
         this.ftpUserName = (cast hashMap.get(FtpConfigurationData.USERNAME) : String);

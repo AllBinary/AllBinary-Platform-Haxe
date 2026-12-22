@@ -1,8 +1,11 @@
 // Generated Code Do Not Modify
 package javax.microedition.khronos.opengles;
 
+import jre.nio.Buffer;
+import jre.nio.FloatBuffer;
+import jre.nio.IntBuffer;
 
-interface GL10 extends javax.microedition.khronos.opengles.GL {
+interface GL10 extends GL {
     function glActiveTexture(texture : Int) : Void;
 
     function glAlphaFunc(func : Int, ref : Float) : Void;
@@ -25,11 +28,13 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glColorMask(red : Bool, green : Bool, blue : Bool, alpha : Bool) : Void;
 
-    function glColorPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glColorPointer(...args : Dynamic) : Dynamic;
 
-    function glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : jre.nio.Buffer) : Void;
+    function glColorPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void;
 
-    function glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : jre.nio.Buffer) : Void;
+    function glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : Buffer) : Void;
+
+    function glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : Buffer) : Void;
 
     function glCopyTexImage2D(target : Int, level : Int, internalformat : Int, x : Int, y : Int, width : Int, height : Int, border : Int) : Void;
 
@@ -41,7 +46,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glDeleteTextures_int_intArray_int(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glDeleteTextures_int_IntBuffer(n : Int, textures : jre.nio.IntBuffer) : Void;
+    function glDeleteTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void;
 
     function glDepthFunc(func : Int) : Void;
 
@@ -55,7 +60,9 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glDrawArrays(mode : Int, first : Int, count : Int) : Void;
 
-    function glDrawElements(mode : Int, count : Int, type : Int, indices : jre.nio.Buffer) : Void;
+    function glDrawElements(...args : Dynamic) : Dynamic;
+
+    function glDrawElements_int_int_int_Buffer(mode : Int, count : Int, type : Int, indices : Buffer) : Void;
 
     function glEnable(cap : Int) : Void;
 
@@ -71,7 +78,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glFogfv_int_floatArray_int(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glFogfv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void;
+    function glFogfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void;
 
     function glFrontFace(mode : Int) : Void;
 
@@ -81,7 +88,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glGenTextures_int_intArray_int(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glGenTextures_int_IntBuffer(n : Int, textures : jre.nio.IntBuffer) : Void;
+    function glGenTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void;
 
     function glGetError() : Int;
 
@@ -89,7 +96,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glGetIntegerv_int_intArray_int(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void;
 
-    function glGetIntegerv_int_IntBuffer(pname : Int, params : jre.nio.IntBuffer) : Void;
+    function glGetIntegerv_int_IntBuffer(pname : Int, params : IntBuffer) : Void;
 
     function glGetString(name : Int) : String;
 
@@ -101,7 +108,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glLightModelfv_int_floatArray_int(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glLightModelfv_int_FloatBuffer(pname : Int, params : jre.nio.FloatBuffer) : Void;
+    function glLightModelfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void;
 
     function glLightf(light : Int, pname : Int, param : Float) : Void;
 
@@ -109,7 +116,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glLightfv_int_int_floatArray_int(light : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : jre.nio.FloatBuffer) : Void;
+    function glLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : FloatBuffer) : Void;
 
     function glLineWidth(width : Float) : Void;
 
@@ -119,7 +126,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glLoadMatrixf_floatArray_int(m : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glLoadMatrixf_FloatBuffer(m : jre.nio.FloatBuffer) : Void;
+    function glLoadMatrixf_FloatBuffer(m : FloatBuffer) : Void;
 
     function glLogicOp(opcode : Int) : Void;
 
@@ -129,7 +136,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glMaterialfv_int_int_floatArray_int(face : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : jre.nio.FloatBuffer) : Void;
+    function glMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : FloatBuffer) : Void;
 
     function glMatrixMode(mode : Int) : Void;
 
@@ -137,13 +144,15 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glMultMatrixf_floatArray_int(m : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glMultMatrixf_FloatBuffer(m : jre.nio.FloatBuffer) : Void;
+    function glMultMatrixf_FloatBuffer(m : FloatBuffer) : Void;
 
     function glMultiTexCoord4f(target : Int, s : Float, t : Float, r : Float, q : Float) : Void;
 
     function glNormal3f(nx : Float, ny : Float, nz : Float) : Void;
 
-    function glNormalPointer(type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glNormalPointer(...args : Dynamic) : Dynamic;
+
+    function glNormalPointer_int_int_Buffer(type : Int, stride : Int, pointer : Buffer) : Void;
 
     function glOrthof(left : Float, right : Float, bottom : Float, top : Float, zNear : Float, zFar : Float) : Void;
 
@@ -157,7 +166,7 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glPushMatrix() : Void;
 
-    function glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void;
+    function glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, type : Int, pixels : Buffer) : Void;
 
     function glRotatef(angle : Float, x : Float, y : Float, z : Float) : Void;
 
@@ -179,7 +188,9 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glStencilOp(fail : Int, zfail : Int, zpass : Int) : Void;
 
-    function glTexCoordPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glTexCoordPointer(...args : Dynamic) : Dynamic;
+
+    function glTexCoordPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void;
 
     function glTexEnvf(target : Int, pname : Int, param : Float) : Void;
 
@@ -187,19 +198,23 @@ interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     function glTexEnvfv_int_int_floatArray_int(target : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void;
 
-    function glTexEnvfv_int_int_FloatBuffer(target : Int, pname : Int, params : jre.nio.FloatBuffer) : Void;
+    function glTexEnvfv_int_int_FloatBuffer(target : Int, pname : Int, params : FloatBuffer) : Void;
 
-    function glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void;
+    function glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type : Int, pixels : Buffer) : Void;
 
     function glTexParameterf(target : Int, pname : Int, param : Float) : Void;
 
-    function glTexParameteri(target : Int, pname : Int, param : Int) : Void;
+    function glTexParameteri(...args : Dynamic) : Dynamic;
 
-    function glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type : Int, pixels : jre.nio.Buffer) : Void;
+    function glTexParameteri_int_int_int(target : Int, pname : Int, param : Int) : Void;
+
+    function glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, type : Int, pixels : Buffer) : Void;
 
     function glTranslatef(x : Float, y : Float, z : Float) : Void;
 
-    function glVertexPointer(size : Int, type : Int, stride : Int, pointer : jre.nio.Buffer) : Void;
+    function glVertexPointer(...args : Dynamic) : Dynamic;
+
+    function glVertexPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void;
 
     function glViewport(x : Int, y : Int, width : Int, height : Int) : Void;
 

@@ -20,14 +20,14 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
-    private final unitsList : BasicArrayList = new BasicArrayListD();
-    private final waypointsList : BasicArrayList = new BasicArrayListD();
-    private final buildingList : BasicArrayList = new BasicArrayListD();
-    private final baseList : BasicArrayList = new BasicArrayListD();
-    private final garrisonList : BasicArrayList = new BasicArrayListD();
-    private final houseList : BasicArrayList = new BasicArrayListD();
-    private final labList : BasicArrayList = new BasicArrayListD();
-    private final factoryList : BasicArrayList = new BasicArrayListD();
+    private final unitsList : BasicArrayList;
+    private final waypointsList : BasicArrayList;
+    private final buildingList : BasicArrayList;
+    private final baseList : BasicArrayList;
+    private final garrisonList : BasicArrayList;
+    private final houseList : BasicArrayList;
+    private final labList : BasicArrayList;
+    private final factoryList : BasicArrayList;
     public function addUnit(rtsLayer : RTSLayer) : Void {
         this.unitsList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
@@ -151,6 +151,14 @@ class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
 
     public function new() {
         super();
+        this.unitsList = new BasicArrayListD();
+        this.waypointsList = new BasicArrayListD();
+        this.buildingList = new BasicArrayListD();
+        this.baseList = new BasicArrayListD();
+        this.garrisonList = new BasicArrayListD();
+        this.houseList = new BasicArrayListD();
+        this.labList = new BasicArrayListD();
+        this.factoryList = new BasicArrayListD();
     }
 }
 

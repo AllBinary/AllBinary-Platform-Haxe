@@ -17,10 +17,39 @@ package org.allbinary.data.tables.log;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogTableEntityFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogTableEntityFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : LogTableEntityFactory = new LogTableEntityFactory();
+    #if cpp
+    private static var jvalue_instance : LogTableEntityFactory;
+    private static function get_instance() : LogTableEntityFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogTableEntityFactory
+    #else
+    private static final instance : LogTableEntityFactory = new LogTableEntityFactory()
+    #end
+    ;
     public static function getInstance() : LogTableEntityFactory {
         return LogTableEntityFactory.instance;
     }
@@ -30,9 +59,9 @@ class LogTableEntityFactory {
 
     public function getLogTableEntityInstance() : LogTableEntity {
         try {
-            return new org.allbinary.data.tables.log.LogTableEntity();
+            return new LogTableEntity();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
             }

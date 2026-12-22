@@ -42,7 +42,7 @@ class CompositeShaderUpdater extends ShaderUpdater {
     }
     #end
 
-    public final commonSeps : CommonSeps = CommonSeps.getInstance();
+    public final commonSeps : CommonSeps;
     #if cpp
     private static var jvalue_instanceC : CompositeShaderUpdater;
     private static function get_instanceC() : CompositeShaderUpdater { ensureJavaStaticFields(); return jvalue_instanceC; }
@@ -57,10 +57,11 @@ class CompositeShaderUpdater extends ShaderUpdater {
 
     public function new(uniformBlockArray : haxe.ds.Vector<String>, uniformArray : haxe.ds.Vector<String>, attributeArray : haxe.ds.Vector<String>, attributeHandleArray : haxe.ds.Vector<Int>) {
         super();
+        this.commonSeps = CommonSeps.getInstance();
     }
 
     public override function onSurfaceCreated(...args : Dynamic) : Dynamic {
-        if (args.length == 3) {
+        if (args.length == 3 && Std.isOfType(args[0], GL10) && Std.isOfType(args[1], EGLConfig) && Std.isOfType(args[2], Int)) {
             this.onSurfaceCreated_GL10_EGLConfig_int(args[0], args[1], args[2]);
             return null;
         }

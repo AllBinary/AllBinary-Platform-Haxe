@@ -27,6 +27,7 @@ class RightToLeftImageAnimation extends ImageSegmentAnimation {
     private var currentWidth : Int = 0;
     public function new(image : Image, animationBehavior : AnimationBehavior) {
         super(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior);
+        this.anchor_RightToLeftImageAnimation = Anchor.TOP_LEFT;
         this.setFrame(this.getSize() - 1);
     }
 
@@ -50,7 +51,7 @@ class RightToLeftImageAnimation extends ImageSegmentAnimation {
         this.currentWidth = this.getDrawWidth() - this.startWidth;
     }
 
-    private var anchor_RightToLeftImageAnimation : Int = Anchor.TOP_LEFT;
+    private var anchor_RightToLeftImageAnimation : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor_RightToLeftImageAnimation);
     }

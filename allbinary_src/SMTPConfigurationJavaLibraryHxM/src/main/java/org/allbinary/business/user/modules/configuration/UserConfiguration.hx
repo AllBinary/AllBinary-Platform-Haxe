@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.configuration;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.entry.EntryData;
 import org.allbinary.business.time.created.TimeCreated;
 import org.allbinary.business.time.modified.TimeLastModified;
@@ -26,14 +26,24 @@ class UserConfiguration implements UserConfigurationInterface {
     private var userEmailConfigurationInterface : UserEmailConfigurationInterface;
     private var timeCreated : TimeCreated;
     private var timeLastModified : TimeLastModified;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserConfiguration);
+        if (args.length == 0) {
+            this._newUserConfiguration0();
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newUserConfiguration1(hashMap);
+        }
+    }
+
+    private function _newUserConfiguration0() : Void {
         this.userEmailConfigurationInterface = (cast new UserEmailConfiguration() : UserEmailConfigurationInterface);
         this.timeCreated = new TimeCreated(0);
         this.timeLastModified = new TimeLastModified(0);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newUserConfiguration1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.userEmailConfigurationInterface = (cast new UserEmailConfiguration(hashMap) : UserEmailConfigurationInterface);
         this.timeCreated = new TimeCreated((cast hashMap.get(EntryData.getInstance().TIMECREATED) : String));
         this.timeLastModified = new TimeLastModified((cast hashMap.get(EntryData.getInstance().LASTMODIFIED) : String));

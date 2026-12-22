@@ -28,20 +28,24 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.string.StringUtil;
 
 class HelpPaintable extends Paintable implements UpdateMyFontInterface {
-    public final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    public final displayInfo : DisplayInfoSingleton;
     public final updateMyFontProcessor : MyFontProcessor;
     public var myFontProcessor : MyFontProcessor;
-    public var anchor : Int = Anchor.TOP_LEFT;
+    public var anchor : Int;
     public final title : String;
-    public var inputInfo : haxe.ds.Vector<String> = StringUtil.getInstance().getArrayInstance();
+    public var inputInfo : haxe.ds.Vector<String>;
     public var basicColor : BasicColor;
     public var titleBeginWidth : Int = 0;
-    private var beginWidthArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_INT_ARRAY;
+    private var beginWidthArray : haxe.ds.Vector<Int>;
     private var charHeight : Int = 0;
     public function new(title : String, backgroundBasicColor : BasicColor, basicColor : BasicColor) {
         super();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.anchor = Anchor.TOP_LEFT;
+        this.inputInfo = StringUtil.getInstance().getArrayInstance();
+        this.beginWidthArray = NullUtil.getInstance().NULL_INT_ARRAY;
         this.title = title;
         this.basicColor = basicColor;
     }

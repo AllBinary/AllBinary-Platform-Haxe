@@ -24,6 +24,8 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class EmailsNotUsed implements DomNodeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -36,7 +38,7 @@ class EmailsNotUsed implements DomNodeInterface {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF(this.commonStrings.START, this, "toXmlNode");
             }
             var node : Node = document.createElement(EmailData.NAME);
@@ -48,12 +50,12 @@ class EmailsNotUsed implements DomNodeInterface {
                     node.appendChild(emailNode);
                 }
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF(this.commonStrings.END, this, "toXmlNode()");
             }
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e);
             }
             var error : String = "Error Processing Order.  Please contact us if error persists.<p/>";

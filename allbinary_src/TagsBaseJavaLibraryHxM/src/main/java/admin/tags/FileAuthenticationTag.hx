@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.util.Calendar;
+import jre.util.Calendar;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -34,9 +34,12 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.CustomTagSupport;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class FileAuthenticationTag extends CustomTagSupport {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var attemptsInteger : Null<Int> = null;
     private var weblisketSession : BasicWeblisketSession = null;
     private var request : HttpServletRequest = null;
@@ -51,6 +54,7 @@ class FileAuthenticationTag extends CustomTagSupport {
     private var roles : BasicArrayList = null;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public function setCommand(command : String) : Void {
@@ -90,8 +94,8 @@ class FileAuthenticationTag extends CustomTagSupport {
     }
 
     public function nextAttempt() : Void {
-        if (this.attemptsInteger != null && Std.int(this.attemptsInteger) > 0) {
-            this.weblisketSession.setAttempts(Std.int(this.attemptsInteger) + 1);
+        if (this.attemptsInteger != null && jre.lang.JavaNumber.toInt(this.attemptsInteger) > 0) {
+            this.weblisketSession.setAttempts(jre.lang.JavaNumber.toInt(this.attemptsInteger) + 1);
         } else {
             this.weblisketSession.setAttempts(1);
         }
@@ -119,7 +123,7 @@ class FileAuthenticationTag extends CustomTagSupport {
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidateSession()", e);
             }
             return false;
@@ -129,9 +133,9 @@ class FileAuthenticationTag extends CustomTagSupport {
     private function invalidateSession() : Int {
         try {
             this.weblisketSession.clear();
-            return Std.int(TagSupport.EVAL_BODY_INCLUDE);
+            return jre.lang.JavaObject.intValue(TagSupport.EVAL_BODY_INCLUDE);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidateSession()", e);
             }
             return TagSupport.SKIP_BODY;
@@ -147,7 +151,7 @@ class FileAuthenticationTag extends CustomTagSupport {
                 var calendar : Calendar = Calendar.getInstance();
                 var timeFirst : haxe.Int64 = calendar.getTimeInMillis() - sessionTimout;
                 if (timeFirst > timeCreated) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Session Is Old - Timeout: ");
                         stringBuffer.appendlong(sessionTimout);
@@ -157,16 +161,16 @@ class FileAuthenticationTag extends CustomTagSupport {
                         stringBuffer.appendlong(timeCreated);
                         this.logUtil.putF(Std.string(stringBuffer), this, "isSessionOld()");
                     }
-                    return true;
+                    return jre.lang.JavaObject.booleanValue(true);
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                     this.logUtil.putF("Role Is Not In Session", this, "isSessionOld()");
                 }
             }
-            return this.isRarelyUsedSession();
+            return jre.lang.JavaObject.booleanValue(this.isRarelyUsedSession());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isSessionOld()", e);
             }
             return false;
@@ -180,7 +184,7 @@ class FileAuthenticationTag extends CustomTagSupport {
             var timePassed : haxe.Int64 = this.role.getSessionInactivityTimeout();
             var calendar : Calendar = Calendar.getInstance();
             var timeFirst : haxe.Int64 = calendar.getTimeInMillis() - lastAccess;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Session Is Rarely Used - Timeout: ");
                 stringBuffer.appendlong(lastAccess);
@@ -191,7 +195,7 @@ class FileAuthenticationTag extends CustomTagSupport {
                 this.logUtil.putF(Std.string(stringBuffer), this, "isRarelyUsedSession()");
             }
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 this.logUtil.putF("Role Is Not In Session", this, "isRarelyUsedSession()");
             }
         }
@@ -202,9 +206,9 @@ class FileAuthenticationTag extends CustomTagSupport {
     private function isRoleValid() : Bool {
         try {
             this.makeSessionValid(BasicUserRoleFactory.getInstance().INSTALLER, userName);
-            return true;
+            return jre.lang.JavaObject.booleanValue(true);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isRoleValid()", e);
             }
             return false;
@@ -219,7 +223,7 @@ class FileAuthenticationTag extends CustomTagSupport {
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set valid role";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "validRole()", e);
             }
             return error;
@@ -236,7 +240,7 @@ class FileAuthenticationTag extends CustomTagSupport {
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set role invalid";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidRole()", e);
             }
             return error;
@@ -250,15 +254,15 @@ class FileAuthenticationTag extends CustomTagSupport {
                 final size : Int = this.roles.size();
                 for (index in 0...size) {
                     var mustBeOfRole : BasicUserRole = (cast this.roles.get(index) : BasicUserRole);
-                    if (this.sessionUserName != null && this.role.equals(mustBeOfRole)) {
-                        return true;
+                    if (this.sessionUserName != null && jre.lang.JavaObject.equals(this.role, mustBeOfRole)) {
+                        return jre.lang.JavaObject.booleanValue(true);
                     }
                 }
-                return false;
+                return jre.lang.JavaObject.booleanValue(false);
             }
-            return false;
+            return jre.lang.JavaObject.booleanValue(false);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isAuthenticationSessionValid()", e);
             }
             return false;
@@ -268,28 +272,28 @@ class FileAuthenticationTag extends CustomTagSupport {
     // throws LicensingException
     private function processIfNewLogin() : Bool {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.putF("Starting for User: " + this.userName + " Attempt: " + this.weblisketSession.getAttempts(), this, "processIfNewLogin()");
             }
             if (this.userName != null && Reflect.compare(this.userName, StringUtil.getInstance().EMPTY_STRING) != 0 && this.password != null && Reflect.compare(this.password, StringUtil.getInstance().EMPTY_STRING) != 0) {
                 var login : String = null;
                 var installerInfo : InstallerInfo = new InstallerInfo();
                 if (installerInfo.isValid(this.userName, this.password)) {
-                    login = org.allbinary.globals.GLOBALS2.LOGINSUCCESS;
+                    login = GLOBALS2.LOGINSUCCESS;
                 } else {
-                    login = org.allbinary.globals.GLOBALS2.LOGINFAILED;
+                    login = GLOBALS2.LOGINFAILED;
                 }
-                if (Reflect.compare(login, org.allbinary.globals.GLOBALS2.LOGINSUCCESS) == 0) {
+                if (Reflect.compare(login, GLOBALS2.LOGINSUCCESS) == 0) {
                     this.weblisketSession.setAttempts(0);
-                    return true;
+                    return jre.lang.JavaObject.booleanValue(true);
                 }
                 this.nextAttempt();
-                return false;
+                return jre.lang.JavaObject.booleanValue(false);
             }
             this.nextAttempt();
-            return false;
+            return jre.lang.JavaObject.booleanValue(false);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "processIfNewLogin()", e);
             }
             return false;
@@ -301,14 +305,14 @@ class FileAuthenticationTag extends CustomTagSupport {
         try {
             if (BooleanUtil.getInstance().getFromString(this.timeout)) {
                 this.invalidateSession();
-                return true;
+                return jre.lang.JavaObject.booleanValue(true);
             }
             {
                 this.weblisketSession.setTimeout(BooleanFactory.getInstance().TRUE_STRING);
-                return false;
+                return jre.lang.JavaObject.booleanValue(false);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isSetToInvalidate()", e);
             }
             return false;
@@ -322,12 +326,12 @@ class FileAuthenticationTag extends CustomTagSupport {
             this.request = (cast pageContext.getRequest() : HttpServletRequest);
             this.weblisketSession = new BasicWeblisketSession(pageContext);
             this.getFormData();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil.putF("Started", this, this.tagStrings.DO_START_TAG);
             }
             if (this.command != null) {
-                if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.CHANGEPASSWORD) == 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                if (Reflect.compare(this.command, GLOBALS2.CHANGEPASSWORD) == 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF("Change Password", this, this.tagStrings.DO_START_TAG);
                     }
                     if (!this.changePassword()) {
@@ -338,27 +342,27 @@ class FileAuthenticationTag extends CustomTagSupport {
                         return SKIP_BODY;
                     }
                 } else if (Reflect.compare(this.command, WeblisketSessionData.INVALIDATESESSION) == 0) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF("INVALIDATESESSION", this, this.tagStrings.DO_START_TAG);
                     }
                     return this.invalidateSession();
                 } else {
                     if (this.isSessionOld()) {
                         if (this.processInvalidation()) {
-                            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Processing Invalidation", this, this.tagStrings.DO_START_TAG);
                             }
                             pageContext.getOut().print("Please login again.<p>");
-                            if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return TagSupport.SKIP_BODY;
                             } else {
                                 return TagSupport.EVAL_BODY_INCLUDE;
                             }
                         } else {
-                            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Preparing session for invalidation", this, this.tagStrings.DO_START_TAG);
                             }
-                            if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return TagSupport.SKIP_BODY;
                             } else {
                                 return TagSupport.EVAL_BODY_INCLUDE;
@@ -366,49 +370,49 @@ class FileAuthenticationTag extends CustomTagSupport {
                         }
                     }
                     if ((this.userName == null || Reflect.compare(this.userName, stringUtil.EMPTY_STRING) == 0) && (this.password == null || Reflect.compare(this.password, stringUtil.EMPTY_STRING) == 0) && this.roles != null && this.isAuthenticationSessionValid()) {
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Authenticated session is valid", this, this.tagStrings.DO_START_TAG);
                         }
-                        if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                        if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                             return TagSupport.EVAL_BODY_INCLUDE;
                         } else {
                             return TagSupport.SKIP_BODY;
                         }
                     }
                     if (this.userName != null && this.password != null && this.processIfNewLogin()) {
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Processing new login.", this, this.tagStrings.DO_START_TAG);
                         }
                         if (this.isRoleValid()) {
-                            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Role is valid - Processing new login", this, this.tagStrings.DO_START_TAG);
                             }
                             pageContext.getOut().print(validRole());
-                            if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return EVAL_BODY_INCLUDE;
                             } else {
                                 return SKIP_BODY;
                             }
                         } else {
-                            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Role is not valid - Processing new login", this, this.tagStrings.DO_START_TAG);
                             }
                             pageContext.getOut().print(invalidRole());
-                            if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return SKIP_BODY;
                             } else {
                                 return EVAL_BODY_INCLUDE;
                             }
                         }
                     } else {
-                        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Invalid Login", this, this.tagStrings.DO_START_TAG);
                         }
                         if (this.userName != null && Reflect.compare(this.userName, StringUtil.getInstance().EMPTY_STRING) != 0 && this.password != null && Reflect.compare(this.password, StringUtil.getInstance().EMPTY_STRING) != 0) {
                             pageContext.getOut().print("Sorry your username and/or password is invalid.<p>");
                         }
                     }
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Major authentication error - userName: ");
                         stringBuffer.append(this.userName);
@@ -418,7 +422,7 @@ class FileAuthenticationTag extends CustomTagSupport {
                         stringBuffer.append(this.command);
                         this.logUtil.putF(Std.string(stringBuffer), this, this.tagStrings.DO_START_TAG);
                     }
-                    if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                    if (Reflect.compare(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                         return TagSupport.SKIP_BODY;
                     } else {
                         return TagSupport.EVAL_BODY_INCLUDE;

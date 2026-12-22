@@ -37,9 +37,9 @@ import org.allbinary.view.event.ViewPositionEvent;
 import org.allbinary.view.event.ViewPositionEventListenerInterface;
 
 class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventListenerInterface implements OpenGLSurfaceChangedInterface {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
-    public final RED : BasicColor = BasicColorFactory.getInstance().RED;
+    public final commonStrings : CommonStrings;
+    public final basicSetColorUtil : BasicColorSetUtil;
+    public final RED : BasicColor;
     private static function createPaintable() : Paintable {
         if (SWTUtil.isSWT) {
             return new SWTBlackPaintable();
@@ -48,10 +48,14 @@ class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventList
     }
 
     private final paintable : Paintable;
-    private final gameKeyEventList : BasicArrayList = new BasicArrayListD();
+    private final gameKeyEventList : BasicArrayList;
     public function new(name : String, layerInfo : Rectangle, viewPosition : ViewPositionBase) {
         super(name, layerInfo, viewPosition);
-        this.paintable = createPaintable();
+        this.commonStrings = CommonStrings.getInstance();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
+        this.RED = BasicColorFactory.getInstance().RED;
+        this.paintable = AllBinaryGameLayer.createPaintable();
+        this.gameKeyEventList = new BasicArrayListD();
     }
 
     // throws Exception

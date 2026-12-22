@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package views.compound.objectConfig;
 
-//import java.io.ByteArrayInputStream;
-//import java.io.InputStream;
+import jre.io.ByteArrayInputStream;
+import jre.io.InputStream;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.document.DocumentToNode;
@@ -35,22 +35,47 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig;
 import org.allbinary.string.CommonSeps;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) {
-        super(abeClientInformation, transformInfoInterface);
+    public var logUtil_CompoundContextTransformInfoObjectConfig : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CompoundContextTransformInfoObjectConfig);
+        if (args.length == 2) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final transformInfoInterface : TransformInfoInterface = args[1];
+            super(abeClientInformation, transformInfoInterface);
+        this.logUtil_CompoundContextTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newCompoundContextTransformInfoObjectConfig0(abeClientInformation, transformInfoInterface);
+        }
+        else if (args.length == 3) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final transformInfoInterface : TransformInfoInterface = args[1];
+            final document : Document = args[2];
+            super(abeClientInformation, transformInfoInterface, document);
+        this.logUtil_CompoundContextTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newCompoundContextTransformInfoObjectConfig1(abeClientInformation, transformInfoInterface, document);
+        }
+        else if (args.length == 4) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final transformInfoInterface : TransformInfoInterface = args[1];
+            final name : String = args[2];
+            final type : String = args[3];
+            super(abeClientInformation, transformInfoInterface, name, type);
+        this.logUtil_CompoundContextTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newCompoundContextTransformInfoObjectConfig2(abeClientInformation, transformInfoInterface, name, type);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) {
-        super(abeClientInformation, transformInfoInterface, document);
+    private function _newCompoundContextTransformInfoObjectConfig0(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : Void {
+    }
+
+    private function _newCompoundContextTransformInfoObjectConfig1(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, name : String, type : String) {
-        super(abeClientInformation, transformInfoInterface, name, type);
+    private function _newCompoundContextTransformInfoObjectConfig2(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, name : String, type : String) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
@@ -64,10 +89,10 @@ class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfo
         stringBuffer.append(templateNameOverride);
         stringBuffer.append(CommonSeps.getInstance().SPACE);
         stringBuffer.append(RootTransformInfoData.NAME);
-        var rootComponentInterface : TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, Std.string(stringBuffer), this.getTransformInfoInterface());
+        var rootComponentInterface : TransformInterface = TransformFactory.getInstance().getInstanceFor(abeClientInformation, Std.string(stringBuffer), this.getTransformInfoInterface());
         var viewVector : BasicArrayList = this.getTransformDomNodes();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Root View Called with: " + viewVector.size(), this, "get(transformInfoInterface)");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_CompoundContextTransformInfoObjectConfig.putF("Root View Called with: " + viewVector.size(), this, "get(transformInfoInterface)");
         }
         var rootView : String = rootComponentInterface.view();
         final startXMLHeader : String = "<xsl:text disable-output-escaping=\"yes\" ><![CDATA[";
@@ -76,7 +101,7 @@ class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfo
         for (index in 0...size) {
             var objectConfigTransformInfoDomNode : TransformInfoDomNode = (cast viewVector.get(index) : TransformInfoDomNode);
             var templateKey : String = objectConfigTransformInfoDomNode.getReplaceKey();
-            var componentInterface : TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, objectConfigTransformInfoDomNode.getTransformInfoInterface().getName(), this.getTransformInfoInterface());
+            var componentInterface : TransformInterface = TransformFactory.getInstance().getInstanceFor(abeClientInformation, objectConfigTransformInfoDomNode.getTransformInfoInterface().getName(), this.getTransformInfoInterface());
             var replacementViewString : String = componentInterface.view();
             replacementViewString = DocumentToNode.convertDocumentToNodeString(replacementViewString);
             stringBuffer.delete(0, stringBuffer.length());
@@ -84,29 +109,29 @@ class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfo
             stringBuffer.append(replacementViewString);
             stringBuffer.append(endXMLHeader);
             var templateValue : String = Std.string(stringBuffer);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append("Replacing: ");
                 stringBuffer.append(templateKey);
                 stringBuffer.append(" with ");
                 stringBuffer.append(templateValue);
-                this.logUtil.putF(Std.string(stringBuffer), this, "get()");
+                this.logUtil_CompoundContextTransformInfoObjectConfig.putF(Std.string(stringBuffer), this, "get()");
             }
             var replace : Replace = new Replace(templateKey, templateValue);
             rootView = replace.all(rootView);
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("End: Result of a compound view: " + rootView, this, "get()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_CompoundContextTransformInfoObjectConfig.putF("End: Result of a compound view: " + rootView, this, "get()");
         }
         return rootView;
     }
 
     // throws Exception
     public function createInputStream() : InputStream {
-        var completeTemplateViewBytes : haxe.ds.Vector<Int> = this.get().getBytes();
+        var completeTemplateViewBytes : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(this.get());
         var bais : ByteArrayInputStream = new ByteArrayInputStream(completeTemplateViewBytes);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Template: " + Std.string(haxe.io.Bytes.ofData(completeTemplateViewBytes).toString()), this, "createInputStream()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_CompoundContextTransformInfoObjectConfig.putF("Template: " + jre.lang.JavaString.fromBytes(completeTemplateViewBytes), this, "createInputStream()");
         }
         return bais;
     }

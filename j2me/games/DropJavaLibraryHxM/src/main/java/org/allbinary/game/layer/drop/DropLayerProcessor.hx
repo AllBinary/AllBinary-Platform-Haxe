@@ -20,8 +20,35 @@ import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.layer.BasicLayerProcessor;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DropLayerProcessor extends BasicLayerProcessor {
-    private static final LAYER_PROCESSOR : BasicLayerProcessor = new DropLayerProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_LAYER_PROCESSOR = new DropLayerProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_LAYER_PROCESSOR : BasicLayerProcessor;
+    private static function get_LAYER_PROCESSOR() : BasicLayerProcessor { ensureJavaStaticFields(); return jvalue_LAYER_PROCESSOR; }
+    private static var LAYER_PROCESSOR(get, never) : BasicLayerProcessor
+    #else
+    private static final LAYER_PROCESSOR : BasicLayerProcessor = new DropLayerProcessor()
+    #end
+    ;
     public function new() {
         super();
     }

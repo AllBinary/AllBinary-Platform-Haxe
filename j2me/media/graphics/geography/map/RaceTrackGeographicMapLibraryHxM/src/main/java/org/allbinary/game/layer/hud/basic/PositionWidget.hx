@@ -24,9 +24,10 @@ import org.allbinary.graphics.color.BasicColor;
 //super.paint(graphics, positionString, currentPostString, offset2, offset);
 class PositionWidget extends BasicHud {
     private var position : Int = 0;
-    private var positionString : String = StringUtil.getInstance().EMPTY_STRING;
+    private var positionString : String;
     public function new(position : Int, location : Int, direction : Int, basicColor : BasicColor) {
         super(location, direction, 2, basicColor);
+        this.positionString = StringUtil.getInstance().EMPTY_STRING;
         this.updateMaxHeight = 10;
         this.updateMaxWidth = 40;
     }

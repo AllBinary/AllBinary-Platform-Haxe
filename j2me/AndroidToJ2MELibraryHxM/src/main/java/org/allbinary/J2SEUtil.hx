@@ -15,13 +15,40 @@
 // Generated Code Do Not Modify
 package org.allbinary;
 
-//import java.util.HashMap;
-//import java.util.Map;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Map;
+import jre.util.Set;
 
 //AndroidToJ2ME
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class J2SEUtil {
-    private static final instance : J2SEUtil = new J2SEUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new J2SEUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : J2SEUtil;
+    private static function get_instance() : J2SEUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : J2SEUtil
+    #else
+    private static final instance : J2SEUtil = new J2SEUtil()
+    #end
+    ;
     public static function getInstance() : J2SEUtil {
         return J2SEUtil.instance;
     }

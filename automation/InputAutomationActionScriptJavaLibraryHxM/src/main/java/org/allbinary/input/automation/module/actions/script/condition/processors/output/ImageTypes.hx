@@ -28,19 +28,29 @@ import org.w3c.dom.NodeList;
 
 class ImageTypes {
     private var vector : BasicArrayList = new BasicArrayListD();
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ImageTypes);
+        if (args.length == 0) {
+            this._newImageTypes0();
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            this._newImageTypes1(node);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newImageTypes0() : Void {
+    }
+
+    private function _newImageTypes1(node : Node) : Void {
         var nodeList : NodeList = node.getChildNodes();
         for (index in 0...nodeList.getLength()) {
             var childNode : Node = nodeList.item(index);
-            if (childNode.getNodeName().compareTo(ImageActionScriptOutputData.TYPE) == 0) {
+            if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ImageActionScriptOutputData.TYPE) == 0) {
                 var nextImageTypeString : String = DomNodeHelper.getTextNodeValue(childNode);
                 this.getVector().add(InputImageType.getInstance(nextImageTypeString));
             } else {
-                throw new haxe.Exception("ImageTypes Unknown Node");
+                throw new jre.lang.JavaException("ImageTypes Unknown Node");
             }
         }
     }
@@ -80,7 +90,7 @@ class ImageTypes {
                 stringBuffer.append(", ");
             }
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

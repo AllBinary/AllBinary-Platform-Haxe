@@ -15,15 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.image.GameFeatureImageCacheFactory;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.HashtableUtil;
 import org.microemu.device.playn.PlaynImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCompleteUtil {
-    private static final instance : ImageCompleteUtil = new ImageCompleteUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageCompleteUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageCompleteUtil;
+    private static function get_instance() : ImageCompleteUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageCompleteUtil
+    #else
+    private static final instance : ImageCompleteUtil = new ImageCompleteUtil()
+    #end
+    ;
     public static function getInstance() : ImageCompleteUtil {
         return ImageCompleteUtil.instance;
     }
@@ -41,7 +68,7 @@ class ImageCompleteUtil {
         var playnImage : PlaynImage = (cast image : PlaynImage);
         if (!playnImage.getImage().isReady() && playnImage.getImage().width() + playnImage.getImage().height() == 0) {
             if (timeDelayHelper.isTime()) {
-                throw new haxe.Exception("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
+                throw new jre.lang.JavaException("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
             }
             return false;
         }
@@ -53,7 +80,7 @@ class ImageCompleteUtil {
         var playnImage : PlaynImage = (cast image : PlaynImage);
         while (!playnImage.getImage().isReady() && playnImage.getImage().width() + playnImage.getImage().height() == 0) {
             if (timeDelayHelper.isTime()) {
-                throw new haxe.Exception("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
+                throw new jre.lang.JavaException("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name);
             }
         }
     }

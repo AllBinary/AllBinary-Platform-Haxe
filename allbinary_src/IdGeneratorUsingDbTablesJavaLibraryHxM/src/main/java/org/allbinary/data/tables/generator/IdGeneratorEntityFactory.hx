@@ -24,7 +24,7 @@ class IdGeneratorEntityFactory {
 
     public static function getInstance() : IdGeneratorEntityInterface {
         try {
-            return (cast new org.allbinary.data.tables.generator.IdGeneratorEntity() : IdGeneratorEntityInterface);
+            return (cast new IdGeneratorEntity() : IdGeneratorEntityInterface);
         } catch (e : haxe.Exception) {
             final logUtil : LogUtil = LogUtil.getInstance();
             final commonStrings : CommonStrings = CommonStrings.getInstance();

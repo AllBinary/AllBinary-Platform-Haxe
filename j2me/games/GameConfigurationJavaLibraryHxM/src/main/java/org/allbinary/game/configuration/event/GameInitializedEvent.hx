@@ -20,10 +20,11 @@ import org.allbinary.game.resource.ResourceLoadingLevelFactory;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class GameInitializedEvent extends AllBinaryEventObject {
-    private var resourceLoadingLevel : ResourceLoadingLevel = ResourceLoadingLevelFactory.getInstance().LEVEL;
+    private var resourceLoadingLevel : ResourceLoadingLevel;
     private var level : Int = 0;
     public function new(anyType : Any) {
         super(anyType);
+        this.resourceLoadingLevel = ResourceLoadingLevelFactory.getInstance().LEVEL;
     }
 
     public function setLevel(level : Int) : Void {

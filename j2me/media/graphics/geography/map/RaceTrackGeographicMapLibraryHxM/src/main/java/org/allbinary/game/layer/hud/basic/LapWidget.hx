@@ -25,9 +25,10 @@ import org.allbinary.graphics.color.BasicColor;
 class LapWidget extends BasicHud {
     private final LAP_STR : String = "Lap ";
     private final OF_STR : String = " of ";
-    private var string : String = StringUtil.getInstance().EMPTY_STRING;
+    private var string : String;
     public function new(location : Int, direction : Int, basicColor : BasicColor) {
         super(location, direction, 2, basicColor);
+        this.string = StringUtil.getInstance().EMPTY_STRING;
         this.updateMaxHeight = 15;
         this.updateMaxWidth = 40;
     }

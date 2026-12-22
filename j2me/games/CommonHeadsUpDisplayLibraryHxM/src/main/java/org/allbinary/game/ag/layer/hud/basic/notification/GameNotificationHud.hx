@@ -57,6 +57,7 @@ class GameNotificationHud extends BasicHud implements GameNotificationListenerIn
     ;
     public function new(location : Int, direction : Int, bufferZone : Int, basicColor : BasicColor) {
         super(location, direction, bufferZone, basicColor);
+        this.lastGameNotificationEvent = GameNotification.NULL_GAME_NOTIFICATION_EVENT;
     }
 
     public override function onEvent(eventObject : AllBinaryEventObject) : Void {
@@ -64,7 +65,7 @@ class GameNotificationHud extends BasicHud implements GameNotificationListenerIn
     }
 
     private final METHOD_NAME : String = "onGameNotificationEvent";
-    private var lastGameNotificationEvent : GameNotificationEvent = GameNotification.NULL_GAME_NOTIFICATION_EVENT;
+    private var lastGameNotificationEvent : GameNotificationEvent;
     // throws Exception
     public function onGameNotificationEvent(gameNotificationEvent : GameNotificationEvent) : Void {
         if (this.lastGameNotificationEvent != gameNotificationEvent) {

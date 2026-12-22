@@ -20,11 +20,13 @@ interface QueueInterface {
     // throws Exception
     function offer(anyType : Any) : Bool;
 
-    // throws Exception
-    function remove(anyType : Any) : Void;
+    function remove(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function remove() : Any;
+    function remove_Any(anyType : Any) : Void;
+
+    // throws Exception
+    function remove_() : Any;
 
 }
 

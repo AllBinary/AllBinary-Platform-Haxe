@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -29,12 +29,19 @@ import org.allbinary.logic.communication.http.request.session.WeblisketSessionIn
 //Hack class should not exist
 class TransformInfoBasic extends AbContext implements TransformInfoHttpInterface {
     private var storeFrontInterface : StoreFrontInterface;
-    public function new(storeFrontInterface : StoreFrontInterface, propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(storeFrontInterface : StoreFrontInterface, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super(propertiesHashMap, pageContext);
         this.storeFrontInterface = storeFrontInterface;
     }
 
-    public function getStoreName() : String {
+    public function getStoreName(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.getStoreName_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getStoreName");
+    }
+
+    public function getStoreName_() : String {
         return this.storeFrontInterface.getName();
     }
 
@@ -42,7 +49,7 @@ class TransformInfoBasic extends AbContext implements TransformInfoHttpInterface
         return commonStrings.NOT_IMPLEMENTED;
     }
 
-    public function override_(hashMap : HashMap) : Void {
+    public function override_(hashMap : HashMap<Dynamic, Dynamic>) : Void {
     }
 
     public function getName() : String {
@@ -86,13 +93,21 @@ class TransformInfoBasic extends AbContext implements TransformInfoHttpInterface
 
     // throws Exception
     public function getDataDocument() : Document {
-        throw new haxe.Exception(commonStrings.NOT_IMPLEMENTED);
+        throw new jre.lang.JavaException(commonStrings.NOT_IMPLEMENTED);
     }
 
     public function setName(value : String) : Void {
     }
 
-    public function setStoreName(value : String) : Void {
+    public function setStoreName(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.setStoreName_String(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setStoreName");
+    }
+
+    public function setStoreName_String(value : String) : Void {
     }
 
     public function setObjectFile(value : String) : Void {
@@ -135,13 +150,27 @@ class TransformInfoBasic extends AbContext implements TransformInfoHttpInterface
         return null;
     }
 
-    // throws Exception
-    public function toVector() : BasicArrayList {
-        return null;
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toVector_() : BasicArrayList {
+        return null;
+    }
+
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    // throws Exception
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
         return null;
     }
 
@@ -153,7 +182,7 @@ class TransformInfoBasic extends AbContext implements TransformInfoHttpInterface
         return super.getPageContext();
     }
 
-    public override function getPropertiesHashMap() : HashMap {
+    public override function getPropertiesHashMap() : HashMap<Dynamic, Dynamic> {
         return super.getPropertiesHashMap();
     }
 

@@ -96,7 +96,7 @@ class AnimationFactorySpriteScaleUtil {
                     }
                 }
                 scaledImage = this.imageScaleUtil.createImage2(this.imageCache, image, scaleX, 1.0, scaleY, 1.0, true);
-                sprite = spriteFactory.createSprite(scaledImage, Std.int((width * scaleX)), Std.int((height * scaleY)));
+                sprite = spriteFactory.createSprite(scaledImage, jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
             }
         } else {
             scaledImage = this.openGLUtil.addImage(image);

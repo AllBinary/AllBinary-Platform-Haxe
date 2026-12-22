@@ -19,8 +19,36 @@ import org.allbinary.game.configuration.event.ChangedGameFeatureListener;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Feature {
-    private static var hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashtable = StdUtil.getInstance().createHashtable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_hashtable : ABHashtable<Any, Any>;
+    private static function get_hashtable() : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashtable; }
+    private static function set_hashtable(v : ABHashtable<Any, Any>) : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashtable = v; }
+    private static var hashtable(get, set) : ABHashtable<Any, Any>
+    #else
+    private static var hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable()
+    #end
+    ;
     private final name : String;
     public function new(name : String) {
         this.name = name;

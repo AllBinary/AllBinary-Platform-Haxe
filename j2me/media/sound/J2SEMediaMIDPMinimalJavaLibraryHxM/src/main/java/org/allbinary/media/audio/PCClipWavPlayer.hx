@@ -34,11 +34,12 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.thread.MusicThreadPool;
 
 @:allow(org.allbinary.media.audio) class PCClipWavPlayer extends BasicPlayer implements LineListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final audioInputStream : AudioInputStream;
     private final clip : Clip;
     public function new(inputStream : InputStream) {
         super();
+        this.logUtil = LogUtil.getInstance();
         var audioInputStream : AudioInputStream = new AudioInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0);
         var clip : Clip = new NullClip();
         try {
@@ -123,7 +124,7 @@ import org.allbinary.thread.MusicThreadPool;
 
     private function setVolumeF(volume : Float) : Void {
         if (volume < 0.0 || volume > 1.0) {
-            throw new IllegalArgumentException("Volume: " + volume);
+            throw new IllegalArgumentException("Volume: " + jre.lang.JavaString.fstr(volume));
         }
         final masterGainFloatControl : FloatControl = (cast this.clip.getControl(FloatControl.Type.MASTER_GAIN) : FloatControl);
         masterGainFloatControl.setValue(20.0 * jre.lang.JavaNumber.toFloat((Math.log(volume) / 2.302585092994046)));

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.TableMappingInterface;
@@ -26,12 +26,26 @@ class PaymentGatewayEncryptedMapping implements TableMappingInterface {
         this.paymentGatewayInterface = paymentGatewayInterface;
     }
 
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
         return this.paymentGatewayInterface.toHashMap(true);
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         return this.paymentGatewayInterface.toVector(true);
     }
 

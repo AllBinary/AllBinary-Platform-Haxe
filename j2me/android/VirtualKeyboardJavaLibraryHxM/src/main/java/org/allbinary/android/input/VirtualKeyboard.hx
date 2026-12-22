@@ -20,8 +20,35 @@ import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class VirtualKeyboard {
-    public static final NULL_VIRTUAL_KEYBOARD : VirtualKeyboard = new VirtualKeyboard();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_VIRTUAL_KEYBOARD = new VirtualKeyboard();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_VIRTUAL_KEYBOARD : VirtualKeyboard;
+    private static function get_NULL_VIRTUAL_KEYBOARD() : VirtualKeyboard { ensureJavaStaticFields(); return jvalue_NULL_VIRTUAL_KEYBOARD; }
+    public static var NULL_VIRTUAL_KEYBOARD(get, never) : VirtualKeyboard
+    #else
+    public static final NULL_VIRTUAL_KEYBOARD : VirtualKeyboard = new VirtualKeyboard()
+    #end
+    ;
     public function onEvent(eventObject : AllBinaryEventObject) : Void {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }

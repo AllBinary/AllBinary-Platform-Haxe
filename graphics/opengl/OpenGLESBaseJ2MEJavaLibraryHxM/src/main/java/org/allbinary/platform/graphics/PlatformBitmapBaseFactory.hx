@@ -17,8 +17,35 @@ package org.allbinary.platform.graphics;
 
 import javax.microedition.lcdui.Image;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PlatformBitmapBaseFactory {
-    public static final NULL_PLATFORM_BITMAP_BASE_FACTORY : PlatformBitmapBaseFactory = new PlatformBitmapBaseFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PLATFORM_BITMAP_BASE_FACTORY = new PlatformBitmapBaseFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PLATFORM_BITMAP_BASE_FACTORY : PlatformBitmapBaseFactory;
+    private static function get_NULL_PLATFORM_BITMAP_BASE_FACTORY() : PlatformBitmapBaseFactory { ensureJavaStaticFields(); return jvalue_NULL_PLATFORM_BITMAP_BASE_FACTORY; }
+    public static var NULL_PLATFORM_BITMAP_BASE_FACTORY(get, never) : PlatformBitmapBaseFactory
+    #else
+    public static final NULL_PLATFORM_BITMAP_BASE_FACTORY : PlatformBitmapBaseFactory = new PlatformBitmapBaseFactory()
+    #end
+    ;
     public function createBitmap(...args : Dynamic) : Dynamic {
         if (args.length == 1) {
             return this.createBitmap_Image(args[0]);

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.TableMappingInterface;
@@ -157,10 +157,14 @@ interface PaymentGatewayInterface extends TableMappingInterface {
 
     function setTimeEntered(value : String) : Void;
 
-    // throws Exception
-    function toHashMap(isEncrypted : Bool) : HashMap;
+    function toHashMap(...args : Dynamic) : Dynamic;
 
-    function toVector(isEncrypted : Bool) : BasicArrayList;
+    // throws Exception
+    function toHashMap_boolean(isEncrypted : Bool) : HashMap<Dynamic, Dynamic>;
+
+    function toVector(...args : Dynamic) : Dynamic;
+
+    function toVector_boolean(isEncrypted : Bool) : BasicArrayList;
 
 }
 

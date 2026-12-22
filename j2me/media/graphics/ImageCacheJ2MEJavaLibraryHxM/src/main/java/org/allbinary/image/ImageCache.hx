@@ -57,10 +57,12 @@ class ImageCache extends ImageCacheBase {
     public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache()
     #end
     ;
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final tsUtil : TsUtil = TsUtil.getInstance();
+    public final commonStrings : CommonStrings;
+    private final tsUtil : TsUtil;
     public function new() {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.tsUtil = TsUtil.getInstance();
     }
 
     public function addListener(renderer : Any) : Void {
@@ -109,7 +111,7 @@ class ImageCache extends ImageCacheBase {
         var image : Image = this.getImage(key);
         if (image == NullImage.NULL_IMAGE) {
             final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
-            final resourceInputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream((cast key : String));
+            final resourceInputStream : InputStream = resourceUtil.getResourceAsStream((cast key : String));
             if (resourceInputStream == null) {
                 throw new jre.lang.JavaException(Std.string(new StringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key))));
             }

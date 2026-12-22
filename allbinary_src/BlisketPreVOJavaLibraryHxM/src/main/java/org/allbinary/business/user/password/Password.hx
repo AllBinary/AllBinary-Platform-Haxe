@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.password;
 
-//import java.util.HashMap;
-//import java.util.Random;
+import jre.util.HashMap;
+import jre.util.Random;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -27,6 +27,8 @@ import org.allbinary.logic.control.crypt.SuperCrypt;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class Password {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -47,18 +49,18 @@ class Password {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         try {
             var valid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VALIDATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                 this.logUtil.putF("Password: " + this.password, this, commonStrings.IS_VALID);
             }
             if (!StringValidationUtil.getInstance().isValidRequired(this.password, 6, UserData.MAXLEN)) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VALIDATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                     this.logUtil.putF("Password is invalid", this, commonStrings.IS_VALID);
                 }
                 valid = false;
             }
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
                 this.logUtil.put("Failed to validate form", "Password", commonStrings.IS_VALID, e);
             }
             return false;
@@ -83,9 +85,9 @@ class Password {
         return vector;
     }
 
-    public function toHashMap(secret : String) : HashMap {
+    public function toHashMap(secret : String) : HashMap<Dynamic, Dynamic> {
         this.password = StringUtil.getInstance().getNonNull(this.password);
-        var values : HashMap = StdUtil.getInstance().createHashMap();
+        var values : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         var random : Int = new Random().nextInt(SuperCrypt.KEYMAX);
         values.put(EntryData.getInstance().ENCRYPTION, Std.string(random));
         values.put(UserData.SECRET, secret);

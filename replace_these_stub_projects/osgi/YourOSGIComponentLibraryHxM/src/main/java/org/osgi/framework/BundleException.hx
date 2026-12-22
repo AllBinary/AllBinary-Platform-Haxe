@@ -2,7 +2,7 @@
 package org.osgi.framework;
 
 
-class BundleException extends haxe.Exception {
+class BundleException extends jre.lang.JavaException {
     public function new() {
         super();
     }

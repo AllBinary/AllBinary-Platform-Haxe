@@ -16,8 +16,35 @@
 package org.allbinary.logic.string;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ServletStrings {
-    private static final instance : ServletStrings = new ServletStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ServletStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ServletStrings;
+    private static function get_instance() : ServletStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ServletStrings
+    #else
+    private static final instance : ServletStrings = new ServletStrings()
+    #end
+    ;
     public static function getInstance() : ServletStrings {
         return ServletStrings.instance;
     }

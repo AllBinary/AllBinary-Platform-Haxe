@@ -16,8 +16,35 @@
 package org.allbinary.logic.visual.transform.template.customizer.widgets.title;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TitleData {
-    private static final instance : TitleData = new TitleData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TitleData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TitleData;
+    private static function get_instance() : TitleData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TitleData
+    #else
+    private static final instance : TitleData = new TitleData()
+    #end
+    ;
     public static function getInstance() : TitleData {
         return TitleData.instance;
     }

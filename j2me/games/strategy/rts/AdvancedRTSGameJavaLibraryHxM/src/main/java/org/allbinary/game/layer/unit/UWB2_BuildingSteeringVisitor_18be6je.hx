@@ -47,7 +47,7 @@ import org.allbinary.time.TimeDelayHelper;
 
 @:allow(org.allbinary.game.layer.unit) class UWB2_BuildingSteeringVisitor_18be6je extends SteeringVisitor {
     public var jouter : UnitWaypointBehavior2;
-    private final positionList : BasicArrayList = new BasicArrayListD();
+    private final positionList : BasicArrayList;
     public override function visit_Any(anyType : Any) : Any {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
@@ -76,6 +76,7 @@ import org.allbinary.time.TimeDelayHelper;
 
     public function new(jouter : UnitWaypointBehavior2) {
         super();
+        this.positionList = new BasicArrayListD();
         this.jouter = jouter;
     }
 

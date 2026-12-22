@@ -42,9 +42,10 @@ class NullDisplayable extends Canvas {
 
     public function new() {
         super();
+        this.baseGameStatistics = GameStatisticsFactory.getInstance();
     }
 
-    private final baseGameStatistics : BaseGameStatistics = GameStatisticsFactory.getInstance();
+    private final baseGameStatistics : BaseGameStatistics;
     public function paint(graphics : Graphics) : Void {
         this.baseGameStatistics.nextRefresh();
     }

@@ -49,13 +49,14 @@ class CollidableAlwaysPickupNeverCollideBehaviorFactory extends CollidableBaseBe
         return CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC;
     }
 
-    private final instance : CollidableAlwaysPickupNeverCollideBehavior = new CollidableAlwaysPickupNeverCollideBehavior();
+    private final instance : CollidableAlwaysPickupNeverCollideBehavior;
     public override function createBehavior() : CollidableBaseBehavior {
         return this.instance;
     }
 
     public function new() {
         super();
+        this.instance = new CollidableAlwaysPickupNeverCollideBehavior();
     }
 }
 

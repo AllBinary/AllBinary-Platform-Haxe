@@ -25,11 +25,11 @@ import org.allbinary.graphics.font.UpdateMyFontProcessor;
 import org.allbinary.time.TimeDelayHelper;
 
 class AllBinaryVisualDebugVibration extends AllBinaryVibrationME implements UpdateMyFontInterface {
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(Integer.MAX_VALUE);
+    private final displayInfoSingleton : DisplayInfoSingleton;
+    private final timeDelayHelper : TimeDelayHelper;
     private final VIBRATING : String = "Vibrating";
     private var myFontProcessor : MyFontProcessor;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     private var width : Int = 0;
     public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
@@ -51,7 +51,10 @@ class AllBinaryVisualDebugVibration extends AllBinaryVibrationME implements Upda
 
     public function new() {
         super();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        this.timeDelayHelper = new TimeDelayHelper(Integer.MAX_VALUE);
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.anchor = Anchor.TOP_LEFT;
     }
 }
 

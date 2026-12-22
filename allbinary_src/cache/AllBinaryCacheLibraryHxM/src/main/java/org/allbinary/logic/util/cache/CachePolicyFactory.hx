@@ -16,8 +16,35 @@
 package org.allbinary.logic.util.cache;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CachePolicyFactory {
-    private static final instance : CachePolicyFactory = new CachePolicyFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CachePolicyFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CachePolicyFactory;
+    private static function get_instance() : CachePolicyFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CachePolicyFactory
+    #else
+    private static final instance : CachePolicyFactory = new CachePolicyFactory()
+    #end
+    ;
     public static function getInstance() : CachePolicyFactory {
         return CachePolicyFactory.instance;
     }

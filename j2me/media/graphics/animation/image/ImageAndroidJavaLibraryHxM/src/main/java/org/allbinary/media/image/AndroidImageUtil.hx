@@ -20,18 +20,45 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.microemu.android.device.AndroidImageInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidImageUtil {
-    private static final instance : AndroidImageUtil = new AndroidImageUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AndroidImageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AndroidImageUtil;
+    private static function get_instance() : AndroidImageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AndroidImageUtil
+    #else
+    private static final instance : AndroidImageUtil = new AndroidImageUtil()
+    #end
+    ;
     public static function getInstance() : AndroidImageUtil {
         return AndroidImageUtil.instance;
     }
 
     public function paintBitmap(bitmap : Bitmap, originalBitmap : Bitmap, paint : Paint) : Void {
         bitmap.eraseColor(Color.TRANSPARENT);
-        final canvas : Canvas = new android.graphics.Canvas();
+        final canvas : Canvas = new Canvas();
         canvas.setBitmap(bitmap);
         canvas.drawBitmap(originalBitmap, 0.0, 0.0, paint);
     }

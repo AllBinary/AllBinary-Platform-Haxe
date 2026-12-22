@@ -65,13 +65,13 @@ class PathFindingInfoFactory extends BasePathFindingInfoFactory {
         final pathFindingInfo : PathFindingInfo = new PathFindingInfo(this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), new BasicArrayListS(1), new BasicArrayListS(1));
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init();
         this.init(geographicMapInterface, pathFindingInfo, mapArray);
-        this.basicGeographicMapPathFinder.init(geographicMapInterface, this.basicGeographicMapGraph, this.pathFinderGraphVisitorFactoryInterface.getInstance(geographicMapInterface));
+        this.basicGeographicMapPathFinder.init(geographicMapInterface, this.basicGeographicMapGraph, this.pathFinderGraphVisitorFactoryInterface.getInstanceFor(geographicMapInterface));
         pathFindingInfo.setPathFinder(this.basicGeographicMapPathFinder);
         return pathFindingInfo;
     }
 
     // throws Exception
-    public function init(geographicMapInterface : BasicGeographicMap, pathFindingInfo : PathFindingInfo, mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>>) : Void {
+    public override function init(geographicMapInterface : BasicGeographicMap, pathFindingInfo : PathFindingInfo, mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>>) : Void {
         super.init(geographicMapInterface, pathFindingInfo, mapArray);
         this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray);
     }

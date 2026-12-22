@@ -30,19 +30,51 @@ import org.allbinary.media.audio.Sound;
 import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HorizontalScreenPatrolAI extends BasicAI {
-    public var keyDirection : Int = Canvas.LEFT;
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SOUND = SmallIntegerSingletonFactory.getInstance().getAt(433);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public var keyDirection : Int;
+    private final displayInfoSingleton : DisplayInfoSingleton;
     private var firingX : Int;
-    private var firedIndex : Int = 0;
+    private var firedIndex : Int;
     private final MAX_FIRE : Int = 28;
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(240);
-    private final secondaryPlayerQueue : PlayerQueue = SecondaryPlayerQueueFactory.getInstance();
+    private final timeDelayHelper : TimeDelayHelper;
+    private final secondaryPlayerQueue : PlayerQueue;
     private final sound : Sound;
-    public static final SOUND : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(433);
+    #if cpp
+    private static var jvalue_SOUND : Null<Int>;
+    private static function get_SOUND() : Null<Int> { ensureJavaStaticFields(); return jvalue_SOUND; }
+    public static var SOUND(get, never) : Null<Int>
+    #else
+    public static final SOUND : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(433)
+    #end
+    ;
     public function new(hashtable : ABHashtable<Any, Any>, ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.keyDirection = Canvas.LEFT;
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
         this.firingX = this.displayInfoSingleton.getLastHalfWidth();
+        this.firedIndex = 0;
+        this.timeDelayHelper = new TimeDelayHelper(240);
+        this.secondaryPlayerQueue = SecondaryPlayerQueueFactory.getInstance();
         this.sound = (cast hashtable.get(HorizontalScreenPatrolAI.SOUND) : Sound);
         if (this.sound == null) {
             throw new jre.lang.JavaException("No Sound Provided!!");

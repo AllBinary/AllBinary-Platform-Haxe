@@ -19,8 +19,35 @@ import org.allbinary.data.generator.OrderIdGenerator;
 import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity;
 import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OrderProcessorUtil {
-    private static final instance : OrderProcessorUtil = new OrderProcessorUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OrderProcessorUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OrderProcessorUtil;
+    private static function get_instance() : OrderProcessorUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OrderProcessorUtil
+    #else
+    private static final instance : OrderProcessorUtil = new OrderProcessorUtil()
+    #end
+    ;
     public static function getInstance() : OrderProcessorUtil {
         return OrderProcessorUtil.instance;
     }

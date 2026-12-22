@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.installer;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 import org.allbinary.business.init.db.DbConnectionInfo;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 
@@ -29,6 +29,7 @@ class InitDb {
     private var METHOD_CALL_TEMP_MAIN_PATH : String = "useTemporaryMainPath";
     private var METHOD_CALL_MAIN_PATH : String = "useNormalMainPath";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InitDb);
         if (args.length == 0) {
             this._newInitDb0();
         }
@@ -54,8 +55,8 @@ class InitDb {
 
     private function getHostName() : String {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_GET_HOST_NAME, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_GET_HOST_NAME);
             var result : String = (cast method.invoke(this.anyType, null) : String);
             return result;
         } catch (e : haxe.Exception) {
@@ -65,10 +66,10 @@ class InitDb {
 
     public function addUsers() : Bool {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_USERS, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_ADD_USERS);
             var result : Null<Bool> = (cast method.invoke(this.anyType, null) : Null<Bool>);
-            return result.booleanValue();
+            return result;
         } catch (e : haxe.Exception) {
             return false;
         }
@@ -76,10 +77,10 @@ class InitDb {
 
     public function addDatabases() : Bool {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_DATABASES, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_ADD_DATABASES);
             var result : Null<Bool> = (cast method.invoke(this.anyType, null) : Null<Bool>);
-            return result.booleanValue();
+            return result;
         } catch (e : haxe.Exception) {
             return false;
         }
@@ -87,10 +88,10 @@ class InitDb {
 
     public function addTables() : Bool {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_ADD_TABLES, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_ADD_TABLES);
             var result : Null<Bool> = (cast method.invoke(this.anyType, null) : Null<Bool>);
-            return result.booleanValue();
+            return result;
         } catch (e : haxe.Exception) {
             return false;
         }
@@ -98,10 +99,10 @@ class InitDb {
 
     public function useTemporaryMainPath() : Bool {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_TEMP_MAIN_PATH, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_TEMP_MAIN_PATH);
             var result : Null<Bool> = (cast method.invoke(this.anyType, null) : Null<Bool>);
-            return result.booleanValue();
+            return result;
         } catch (e : haxe.Exception) {
             return false;
         }
@@ -109,10 +110,10 @@ class InitDb {
 
     public function useNormalMainPath() : Bool {
         try {
-            var dynamicClass : Class<Dynamic> = Type.getClass(this.anyType);
-            var method : Method = dynamicClass.getMethod(this.METHOD_CALL_MAIN_PATH, null);
+            var dynamicClass : Class<Dynamic> = std.Type.getClass(this.anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(dynamicClass, this.METHOD_CALL_MAIN_PATH);
             var result : Null<Bool> = (cast method.invoke(this.anyType, null) : Null<Bool>);
-            return result.booleanValue();
+            return result;
         } catch (e : haxe.Exception) {
             return false;
         }

@@ -53,9 +53,9 @@ class CurrentlyPressedTouchButtonSingletonDebug extends CurrentlyPressedTouchBut
         return CurrentlyPressedTouchButtonSingletonDebug.instanceC;
     }
 
-    private var string : String = StringUtil.getInstance().EMPTY_STRING;
-    private var listString : String = StringUtil.getInstance().EMPTY_STRING;
-    private var appendText : String = StringUtil.getInstance().EMPTY_STRING;
+    private var string : String;
+    private var listString : String;
+    private var appendText : String;
     private final PRESSED_AND_FIRED : String = "pressed & fired";
     private final PRESSED_AND_NOT_FIRED : String = "pressed in button but not fired";
     private final ASSOCIATED_RELEASED_AND_FIRED : String = "assoc. rel & fired";
@@ -131,6 +131,9 @@ class CurrentlyPressedTouchButtonSingletonDebug extends CurrentlyPressedTouchBut
 
     public function new() {
         super();
+        this.string = StringUtil.getInstance().EMPTY_STRING;
+        this.listString = StringUtil.getInstance().EMPTY_STRING;
+        this.appendText = StringUtil.getInstance().EMPTY_STRING;
     }
 }
 

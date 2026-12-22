@@ -33,13 +33,15 @@ import org.allbinary.math.AngleIncrementInfo;
 import org.allbinary.util.CircularIndexUtil;
 
 class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntelligenceTransitionInterface {
-    private final circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE);
-    private var currentSpeedDivisor : Int = 5;
+    private final circularIndexUtil : CircularIndexUtil;
+    private var currentSpeedDivisor : Int;
     private final rotationAnimationInterface : IndexedAnimation;
     private final baseVelocityInterface : BasicVelocityProperties;
     private final velocityInterface : VelocityInterface;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.circularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE);
+        this.currentSpeedDivisor = 5;
         final rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface = (cast this.getOwnerLayerInterface() : RotationAnimationInterfaceCompositeInterface);
         this.rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.getRotationAnimationInterface();
         var velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface = (cast this.getOwnerLayerInterface() : VelocityInterfaceCompositeInterface);
@@ -76,7 +78,7 @@ class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntellige
             this.drop();
         }
         final index : Int = this.circularIndexUtil.getIndex();
-        if (index % this.currentSpeedDivisor == 0 && index % 2 == 0) {
+        if (jre.lang.JavaMath.irem(index, this.currentSpeedDivisor) == 0 && index % 2 == 0) {
             super.processKeyAI(Canvas.UP);
             this.velocityInterface.limitMaxXYVelocity(jre.lang.JavaNumber.divide(this.velocityInterface.getMaxForwardVelocity(), this.currentSpeedDivisor));
         }

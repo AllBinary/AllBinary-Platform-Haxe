@@ -15,27 +15,45 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.server;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class EmailServerConfiguration implements EmailServerConfigurationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var accountName : String = null;
     private var password : String = null;
     private var smtpServer : String = null;
-    public function new() {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(EmailServerConfiguration);
+        if (args.length == 0) {
+            this._newEmailServerConfiguration0();
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newEmailServerConfiguration1(hashMap);
+        }
+        else if (args.length == 3) {
+            final account : String = args[0];
+            final password : String = args[1];
+            final server : String = args[2];
+            this._newEmailServerConfiguration2(account, password, server);
+        }
+    }
+
+    private function _newEmailServerConfiguration0() : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR);
         }
         this.setSmtpServer(StringUtil.getInstance().EMPTY_STRING);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    private function _newEmailServerConfiguration1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)");
         }
@@ -45,9 +63,8 @@ class EmailServerConfiguration implements EmailServerConfigurationInterface {
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(account : String, password : String, server : String) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    private function _newEmailServerConfiguration2(account : String, password : String, server : String) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)");
         }
@@ -82,7 +99,7 @@ class EmailServerConfiguration implements EmailServerConfigurationInterface {
     }
 
     public function log() : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(Std.string(this), this, "EmailServerConfiguration");
         }
     }

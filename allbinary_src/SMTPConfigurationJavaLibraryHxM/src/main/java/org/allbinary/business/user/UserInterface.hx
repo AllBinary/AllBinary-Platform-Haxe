@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.modules.configuration.UserConfigurationInterface;
 import org.allbinary.business.user.role.UserRole;
 import org.allbinary.data.tables.TableMappingInterface;
@@ -115,7 +115,7 @@ interface UserInterface extends TableMappingInterface extends ValidationInterfac
 
     function setUserConfigurationInterface(userConfigurationInterface : UserConfigurationInterface) : Void;
 
-    function toPasswordHashMap() : HashMap;
+    function toPasswordHashMap() : HashMap<Dynamic, Dynamic>;
 
     function validateSession(weblisketSession : WeblisketSessionInterface) : Void;
 

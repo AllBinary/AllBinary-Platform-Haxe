@@ -56,9 +56,10 @@ class LayerManagerEventHandler extends BasicEventHandler {
         return LayerManagerEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(layerManagerEventListener : LayerManagerEventListener) : Void {

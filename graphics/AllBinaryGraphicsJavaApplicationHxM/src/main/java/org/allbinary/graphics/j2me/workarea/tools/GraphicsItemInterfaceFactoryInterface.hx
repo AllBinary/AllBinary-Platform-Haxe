@@ -18,7 +18,7 @@ package org.allbinary.graphics.j2me.workarea.tools;
 import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel;
 
 interface GraphicsItemInterfaceFactoryInterface {
-    function getInstance(canvasJPanel : CanvasJPanel) : GraphicItemInterface;
+    function getInstanceFor(canvasJPanel : CanvasJPanel) : GraphicItemInterface;
 
 }
 

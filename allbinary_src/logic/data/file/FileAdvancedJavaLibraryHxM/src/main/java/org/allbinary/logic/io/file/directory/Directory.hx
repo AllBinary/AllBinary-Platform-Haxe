@@ -24,8 +24,35 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Directory {
-    private static final instance : Directory = new Directory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new Directory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Directory;
+    private static function get_instance() : Directory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : Directory
+    #else
+    private static final instance : Directory = new Directory()
+    #end
+    ;
     public static function getInstance() : Directory {
         return Directory.instance;
     }
@@ -95,22 +122,22 @@ class Directory {
     }
 
     public function search(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile)) {
             return this.search_FileFilter_AbFile(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[0], AbFile) && Std.isOfType(args[0], Bool)) {
+        if (args.length == 3 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile) && Std.isOfType(args[2], Bool)) {
             return this.search_FileFilter_AbFile_boolean(args[0], args[1], args[2]);
         }
         if (args.length == 1) {
             return this.search_AbFile(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[0], Bool)) {
+        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], Bool)) {
             return this.search_AbFile_boolean(args[0], args[1]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile)) {
             return this.search_String_AbFile(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[0], AbFile) && Std.isOfType(args[0], Bool)) {
+        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile) && Std.isOfType(args[2], Bool)) {
             return this.search_String_AbFile_boolean(args[0], args[1], args[2]);
         }
         if (args.length == 2) {

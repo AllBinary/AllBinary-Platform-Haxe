@@ -15,11 +15,38 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles;
 
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class VertexAttributePointerOpenGLProcessor extends ObjectThreedOpenGLProcessor {
-    private static final instance : VertexAttributePointerOpenGLProcessor = new VertexAttributePointerOpenGLProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new VertexAttributePointerOpenGLProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : VertexAttributePointerOpenGLProcessor;
+    private static function get_instance() : VertexAttributePointerOpenGLProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : VertexAttributePointerOpenGLProcessor
+    #else
+    private static final instance : VertexAttributePointerOpenGLProcessor = new VertexAttributePointerOpenGLProcessor()
+    #end
+    ;
     public static function getInstance() : VertexAttributePointerOpenGLProcessor {
         return VertexAttributePointerOpenGLProcessor.instance;
     }
@@ -29,7 +56,7 @@ class VertexAttributePointerOpenGLProcessor extends ObjectThreedOpenGLProcessor 
     }
 
     public override function process(gl : GL10, anyType : Any) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

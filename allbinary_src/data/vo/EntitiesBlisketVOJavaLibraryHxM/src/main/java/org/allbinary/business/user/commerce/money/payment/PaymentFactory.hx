@@ -18,6 +18,8 @@ package org.allbinary.business.user.commerce.money.payment;
 //import javax.servlet.ServletRequest;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentFactory {
     public function new() {
@@ -26,10 +28,10 @@ class PaymentFactory {
     public static function getInstance(request : ServletRequest) : PaymentInterface {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            return (cast new org.allbinary.business.user.commerce.money.payment.Payment(request) : PaymentInterface);
+            return (cast new Payment(request) : PaymentInterface);
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                 logUtil.put(commonStrings.EXCEPTION, "PaymentFactory", commonStrings.GET_INSTANCE, e);
             }
             return null;

@@ -23,9 +23,10 @@ import org.allbinary.logic.util.visitor.Visitor;
 import org.allbinary.string.CommonStrings;
 
 class TextItemUserIdentifierVisitor extends Visitor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public override function visit_Any(anyType : Any) : Any {

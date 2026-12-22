@@ -22,9 +22,10 @@ class ViewPosition extends ViewPositionBase {
         return new ViewPosition(0, 0, 0);
     }
 
-    private var allbinaryLayer : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var allbinaryLayer : AllBinaryLayer;
     public function new(x : Int, y : Int, z : Int) {
         super(x, y, z);
+        this.allbinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
     }
 
     public override function getX() : Int {

@@ -22,11 +22,13 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 
 class AndroidGameStatistics extends BaseGameStatistics {
-    private var view : BaseViewWrapper = BaseViewWrapper.NULL_VIEW_WRAPPER;
+    private var view : BaseViewWrapper;
     private var totalOnDraws : haxe.Int64 = haxe.Int64.ofInt(0);
-    private final ANDROID_STRING_ARRAY : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([for (index in 0...14) null]);
+    private final ANDROID_STRING_ARRAY : haxe.ds.Vector<String>;
     public function new() {
         super();
+        this.view = BaseViewWrapper.NULL_VIEW_WRAPPER;
+        this.ANDROID_STRING_ARRAY = haxe.ds.Vector.fromArrayCopy([for (index in 0...14) null]);
         final stringUtil : StringUtil = StringUtil.getInstance();
         for (index in 0...this.ANDROID_STRING_ARRAY.length) {
             this.ANDROID_STRING_ARRAY[index] = stringUtil.EMPTY_STRING;
@@ -59,11 +61,11 @@ class AndroidGameStatistics extends BaseGameStatistics {
         this.ANDROID_STRING_ARRAY[10] = this.TOTAL_ONDRAWS;
         this.ANDROID_STRING_ARRAY[11] = Std.string(this.totalOnDraws);
         this.ANDROID_STRING_ARRAY[12] = this.ONDRAWS_RATE;
-        this.ANDROID_STRING_ARRAY[13] = Std.string(this.totalOnDraws / totalTime);
+        this.ANDROID_STRING_ARRAY[13] = Std.string(jre.lang.JavaMath.ldiv(this.totalOnDraws, totalTime));
         return this.ANDROID_STRING_ARRAY;
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         var totalTime : haxe.Int64 = this.getTimeDelayHelper().getElapsed(this.gameTickTimeDelayHelper.startTime);
         totalTime = (totalTime / 1000);
         if (totalTime > 0) {
@@ -73,10 +75,10 @@ class AndroidGameStatistics extends BaseGameStatistics {
                 stringBuffer.append(this.TOTAL_ONDRAWS);
                 stringBuffer.append(Std.string(this.totalOnDraws));
                 stringBuffer.append(this.ONDRAWS_RATE);
-                final drawsOverTime : String = Std.string(this.totalOnDraws / totalTime);
+                final drawsOverTime : String = Std.string(jre.lang.JavaMath.ldiv(this.totalOnDraws, totalTime));
                 stringBuffer.append(drawsOverTime);
             }
-            return stringBuffer.toString();
+            return Std.string(stringBuffer);
         } else {
             return this.NOT;
         }

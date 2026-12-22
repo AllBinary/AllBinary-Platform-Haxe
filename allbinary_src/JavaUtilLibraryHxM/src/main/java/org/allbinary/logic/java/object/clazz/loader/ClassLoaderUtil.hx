@@ -24,7 +24,7 @@ class ClassLoaderUtil {
     public static function getName(anyType : Any) : String {
         var classLoader : ClassLoader = jre.lang.ClassLoader.getSystemClassLoader();
         if (classLoader != null) {
-            return "ClassLoader: " + Type.getClassName(Type.getClass(classLoader));
+            return "ClassLoader: " + std.Type.getClassName(std.Type.getClass(classLoader));
         }
         throw new jre.lang.JavaException("Unable to get ClassLoader");
     }

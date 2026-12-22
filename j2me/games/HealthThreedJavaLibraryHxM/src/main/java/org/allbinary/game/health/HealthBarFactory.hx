@@ -21,7 +21,7 @@ import org.allbinary.layer.AllBinaryLayer;
 
 class HealthBarFactory {
     // throws Exception
-    public function getInstance(layerInterface : AllBinaryLayer, healthInterface : Health, location : Int, direction : Int) : HealthBar {
+    public function getInstanceFor(layerInterface : AllBinaryLayer, healthInterface : Health, location : Int, direction : Int) : HealthBar {
         if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
             var featuredAnimationInterfaceFactoryInterfaceFactory : FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance();
             var healthBarAnimationInterfaceFactory : HealthBarAnimationInterfaceFactory = (cast featuredAnimationInterfaceFactoryInterfaceFactory.get(Health.NAME) : HealthBarAnimationInterfaceFactory);

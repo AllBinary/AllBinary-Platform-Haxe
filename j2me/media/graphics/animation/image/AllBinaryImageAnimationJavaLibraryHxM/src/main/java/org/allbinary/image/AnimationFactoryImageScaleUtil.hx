@@ -68,8 +68,8 @@ class AnimationFactoryImageScaleUtil {
             if ((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0)) {
                 scaledImage = image;
             } else {
-                final scaledWidth : Int = Std.int((scaleX * width));
-                final scaledHeight : Int = Std.int((scaleY * height));
+                final scaledWidth : Int = jre.lang.JavaMath.d2i((scaleX * width));
+                final scaledHeight : Int = jre.lang.JavaMath.d2i((scaleY * height));
                 scaledImage = this.imageScaleUtil.scale(image, scaledWidth, scaledHeight);
             }
         } else {

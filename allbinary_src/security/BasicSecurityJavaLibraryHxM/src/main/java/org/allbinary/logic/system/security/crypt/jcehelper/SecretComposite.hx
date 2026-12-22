@@ -20,12 +20,13 @@ import javax.crypto.SecretKey;
 import org.allbinary.logic.java.byteutil.ByteUtil;
 
 class SecretComposite extends BaseSecretComposite {
-    private final byteUtil : ByteUtil = ByteUtil.getInstance();
+    private final byteUtil : ByteUtil;
     private final cipher : Cipher;
     private final secretKey : SecretKey;
     private var key : haxe.ds.Vector<Int>;
     public function new(secretKey : SecretKey, cipher : Cipher, key : haxe.ds.Vector<Int>) {
         super();
+        this.byteUtil = ByteUtil.getInstance();
         this.secretKey = secretKey;
         this.cipher = cipher;
         this.key = key;

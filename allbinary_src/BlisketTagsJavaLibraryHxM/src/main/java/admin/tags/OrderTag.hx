@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
-//import java.util.HashMap;
+import jre.lang.reflect.Method;
+import jre.util.HashMap;
 //import javax.servlet.jsp.JspTagException;
 //import javax.servlet.jsp.tagext.TagSupport;
 import admin.taghelpers.OrderHelperFactory;
@@ -27,14 +27,18 @@ import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.CustomTagSupport;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderTag extends CustomTagSupport {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var command : String = null;
     private var storeName : String = null;
-    private var propertiesHashMap : HashMap = null;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic> = null;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public function setCommand(command : String) : Void {
@@ -48,16 +52,16 @@ class OrderTag extends CustomTagSupport {
     // throws LicensingException
     private function process() : String {
         try {
-            var anyType : Any = new OrderHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var helperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = helperClass.getMethod(commonStrings.PROCESS, null);
+            var anyType : Any = new OrderHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var helperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.PROCESS);
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to Process Order: ";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
             }
             return error;
@@ -67,16 +71,16 @@ class OrderTag extends CustomTagSupport {
     // throws LicensingException
     private function setPaymentGateway() : Null<Bool> {
         try {
-            var anyType : Any = new OrderHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("setPaymentGateway", null);
+            var anyType : Any = new OrderHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "setPaymentGateway");
             var result : Null<Bool> = (cast method.invoke(anyType, null) : Null<Bool>);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to setPaymentGateway for Order";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setPaymentGateway()", e);
             }
             return false;
@@ -89,7 +93,7 @@ class OrderTag extends CustomTagSupport {
             if (this.command != null) {
                 this.propertiesHashMap = StdUtil.getInstance().createHashMap();
                 this.propertiesHashMap.put(StoreFrontData.getInstance().NAME, this.storeName);
-                if (Reflect.compare(this.command, org.allbinary.globals.GLOBALS2.PROCESS) == 0) {
+                if (Reflect.compare(this.command, GLOBALS2.PROCESS) == 0) {
                     this.process();
                 } else if (Reflect.compare(this.command, Std.string(PaymentGatewayData.NAME)) == 0) {
                     if (this.setPaymentGateway() == true) {

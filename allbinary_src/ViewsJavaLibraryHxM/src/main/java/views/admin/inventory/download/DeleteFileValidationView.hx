@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.inventory.download;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.commerce.inventory.item.BasicItemData;
@@ -41,16 +41,23 @@ class DeleteFileValidationView extends DownloadableInventoryItemView implements 
     }
 
     // throws Exception
-    public function getFormData() : Void {
-        var hashMap : HashMap = new RequestParams(request).toHashMap();
+    public override function getFormData() : Void {
+        var hashMap : HashMap<Dynamic, Dynamic> = new RequestParams(request).toHashMap();
         if (hashMap == null) {
-            throw new haxe.Exception("No Request Params Found");
+            throw new jre.lang.JavaException("No Request Params Found");
         }
         this.id = (cast hashMap.get(basicItemData.ID) : String);
         this.downloadItemId = (cast hashMap.get(DownloadItemData.ID) : String);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             if (id == null || !StringValidationUtil.getInstance().isNumber(this.id)) {
                 return false;
@@ -79,7 +86,14 @@ class DeleteFileValidationView extends DownloadableInventoryItemView implements 
         return null;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             if (this.id == null || !StringValidationUtil.getInstance().isNumber(this.id)) {

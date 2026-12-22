@@ -41,12 +41,39 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RecordStoreHighScores extends HighScores {
-    private static final hashTable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable();
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final platformRecordIdUtil : PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance();
-    private final tsUtil : TsUtil = TsUtil.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashTable = StdUtil.getInstance().createHashtable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_hashTable : ABHashtable<Any, Any>;
+    private static function get_hashTable() : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashTable; }
+    private static var hashTable(get, never) : ABHashtable<Any, Any>
+    #else
+    private static final hashTable : ABHashtable<Any, Any> = StdUtil.getInstance().createHashtable()
+    #end
+    ;
+    public final logUtil : LogUtil;
+    private final commonStrings : CommonStrings;
+    private final platformRecordIdUtil : PlatformRecordIdUtil;
+    private final tsUtil : TsUtil;
     private final RECORD_ID : String = "_HS";
     private final MAXHIGHSCORES : Int = 100;
     private final gameInfo : GameInfo;
@@ -54,6 +81,10 @@ class RecordStoreHighScores extends HighScores {
     private final recordComparatorInterface : RecordComparator;
     public function new(abeClientInformation : AbeClientInformationInterface, gameInfo : GameInfo, name : String, heading : String, columnTwoHeading : String, recordComparatorInterface : RecordComparator) {
         super(name, heading, columnTwoHeading);
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.platformRecordIdUtil = PlatformRecordIdUtil.getInstance();
+        this.tsUtil = TsUtil.getInstance();
         this.abeClientInformation = abeClientInformation;
         this.gameInfo = gameInfo;
         this.recordComparatorInterface = recordComparatorInterface;
@@ -78,7 +109,10 @@ class RecordStoreHighScores extends HighScores {
     // synchronized
     public override function addHighScore(newHighScore : HighScore) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N67757 : Int = 0; var jfinExc_N67757 : Dynamic = null;
+        do {
+            try {
+            try {
             this.logUtil.putF(Std.string(new StringMaker().append("Adding HighScore: ").appendlong(jre.lang.JavaNumber.toInt64(newHighScore.getScore()))), this, this.commonStrings.ADD);
             if (this.isTooManyHighScores()) {
                 this.logUtil.putF("Removing Lowest Score", this, this.commonStrings.ADD);
@@ -95,7 +129,8 @@ class RecordStoreHighScores extends HighScores {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67757 : Dynamic) { jfin_N67757 = 1; jfinExc_N67757 = jfinx_N67757; }
+        } while (false);
         {
             try {
                 if (recordStore != null) {
@@ -106,11 +141,15 @@ class RecordStoreHighScores extends HighScores {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
             }
         }
+        if (jfin_N67757 == 1) throw jfinExc_N67757;
     }
 
     private function removeLowestHighScore() : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N68839 : Int = 0; var jfinExc_N68839 : Dynamic = null;
+        do {
+            try {
+            try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(this.abeClientInformation), true);
             final recordEnum : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             final scoreComparator : ScoreComparator = ((cast this.recordComparatorInterface : ScoreComparator));
@@ -141,7 +180,8 @@ class RecordStoreHighScores extends HighScores {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeLowestHighScore", e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N68839 : Dynamic) { jfin_N68839 = 1; jfinExc_N68839 = jfinx_N68839; }
+        } while (false);
         {
             try {
                 if (recordStore != null) {
@@ -152,11 +192,15 @@ class RecordStoreHighScores extends HighScores {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeLowestHighScore", e);
             }
         }
+        if (jfin_N68839 == 1) throw jfinExc_N68839;
     }
 
     private function load() : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N70402 : Int = 0; var jfinExc_N70402 : Dynamic = null;
+        do {
+            try {
+            try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(this.abeClientInformation), true);
             this.setList(new BasicArrayListD());
             final recordEnum : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
@@ -199,7 +243,8 @@ class RecordStoreHighScores extends HighScores {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.UNKNOWN, this, this.commonStrings.LOAD, e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N70402 : Dynamic) { jfin_N70402 = 1; jfinExc_N70402 = jfinx_N70402; }
+        } while (false);
         {
             try {
                 if (recordStore != null) {
@@ -210,6 +255,7 @@ class RecordStoreHighScores extends HighScores {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.LOAD, e);
             }
         }
+        if (jfin_N70402 == 1) throw jfinExc_N70402;
     }
 
     private function isTooManyHighScores() : Bool {

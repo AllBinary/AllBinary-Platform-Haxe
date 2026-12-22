@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.ServletRequest;
 import org.allbinary.business.entry.EntryData;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -25,6 +25,7 @@ import org.allbinary.logic.control.crypt.SuperCrypt;
 import org.allbinary.logic.string.StringUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.business.user.commerce.money.payment.types.CreditCardType;
 
 class Payment implements PaymentInterface implements DomNodeInterface {
     private var name : String;
@@ -43,19 +44,34 @@ class Payment implements PaymentInterface implements DomNodeInterface {
     private var checkType : String;
     private var driversLicense : String;
     private var magneticInkCheckReader : String;
-    private var isDefault : Bool = false;
-    public function new(payment : HashMap) {
+    private var isDefaultField : Bool = false;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Payment);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap))) {
+            final payment : HashMap<Dynamic, Dynamic> = args[0];
+            this._newPayment0(payment);
+        }
+        else if (args.length == 1) {
+            final request : ServletRequest = args[0];
+            this._newPayment1(request);
+        }
+        else if (args.length == 0) {
+            this._newPayment2();
+        }
+    }
+
+    private function _newPayment0(payment : HashMap<Dynamic, Dynamic>) : Void {
         this.name = (cast payment.get(PaymentData.NAME) : String);
         this.type = (cast payment.get(PaymentData.TYPE) : String);
         this.expiration = (cast payment.get(PaymentData.EXPIRATION) : String);
         this.encryption = (cast payment.get(EntryData.getInstance().ENCRYPTION) : String);
-        this.number = (cast new SuperCrypt(Std.int(this.encryption)).decrypt((cast payment.get(PaymentData.NUMBER) : String)) : String);
+        this.number = (cast new SuperCrypt(jre.lang.JavaObject.intValue(this.encryption)).decrypt((cast payment.get(PaymentData.NUMBER) : String)) : String);
         this.id = (cast payment.get(PaymentData.ID) : String);
         var def : String = (cast payment.get(EntryData.getInstance().DEFAULT) : String);
         if (def != null && Reflect.compare(def, EntryData.getInstance().DEFAULT) == 0) {
-            this.isDefault = true;
+            this.isDefaultField = true;
         } else {
-            this.isDefault = false;
+            this.isDefaultField = false;
         }
         this.tenderType = (cast payment.get(PaymentData.TENDERTYPE) : String);
         this.transactionType = (cast payment.get(PaymentData.TRANSACTIONTYPE) : String);
@@ -69,8 +85,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
         this.magneticInkCheckReader = (cast payment.get(PaymentData.MAGNETICINKCHECKREADER) : String);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(request : ServletRequest) {
+    private function _newPayment1(request : ServletRequest) : Void {
         this.name = request.getParameter(PaymentData.NAME);
         this.type = request.getParameter(PaymentData.TYPE);
         this.expiration = request.getParameter(PaymentData.EXPIRATION);
@@ -87,8 +102,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
         this.magneticInkCheckReader = request.getParameter(PaymentData.MAGNETICINKCHECKREADER);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
+    private function _newPayment2() : Void {
     }
 
     public function isValid() : Null<Bool> {
@@ -106,7 +120,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
         if (this.number == null || Reflect.compare(this.number, stringUtil.EMPTY_STRING) == 0) {
             return aFalse;
         }
-        if (this.number.length > org.allbinary.business.user.commerce.money.payment.types.CreditCardType.MAXLEN) {
+        if (this.number.length > CreditCardType.MAXLEN) {
             return aFalse;
         }
         return true;
@@ -237,11 +251,11 @@ class Payment implements PaymentInterface implements DomNodeInterface {
     }
 
     public function isDefault() : Bool {
-        return this.isDefault;
+        return this.isDefaultField;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(PaymentData.NAME, this.name);
         hashMap.put(PaymentData.TYPE, this.type);
         hashMap.put(PaymentData.EXPIRATION, this.expiration);
@@ -255,7 +269,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
         hashMap.put(PaymentData.CHECKNUMBER, this.checkNumber);
         hashMap.put(PaymentData.DRIVERSLICENSE, this.driversLicense);
         hashMap.put(PaymentData.MAGNETICINKCHECKREADER, this.magneticInkCheckReader);
-        if (this.isDefault) {
+        if (this.isDefaultField) {
             hashMap.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT);
         } else {
             hashMap.put(EntryData.getInstance().DEFAULT, StringUtil.getInstance().EMPTY_STRING);
@@ -265,7 +279,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, PaymentData.PAYMENT, hashMap);
         return node;
     }

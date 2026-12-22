@@ -12,16 +12,16 @@ import org.allbinary.string.CommonStateStrings;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.thread.ARunnable;
 
-class BaseMusicService extends Service {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final commonStateStrings : CommonStateStrings = CommonStateStrings.getInstance();
+@:allow(org.allbinary.media.audio.music) class BaseMusicService extends Service {
+    public final logUtil : LogUtil;
+    private final commonStrings : CommonStrings;
+    private final commonStateStrings : CommonStateStrings;
     private final ALREADY_PLAYING : String = "This is one song per music service";
     private final WAITING_FOR_MUSIC_TO_END : String = "Waiting for music to end";
-    private var player : MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
-    private var songId : Int = -1;
-    private var leftVolume : Int = -1;
-    private var rightVolume : Int = -1;
+    private var player : MediaPlayer;
+    private var songId : Int;
+    private var leftVolume : Int;
+    private var rightVolume : Int;
     public override function onBind(intent : Intent) : IBinder {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStateStrings.BIND);
         return null;
@@ -90,38 +90,14 @@ class BaseMusicService extends Service {
                 this.rightVolume = intent.getIntExtra(musicStrings.RIGHT_VOLUME, -1);
             }
         } else {
-            throw new haxe.Exception("Started service without intent");
+            throw new jre.lang.JavaException("Started service without intent");
         }
         if (this.songId != -1) {
             null;
             if (this.player != NullAndroidCanvas.NULL_MEDIA_PLAYER && this.player.isPlaying()) {
                 final player : MediaPlayer = this.player;
                 this.logUtil.putF(this.ALREADY_PLAYING, this, this.commonStateStrings.ON_START_COMMAND);
-                // Java inner class: Haxe does not nest classes so move this to its own module
-                class MusicRunnable extends ARunnable {
-                    private final baseMusicService : BaseMusicService;
-                    public function new(baseMusicService : BaseMusicService) {
-                        super();
-                        this.baseMusicService = baseMusicService;
-                    }
-
-                    public override function run() : Void {
-                        final logUtil : LogUtil = LogUtil.getInstance();
-                        final commonStrings : CommonStrings = CommonStrings.getInstance();
-                        final commonStateStrings : CommonStateStrings = CommonStateStrings.getInstance();
-                        try {
-                            while (player.isPlaying()) {
-                                logUtil.putF(this.baseMusicService.WAITING_FOR_MUSIC_TO_END, this, commonStateStrings.ON_START_COMMAND);
-                                Sys.sleep(haxe.Int64.toInt(1200) / 1000);
-                            }
-                            this.baseMusicService.onStartCommandIntent(intent);
-                        } catch (e : haxe.Exception) {
-                            logUtil.put(commonStrings.EXCEPTION, this, commonStateStrings.ON_START_COMMAND, e);
-                        }
-                    }
-
-                }
-                final runnable : Runnable = new MusicRunnable(this);
+                final runnable : Runnable = new BaseMusicService_MusicRunnable(this, player, intent);
                 final thread : Thread = new Thread(runnable);
                 thread.start();
                 return;
@@ -132,6 +108,13 @@ class BaseMusicService extends Service {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.commonStateStrings = CommonStateStrings.getInstance();
+        this.player = NullAndroidCanvas.NULL_MEDIA_PLAYER;
+        this.songId = -1;
+        this.leftVolume = -1;
+        this.rightVolume = -1;
     }
 }
 

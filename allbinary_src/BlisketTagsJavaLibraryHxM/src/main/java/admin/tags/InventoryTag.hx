@@ -21,6 +21,7 @@ import admin.taghelpers.InventoryHelperFactory;
 import admin.taghelpers.InventoryRequestHelperFactory;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
+import org.allbinary.globals.GLOBALS2;
 
 class InventoryTag extends TableTag {
     private var storeName : String = null;
@@ -35,11 +36,11 @@ class InventoryTag extends TableTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.BACKUP) != 0 && this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.RESTORE) != 0 && this.getCommand().compareTo(this.commonStrings.CREATE) != 0 && this.getCommand().compareTo(this.commonStrings.DROP) != 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.BACKUP) != 0 && jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.RESTORE) != 0 && jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.CREATE) != 0 && jre.lang.JavaObject.compareTo(this.getCommand(), this.commonStrings.DROP) != 0) {
                         var parentTag : Tag = this.getParent();
                         ParentInventoryTagHelper.getInstance().isValid(this, parentTag);
                         this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag);

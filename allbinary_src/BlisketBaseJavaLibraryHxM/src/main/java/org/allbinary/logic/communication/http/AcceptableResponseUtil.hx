@@ -26,9 +26,17 @@ class AcceptableResponseUtil {
         return AcceptableResponseUtil.instance;
     }
 
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        TsUtil.getInstance().hashCode(AcceptableResponseFactory.getInstance().HTML);
+        return true;
+    }
+    #else
     static function __init__() {
         TsUtil.getInstance().hashCode(AcceptableResponseFactory.getInstance().HTML);
     }
+    #end
     public final candidateVector : BasicArrayList = new BasicArrayListD();
     public final tagNameVector : BasicArrayList = new BasicArrayListD();
     public function get(index : Int) : String {

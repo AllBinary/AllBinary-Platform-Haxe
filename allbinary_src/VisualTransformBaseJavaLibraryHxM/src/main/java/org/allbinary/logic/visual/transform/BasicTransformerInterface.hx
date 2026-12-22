@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform;
 
-//import java.io.InputStream;
+import jre.io.InputStream;
 //import javax.xml.transform.URIResolver;
 //import javax.xml.transform.stream.StreamSource;
 import org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface;

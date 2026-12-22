@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.quoterequest;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -30,10 +30,12 @@ import org.allbinary.logic.communication.sql.AbSqlData;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class QuoteRequest {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var id : String;
     private var userName : String = null;
     private var projectInfo : String = null;
@@ -41,7 +43,20 @@ class QuoteRequest {
     private var budget : String = null;
     private var timeFrame : String = null;
     private var comments : String = null;
-    public function new(userName : String, request : HttpServletRequest) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(QuoteRequest);
+        if (args.length == 2) {
+            final userName : String = args[0];
+            final request : HttpServletRequest = args[1];
+            this._newQuoteRequest0(userName, request);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newQuoteRequest1(hashMap);
+        }
+    }
+
+    private function _newQuoteRequest0(userName : String, request : HttpServletRequest) : Void {
         var quoteRequestData : QuoteRequestData = QuoteRequestData.getInstance();
         this.id = new QuoteRequestIdGenerator().getNext();
         this.setUserName(userName);
@@ -50,13 +65,12 @@ class QuoteRequest {
         this.setBudget((cast request.getParameter(quoteRequestData.BUDGET) : String));
         this.setTimeFrame((cast request.getParameter(quoteRequestData.TIMEFRAME) : String));
         this.setComments((cast request.getParameter(quoteRequestData.COMMENTS) : String));
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil.putF("Created with: " + this.toHashMap(), this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newQuoteRequest1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         var quoteRequestData : QuoteRequestData = QuoteRequestData.getInstance();
         this.id = (cast hashMap.get(quoteRequestData.ID) : String);
         this.setUserName((cast hashMap.get(UserData.USERNAME) : String));
@@ -65,7 +79,7 @@ class QuoteRequest {
         this.setBudget((cast hashMap.get(quoteRequestData.BUDGET) : String));
         this.setTimeFrame((cast hashMap.get(quoteRequestData.TIMEFRAME) : String));
         this.setComments((cast hashMap.get(quoteRequestData.COMMENTS) : String));
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil.putF("Created with: " + this.toHashMap(), this, this.commonStrings.CONSTRUCTOR);
         }
     }
@@ -93,7 +107,7 @@ class QuoteRequest {
             }
             return valid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
@@ -123,7 +137,7 @@ class QuoteRequest {
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
@@ -140,15 +154,15 @@ class QuoteRequest {
         values.add(this.timeFrame);
         values.add(this.comments);
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.add(time);
         values.add(time);
         return values;
     }
 
-    public function toHashMap() : HashMap {
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
         var quoteRequestData : QuoteRequestData = QuoteRequestData.getInstance();
-        var values : HashMap = StdUtil.getInstance().createHashMap();
+        var values : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         values.put(UserData.USERNAME, userName);
         values.put(quoteRequestData.PROJECT_INFO, this.projectInfo);
         values.put(quoteRequestData.CUSTOMER_COMMENTS, this.userComments);
@@ -156,7 +170,7 @@ class QuoteRequest {
         values.put(quoteRequestData.TIMEFRAME, this.timeFrame);
         values.put(quoteRequestData.COMMENTS, this.comments);
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.put(EntryData.getInstance().LASTMODIFIED, time);
         return values;
     }

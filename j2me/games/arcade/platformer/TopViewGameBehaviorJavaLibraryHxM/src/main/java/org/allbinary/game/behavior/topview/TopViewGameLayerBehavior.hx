@@ -21,12 +21,16 @@ import org.allbinary.game.physics.velocity.VelocityProperties;
 
 class TopViewGameLayerBehavior extends GameLayerBehavior {
     public final maxGravityActionIndex : Int;
-    public var isJumpAction : Bool = true;
-    public var isJumpOver : Bool = false;
-    public var isFallingWithoutJumpAttempt : Bool = false;
-    public var gravityActionIndex : Int = 0;
+    public var isJumpAction : Bool;
+    public var isJumpOver : Bool;
+    public var isFallingWithoutJumpAttempt : Bool;
+    public var gravityActionIndex : Int;
     public function new(maxGravityActionIndex : Int) {
         super();
+        this.isJumpAction = true;
+        this.isJumpOver = false;
+        this.isFallingWithoutJumpAttempt = false;
+        this.gravityActionIndex = 0;
         this.maxGravityActionIndex = maxGravityActionIndex;
     }
 

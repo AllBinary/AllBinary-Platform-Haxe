@@ -31,7 +31,14 @@ class TaxValidationView extends ShippingAddressView implements ValidationCompone
         super(transformInfoInterface);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         var billingAddressesEntity : ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession().getUserName());
         var streetAddressList : BasicArrayList = billingAddressesEntity.get();
         if (streetAddressList == null) {
@@ -40,7 +47,7 @@ class TaxValidationView extends ShippingAddressView implements ValidationCompone
         final size : Int = streetAddressList.size();
         for (index in 0...size) {
             var aStreetAddress : StreetAddress = (cast streetAddressList.get(index) : StreetAddress);
-            if (aStreetAddress.getName().compareTo(ShippingAddressData.TAX) == 0) {
+            if (jre.lang.JavaObject.compareTo(aStreetAddress.getName(), ShippingAddressData.TAX) == 0) {
                 this.streetAddress = aStreetAddress;
                 return true;
             }
@@ -48,7 +55,14 @@ class TaxValidationView extends ShippingAddressView implements ValidationCompone
         return false;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         return StringUtil.getInstance().EMPTY_STRING;
     }
 

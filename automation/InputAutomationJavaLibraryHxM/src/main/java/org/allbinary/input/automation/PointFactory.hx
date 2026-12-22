@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation;
 
-//import java.awt.*;
+//import java.awt.Point;
 
 class PointFactory {
     private static var pointArray : haxe.ds.Vector<haxe.ds.Vector<Point>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...3000) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...3000) null])]);

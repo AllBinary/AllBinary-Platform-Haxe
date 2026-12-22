@@ -30,8 +30,36 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.view.ViewPositionBase;
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CollidableCompositeLayer extends AllBinaryGameLayer implements CollidableInterfaceCompositeInterface {
-    private static var NULL_COLLIDABLE_COMPOSITE_LAYER : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COLLIDABLE_COMPOSITE_LAYER : Any;
+    private static function get_NULL_COLLIDABLE_COMPOSITE_LAYER() : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_COMPOSITE_LAYER; }
+    private static function set_NULL_COLLIDABLE_COMPOSITE_LAYER(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_COMPOSITE_LAYER = v; }
+    private static var NULL_COLLIDABLE_COMPOSITE_LAYER(get, set) : Any
+    #else
+    private static var NULL_COLLIDABLE_COMPOSITE_LAYER : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : CollidableCompositeLayer {
         if (CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER == NullUtil.getInstance().NULL_OBJECT) {
             CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER = new CollidableCompositeLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory.getInstance());
@@ -39,9 +67,10 @@ class CollidableCompositeLayer extends AllBinaryGameLayer implements CollidableI
         return (cast CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER : CollidableCompositeLayer);
     }
 
-    private var collidableInferface : CollidableBaseBehavior = CollidableNeverCollideBehaviorFactory.getInstance().createBehavior();
+    private var collidableInferface : CollidableBaseBehavior;
     public function new(name : String, layerInfo : Rectangle, viewPosition : ViewPositionBase, collidableBaseBehaviorFactory : CollidableBaseBehaviorFactory) {
         super(name, layerInfo, viewPosition);
+        this.collidableInferface = CollidableNeverCollideBehaviorFactory.getInstance().createBehavior();
         if (collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance()) {
             this.setCollidableInferface(collidableBaseBehaviorFactory.createBehavior());
         }

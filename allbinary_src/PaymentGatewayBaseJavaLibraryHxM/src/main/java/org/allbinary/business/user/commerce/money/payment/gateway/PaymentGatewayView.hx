@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.allbinary.logic.StdUtil;
@@ -23,6 +23,8 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewayView implements DomNodeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -37,23 +39,23 @@ class PaymentGatewayView implements DomNodeInterface {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
-        final hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        final hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         return hashMap;
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, "toXmlNode");
             }
-            final hashMap : HashMap = new PaymentGatewayMapping(this.paymentGatewayInterface).toHashMap();
+            final hashMap : HashMap<Dynamic, Dynamic> = new PaymentGatewayMapping(this.paymentGatewayInterface).toHashMap();
             hashMap.putAll(this.toHashMap());
             final paymentGatewayNode : Node = ModDomHelper.createNodeWithValueNodes(document, Std.string(PaymentGatewayData.NAME), hashMap);
             return paymentGatewayNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode", e);
             }
             throw e;

@@ -26,12 +26,15 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.HttpContextView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UsersView extends HttpContextView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_UsersView : LogUtil;
     public var userVector : BasicArrayList = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_UsersView = LogUtil.getInstance();
     }
 
     public function toXmlNode(document : Document) : Node {
@@ -44,13 +47,13 @@ class UsersView extends HttpContextView implements DomNodeInterface {
                     var node : Node = new UserDomNode(userInterface).toXmlNode(document);
                     usersNode.appendChild(node);
                 } else {
-                    this.logUtil.putF("UserHelper", this, "toXmlNode");
+                    this.logUtil_UsersView.putF("UserHelper", this, "toXmlNode");
                 }
             }
             return usersNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_UsersView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             return null;
         }
@@ -61,13 +64,13 @@ class UsersView extends HttpContextView implements DomNodeInterface {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_UsersView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

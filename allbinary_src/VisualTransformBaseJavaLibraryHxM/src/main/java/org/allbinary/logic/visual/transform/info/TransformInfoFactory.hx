@@ -20,7 +20,7 @@ class TransformInfoFactory {
     public function new() {
     }
 
-    public function getInstance() : TransformInfoInterface {
+    public function getInstanceFor() : TransformInfoInterface {
         return null;
     }
 

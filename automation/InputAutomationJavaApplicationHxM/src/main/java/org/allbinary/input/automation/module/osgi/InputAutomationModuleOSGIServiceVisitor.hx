@@ -30,11 +30,21 @@ class InputAutomationModuleOSGIServiceVisitor implements OSGIServiceVisitorInter
     public function new() {
     }
 
-    public function visit(anyType : Any) : Any {
+    public function visit(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.visit_Any(args[0]);
+        }
+        if (args.length == 1) {
+            return this.visit_OSGIServiceInterface(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: visit");
+    }
+
+    public function visit_Any(anyType : Any) : Any {
         return this.visit((cast anyType : OSGIServiceInterface));
     }
 
-    public function visit(osgiServiceInterface : OSGIServiceInterface) : Null<Bool> {
+    public function visit_OSGIServiceInterface(osgiServiceInterface : OSGIServiceInterface) : Null<Bool> {
         try {
             final inputAutomationModuleService : InputAutomationModuleService = (cast osgiServiceInterface : InputAutomationModuleService);
             final inputAutomationModuleInterfaceArray : haxe.ds.Vector<InputAutomationModuleFactoryInterface> = inputAutomationModuleService.getInputAutomationModuleInterfaceArray();

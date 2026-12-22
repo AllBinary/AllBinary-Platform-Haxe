@@ -22,6 +22,6 @@ class ImageOutputData {
     public function new() {
     }
 
-    public static final SAVE_PATH : String = new StringMaker().append(System.getProperty("user.dir")).appendchar(FilePathData.getInstance().SEPARATORCHAR).append("saves").appendchar(FilePathData.getInstance().SEPARATORCHAR).toString();
+    public static final SAVE_PATH : String = Std.string(new StringMaker().append(System.getProperty("user.dir")).appendchar(FilePathData.getInstance().SEPARATORCHAR).append("saves").appendchar(FilePathData.getInstance().SEPARATORCHAR));
 }
 

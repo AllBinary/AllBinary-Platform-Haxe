@@ -41,7 +41,7 @@ class UserTag extends TableTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 return super.doStartTag();

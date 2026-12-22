@@ -15,19 +15,22 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.BillingAddressHelperFactory;
 import org.allbinary.business.user.address.BillingAddressData;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BillingAddressTag extends TableTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_BillingAddressTag : LogUtil;
     private var value : String = null;
     public function new() {
         super();
+        this.logUtil_BillingAddressTag = LogUtil.getInstance();
         this.setTagHelperFactory(new BillingAddressHelperFactory());
         this.setTagRequestHelperFactory(new BillingAddressHelperFactory());
     }
@@ -39,17 +42,17 @@ class BillingAddressTag extends TableTag {
     // throws LicensingException
     private function set() : String {
         try {
-            var anyType : Any = new BillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("set", null);
+            var anyType : Any = new BillingAddressHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "set");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set billing Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "set()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_BillingAddressTag.put(this.commonStrings.EXCEPTION, this, "set()", e);
             }
             return error;
         }
@@ -58,31 +61,31 @@ class BillingAddressTag extends TableTag {
     // throws LicensingException
     private function setToShippingAddress() : String {
         try {
-            var anyType : Any = new BillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext);
-            var addressHelperClass : Class<Dynamic> = Type.getClass(anyType);
-            var method : Method = addressHelperClass.getMethod("setToShippingAddress", null);
+            var anyType : Any = new BillingAddressHelperFactory().getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
+            var addressHelperClass : Class<Dynamic> = std.Type.getClass(anyType);
+            var method : Method = jre.lang.JavaClass.getMethod(addressHelperClass, "setToShippingAddress");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to Set Billing address to Shipping Address";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "setToShippingAddress()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_BillingAddressTag.put(this.commonStrings.EXCEPTION, this, "setToShippingAddress()", e);
             }
             return error;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if (this.getCommand().compareTo(BillingAddressData.SELECT) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), BillingAddressData.SELECT) == 0) {
                         this.set();
                         return this.EVAL_BODY_INCLUDE;
-                    } else if (this.getCommand().compareTo(BillingAddressData.SETTOSHIPPINGADDRESS) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), BillingAddressData.SETTOSHIPPINGADDRESS) == 0) {
                         this.setToShippingAddress();
                     } else {
                         return super.doStartTag();

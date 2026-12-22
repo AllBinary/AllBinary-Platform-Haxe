@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.globals;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.allbinary.logic.StdUtil;
@@ -28,8 +28,8 @@ class UrlGlobalsView implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
-        hashMap.put(UrlGlobalsData.WEBAPPPATH, org.allbinary.globals.URLGLOBALS.getWebappPath());
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+        hashMap.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath());
         var node : Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap);
         return node;
     }

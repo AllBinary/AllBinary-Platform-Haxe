@@ -22,11 +22,40 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //Used to correct user input for paths
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbPathUtilOld {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbPathUtilOld();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : AbPathUtilOld = new AbPathUtilOld();
+    #if cpp
+    private static var jvalue_instance : AbPathUtilOld;
+    private static function get_instance() : AbPathUtilOld { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbPathUtilOld
+    #else
+    private static final instance : AbPathUtilOld = new AbPathUtilOld()
+    #end
+    ;
     public static function getInstance() : AbPathUtilOld {
         return AbPathUtilOld.instance;
     }
@@ -67,7 +96,7 @@ class AbPathUtilOld {
         }
         var beginIndex : Int = filePath.length - AbPathUtilOld.MIN;
         var extension : String = filePath.substring(beginIndex + 1);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("FileExtension: " + extension, this, "getExtension()");
         }
         return extension;
@@ -103,7 +132,7 @@ class AbPathUtilOld {
         }
         var endIndex : Int = filePath.length - AbPathUtilOld.MIN;
         var pathWithoutExtension : String = filePath.substring(0, endIndex);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("FileWithoutExtension: " + pathWithoutExtension, this, "getWithoutExtension()");
         }
         return pathWithoutExtension;
@@ -156,7 +185,7 @@ class AbPathUtilOld {
             return this.abPathData.SEPARATOR;
         }
         if (path.indexOf("\\") >= 0) {
-            path = StringTools.replace(path, "\\".code, this.abPathData.SEPARATORCHAR);
+            path = StringTools.replace(path, jre.lang.JavaString.text("\\".code), jre.lang.JavaString.text(this.abPathData.SEPARATORCHAR));
         }
         return path;
     }

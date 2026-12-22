@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
-//import java.util.HashMap;
+import jre.lang.reflect.Method;
+import jre.util.HashMap;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.BasketHelperFactory;
 import admin.taghelpers.BasketRequestHelperFactory;
@@ -27,14 +27,17 @@ import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import tags.CustomTagSupport;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasketTag extends CustomTagSupport {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var command : String = null;
     private var storeName : String = null;
-    private var propertiesHashMap : HashMap = null;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic> = null;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     public function setCommand(command : String) : Void {
@@ -48,14 +51,14 @@ class BasketTag extends CustomTagSupport {
     // throws LicensingException
     private function isBasketEmpty() : Bool {
         try {
-            var anyType : Any = new BasketHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("isBasketEmpty", null);
+            var anyType : Any = new BasketHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "isBasketEmpty");
             var emptyBoolean : Null<Bool> = (cast method.invoke(anyType, null) : Null<Bool>);
             return emptyBoolean;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isBasketEmpty()", e);
             }
             return true;
@@ -65,15 +68,15 @@ class BasketTag extends CustomTagSupport {
     // throws LicensingException
     private function addItemToBasket() : Bool {
         try {
-            var anyType : Any = new BasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("addItemToBasket", null);
+            var anyType : Any = new BasketRequestHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "addItemToBasket");
             var emptyBoolean : Null<Bool> = (cast method.invoke(anyType, null) : Null<Bool>);
             return emptyBoolean;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add item from Basket";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "addItemToBasket()", e);
             }
             return false;
@@ -83,15 +86,15 @@ class BasketTag extends CustomTagSupport {
     // throws LicensingException
     private function removeItemFromBasket() : Bool {
         try {
-            var anyType : Any = new BasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("removeItemFromBasket", null);
+            var anyType : Any = new BasketRequestHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "removeItemFromBasket");
             var emptyBoolean : Null<Bool> = (cast method.invoke(anyType, null) : Null<Bool>);
             return emptyBoolean;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to remove item from Basket";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeItemFromBasket()", e);
             }
             return false;
@@ -101,15 +104,15 @@ class BasketTag extends CustomTagSupport {
     // throws LicensingException
     private function adjustBasket() : Bool {
         try {
-            var anyType : Any = new BasketRequestHelperFactory().getInstance(this.propertiesHashMap, this.pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("adjustBasket", null);
+            var anyType : Any = new BasketRequestHelperFactory().getInstanceFor(this.propertiesHashMap, this.pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "adjustBasket");
             var emptyBoolean : Null<Bool> = (cast method.invoke(anyType, null) : Null<Bool>);
             return emptyBoolean;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to Adjust Basket";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "adjustBasket()", e);
             }
             return false;

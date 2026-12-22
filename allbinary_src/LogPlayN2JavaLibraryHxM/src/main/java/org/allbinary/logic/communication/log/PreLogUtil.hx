@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.log;
 
-import jsinterop.annotations.JsType;
+//import jsinterop.annotations.JsType;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
@@ -32,7 +32,7 @@ class PreLogUtil {
         if (className == null) {
             className = CommonStrings.getInstance().EMPTY;
         }
-        className = new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)).toString();
+        className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
         PlayN.getInstance().log().debug(PreLogUtil.LOG_SUCCESS + message);
     }
@@ -43,7 +43,7 @@ class PreLogUtil {
         if (className == null) {
             className = CommonStrings.getInstance().EMPTY;
         }
-        className = new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)).toString();
+        className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
         PlayN.getInstance().log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
     }
@@ -58,7 +58,7 @@ class PreLogUtil {
         PlayN.getInstance().log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
     }
 
-    public static function getClassName(anyType : Any) : String;
+    public static function getClassName(anyType : Any) : String { throw new jre.lang.UnsupportedOperationException("native method getClassName");}
 
 }
 

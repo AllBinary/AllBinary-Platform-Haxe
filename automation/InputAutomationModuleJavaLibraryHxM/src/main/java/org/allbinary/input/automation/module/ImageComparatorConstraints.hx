@@ -40,10 +40,20 @@ class ImageComparatorConstraints implements ImageComparatorConstraintsInterface 
     }
 
     public function isColorAllowed(frame : Int, point : GPoint, color : Color) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
-    public function isCollisionWithAvoidRectangles(rectangle : Rectangle) : Bool {
+    public function isCollisionWithAvoidRectangles(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Rectangle)) {
+            return this.isCollisionWithAvoidRectangles_Rectangle(args[0]);
+        }
+        if (args.length == 1) {
+            return this.isCollisionWithAvoidRectangles_GPoint(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isCollisionWithAvoidRectangles");
+    }
+
+    public function isCollisionWithAvoidRectangles_Rectangle(rectangle : Rectangle) : Bool {
         var isCollsionWithAvoidRectangles : Bool = false;
         final avoidVector : BasicArrayList = this.getAvoidVector();
         final size : Int = avoidVector.size();
@@ -56,7 +66,7 @@ class ImageComparatorConstraints implements ImageComparatorConstraintsInterface 
         return isCollsionWithAvoidRectangles;
     }
 
-    public function isCollisionWithAvoidRectangles(point : GPoint) : Bool {
+    public function isCollisionWithAvoidRectangles_GPoint(point : GPoint) : Bool {
         var isCollsionWithAvoidRectangles : Bool = false;
         final avoidVector : BasicArrayList = this.getAvoidVector();
         final size : Int = avoidVector.size();
@@ -83,7 +93,7 @@ class ImageComparatorConstraints implements ImageComparatorConstraintsInterface 
     }
 
     public function isFrameAllowed(frame : Int) : Bool {
-        var remainder : Int = ((frame + 1) % this.doImageComparisonEveryNthFrame);
+        var remainder : Int = (jre.lang.JavaMath.irem((frame + 1), this.doImageComparisonEveryNthFrame));
         this.logUtil.putF(" Frame: " + frame + " remainder: " + remainder + " this.doImageComparisonEveryNthFrame: " + this.doImageComparisonEveryNthFrame, this, "isCollisionWithAvoidRectangles");
         if (remainder == 0) {
             return true;
@@ -94,7 +104,7 @@ class ImageComparatorConstraints implements ImageComparatorConstraintsInterface 
 
     // throws Exception
     public function isImageValid(bufferedImage : BufferedImage) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function log() : Void {

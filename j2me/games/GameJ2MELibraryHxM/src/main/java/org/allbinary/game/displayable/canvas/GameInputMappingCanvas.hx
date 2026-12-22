@@ -80,14 +80,16 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     private final helpPaintable : InputMappingHelpPaintable;
     public final colorFillPaintable : ColorFillBasePaintable;
     private final inputMapping : PersistentInputMapping;
-    private final NONE : GameKey = GameKeyFactory.getInstance().NONE;
+    private final NONE : GameKey;
     private final abeClientInformation : AbeClientInformationInterface;
     private var selectedGameKey : GameKey;
     private var selectedInput : Input;
     public function new(abeClientInformation : AbeClientInformationInterface, commandListener : CommandListener, allBinaryGameLayerManager : AllBinaryGameLayerManager, helpPaintable : HelpPaintable) {
         super(commandListener, GameInputMappingCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor());
+        this.NONE = GameKeyFactory.getInstance().NONE;
         this.selectedGameKey = this.NONE;
         this.selectedInput = this.NONE;
+        this.inputFactory = InputFactory.getInstance();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         if (helpPaintable == null) {
             throw new jre.lang.JavaException("Help Paintable Exception");
@@ -133,7 +135,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
         super.keyPressedByDevice(keyCode, 0);
     }
 
-    private final inputFactory : InputFactory = InputFactory.getInstance();
+    private final inputFactory : InputFactory;
     private function addGameKey(keyCode : Int, repeated : Bool) : Void {
         try {
             this.logUtil.putF(Std.string(new StringMaker().append("Raw Device Key Code: ").append(StringTools.hex(keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT);

@@ -23,10 +23,11 @@ import org.allbinary.graphics.form.ScrollSelectionForm;
 import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface;
 
 class AdvancedRTSLayerFormFactory extends RTSLayerFormFactory {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final scrollSelectionForm : ScrollSelectionForm;
     public function new(label : String, itemArrayFactoryInterface : ItemArraySingletonFactoryInterface) {
         super();
+        this.logUtil = LogUtil.getInstance();
         var scrollSelectionForm : ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm();
         try {
             final items : haxe.ds.Vector<ABCustomItem> = itemArrayFactoryInterface.getItems();

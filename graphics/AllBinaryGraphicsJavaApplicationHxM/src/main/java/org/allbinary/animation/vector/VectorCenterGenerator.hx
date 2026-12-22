@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.vector;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface;
 import org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem;
@@ -42,13 +42,13 @@ class VectorCenterGenerator {
     }
 
     // throws Exception
-    public function calculate(hashMap : HashMap) : Void {
+    public function calculate(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         final graphicItemArray : haxe.ds.Vector<Any> = hashMap.keySet().toArray();
         final size : Int = graphicItemArray.length;
         for (index in 0...size) {
             var item : GraphicItemInterface = (cast hashMap.get(graphicItemArray[index]) : GraphicItemInterface);
             if (item.getName() == LinesGraphicItem.getStaticName()) {
-                this.getInstance(item.getPointsInterface().getPoints());
+                this.getInstanceFor(item.getPointsInterface().getPoints());
             }
         }
         this.logUtil.putF("minX: " + this.minX + " minY: " + this.minY + " maxX: " + this.maxX + " maxY: " + this.maxY, this, this.commonStrings.GET_INSTANCE);
@@ -69,7 +69,7 @@ class VectorCenterGenerator {
     }
 
     // throws Exception
-    public function transform(hashMap : HashMap) : Void {
+    public function transform(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.calculate(hashMap);
         this.logUtil.putF(Std.string(new StringMaker().append(" dx: ").appendint(this.dx).append(" dy: ").appendint(this.dy)), this, this.commonStrings.GET_INSTANCE);
         final graphicItemArray : haxe.ds.Vector<Any> = hashMap.keySet().toArray();
@@ -84,7 +84,7 @@ class VectorCenterGenerator {
     }
 
     // throws Exception
-    private function getInstance(pointVector : BasicArrayList) : Void {
+    private function getInstanceFor(pointVector : BasicArrayList) : Void {
         try {
             final size : Int = pointVector.size();
             for (index in 0...size) {

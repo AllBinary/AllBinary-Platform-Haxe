@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.ftp.configuration;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -25,7 +25,19 @@ import org.w3c.dom.NodeList;
 
 class FtpConfigurationView implements DomNodeInterface {
     private var ftpConfigurationInterface : FtpConfigurationInterface = null;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(FtpConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newFtpConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final ftpConfigurationInterface : FtpConfigurationInterface = args[0];
+            this._newFtpConfigurationView1(ftpConfigurationInterface);
+        }
+    }
+
+    private function _newFtpConfigurationView0(node : Node) : Void {
         this.setFtpConfigurationInterface((cast new FtpConfiguration() : FtpConfigurationInterface));
         var chileNodeList : NodeList = node.getChildNodes();
         var server : String = DomNodeHelper.getTextNodeValue(FtpConfigurationData.SERVER, chileNodeList);
@@ -38,15 +50,14 @@ class FtpConfigurationView implements DomNodeInterface {
         this.getFtpConfigurationInterface().setPath(path);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(ftpConfigurationInterface : FtpConfigurationInterface) {
+    private function _newFtpConfigurationView1(ftpConfigurationInterface : FtpConfigurationInterface) : Void {
         this.setFtpConfigurationInterface(ftpConfigurationInterface);
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var ftpConfigurationMapping : FtpConfigurationMapping = new FtpConfigurationMapping(this.getFtpConfigurationInterface());
-        var hashMap : HashMap = ftpConfigurationMapping.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = ftpConfigurationMapping.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.NAME, hashMap);
         return node;
     }

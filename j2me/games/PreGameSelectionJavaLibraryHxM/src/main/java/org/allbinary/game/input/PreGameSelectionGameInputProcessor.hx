@@ -35,16 +35,18 @@ import org.allbinary.thread.ThreadObjectUtil;
 import org.allbinary.time.TimeDelayHelper;
 
 @:allow(org.allbinary.game.input) class PreGameSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface implements PlayerGameInputCompositeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final gameCanvas : AllBinaryGameCanvas;
     private final preGameSelectorPaintable : PreGameSelectorPaintable;
-    private final inputTimeHelper : TimeDelayHelper = new TimeDelayHelper(650);
+    private final inputTimeHelper : TimeDelayHelper;
     private final nextGameState : GameState;
     private final playerGameInput : PlayerGameInput;
     private final lockedIndex : Int;
     private final abRunnable : ABRunnable;
     public function new(gameCanvas : AllBinaryGameCanvas, preGameSelectorPaintable : PreGameSelectorPaintable, nextGameState : GameState, lockedIndex : Int) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.inputTimeHelper = new TimeDelayHelper(650);
         this.abRunnable = new PGSGIP_PreGameSelectionRunnable_11lv34b(this, this);
         this.gameCanvas = gameCanvas;
         this.preGameSelectorPaintable = preGameSelectorPaintable;

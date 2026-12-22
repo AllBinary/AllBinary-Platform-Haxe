@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.canvas;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.animation.vector.VectorCenterGenerator;
 import org.allbinary.dom.DomHelper;
 import org.allbinary.graphics.GPoint;
@@ -28,9 +28,10 @@ import org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Node;
+import org.w3c.dom.Document;
 
 class CanvasDom {
-    private final graphicsStrings : GraphicsStrings = GraphicsStrings.getInstance();
+    private var graphicsStrings : GraphicsStrings = GraphicsStrings.getInstance();
     public static final FRAME : String = "frame";
     public static final ROTATE : String = "rotate";
     public static final SIZE : String = "size";
@@ -42,58 +43,69 @@ class CanvasDom {
     public static final POSSIBLE : String = "possible";
     public static final GRAPHICITEMS : String = "graphicItems";
     public static final REAL_SIZE : String = "realSize";
-    private var graphicItemHashMap : HashMap;
+    private var graphicItemHashMap : HashMap<Dynamic, Dynamic>;
     private var angle : Float;
     private var dimension : IntegerDimension;
-    private final grid : Grid;
-    public function new(canvasNode : Node) {
+    private var grid : Grid;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CanvasDom);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final canvasNode : Node = args[0];
+            this._newCanvasDom0(canvasNode);
+        }
+        else if (args.length == 1) {
+            final canvasJPanel : CanvasJPanel = args[0];
+            this._newCanvasDom1(canvasJPanel);
+        }
+    }
+
+    private function _newCanvasDom0(canvasNode : Node) : Void {
         this.grid = new Grid();
         this.grid.grid = PointFactory.getInstance().createXY(0, 0);
         this.dimension = new IntegerDimension(0, 0);
         var name : String = canvasNode.getNodeName();
         if (Reflect.compare(name, CanvasDom.FRAME) == 0) {
             this.graphicItemHashMap = StdUtil.getInstance().createHashMap();
-            var angleNode : Node = DomHelper.getInstance().searchNodeList(this.ROTATE, canvasNode.getChildNodes());
+            var angleNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.ROTATE, canvasNode.getChildNodes());
             var angleTextNode : Node = angleNode.getFirstChild();
-            var angle : Float = angleTextNode.getNodeValue();
+            var angle : Float = jre.lang.JavaObject.doubleValue(angleTextNode.getNodeValue());
             this.setAngle(angle);
-            var sizeNode : Node = DomHelper.getInstance().searchNodeList(this.SIZE, canvasNode.getChildNodes());
-            var xNode : Node = DomHelper.getInstance().searchNodeList(this.X, sizeNode.getChildNodes());
+            var sizeNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.SIZE, canvasNode.getChildNodes());
+            var xNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.X, sizeNode.getChildNodes());
             var xTextNode : Node = xNode.getFirstChild();
-            var x : Int = Std.int(xTextNode.getNodeValue());
-            var yNode : Node = DomHelper.getInstance().searchNodeList(this.Y, sizeNode.getChildNodes());
+            var x : Int = jre.lang.JavaObject.intValue(xTextNode.getNodeValue());
+            var yNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.Y, sizeNode.getChildNodes());
             var yTextNode : Node = yNode.getFirstChild();
-            var y : Int = Std.int(yTextNode.getNodeValue());
+            var y : Int = jre.lang.JavaObject.intValue(yTextNode.getNodeValue());
             this.setWorkArea(x, y);
-            var zoomNode : Node = DomHelper.getInstance().searchNodeList(this.ZOOM, canvasNode.getChildNodes());
+            var zoomNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.ZOOM, canvasNode.getChildNodes());
             var zoomTextNode : Node = zoomNode.getFirstChild();
-            this.grid.setZoom(Std.int(zoomTextNode.getNodeValue()));
-            var gridNode : Node = DomHelper.getInstance().searchNodeList(this.GRID, canvasNode.getChildNodes());
-            var gridSizeNode : Node = DomHelper.getInstance().searchNodeList(this.SIZE, gridNode.getChildNodes());
-            var gridXNode : Node = DomHelper.getInstance().searchNodeList(this.X, gridSizeNode.getChildNodes());
+            this.grid.setZoom(jre.lang.JavaObject.intValue(zoomTextNode.getNodeValue()));
+            var gridNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.GRID, canvasNode.getChildNodes());
+            var gridSizeNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.SIZE, gridNode.getChildNodes());
+            var gridXNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.X, gridSizeNode.getChildNodes());
             var gridXTextNode : Node = gridXNode.getFirstChild();
-            var gridX : Int = Std.int(gridXTextNode.getNodeValue());
-            var gridYNode : Node = DomHelper.getInstance().searchNodeList(this.Y, gridSizeNode.getChildNodes());
+            var gridX : Int = jre.lang.JavaObject.intValue(gridXTextNode.getNodeValue());
+            var gridYNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.Y, gridSizeNode.getChildNodes());
             var gridYTextNode : Node = gridYNode.getFirstChild();
-            var gridY : Int = Std.int(gridYTextNode.getNodeValue());
+            var gridY : Int = jre.lang.JavaObject.intValue(gridYTextNode.getNodeValue());
             this.setGrid(gridX, gridY);
-            var enableNode : Node = DomHelper.getInstance().searchNodeList(this.ENABLED, gridNode.getChildNodes());
+            var enableNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.ENABLED, gridNode.getChildNodes());
             var enableTextNode : Node = enableNode.getFirstChild();
-            this.grid.showGrid(enableTextNode.getNodeValue());
-            var possibleNode : Node = DomHelper.getInstance().searchNodeList(this.POSSIBLE, gridNode.getChildNodes());
+            this.grid.showGrid(jre.lang.JavaObject.booleanValue(enableTextNode.getNodeValue()));
+            var possibleNode : Node = DomHelper.getInstance().searchNodeList(CanvasDom.POSSIBLE, gridNode.getChildNodes());
             var possibleTextNode : Node = possibleNode.getFirstChild();
-            this.grid.isGridPossible = possibleTextNode.getNodeValue();
-            var graphicItemNodeList : BasicArrayList = DomHelper.getInstance().getChildrenWithoutTextNodes(this.GRAPHICITEMS, canvasNode.getChildNodes());
+            this.grid.isGridPossibleField = jre.lang.JavaObject.booleanValue(possibleTextNode.getNodeValue());
+            var graphicItemNodeList : BasicArrayList = DomHelper.getInstance().getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode.getChildNodes());
             if (graphicItemNodeList != null) {
-                this.graphicItemHashMap = GraphicItemFactory.getInstance().getInstance(graphicItemNodeList);
+                this.graphicItemHashMap = GraphicItemFactory.getInstance().getInstanceFor(graphicItemNodeList);
             }
         } else {
-            throw new haxe.Exception("Frame Element Not Found but Found: " + name);
+            throw new jre.lang.JavaException("Frame Element Not Found but Found: " + name);
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(canvasJPanel : CanvasJPanel) {
+    private function _newCanvasDom1(canvasJPanel : CanvasJPanel) : Void {
         this.angle = canvasJPanel.getAngle();
         this.graphicItemHashMap = canvasJPanel.getGraphicItemHashMap();
         this.dimension = canvasJPanel.getCanvasDimension();
@@ -105,7 +117,7 @@ class CanvasDom {
         return this.angle;
     }
 
-    public function getGraphicItemHashMap() : HashMap {
+    public function getGraphicItemHashMap() : HashMap<Dynamic, Dynamic> {
         return this.graphicItemHashMap;
     }
 
@@ -124,12 +136,12 @@ class CanvasDom {
     }
 
     private function getPointNode(point : GPoint, pointName : String) : Node {
-        var document : org.w3c.dom.Document = WorkAreaJPanel.getDocument();
+        var document : Document = WorkAreaJPanel.getDocument();
         var pointNode : Node = (cast document.createElement(pointName) : Node);
-        var xNode : Node = (cast document.createElement(this.X) : Node);
+        var xNode : Node = (cast document.createElement(CanvasDom.X) : Node);
         var xTextNode : Node = (cast document.createTextNode(Std.string(point.getX())) : Node);
         xNode.appendChild(xTextNode);
-        var yNode : Node = (cast document.createElement(this.Y) : Node);
+        var yNode : Node = (cast document.createElement(CanvasDom.Y) : Node);
         var yTextNode : Node = (cast document.createTextNode(Std.string(point.getY())) : Node);
         yNode.appendChild(yTextNode);
         pointNode.appendChild(xNode);
@@ -139,23 +151,23 @@ class CanvasDom {
 
     // throws Exception
     public function toDom() : Node {
-        var document : org.w3c.dom.Document = WorkAreaJPanel.getDocument();
-        var frameNode : Node = (cast document.createElement(this.FRAME) : Node);
-        var angleNode : Node = (cast document.createElement(this.ROTATE) : Node);
+        var document : Document = WorkAreaJPanel.getDocument();
+        var frameNode : Node = (cast document.createElement(CanvasDom.FRAME) : Node);
+        var angleNode : Node = (cast document.createElement(CanvasDom.ROTATE) : Node);
         var angleTextNode : Node = (cast document.createTextNode(Std.string(this.getAngle())) : Node);
         angleNode.appendChild(angleTextNode);
-        var sizeNode : Node = (cast this.getPointNode(PointFactory.getInstance().createXY(this.getDimension().getWidth(), this.getDimension().getHeight()), this.SIZE) : Node);
-        var zoomNode : Node = (cast document.createElement(this.ZOOM) : Node);
+        var sizeNode : Node = (cast this.getPointNode(PointFactory.getInstance().createXY(this.getDimension().getWidth(), this.getDimension().getHeight()), CanvasDom.SIZE) : Node);
+        var zoomNode : Node = (cast document.createElement(CanvasDom.ZOOM) : Node);
         var zoomTextNode : Node = (cast document.createTextNode(Std.string(this.getGrid().getZoom())) : Node);
         zoomNode.appendChild(zoomTextNode);
-        var gridNode : Node = (cast document.createElement(this.GRID) : Node);
-        var gridSizeNode : Node = (cast this.getPointNode(this.getGrid().grid, this.SIZE) : Node);
+        var gridNode : Node = (cast document.createElement(CanvasDom.GRID) : Node);
+        var gridSizeNode : Node = (cast this.getPointNode(this.getGrid().grid, CanvasDom.SIZE) : Node);
         gridNode.appendChild(gridSizeNode);
-        var enableNode : Node = (cast document.createElement(this.ENABLED) : Node);
+        var enableNode : Node = (cast document.createElement(CanvasDom.ENABLED) : Node);
         var enableTextNode : Node = (cast document.createTextNode(Std.string(this.getGrid().isGridOn())) : Node);
         enableNode.appendChild(enableTextNode);
         gridNode.appendChild(enableNode);
-        var possibleNode : Node = (cast document.createElement(this.POSSIBLE) : Node);
+        var possibleNode : Node = (cast document.createElement(CanvasDom.POSSIBLE) : Node);
         var possibleTextNode : Node = (cast document.createTextNode(Std.string(this.getGrid().isGridPossible())) : Node);
         possibleNode.appendChild(possibleTextNode);
         gridNode.appendChild(possibleNode);
@@ -175,7 +187,7 @@ class CanvasDom {
         frameNode.appendChild(zoomNode);
         frameNode.appendChild(gridNode);
         frameNode.appendChild(realSizeNode);
-        var graphicItemNode : Node = (cast document.createElement(this.GRAPHICITEMS) : Node);
+        var graphicItemNode : Node = (cast document.createElement(CanvasDom.GRAPHICITEMS) : Node);
         final graphicItemArray : haxe.ds.Vector<Any> = this.getGraphicItemHashMap().keySet().toArray();
         final size : Int = graphicItemArray.length;
         for (index in 0...size) {

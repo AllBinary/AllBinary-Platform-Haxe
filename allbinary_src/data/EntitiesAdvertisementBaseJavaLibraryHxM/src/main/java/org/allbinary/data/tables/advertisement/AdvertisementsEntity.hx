@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.advertisement;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.DynamicObjectData;
@@ -28,46 +28,59 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AdvertisementsEntity extends AbSqlBean implements AdvertisementsEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "advertisements";
+    public final logUtil_AdvertisementsEntity : LogUtil;
+    public final tableName_AdvertisementsEntity : String = "advertisements";
     private final _INDEX : String = "_index";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_AdvertisementsEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_AdvertisementsEntity);
     }
 
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(EntryData.getInstance().ID, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AdvertisementsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AdvertisementsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
 
-    public function get(storeName : String) : BasicArrayList {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+    public function get(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.get_String(args[0]);
+        }
+        if (args.length == 2) {
+            return this.get_String_String(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: get");
+    }
+
+    public function get_String(storeName : String) : BasicArrayList {
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName);
         var hashMapVector : BasicArrayList = super.getRows(keysAndValues);
         var vector : BasicArrayList = new BasicArrayListD();
         final size : Int = hashMapVector.size();
         for (index in 0...size) {
-            var hashMap : HashMap = (cast hashMapVector.get(index) : HashMap);
+            var hashMap : HashMap<Dynamic, Dynamic> = (cast hashMapVector.get(index) : HashMap<Dynamic, Dynamic>);
         }
         return vector;
     }
 
-    public function get(storeName : String, advertismentName : String) : AdvertisementInterface {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+    public function get_String_String(storeName : String, advertismentName : String) : AdvertisementInterface {
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName);
         keysAndValues.put(AdvertisementData.getInstance().NAME, advertismentName);
-        var hashMap : HashMap = super.getRow(keysAndValues);
+        var hashMap : HashMap<Dynamic, Dynamic> = super.getRow(keysAndValues);
         return null;
     }
 
@@ -80,21 +93,28 @@ class AdvertisementsEntity extends AbSqlBean implements AdvertisementsEntityInte
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         var returnStr : String = super.createTable(this.createTableStatement());
         return returnStr;
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(EntryData.getInstance().ID, (cast updatedValues.get(EntryData.getInstance().ID) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
 }

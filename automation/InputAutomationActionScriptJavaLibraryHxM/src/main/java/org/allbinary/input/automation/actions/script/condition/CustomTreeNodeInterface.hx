@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition;
 
-//import javax.swing.*;
+//import javax.swing.JPopupMenu;
 //import javax.swing.tree.MutableTreeNode;
 
 interface CustomTreeNodeInterface extends MutableTreeNode {

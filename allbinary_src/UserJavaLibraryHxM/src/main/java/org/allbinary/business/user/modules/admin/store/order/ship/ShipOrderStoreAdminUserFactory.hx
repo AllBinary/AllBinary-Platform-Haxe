@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.admin.store.order.ship;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.UserFactoryInterface;
 import org.allbinary.business.user.UserInterface;
 
@@ -23,13 +23,23 @@ class ShipOrderStoreAdminUserFactory implements UserFactoryInterface {
     public function new() {
     }
 
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.getInstanceFor_();
+        }
+        if (args.length == 1) {
+            return this.getInstanceFor_HashMap(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public function getInstance() : UserInterface {
+    public function getInstanceFor_() : UserInterface {
         return new ShipOrderStoreAdminUser();
     }
 
     // throws Exception
-    public function getInstance(hashMap : HashMap) : UserInterface {
+    public function getInstanceFor_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : UserInterface {
         return new ShipOrderStoreAdminUser(hashMap);
     }
 

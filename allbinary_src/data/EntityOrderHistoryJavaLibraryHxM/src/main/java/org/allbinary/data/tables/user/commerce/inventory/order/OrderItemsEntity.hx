@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.order;
 
-//import java.util.HashMap;
-//import java.util.ListIterator;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.ListIterator;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -43,21 +43,37 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
-    public final tableName : String = "orderitems";
+    public final logUtil_OrderItemsEntity : LogUtil;
+    public final basicItemData : BasicItemData;
+    public final tableName_OrderItemsEntity : String = "orderitems";
     public function new() {
         super(new HistoryDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_OrderItemsEntity = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
+        this.setTableName(this.tableName_OrderItemsEntity);
     }
 
-    public function insert(userName : String, order : OrderInterface) : Void {
+    public override function insert(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], OrderInterface)) {
+            this.insert_String_OrderInterface(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+            this.insert_BasicArrayList(args[0]);
+            return null;
+        }
+        return super.insert(...args);
+    }
+
+    public function insert_String_OrderInterface(userName : String, order : OrderInterface) : Void {
         var vector : BasicArrayList = new BasicArrayListD();
         try {
             var basket : BasketInterface = order.getBasket();
-            var items : Set = basket.getIds();
+            var items : Set<Dynamic> = basket.getIds();
             final ZERO_STRING : String = TableDataFactory.getInstance().ZERO_STRING;
             final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
             var inventoryEntity : InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance();
@@ -112,27 +128,27 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
                 vector.add(ZERO_STRING);
                 this.insert(vector);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF("Command Success Added: " + items.size(), this, INSERT);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderItemsEntity.putF("Command Success Added: " + items.size(), this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put("Command Failed: " + Std.string(vector), this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderItemsEntity.put("Command Failed: " + Std.string(vector), this, INSERT, e);
             }
         }
     }
 
     public function setStatus(orderId : String, groupId : String, status : String) : Void {
         try {
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var updateHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var updateHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereHashMap.put(OrderData.ID, orderId);
             whereHashMap.put(ShippingMethodData.GROUP, groupId);
             updateHashMap.put(OrderHistoryData.STATUS, status);
             super.updateWhere(whereHashMap, updateHashMap);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "setStatus", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "setStatus", e);
             }
         }
     }
@@ -149,8 +165,8 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "isEverythingShipped", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "isEverythingShipped", e);
             }
             return false;
         }
@@ -159,7 +175,7 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
     public function getBasketReview(orderId : String) : BasketReview {
         try {
             var basketReview : BasketReview = new BasketReview();
-            var keyValues : HashMap = StdUtil.getInstance().createHashMap();
+            var keyValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             keyValues.put(OrderData.ID, orderId);
             var items : BasicArrayList = super.getRows(keyValues);
             var entryData : EntryData = EntryData.getInstance();
@@ -168,7 +184,7 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
                 var itemsArray : haxe.ds.Vector<Any> = items.toArray();
                 var itemsSize : Int = itemsArray.length;
                 for (i in 0...itemsSize) {
-                    var itemHashMap : HashMap = (cast itemsArray[i] : HashMap);
+                    var itemHashMap : HashMap<Dynamic, Dynamic> = (cast itemsArray[i] : HashMap<Dynamic, Dynamic>);
                     itemHashMap.put(basicItemData.INBASKETS, EMPTY_STRING);
                     itemHashMap.put(entryData.ENABLE, EMPTY_STRING);
                     itemHashMap.put(entryData.TIMECREATED, EMPTY_STRING);
@@ -185,8 +201,8 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "getBasketReview", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "getBasketReview", e);
             }
             return null;
         }
@@ -196,7 +212,7 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
         var entryData : EntryData = EntryData.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("CREATE TABLE ");
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_OrderItemsEntity);
         stringBuffer.append(" (");
         stringBuffer.append(entryData.ID);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
@@ -290,16 +306,23 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
 }

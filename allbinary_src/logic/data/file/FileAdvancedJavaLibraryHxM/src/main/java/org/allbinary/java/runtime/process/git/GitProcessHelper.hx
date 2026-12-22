@@ -28,8 +28,35 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 
 //Do not use this instead just skip target, build, Application paths.
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GitProcessHelper {
-    private static final instance : GitProcessHelper = new GitProcessHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GitProcessHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GitProcessHelper;
+    private static function get_instance() : GitProcessHelper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GitProcessHelper
+    #else
+    private static final instance : GitProcessHelper = new GitProcessHelper()
+    #end
+    ;
     public static function getInstance() : GitProcessHelper {
         return GitProcessHelper.instance;
     }
@@ -65,12 +92,12 @@ class GitProcessHelper {
         if (exitCode != 0) {
             throw new IllegalStateException(Std.string(new StringMaker().append("git ls-files failed for ").append(rootAsString).append(" with exit code ").appendint(exitCode)));
         }
-        final files : List<String> = new ArrayList<Dynamic>();
+        final files : List<String> = new ArrayList();
         var start : Int = 0;
         var relativePath : String = null;
         for (index in 0...output.length) {
             if (output[index] == 0) {
-                relativePath = haxe.io.Bytes.ofData(output, start, index - start, StandardCharsets.UTF_8).toString();
+                relativePath = jre.lang.JavaString.fromBytes(output, start, index - start, StandardCharsets.UTF_8);
                 if (StringTools.endsWith(relativePath, suffix)) {
                     files.add(relativePath);
                 }

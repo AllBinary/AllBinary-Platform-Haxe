@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.game;
 
-//import java.awt.*;
+//import java.awt.Rectangle;
 import org.allbinary.input.automation.module.InputAutomationActionInterface;
 
 interface BasicGameInputAutomationActionInterface extends InputAutomationActionInterface {

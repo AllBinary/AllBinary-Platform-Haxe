@@ -18,8 +18,35 @@ package org.allbinary.media.graphics.geography.pathfinding;
 import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PathFindingNodeCostInfoFactoryBase implements PathFindingNodeCostInfoFactoryBaseInterface {
-    public static final NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE : PathFindingNodeCostInfoFactoryBase = new PathFindingNodeCostInfoFactoryBase();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = new PathFindingNodeCostInfoFactoryBase();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE : PathFindingNodeCostInfoFactoryBase;
+    private static function get_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE() : PathFindingNodeCostInfoFactoryBase { ensureJavaStaticFields(); return jvalue_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE; }
+    public static var NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(get, never) : PathFindingNodeCostInfoFactoryBase
+    #else
+    public static final NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE : PathFindingNodeCostInfoFactoryBase = new PathFindingNodeCostInfoFactoryBase()
+    #end
+    ;
     // throws Exception
     public function create(geographicMapInterface : BasicGeographicMap, comingFromGeographicMapCellPosition : GeographicMapCellPosition, geographicMapCellPosition : GeographicMapCellPosition, costFromStart : haxe.Int64, costToEnd : haxe.Int64) : Void {
         throw new jre.lang.JavaException();

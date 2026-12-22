@@ -18,8 +18,8 @@ package org.allbinary.input.gyro;
 import org.allbinary.canvas.Processor;
 
 class SingleSensorGameUpdateProcessor extends SensorGameUpdateProcessor {
-    private final accelerometerSensorUpdateProcessor : Processor = new AccelerometerSensorUpdateProcessor();
-    private final gyroSensorUpdateProcessor : Processor = new GyroSensorUpdateProcessor();
+    private final accelerometerSensorUpdateProcessor : Processor;
+    private final gyroSensorUpdateProcessor : Processor;
     // throws Exception
     public override function process(anyType : Any) : Void {
         this.setNoSensors();
@@ -31,6 +31,8 @@ class SingleSensorGameUpdateProcessor extends SensorGameUpdateProcessor {
 
     public function new() {
         super();
+        this.accelerometerSensorUpdateProcessor = new AccelerometerSensorUpdateProcessor();
+        this.gyroSensorUpdateProcessor = new GyroSensorUpdateProcessor();
     }
 }
 

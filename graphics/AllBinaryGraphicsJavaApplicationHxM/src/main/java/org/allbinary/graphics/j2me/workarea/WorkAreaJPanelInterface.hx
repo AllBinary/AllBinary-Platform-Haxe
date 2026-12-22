@@ -16,13 +16,16 @@
 package org.allbinary.graphics.j2me.workarea;
 
 import org.w3c.dom.Document;
+//import java.awt.event.KeyListener;
 
-interface WorkAreaJPanelInterface extends java.awt.event.KeyListener {
+interface WorkAreaJPanelInterface extends KeyListener {
     function getName() : String;
 
     function deselect() : Void;
 
-    function select() : Void;
+    function select(...args : Dynamic) : Dynamic;
+
+    function select_() : Void;
 
     function changeZoom(factor : Int) : Void;
 
@@ -31,8 +34,10 @@ interface WorkAreaJPanelInterface extends java.awt.event.KeyListener {
     // throws Exception
     function autoRotate(increments : Int, totalAngle : Int) : Void;
 
+    function autoExplode(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function autoExplode(numberOfFrames : Int, explodeType : Int) : Void;
+    function autoExplode_int_int(numberOfFrames : Int, explodeType : Int) : Void;
 
     // throws Exception
     function autoMirror() : Void;

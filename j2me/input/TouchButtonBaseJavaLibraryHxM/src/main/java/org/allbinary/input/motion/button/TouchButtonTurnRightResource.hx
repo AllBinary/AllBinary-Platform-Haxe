@@ -16,8 +16,35 @@
 package org.allbinary.input.motion.button;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TouchButtonTurnRightResource extends TouchButtonResource {
-    private static final instance : TouchButtonResource = new TouchButtonTurnRightResource();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TouchButtonTurnRightResource();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TouchButtonResource;
+    private static function get_instance() : TouchButtonResource { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TouchButtonResource
+    #else
+    private static final instance : TouchButtonResource = new TouchButtonTurnRightResource()
+    #end
+    ;
     public static function getInstance() : TouchButtonResource {
         return TouchButtonTurnRightResource.instance;
     }

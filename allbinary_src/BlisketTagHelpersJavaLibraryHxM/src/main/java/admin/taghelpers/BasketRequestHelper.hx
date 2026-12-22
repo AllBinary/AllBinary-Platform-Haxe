@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFront;
@@ -28,20 +28,24 @@ import org.allbinary.business.user.commerce.inventory.item.BasicItemData;
 import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasketRequestHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
+    public final logUtil : LogUtil;
+    public final basicItemData : BasicItemData;
     private final weblisketSession : WeblisketSession;
     private final storeFrontInterface : StoreFrontInterface = null;
-    private final propertiesHashMap : HashMap;
+    private final propertiesHashMap : HashMap<Dynamic, Dynamic>;
     private final pageContext : PageContext;
     private final request : HttpServletRequest;
     private var id : String = null;
     private var num : String = null;
     private final MAX : Int = 200;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
         this.propertiesHashMap = propertiesHashMap;
         this.pageContext = pageContext;
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
@@ -69,12 +73,12 @@ class BasketRequestHelper extends TagHelper {
                 }
                 basket.addItem(this.id, num);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully added item to Basket", this, "addItemToBasket()");
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "addItemToBasket()", e);
             }
             return false;
@@ -87,12 +91,12 @@ class BasketRequestHelper extends TagHelper {
                 var basket : BasketInterface = this.weblisketSession.getOrder().getBasket();
                 basket.removeItem(this.id);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully removed item from Basket", this, "removeItemFromBasket()");
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeItemFromBasket()", e);
             }
             return false;
@@ -105,12 +109,12 @@ class BasketRequestHelper extends TagHelper {
             if (this.id != null && this.num != null) {
                 basket.adjustItem(this.id, this.num);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfull Adjusted Basket", this, "adjustBasket()");
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "adjustBasket()", e);
             }
             return false;

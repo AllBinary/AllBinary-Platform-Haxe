@@ -41,13 +41,15 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
 class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
+    public final logUtil : LogUtil;
+    public final basicArrayListUtil : BasicArrayListUtil;
     public final ownerLayer : PathFindingLayerInterface;
     private var endList : BasicArrayList;
     private var paths : haxe.ds.Vector<haxe.ds.Vector<BasicArrayList>>;
     public function new(ownerLayer : PathFindingLayerInterface, sound : Sound) {
         super(sound);
+        this.logUtil = LogUtil.getInstance();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
         this.endList = this.basicArrayListUtil.getImmutableInstance();
         this.paths = this.basicArrayListUtil.NULL_ARRAY_OF_ARRAY;
         this.ownerLayer = ownerLayer;

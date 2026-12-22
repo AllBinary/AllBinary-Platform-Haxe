@@ -17,9 +17,10 @@ package org.allbinary.logic.system.loader;
 
 
 class NativeLibraryClassLoader extends ClassLoader {
-    private var message : String = "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries";
+    private var message : String;
     public function new(parent : ClassLoader) {
         super(parent);
+        this.message = "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries";
     }
 
 }

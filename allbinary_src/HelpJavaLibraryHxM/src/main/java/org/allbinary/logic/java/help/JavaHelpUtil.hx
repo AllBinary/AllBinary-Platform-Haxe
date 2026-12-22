@@ -15,21 +15,49 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.java.help;
 
-//import java.awt.*;
+//import java.awt.Point;
+import jre.awt.Dimension;
 //import java.awt.event.ActionEvent;
-//import java.io.File;
-//import java.net.URI;
-//import java.net.URL;
+import jre.io.File;
+import jre.net.URI;
+import jre.net.URL;
 //import javax.help.CSH;
 //import javax.help.HelpBroker;
 //import javax.help.HelpSet;
-//import javax.swing.*;
+//import javax.swing.JLabel;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class JavaHelpUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new JavaHelpUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : JavaHelpUtil = new JavaHelpUtil();
+    #if cpp
+    private static var jvalue_instance : JavaHelpUtil;
+    private static function get_instance() : JavaHelpUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : JavaHelpUtil
+    #else
+    private static final instance : JavaHelpUtil = new JavaHelpUtil()
+    #end
+    ;
     public static function getInstance() : JavaHelpUtil {
         return JavaHelpUtil.instance;
     }
@@ -41,7 +69,17 @@ class JavaHelpUtil {
     public function new() {
     }
 
-    public function getHelpSet(filePath : String) : HelpSet {
+    public function getHelpSet(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], String)) {
+            return this.getHelpSet_String(args[0]);
+        }
+        if (args.length == 1) {
+            return this.getHelpSet_URL(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getHelpSet");
+    }
+
+    public function getHelpSet_String(filePath : String) : HelpSet {
         try {
             var helpSetURI : URI = new File(filePath).toURI();
             var helpSetURL : URL = helpSetURI.toURL();
@@ -52,7 +90,7 @@ class JavaHelpUtil {
         }
     }
 
-    public function getHelpSet(url : URL) : HelpSet {
+    public function getHelpSet_URL(url : URL) : HelpSet {
         try {
             return new HelpSet(null, url);
         } catch (e : haxe.Exception) {
@@ -66,7 +104,7 @@ class JavaHelpUtil {
             var helpBroker : HelpBroker = helpSet.createHelpBroker();
             helpBroker.setLocation(this.point);
             helpBroker.setSize(this.dimension);
-            new CSH.DisplayHelpFromSource(helpBroker).actionPerformed(this.contextSensitiveHelpActionEvent);
+            new CSH_DisplayHelpFromSource(helpBroker).actionPerformed(this.contextSensitiveHelpActionEvent);
             this.logUtil.putF("CSH Action", getInstance(), "show");
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, getInstance(), "show", e);

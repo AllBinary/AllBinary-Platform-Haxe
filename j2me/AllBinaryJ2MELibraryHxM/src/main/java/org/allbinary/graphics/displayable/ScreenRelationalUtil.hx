@@ -58,11 +58,11 @@ class ScreenRelationalUtil {
     }
 
     public function getScaledHeight(aWidth : Int, aHeight : Int) : Int {
-        return Std.int((this.getScaleWH(aWidth, aHeight) * aHeight));
+        return jre.lang.JavaMath.d2i((this.getScaleWH(aWidth, aHeight) * aHeight));
     }
 
     public function getScaledHeightAdd(aWidth : Int, aHeight : Int, add : Int) : Int {
-        return Std.int((this.getScaleWHA(aWidth, aHeight, add) * aHeight));
+        return jre.lang.JavaMath.d2i((this.getScaleWHA(aWidth, aHeight, add) * aHeight));
     }
 
     public function new() {

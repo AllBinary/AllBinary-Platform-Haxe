@@ -19,8 +19,35 @@ import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.media.image.ImageModifierUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ModifierBaseProcessor {
-    private static final instance : ModifierBaseProcessor = new ModifierBaseProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ModifierBaseProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ModifierBaseProcessor;
+    private static function get_instance() : ModifierBaseProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ModifierBaseProcessor
+    #else
+    private static final instance : ModifierBaseProcessor = new ModifierBaseProcessor()
+    #end
+    ;
     public static function getInstance() : ModifierBaseProcessor {
         return ModifierBaseProcessor.instance;
     }

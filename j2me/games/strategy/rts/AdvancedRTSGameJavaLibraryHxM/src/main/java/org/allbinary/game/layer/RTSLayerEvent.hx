@@ -18,9 +18,10 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class RTSLayerEvent extends AllBinaryEventObject {
-    private var rtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    private var rtsLayer : PathFindingLayerInterface;
     public function new(rtsLayer : PathFindingLayerInterface) {
         super(rtsLayer);
+        this.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
     }
 
     public function toString() : String {

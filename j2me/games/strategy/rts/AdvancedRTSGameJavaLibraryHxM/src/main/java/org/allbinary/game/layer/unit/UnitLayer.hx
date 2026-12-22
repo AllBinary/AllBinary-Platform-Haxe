@@ -127,39 +127,81 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListS;
 import org.allbinary.view.ViewPositionBase;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInterface implements TrackingEventListenerInterface {
-    private final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
-    private final groupCommonFactory : GroupCommonFactory = GroupCommonFactory.getInstance();
-    private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
-    private final layerDistanceUtil_UnitLayer : LayerDistanceUtil = LayerDistanceUtil.getInstance();
-    private final angleFactory : AngleFactory = AngleFactory.getInstance();
-    private final cellPositionFactory : CellPositionFactory = CellPositionFactory.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_partialPositionList = new BasicArrayListS(4);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    private final basicColorFactory : BasicColorFactory;
+    private final groupCommonFactory : GroupCommonFactory;
+    private final layerPartialCellPositionsUtil : LayerPartialCellPositionsUtil;
+    private final layerDistanceUtil_UnitLayer : LayerDistanceUtil;
+    private final angleFactory : AngleFactory;
+    private final cellPositionFactory : CellPositionFactory;
     private final maxResourceLoad : Int;
     private final vehicleProperties : VehicleProperties;
-    public var accelerationBasicDecimal : BasicDecimal = new BasicDecimal(1600);
-    public var decelerationBasicDecimal : BasicDecimal = new BasicDecimal(-1000);
+    public var accelerationBasicDecimal : BasicDecimal;
+    public var decelerationBasicDecimal : BasicDecimal;
     private final trackingEvent : TrackingEvent;
     private final damageFloaters : DamageFloaters = null;
     private final damageFloatersPaintableInterface : Paintable = null;
     private final healthBar : Paintable = null;
     private final moveSoundInterface : Sound;
     private final initResourceAnimation : RotationAnimation;
-    private var resourceAnimation : IndexedAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstanceFor(0) : IndexedAnimation);
+    private var resourceAnimation : IndexedAnimation;
     private final initPathAnimation : PathAnimation;
-    private var pathAnimation : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
-    private final captionAnimationHelper : CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LayerCaptionResources.getInstance().RESOURCE).getInstanceFor(0), -23, -25, 6, 0);
+    private var pathAnimation : Animation;
+    private final captionAnimationHelper : CaptionAnimationHelperBase;
     private final decalAnimation : RotationAnimation;
     private final waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface;
-    private static final partialPositionList : BasicArrayList = new BasicArrayListS(4);
-    private var resourceLoad : Int = 0;
+    #if cpp
+    private static var jvalue_partialPositionList : BasicArrayList;
+    private static function get_partialPositionList() : BasicArrayList { ensureJavaStaticFields(); return jvalue_partialPositionList; }
+    private static var partialPositionList(get, never) : BasicArrayList
+    #else
+    private static final partialPositionList : BasicArrayList = new BasicArrayListS(4)
+    #end
+    ;
+    private var resourceLoad : Int;
     private var weaponRange : Int = 0;
-    public var rtsLogHelper : RTSLayerLogHelper = RTSLayerLogHelper.getInstance();
+    public var rtsLogHelper : RTSLayerLogHelper;
     public var rotationAnimationInterfaceP : RotationAnimation;
     private var movementAngle : NamedAngle;
-    private var steeringInsideGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private var steeringInsideGeographicMapCellPosition : GeographicMapCellPosition;
     public function new(remoteInfo : RemoteInfo, parentLayer : PathFindingLayerInterface, advancedRTSProperties : AdvancedRTSProperties, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, vehicleProperties : VehicleProperties, healthInterface : Health, maxResourceLoad : Null<Int>, moveSoundInterface : Sound, waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, direction : Direction, x : Int, y : Int, z : Int, viewPosition : ViewPositionBase) {
         super(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+        this.basicColorFactory = BasicColorFactory.getInstance();
+        this.groupCommonFactory = GroupCommonFactory.getInstance();
+        this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
+        this.layerDistanceUtil_UnitLayer = LayerDistanceUtil.getInstance();
+        this.angleFactory = AngleFactory.getInstance();
+        this.cellPositionFactory = CellPositionFactory.getInstance();
+        this.accelerationBasicDecimal = new BasicDecimal(1600);
+        this.decelerationBasicDecimal = new BasicDecimal(-1000);
+        this.resourceAnimation = (cast NullIndexedAnimationFactory.getFactoryInstance().getInstanceFor(0) : IndexedAnimation);
+        this.pathAnimation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+        this.captionAnimationHelper = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LayerCaptionResources.getInstance().RESOURCE).getInstanceFor(0), -23, -25, 6, 0);
+        this.resourceLoad = 0;
+        this.rtsLogHelper = RTSLayerLogHelper.getInstance();
         this.movementAngle = this.angleFactory.NOT_ANGLE;
+        this.steeringInsideGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.sensorGeographicMapCellPositionList = new BasicArrayListD();
         this.CAPITAL_EVENT = new CapitalEvent(this);
         this.setCollidableInferface(new CollidableUnitBehavior(true));
         this.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface;
@@ -220,7 +262,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         this.getUnitWaypointBehavior().setLastPathGeographicMapCellPosition(this.getUnitWaypointBehavior().getCurrentPathGeographicMapCellPosition());
     }
 
-    private final sensorGeographicMapCellPositionList : BasicArrayList = new BasicArrayListD();
+    private final sensorGeographicMapCellPositionList : BasicArrayList;
     // throws Exception
     public function updateSensorGeographicMapCellPositionList() : Void {
         if (VisibleCellPositionsSingleton.getInstance().shouldProcess()) {
@@ -477,7 +519,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final angle : Int = jre.lang.JavaNumber.toInt((angleInfo.getAngle() + this.slightAngle));
         this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(jre.lang.JavaNumber.toInt(AngleFactory.getInstance().getAt(angle).getValue())));
         final salvoInterface : SalvoInterface = (cast this.getPartInterfaceArray()[0] : SalvoInterface);
-        salvoInterface.process(layerManager, angle, 90);
+        salvoInterface.process(layerManager, (((angle) << 16) >> 16), 90);
     }
 
     public override function downgrade() : Void {
@@ -657,13 +699,13 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
                 this.getUnitWaypointBehavior().setMoving(true);
                 final geographicMapCompositeInterface : GeographicMapCompositeInterface = (cast this.allBinaryGameLayerManagerP : GeographicMapCompositeInterface);
                 final geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-                this.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, this, haxe.Int64.toInt(velocityXScaled), haxe.Int64.toInt(velocityYScaled), UnitLayer.getPartialpositionlist());
+                this.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, this, (velocityXScaled).low, (velocityYScaled).low, UnitLayer.getPartialpositionlist());
                 final cellPosition : GeographicMapCellPosition = (cast DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist()) : GeographicMapCellPosition);
                 if (cellPosition == this.cellPositionFactory.NONE) {
                     final tiledLayer : AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
                     final tiledLayerUtil : TiledLayerUtil = TiledLayerUtil.getInstance();
-                    var x : Int = this.x + haxe.Int64.toInt(velocityXScaled);
-                    var y : Int = this.y + haxe.Int64.toInt(velocityYScaled);
+                    var x : Int = this.x + (velocityXScaled).low;
+                    var y : Int = this.y + (velocityYScaled).low;
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, this.getWidth());
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, this.getHeight());
                     this.setPosition(x, y, this.z);

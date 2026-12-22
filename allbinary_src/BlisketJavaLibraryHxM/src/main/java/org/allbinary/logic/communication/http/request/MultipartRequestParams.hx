@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.http.request;
 
-//import java.util.HashMap;
-//import java.util.List;
+import jre.util.HashMap;
+import jre.util.List;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.StdUtil;
@@ -24,19 +24,36 @@ import org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException;
+import org.apache.commons.fileupload.FUB_InvalidContentTypeException_1okf0ap;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class MultipartRequestParams extends RequestParams {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var special : Bool = false;
-    public function new(request : HttpServletRequest) {
-        super();
+    public var logUtil_MultipartRequestParams : LogUtil;
+    private var special : Bool;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(MultipartRequestParams);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+            final request : HttpServletRequest = args[0];
+            super();
+        this.logUtil_MultipartRequestParams = LogUtil.getInstance();
+        this.special = false;
+            this._newMultipartRequestParams0(request);
+        }
+        else if (args.length == 1) {
+            final pageContext : PageContext = args[0];
+            super();
+        this.logUtil_MultipartRequestParams = LogUtil.getInstance();
+        this.special = false;
+            this._newMultipartRequestParams1(pageContext);
+        }
+    }
+
+    private function _newMultipartRequestParams0(request : HttpServletRequest) : Void {
         this.processMultipartRequest(request);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(pageContext : PageContext) {
-        super();
+    private function _newMultipartRequestParams1(pageContext : PageContext) : Void {
         this.processMultipartRequest((cast pageContext.getRequest() : HttpServletRequest));
     }
 
@@ -46,11 +63,11 @@ class MultipartRequestParams extends RequestParams {
 
     private function processMultipartRequest(request : HttpServletRequest) : Void {
         try {
-            var specialRequest : HashMap = StdUtil.getInstance().createHashMap();
-            var multipartRequestList : List = AbFileUploadFactory.getInstance().getFileItemStreamList(request);
+            var specialRequest : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var multipartRequestList : List<Dynamic> = AbFileUploadFactory.getInstance().getFileItemStreamList(request);
             if (multipartRequestList != null) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("FileItem List Size: " + multipartRequestList.size(), this, "processMultipartRequest()");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_MultipartRequestParams.putF("FileItem List Size: " + multipartRequestList.size(), this, "processMultipartRequest()");
                 }
                 final fileItemArray : haxe.ds.Vector<Any> = multipartRequestList.toArray();
                 final size : Int = fileItemArray.length;
@@ -63,29 +80,29 @@ class MultipartRequestParams extends RequestParams {
                         specialRequest.put(fileItem.getFieldName(), fileItem);
                     }
                 }
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                    this.logUtil.putF("Special Request Data: " + Std.string(specialRequest), this, "processMultipartRequest()");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    this.logUtil_MultipartRequestParams.putF("Special Request Data: " + Std.string(specialRequest), this, "processMultipartRequest()");
                 }
                 this.setSpecial();
                 this.setMap(specialRequest);
             }
         } catch (e : InvalidContentTypeException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-                this.logUtil.putF("Using Normal RequestParams", this, "processMultipartRequest()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_MultipartRequestParams.putF("Using Normal RequestParams", this, "processMultipartRequest()");
             }
             super.setMap(request.getParameterMap());
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPREQUESTERROR)) {
-                this.logUtil.putF("Should Not Occur", this, "processMultipartRequest()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUESTERROR)) {
+                this.logUtil_MultipartRequestParams.putF("Should Not Occur", this, "processMultipartRequest()");
             }
             super.setMap(request.getParameterMap());
         }
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public override function toHashMap() : HashMap<Dynamic, Dynamic> {
         if (this.special) {
-            return (cast this.getMap() : HashMap);
+            return (cast this.getMap() : HashMap<Dynamic, Dynamic>);
         } else {
             return super.toHashMap();
         }

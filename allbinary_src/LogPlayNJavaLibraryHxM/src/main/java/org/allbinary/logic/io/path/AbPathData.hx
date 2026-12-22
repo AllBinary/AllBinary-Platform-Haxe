@@ -19,8 +19,35 @@ import org.allbinary.logic.io.file.FilePathData;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbPathData {
-    private static final instance : AbPathData = new AbPathData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbPathData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AbPathData;
+    private static function get_instance() : AbPathData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbPathData
+    #else
+    private static final instance : AbPathData = new AbPathData()
+    #end
+    ;
     public static function getInstance() : AbPathData {
         return AbPathData.instance;
     }
@@ -33,7 +60,7 @@ class AbPathData {
 
     public function getExtensionIndex(filePath : String) : Int {
         final indexOfFileExtensionDelmiter : Int = filePath.lastIndexOf(this.EXTENSION_SEP);
-        final indexOfLatDelimiter : Int = filePath.lastIndexOf(this.SEPARATORCHAR);
+        final indexOfLatDelimiter : Int = filePath.lastIndexOf(String.fromCharCode(this.SEPARATORCHAR));
         if (indexOfFileExtensionDelmiter < 0) {
             return -1;
         }
@@ -62,9 +89,9 @@ class AbPathData {
     }
 
     public function getNameFromPath(path : String) : String {
-        var endIndex : Int = path.lastIndexOf(this.SEPARATORCHAR);
+        var endIndex : Int = path.lastIndexOf(String.fromCharCode(this.SEPARATORCHAR));
         if (endIndex < 0) {
-            endIndex = path.lastIndexOf(FilePathData.getInstance().SEPARATORCHAR);
+            endIndex = path.lastIndexOf(jre.lang.JavaString.text(FilePathData.getInstance().SEPARATORCHAR));
         }
         if (endIndex < 0) {
             return path;
@@ -79,9 +106,9 @@ class AbPathData {
     }
 
     public function removeNameFromPath(path : String) : String {
-        var endIndex : Int = path.lastIndexOf(this.SEPARATORCHAR);
+        var endIndex : Int = path.lastIndexOf(String.fromCharCode(this.SEPARATORCHAR));
         if (endIndex < 0) {
-            endIndex = path.lastIndexOf(FilePathData.getInstance().SEPARATORCHAR);
+            endIndex = path.lastIndexOf(jre.lang.JavaString.text(FilePathData.getInstance().SEPARATORCHAR));
         }
         if (endIndex < 0) {
             return StringUtil.getInstance().EMPTY_STRING;

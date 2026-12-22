@@ -26,14 +26,20 @@ import org.allbinary.graphics.paint.ProcessPaintable;
 import org.allbinary.util.CircularIndexUtil;
 
 class BufferedGameCanvasPaintHelper extends ProcessPaintable {
-    private var gameCanvas : Canvas = NullCanvas.NULL_CANVAS;
+    private var gameCanvas : Canvas;
     private static final MAX_IMAGES : Int = 4;
-    private final offScreenImage : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...BufferedGameCanvasPaintHelper.MAX_IMAGES) null]);
-    private var previousImage : Image = NullImage.NULL_IMAGE;
-    private final circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES);
-    private final drawCircularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES);
+    private final offScreenImage : haxe.ds.Vector<Image>;
+    private var previousImage : Image;
+    private final circularIndexUtil : CircularIndexUtil;
+    private final drawCircularIndexUtil : CircularIndexUtil;
     public function new(gameCanvas : AllBinaryGameCanvas) {
         super();
+        this.gameCanvas = NullCanvas.NULL_CANVAS;
+        this.offScreenImage = haxe.ds.Vector.fromArrayCopy([for (index in 0...BufferedGameCanvasPaintHelper.MAX_IMAGES) null]);
+        this.previousImage = NullImage.NULL_IMAGE;
+        this.circularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES);
+        this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES);
+        this.anchor = Anchor.TOP_LEFT;
         throw new jre.lang.JavaException("No Longer Used");
     }
 
@@ -44,7 +50,7 @@ class BufferedGameCanvasPaintHelper extends ProcessPaintable {
         this.drawCircularIndexUtil.next();
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paint(graphics : Graphics) : Void {
         this.previousImage = this.offScreenImage[this.drawCircularIndexUtil.getIndex()];
         graphics.drawImage(this.previousImage, 0, 0, this.anchor);

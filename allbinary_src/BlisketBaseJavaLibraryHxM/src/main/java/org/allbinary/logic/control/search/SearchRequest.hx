@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.search;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.AbContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -29,12 +29,12 @@ class SearchRequest extends AbContext {
     private var contentType : String;
     private var searchParams : SearchParams;
     private var storeFront : StoreFrontInterface;
-    public function new(storeFront : StoreFrontInterface, searchParams : SearchParams, xslFile : String, contentType : String, propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(storeFront : StoreFrontInterface, searchParams : SearchParams, xslFile : String, contentType : String, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super(propertiesHashMap, pageContext);
         this.storeFront = storeFront;
         this.searchParams = searchParams;
         this.xslFile = xslFile;
-        this.pageName = this.pageName;
+        // this.pageName = this.pageName; (assigns the value to itself)
         this.contentType = contentType;
     }
 

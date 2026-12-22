@@ -71,8 +71,15 @@ class DirectoryDataModel implements DomNodeInterface implements TransformInterfa
         return this.getTransformDocumentInterface().getDoc();
     }
 
+    public function view(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.view_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: view");
+    }
+
     // throws Exception
-    public function view() : String {
+    public function view_() : String {
         var node : Node = this.toXmlNode(this.getTransformDocumentInterface().getDoc());
         this.getTransformDocumentInterface().getBaseNode().appendChild(node);
         return XmlDocumentHelper.toString(this.getTransformDocumentInterface().getDoc());

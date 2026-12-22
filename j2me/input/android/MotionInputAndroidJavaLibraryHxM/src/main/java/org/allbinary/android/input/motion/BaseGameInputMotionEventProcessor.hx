@@ -22,10 +22,11 @@ import org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterface
 import org.allbinary.string.CommonStrings;
 
 class BaseGameInputMotionEventProcessor extends MotionEventProcessor {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final commonStrings : CommonStrings;
     private final gameMotionGestureListener : GameMotionGestureListener;
     public function new() {
         super();
+        this.commonStrings = CommonStrings.getInstance();
         this.gameMotionGestureListener = new GameMotionGestureListener(MotionGestureReceiveInterfaceFactory.getInstance());
         this.addListener();
     }

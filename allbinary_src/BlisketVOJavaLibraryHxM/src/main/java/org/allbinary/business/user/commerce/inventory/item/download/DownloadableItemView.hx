@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item.download;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.Calendar;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -25,6 +25,8 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DownloadableItemView implements DomNodeInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -36,11 +38,11 @@ class DownloadableItemView implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toXmlNode");
         }
-        var hashMap : HashMap = this.downloadableItem.toHashMap();
-        var totalTime : haxe.Int64 = haxe.Int64.ofInt(this.downloadableItem.getValidTime());
+        var hashMap : HashMap<Dynamic, Dynamic> = this.downloadableItem.toHashMap();
+        var totalTime : haxe.Int64 = jre.lang.JavaObject.longValue(this.downloadableItem.getValidTime());
         var calendar : Calendar = Calendar.getInstance();
         var year : Int = calendar.get(Calendar.YEAR);
         var month : Int = calendar.get(Calendar.MONTH);
@@ -61,7 +63,7 @@ class DownloadableItemView implements DomNodeInterface {
         hashMap.put(DownloadItemData.VALID_TIME_HOURS, Std.string(hourDelta - hour));
         hashMap.put(DownloadItemData.VALID_TIME_MINUTES, Std.string(minuteDelta - minute));
         hashMap.put(DownloadItemData.VALID_TIME_SECONDS, Std.string(secondDelta - second));
-        var keySet : Set = hashMap.keySet();
+        var keySet : Set<Dynamic> = hashMap.keySet();
         var node : Node = document.createElement(DownloadItemData.NAME);
         var stringUtil : StringUtil = StringUtil.getInstance();
         final nameArray : haxe.ds.Vector<Any> = keySet.toArray();

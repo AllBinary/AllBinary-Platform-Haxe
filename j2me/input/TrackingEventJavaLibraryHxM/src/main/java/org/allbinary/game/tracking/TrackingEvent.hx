@@ -20,9 +20,10 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class TrackingEvent extends AllBinaryEventObject {
-    private var layerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var layerInterface : AllBinaryLayer;
     public function new(allBinaryLayerInterface : Any) {
         super(allBinaryLayerInterface);
+        this.layerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
         if (allBinaryLayerInterface != TrackingEventHandler.getInstance()) {
             this.setLayerInterface((cast allBinaryLayerInterface : AllBinaryLayer));
         }

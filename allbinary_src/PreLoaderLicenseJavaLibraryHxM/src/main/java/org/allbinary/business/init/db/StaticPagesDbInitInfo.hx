@@ -19,6 +19,7 @@ package org.allbinary.business.init.db;
 class StaticPagesDbInitInfo extends DbInitInfo {
     private static final INITFILE : String = "staticpagesbinitdata.dat";
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(StaticPagesDbInitInfo);
         if (args.length == 0) {
             super(INITFILE, true);
             this._newStaticPagesDbInitInfo0();

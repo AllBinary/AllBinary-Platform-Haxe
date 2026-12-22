@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.payment.gateways;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -30,12 +30,15 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_PaymentGatewaysView : LogUtil;
     private var paymentGatewayVector : BasicArrayList;
     public function new(transformInfoInterface : TransformInfoInterface, gatewayVector : BasicArrayList) {
         super(transformInfoInterface);
+        this.logUtil_PaymentGatewaysView = LogUtil.getInstance();
         this.paymentGatewayVector = gatewayVector;
     }
 
@@ -47,15 +50,15 @@ class PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInter
             var size : Int = this.paymentGatewayVector.size();
             for (index in 0...size) {
                 var paymentType : BasicPaymentType = (cast this.paymentGatewayVector.get(index) : BasicPaymentType);
-                var hashMap : HashMap = paymentType.toHashMap();
+                var hashMap : HashMap<Dynamic, Dynamic> = paymentType.toHashMap();
                 hashMap.put(EntryData.getInstance().DEFAULT, PaymentTypeUtil.getInstance().getDefault(storeName).getBasicPaymentType().getName());
                 var paymentGatewayNode : Node = ModDomHelper.createNodeWithValueNodes(document, Std.string(PaymentGatewayData.NAME), hashMap);
                 paymentGatewaysNode.appendChild(paymentGatewayNode);
             }
             return paymentGatewaysNode;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_PaymentGatewaysView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             throw e;
         }
@@ -65,14 +68,14 @@ class PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInter
         this.addDomNodeInterface((cast this : DomNodeInterface));
     }
 
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view payment gateways";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_PaymentGatewaysView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             return error;
         }

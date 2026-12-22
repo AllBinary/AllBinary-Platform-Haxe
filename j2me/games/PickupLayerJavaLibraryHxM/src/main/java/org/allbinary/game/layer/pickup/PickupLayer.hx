@@ -29,11 +29,13 @@ import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface;
 import org.allbinary.view.ViewPositionBase;
 
 class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface implements PickupableInterface {
-    private var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+    private var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface;
     private var destroyed : Bool = false;
-    private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+    private var animationInterface : Animation;
     public function new(name : String, remoteInfo : RemoteInfo, total : Int, pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface, animationInterface : Animation, rectangle : Rectangle, viewPosition : ViewPositionBase) {
         super(remoteInfo, BasicGroupFactory.getInstance().NONE_ARRAY, name, rectangle, viewPosition);
+        this.pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
+        this.animationInterface = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         this.setCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance().createBehavior());
         this.setLayerWidth(10);
         this.setLayerHeight(10);

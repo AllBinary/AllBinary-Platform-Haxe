@@ -21,7 +21,7 @@ import org.allbinary.util.BasicArrayListUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
 class NoBuildingSelectedTouchButtonsBuilder extends BaseTouchInput {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public override function getList() : BasicArrayList {
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
@@ -37,6 +37,7 @@ class NoBuildingSelectedTouchButtonsBuilder extends BaseTouchInput {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

@@ -30,9 +30,36 @@ import org.allbinary.logic.system.hardware.components.linux.Usb;
 import org.allbinary.logic.system.hardware.components.linux.Video;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PCComponentFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PCComponentFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : PCComponentFactory = new PCComponentFactory();
+    #if cpp
+    private static var jvalue_instance : PCComponentFactory;
+    private static function get_instance() : PCComponentFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PCComponentFactory
+    #else
+    private static final instance : PCComponentFactory = new PCComponentFactory()
+    #end
+    ;
     public static function getInstance() : PCComponentFactory {
         return PCComponentFactory.instance;
     }

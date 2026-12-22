@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 
@@ -24,7 +24,7 @@ interface TransformInfoHttpInterface extends TransformInfoInterface {
 
     function getPageContext() : PageContext;
 
-    function getPropertiesHashMap() : HashMap;
+    function getPropertiesHashMap() : HashMap<Dynamic, Dynamic>;
 
 }
 

@@ -17,8 +17,35 @@ package org.allbinary.android.input.motion.api1;
 
 import org.allbinary.android.input.motion.GameInputMotionInfo;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInputMotionInfoAPI1 extends GameInputMotionInfo {
-    private static final instance : GameInputMotionInfoAPI1 = new GameInputMotionInfoAPI1();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GameInputMotionInfoAPI1();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GameInputMotionInfoAPI1;
+    private static function get_instance() : GameInputMotionInfoAPI1 { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GameInputMotionInfoAPI1
+    #else
+    private static final instance : GameInputMotionInfoAPI1 = new GameInputMotionInfoAPI1()
+    #end
+    ;
     public static function getInstance() : GameInputMotionInfoAPI1 {
         return GameInputMotionInfoAPI1.instance;
     }

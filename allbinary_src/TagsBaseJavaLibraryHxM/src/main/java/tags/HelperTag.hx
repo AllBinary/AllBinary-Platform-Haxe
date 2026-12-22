@@ -17,15 +17,18 @@ package tags;
 
 import admin.taghelpers.TagHelperFactoryInterface;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class HelperTag extends PropertiesTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_HelperTag : LogUtil;
     private final tagHelperFactoryInterface : TagHelperFactoryInterface;
     private var anyType : Any = null;
     public function new(tagHelperFactoryInterface : TagHelperFactoryInterface) {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_HelperTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_HelperTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
         this.tagHelperFactoryInterface = tagHelperFactoryInterface;
     }
@@ -33,10 +36,10 @@ class HelperTag extends PropertiesTag {
     // throws Exception
     public function setHelper() : Void {
         if (this.anyType == null) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF("Creating TagHelper with: \n" + Std.string(this.getPropertiesHashMap()), this, "doStartTag");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_HelperTag.putF("Creating TagHelper with: \n" + Std.string(this.getPropertiesHashMap()), this, "doStartTag");
             }
-            this.anyType = this.tagHelperFactoryInterface.getInstance(this.getPropertiesHashMap(), this.pageContext);
+            this.anyType = this.tagHelperFactoryInterface.getInstanceFor(this.getPropertiesHashMap(), this.pageContext);
         }
     }
 
@@ -44,9 +47,9 @@ class HelperTag extends PropertiesTag {
         return this.anyType;
     }
 
-    public function doEndTag() : Int {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF("Tag Ended", this, "doEndTag");
+    public override function doEndTag() : Int {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_HelperTag.putF("Tag Ended", this, "doEndTag");
         }
         this.anyType = null;
         return super.doEndTag();

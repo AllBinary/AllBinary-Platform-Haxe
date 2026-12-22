@@ -25,11 +25,14 @@ import org.allbinary.logic.math.PrimitiveIntUtil;
 import org.allbinary.util.CircularIndexUtil;
 
 class ImageArrayAnimation extends IndexedAnimation {
-    private var imageArray : haxe.ds.Vector<Image> = NullImage.NULL_IMAGE_ARRAY;
+    private var imageArray : haxe.ds.Vector<Image>;
     private var totalFrames : Int = 0;
-    public var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL;
+    public var circularIndexUtil : CircularIndexUtil;
     public function new(imageArray : haxe.ds.Vector<Image>, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.imageArray = NullImage.NULL_IMAGE_ARRAY;
+        this.circularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL;
+        this.anchor = Anchor.TOP_LEFT;
         this.setImageArray(imageArray);
     }
 
@@ -79,7 +82,7 @@ class ImageArrayAnimation extends IndexedAnimation {
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames);
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawImage(this.imageArray[this.circularIndexUtil.getIndex()], x, y, this.anchor);
     }

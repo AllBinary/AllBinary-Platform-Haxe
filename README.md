@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/NicolasCannasse_Haxe.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/NicolasCannasse_Haxe.png" width="400" alt="Nicolas Cannasse — Haxe"></a>
+<!-- /polyglot-cards -->

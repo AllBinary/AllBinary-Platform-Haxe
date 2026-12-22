@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.configuration;
 
-//import java.io.File;
-//import java.util.List;
+import jre.io.File;
+import jre.util.List;
 //import javax.xml.bind.JAXBContext;
 //import javax.xml.bind.Marshaller;
 //import javax.xml.bind.annotation.XmlAccessType;

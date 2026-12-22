@@ -21,10 +21,39 @@ import org.allbinary.logic.control.crypt.file.CryptFileReader;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformInfoObjectConfigNoManipulationFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformInfoObjectConfigNoManipulationFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransformInfoObjectConfigNoManipulationFactory = new TransformInfoObjectConfigNoManipulationFactory();
+    #if cpp
+    private static var jvalue_instance : TransformInfoObjectConfigNoManipulationFactory;
+    private static function get_instance() : TransformInfoObjectConfigNoManipulationFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformInfoObjectConfigNoManipulationFactory
+    #else
+    private static final instance : TransformInfoObjectConfigNoManipulationFactory = new TransformInfoObjectConfigNoManipulationFactory()
+    #end
+    ;
     public static function getInstance() : TransformInfoObjectConfigNoManipulationFactory {
         return TransformInfoObjectConfigNoManipulationFactory.instance;
     }
@@ -33,14 +62,14 @@ class TransformInfoObjectConfigNoManipulationFactory {
     }
 
     // throws Exception
-    public function getInstance(transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
+    public function getInstanceFor(transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
         try {
             final transformInfoObjectConfigData : TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance();
-            var data : String = new CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath);
+            var data : String = new CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.getInstanceFor().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath);
             return new TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create(data));
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Could Not Load Object Config", this, commonStrings.GET_INSTANCE, e);
             }
             throw e;

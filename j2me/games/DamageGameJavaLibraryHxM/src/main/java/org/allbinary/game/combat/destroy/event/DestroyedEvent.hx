@@ -23,10 +23,12 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class DestroyedEvent extends AllBinaryEventObject {
-    private var allBinaryGameCanvas : AllBinaryGameCanvas = NullGameCanvas.getInstance();
-    private var allBinaryLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var allBinaryGameCanvas : AllBinaryGameCanvas;
+    private var allBinaryLayerInterface : AllBinaryLayer;
     public function new(combatGameCanvas : AllBinaryGameCanvas) {
         super(DestroyedEventHandler.getInstance());
+        this.allBinaryGameCanvas = NullGameCanvas.getInstance();
+        this.allBinaryLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
         this.setAllBinaryGameCanvas(combatGameCanvas);
     }
 

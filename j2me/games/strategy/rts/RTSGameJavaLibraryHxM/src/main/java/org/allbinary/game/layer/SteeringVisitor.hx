@@ -20,13 +20,14 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.util.visitor.Visitor;
 
 class SteeringVisitor extends Visitor {
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function getList() : BasicArrayList {
         return this.list;
     }
 
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 }
 

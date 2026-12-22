@@ -16,7 +16,7 @@
 package org.allbinary.input.automation.module.generic;
 
 //import java.awt.image.BufferedImage;
-//import java.io.File;
+import jre.io.File;
 //import javax.imageio.ImageIO;
 import org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType;
 import org.allbinary.input.media.image.capture.CaptureWorkerInterface;
@@ -35,14 +35,16 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_SavedCaptureImagesWorker : LogUtil;
+    private final commonStrings_SavedCaptureImagesWorker : CommonStrings;
     private static var index : haxe.Int64;
     private var running : Bool = false;
     private var screenScavangerRobot : ScreenScavangerRobot;
     private var savedCaptureGenericProfileDataWorkerType : SavedCaptureGenericProfileDataWorkerType;
     public function new(savedCaptureGenericProfileDataWorkerType : SavedCaptureGenericProfileDataWorkerType) {
         super();
+        this.logUtil_SavedCaptureImagesWorker = LogUtil.getInstance();
+        this.commonStrings_SavedCaptureImagesWorker = CommonStrings.getInstance();
         this.savedCaptureGenericProfileDataWorkerType = savedCaptureGenericProfileDataWorkerType;
         this.screenScavangerRobot = new ScreenScavangerRobot();
         SavedCaptureImagesWorker.index = ProcessingFrameIndexFactory.next();
@@ -64,7 +66,7 @@ class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorke
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_SavedCaptureImagesWorker.putF(this.commonStrings_SavedCaptureImagesWorker.START, this, this.commonStrings_SavedCaptureImagesWorker.RUN);
             this.setRunning(true);
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             while (this.isRunning()) {
@@ -72,10 +74,10 @@ class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorke
                 var frame : Null<haxe.Int64> = index;
                 var filePathStringBuffer : StringMaker = new StringMaker();
                 filePathStringBuffer.append(this.savedCaptureGenericProfileDataWorkerType.getPath());
-                filePathStringBuffer.append(LongUtil.fillIn(frame.toString()));
+                filePathStringBuffer.append(LongUtil.fillIn(Std.string(frame)));
                 filePathStringBuffer.append(MediaDataFactory.getInstance().JPG.getExtension());
-                var filePath : String = filePathStringBuffer.toString();
-                this.logUtil.putF("Loading Image File Path: " + filePath, this, this.commonStrings.RUN);
+                var filePath : String = Std.string(filePathStringBuffer);
+                this.logUtil_SavedCaptureImagesWorker.putF("Loading Image File Path: " + filePath, this, this.commonStrings_SavedCaptureImagesWorker.RUN);
                 var file : File = new File(filePath);
                 if (file.isFile()) {
                     var bufferedImage : BufferedImage = ImageIO.read(file);
@@ -84,14 +86,14 @@ class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorke
                     var capturedImageEvent : CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);
                     this.fireEvent(capturedImageEvent);
                 } else {
-                    this.logUtil.putF("Could Not Load File: " + filePath, this, this.commonStrings.RUN);
+                    this.logUtil_SavedCaptureImagesWorker.putF("Could Not Load File: " + filePath, this, this.commonStrings_SavedCaptureImagesWorker.RUN);
                 }
-                this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);
+                this.logUtil_SavedCaptureImagesWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_SavedCaptureImagesWorker.RUN);
                 this.setRunning(false);
             }
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_SavedCaptureImagesWorker.putF(this.commonStrings_SavedCaptureImagesWorker.END, this, this.commonStrings_SavedCaptureImagesWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_SavedCaptureImagesWorker.put(this.commonStrings_SavedCaptureImagesWorker.EXCEPTION, this, this.commonStrings_SavedCaptureImagesWorker.RUN, e);
         }
     }
 

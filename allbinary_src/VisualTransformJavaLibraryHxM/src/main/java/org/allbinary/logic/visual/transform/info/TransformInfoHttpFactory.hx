@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontFactory;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -23,13 +23,15 @@ import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransformInfoHttpFactory {
     public function new() {
     }
 
     // throws Exception
-    public static function getInstance(propertiesHashMap : HashMap, pageContext : PageContext) : TransformInfoInterface {
+    public static function getInstance(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : TransformInfoInterface {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
             var weblisketSession : WeblisketSession = new WeblisketSession(propertiesHashMap, pageContext);
@@ -38,13 +40,13 @@ class TransformInfoHttpFactory {
                 if (storeFrontInterface != null) {
                     return (cast new TransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext) : TransformInfoInterface);
                 } else {
-                    throw new haxe.Exception("No StoreFront with: " + weblisketSession.getStoreName());
+                    throw new jre.lang.JavaException("No StoreFront with: " + weblisketSession.getStoreName());
                 }
             } else {
                 return (cast new TransformInfoHttpContext(propertiesHashMap, pageContext) : TransformInfoInterface);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 logUtil.put(commonStrings.EXCEPTION, "TransformInfoFactory", commonStrings.GET_INSTANCE, e);
             }

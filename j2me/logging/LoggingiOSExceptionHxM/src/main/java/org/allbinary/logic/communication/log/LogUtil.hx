@@ -18,8 +18,35 @@ package org.allbinary.logic.communication.log;
 import org.allbinary.string.CommonStrings;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogUtil {
-    private static final instance : LogUtil = new LogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogUtil;
+    private static function get_instance() : LogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogUtil
+    #else
+    private static final instance : LogUtil = new LogUtil()
+    #end
+    ;
     public static function getInstance() : LogUtil {
         return LogUtil.instance;
     }
@@ -51,8 +78,8 @@ class LogUtil {
 
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
-        if (Type.getClassName(Type.getClass(anyType)) != null) {
-            className = Type.getClassName(Type.getClass(anyType));
+        if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
+            className = jre.lang.JavaString.fromAny(std.Type.getClassName(std.Type.getClass(anyType)));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
         trace(this.LOG_SUCCESS);

@@ -52,9 +52,10 @@ class GameNotificationEventHandler extends BasicEventHandler {
     ;
     public function new() {
         super();
+        this.enabled = true;
     }
 
-    public var enabled : Bool = true;
+    public var enabled : Bool;
     // synchronized
     public override function removeAllListeners() : Void {
         var eventListenerInterface : EventListenerInterface = NullEventListener.NULL_EVENT_LISTENER;

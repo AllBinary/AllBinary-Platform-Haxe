@@ -16,8 +16,35 @@
 package org.allbinary.logic.io;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputTypeData {
-    private static final instance : InputTypeData = new InputTypeData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InputTypeData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InputTypeData;
+    private static function get_instance() : InputTypeData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InputTypeData
+    #else
+    private static final instance : InputTypeData = new InputTypeData()
+    #end
+    ;
     public static function getInstance() : InputTypeData {
         return InputTypeData.instance;
     }

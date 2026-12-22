@@ -20,22 +20,25 @@ import org.allbinary.business.DynamicObjectData;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import tags.StoreWorkFlowTag;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //and remove the hidden fields
 class BasicWorkFlowTag extends StoreWorkFlowTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_BasicWorkFlowTag : LogUtil;
     public function new() {
         super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_BasicWorkFlowTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_BasicWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_BasicWorkFlowTag.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG);
             }
             this.getPropertiesHashMap().put(DynamicObjectData.NAME, "workflows.template.data.BasicStoreWorkFlow");
             return super.doStartTag();

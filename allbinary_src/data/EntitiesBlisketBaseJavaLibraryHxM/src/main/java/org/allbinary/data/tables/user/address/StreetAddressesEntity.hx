@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.address;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -30,41 +30,67 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_StreetAddressesEntity : LogUtil;
     private var userName : String;
-    public function new() {
-        super(new UserDbInitInfo());
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(StreetAddressesEntity);
+        if (args.length == 0) {
+            super(new UserDbInitInfo());
+        this.logUtil_StreetAddressesEntity = LogUtil.getInstance();
+            this._newStreetAddressesEntity0();
+        }
+        else if (args.length == 1) {
+            final userName : String = args[0];
+            super(new UserDbInitInfo());
+        this.logUtil_StreetAddressesEntity = LogUtil.getInstance();
+            this._newStreetAddressesEntity1(userName);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userName : String) {
-        super(new UserDbInitInfo());
+    private function _newStreetAddressesEntity0() : Void {
+    }
+
+    private function _newStreetAddressesEntity1(userName : String) : Void {
         this.userName = userName;
     }
 
     public function remove(index : Null<Int>) : Void {
         try {
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereHashMap.put(UserData.USERNAME, this.userName);
             whereHashMap.put(StreetAddressData.ID, (cast Std.string(index) : String));
             super.deleteWhere(whereHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "remove");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "remove");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "remove", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "remove", e);
             }
         }
     }
 
-    public function add(address : StreetAddress) : Void {
+    public function add(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.add_StreetAddress(args[0]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.add_StreetAddress_String(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: add");
+    }
+
+    public function add_StreetAddress(address : StreetAddress) : Void {
         this.add(address, TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING);
     }
 
-    private function add(address : StreetAddress, index : String) : Void {
+    private function add_StreetAddress_String(address : StreetAddress, index : String) : Void {
         try {
             var values : BasicArrayList = new BasicArrayListD();
             values.add(index);
@@ -77,34 +103,34 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
             values.add(address.getCode());
             values.add(address.getCountry());
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             values.add(time);
             super.insert(values);
             this.setDefault(getLastId());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "add");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "add");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "add", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e);
             }
         }
     }
 
     public function update(address : StreetAddress) : Void {
         try {
-            var addressHashMap : HashMap = address.toHashMap();
-            var whereKeyValuePairs : HashMap = StdUtil.getInstance().createHashMap();
+            var addressHashMap : HashMap<Dynamic, Dynamic> = address.toHashMap();
+            var whereKeyValuePairs : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereKeyValuePairs.put(StreetAddressData.ID, address.getId());
             whereKeyValuePairs.put(UserData.USERNAME, this.userName);
             super.updateWhere(whereKeyValuePairs, addressHashMap);
             this.setDefault(address.getId());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "update");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "update");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "add", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e);
             }
         }
     }
@@ -113,15 +139,25 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
         return super.getLargestIntegerInColumnWhere(StreetAddressData.ID, UserData.USERNAME, userName);
     }
 
-    public function get() : BasicArrayList {
+    public function get(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.get_();
+        }
+        if (args.length == 1) {
+            return this.get_Integer(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: get");
+    }
+
+    public function get_() : BasicArrayList {
         try {
             var streetAddressVector : BasicArrayList = new BasicArrayListD();
-            var keyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var keyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             keyAndValue.put(UserData.USERNAME, this.userName);
             var addressList : BasicArrayList = super.getRows(keyAndValue);
             final size : Int = addressList.size();
             for (index in 0...size) {
-                var addressHashMap : HashMap = (cast addressList.get(index) : HashMap);
+                var addressHashMap : HashMap<Dynamic, Dynamic> = (cast addressList.get(index) : HashMap<Dynamic, Dynamic>);
                 var streetAddress : StreetAddress = new StreetAddress(addressHashMap);
                 if (streetAddress != null) {
                     streetAddressVector.add(streetAddress);
@@ -129,27 +165,27 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
             }
             return streetAddressVector;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
     }
 
-    public function get(index : Null<Int>) : StreetAddress {
+    public function get_Integer(index : Null<Int>) : StreetAddress {
         try {
-            var keyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var keyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             keyAndValue.put(UserData.USERNAME, this.userName);
             keyAndValue.put(StreetAddressData.ID, Std.string(index));
-            var addressHashMap : HashMap = super.getRow(keyAndValue);
+            var addressHashMap : HashMap<Dynamic, Dynamic> = super.getRow(keyAndValue);
             if (addressHashMap != null) {
                 return new StreetAddress(addressHashMap);
             } else {
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
         }
@@ -157,26 +193,26 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
 
     public function getDefault() : StreetAddress {
         try {
-            var addressHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var updateKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var addressHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var updateKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT);
             updateKeyAndValue.put(UserData.USERNAME, this.userName);
             addressHashMap = super.getRow(updateKeyAndValue);
             if (addressHashMap != null) {
                 var streetAddress : StreetAddress = new StreetAddress(addressHashMap);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF(this.commonStrings.SUCCESS, this, "getDefault");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "getDefault");
                 }
                 return streetAddress;
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF("No Default Address Found", this, "getDefault");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_StreetAddressesEntity.putF("No Default Address Found", this, "getDefault");
                 }
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "getDefault", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "getDefault", e);
             }
             return null;
         }
@@ -184,8 +220,8 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
 
     public function setDefault(value : String) : Void {
         try {
-            var updateKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
-            var whereKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var updateKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var whereKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereKeyAndValue.put(UserData.USERNAME, this.userName);
             var streetAddress : StreetAddress = this.getDefault();
             if (streetAddress != null) {
@@ -196,12 +232,12 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
             whereKeyAndValue.put(StreetAddressData.ID, value);
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT);
             super.updateWhere(whereKeyAndValue, updateKeyAndValue);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "setDefault");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "setDefault");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "setShippingAddress", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "setShippingAddress", e);
             }
         }
     }
@@ -216,7 +252,14 @@ class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityIn
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.orderhistory;
 
-//import java.util.Calendar;
+import jre.util.Calendar;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -36,9 +36,11 @@ import org.allbinary.time.TimeUtil;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_DateRangeOrderHistoryView : LogUtil;
     private final VIEWALLORDERS : String = "View All";
     private final VIEWORDERSINLASTHOUR : String = "Last Hour";
     private final VIEWORDERSINLASTDAY : String = "Last Day";
@@ -63,9 +65,11 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
     private var toHour : String = null;
     private var command : String = null;
     private final ON : String = "on";
-    private var MAXLEN : Int = 15;
+    private var MAXLEN : Int;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_DateRangeOrderHistoryView = LogUtil.getInstance();
+        this.MAXLEN = 15;
         this.request = (cast this.getPageContext().getRequest() : HttpServletRequest);
         this.getFormData();
     }
@@ -93,13 +97,13 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_DateRangeOrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }
@@ -107,19 +111,19 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
 
     public function toXmlNode(document : Document) : Node {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Attempt to View orders in (fromDate=");
                 stringBuffer.append(this.fromDate);
                 stringBuffer.append(",toDate=");
                 stringBuffer.append(this.toDate);
                 stringBuffer.append(") and status");
-                this.logUtil.putF(Std.string(stringBuffer), this, "view");
+                this.logUtil_DateRangeOrderHistoryView.putF(Std.string(stringBuffer), this, "view");
             }
             var node : Node = document.createElement(OrderData.ORDERS);
             if (this.preprocessing != null && Reflect.compare(this.preprocessing, this.ON) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Adding Preprocessing Orders", this, "toXmlNode");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_DateRangeOrderHistoryView.putF("Adding Preprocessing Orders", this, "toXmlNode");
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PREPROCESSING, fromDate, toDate);
                 final size : Int = orderHistoryVector.size();
@@ -129,8 +133,8 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                 }
             }
             if (this.shipped != null && Reflect.compare(this.shipped, this.ON) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Adding Shipped Orders", this, "toXmlNode");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_DateRangeOrderHistoryView.putF("Adding Shipped Orders", this, "toXmlNode");
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.SHIPPED, fromDate, toDate);
                 final size : Int = orderHistoryVector.size();
@@ -140,8 +144,8 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                 }
             }
             if (this.partiallyShipped != null && Reflect.compare(this.partiallyShipped, this.ON) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Adding Partially Shipped Orders", this, "toDomNode");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_DateRangeOrderHistoryView.putF("Adding Partially Shipped Orders", this, "toDomNode");
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PARTIALLYSHIPPED, fromDate, toDate);
                 final size : Int = orderHistoryVector.size();
@@ -151,8 +155,8 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                 }
             }
             if (this.processing != null && Reflect.compare(this.processing, this.ON) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Adding Processing Orders", this, "toXmlNode");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_DateRangeOrderHistoryView.putF("Adding Processing Orders", this, "toXmlNode");
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PROCESSING, fromDate, toDate);
                 final size : Int = orderHistoryVector.size();
@@ -162,8 +166,8 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                 }
             }
             if (this.cancelled != null && Reflect.compare(this.cancelled, this.ON) == 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                    this.logUtil.putF("Adding Cancelled Orders", this, "view");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_DateRangeOrderHistoryView.putF("Adding Cancelled Orders", this, "view");
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.CANCELLED, fromDate, toDate);
                 final size : Int = orderHistoryVector.size();
@@ -180,14 +184,21 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
             node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                this.logUtil_DateRangeOrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e);
             }
             return null;
         }
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             var isValid : Null<Bool> = true;
             if (this.dateType == null || (Reflect.compare(this.dateType, OrderHistoryData.TYPELONG) != 0 && Reflect.compare(this.dateType, OrderHistoryData.TYPECAESAR) != 0)) {
@@ -213,9 +224,9 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                     } else if (Reflect.compare(this.command, this.VIEWALLORDERS) == 0) {
                         rangeDate = Std.string(currentTime);
                     }
-                    var rangeDateLong : haxe.Int64 = haxe.Int64.ofInt(rangeDate);
+                    var rangeDateLong : haxe.Int64 = jre.lang.JavaObject.longValue(rangeDate);
                     this.fromDate = Std.string(currentTime - rangeDateLong);
-                    var time : String = Std.string(currentTime);
+                    var time : String = jre.lang.JavaString.fromAny(Std.string(currentTime));
                     this.toDate = time;
                 } else if (Reflect.compare(this.dateType, OrderHistoryData.TYPECAESAR) == 0) {
                     var calendar : Calendar = Calendar.getInstance();
@@ -231,19 +242,19 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
                     isValid = false;
                 }
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Attempt to View orders in (fromDate=");
                 stringBuffer.append(this.fromDate);
                 stringBuffer.append(",toDate=");
                 stringBuffer.append(this.toDate);
                 stringBuffer.append(")");
-                this.logUtil.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
+                this.logUtil_DateRangeOrderHistoryView.putF(Std.string(stringBuffer), this, this.commonStrings.IS_VALID);
             }
             return isValid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.put("Exception in validation", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_DateRangeOrderHistoryView.put("Exception in validation", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
@@ -257,8 +268,15 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         try {
             var result : StringMaker = new StringMaker();
             if (this.dateType == null || (Reflect.compare(this.dateType, OrderHistoryData.TYPELONG) != 0 && Reflect.compare(this.dateType, OrderHistoryData.TYPECAESAR) != 0)) {
@@ -272,8 +290,8 @@ class DateRangeOrderHistoryView extends HttpStoreComponentView implements Valida
             }
             return Std.string(result);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_DateRangeOrderHistoryView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Getting Validation Info";
         }

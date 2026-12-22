@@ -19,8 +19,35 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicMapCellPositionAreaBase implements GeographicMapCellPositionAreaInterface {
-    public static final NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE : GeographicMapCellPositionAreaBase = new GeographicMapCellPositionAreaBase();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = new GeographicMapCellPositionAreaBase();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE : GeographicMapCellPositionAreaBase;
+    private static function get_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE() : GeographicMapCellPositionAreaBase { ensureJavaStaticFields(); return jvalue_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE; }
+    public static var NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(get, never) : GeographicMapCellPositionAreaBase
+    #else
+    public static final NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE : GeographicMapCellPositionAreaBase = new GeographicMapCellPositionAreaBase()
+    #end
+    ;
     public function getNextSurroundingGeographicMapCellPosition() : GeographicMapCellPosition {
         throw new jre.lang.JavaException();
     }

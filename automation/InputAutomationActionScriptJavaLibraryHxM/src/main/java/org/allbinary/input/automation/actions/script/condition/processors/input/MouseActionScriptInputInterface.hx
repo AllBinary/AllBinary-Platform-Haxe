@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import java.awt.*;
+//import java.awt.Point;
 
 interface MouseActionScriptInputInterface extends ProfileActionScriptInputInterface {
     function setPoint(point : Point) : Void;

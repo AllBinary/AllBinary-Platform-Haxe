@@ -55,9 +55,10 @@ class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
         return AnalogControllerConfigurationEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(analogControllerConfigurationEventListenerInterface : AnalogControllerConfigurationEventListenerInterface) : Void {

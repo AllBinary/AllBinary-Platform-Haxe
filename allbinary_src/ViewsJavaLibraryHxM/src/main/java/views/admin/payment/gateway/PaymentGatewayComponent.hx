@@ -23,12 +23,15 @@ import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewayComponent extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_PaymentGatewayComponent : LogUtil;
     private var paymentGatewayInterface : PaymentGatewayInterface;
     public function new(transformInfoInterface : TransformInfoInterface, paymentGatewayInterface : PaymentGatewayInterface) {
         super(transformInfoInterface);
+        this.logUtil_PaymentGatewayComponent = LogUtil.getInstance();
         this.paymentGatewayInterface = paymentGatewayInterface;
     }
 
@@ -36,18 +39,18 @@ class PaymentGatewayComponent extends HttpStoreComponentView {
     public function addDomNodeInterfaces() : Void {
         var paymentType : BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(this.paymentGatewayInterface.getName());
         var paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface = paymentType.getPaymentGatewayDomNodeFactoryInterface();
-        var domNodeInterface : DomNodeInterface = (cast paymentGatewayDomNodeFactoryInterface.getInstance(this.paymentGatewayInterface) : DomNodeInterface);
+        var domNodeInterface : DomNodeInterface = (cast paymentGatewayDomNodeFactoryInterface.getInstanceFor(this.paymentGatewayInterface) : DomNodeInterface);
         this.addDomNodeInterface(domNodeInterface);
     }
 
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view payment gateway";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_PaymentGatewayComponent.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             return error;
         }

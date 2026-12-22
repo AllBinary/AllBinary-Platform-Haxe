@@ -36,11 +36,40 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
+import jre.io.File;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : FileUtil = new FileUtil();
+    #if cpp
+    private static var jvalue_instance : FileUtil;
+    private static function get_instance() : FileUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileUtil
+    #else
+    private static final instance : FileUtil = new FileUtil()
+    #end
+    ;
     public static function getInstance() : FileUtil {
         return FileUtil.instance;
     }
@@ -53,11 +82,11 @@ class FileUtil {
     }
 
     public function write(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[1], AbFile)) {
             this.write_InputStream_AbFile(args[0], args[1]);
             return null;
         }
-        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[0], AbDataOutputStream)) {
+        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[1], AbDataOutputStream)) {
             this.write_InputStream_AbDataOutputStream(args[0], args[1]);
             return null;
         }
@@ -80,30 +109,40 @@ class FileUtil {
 
     // throws Exception
     public function write_InputStream_AbDataOutputStream(inputStream : InputStream, dataOutputStream : AbDataOutputStream) : Void {
-        try {
+        var jfin_N66849 : Int = 0; var jfinExc_N66849 : Dynamic = null;
+        do {
+            try {
+            {
             dataOutputStream = (cast StreamUtil.getInstance().get(inputStream, dataOutputStream, haxe.ds.Vector.fromArrayCopy([for (index in 0...16384) 0])) : AbDataOutputStream);
             dataOutputStream.flush();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66849 : Dynamic) { jfin_N66849 = 1; jfinExc_N66849 = jfinx_N66849; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
         }
+        if (jfin_N66849 == 1) throw jfinExc_N66849;
     }
 
     // throws Exception
     public function write_InputStream_AbDataOutputStream_byteArray(inputStream : InputStream, dataOutputStream : AbDataOutputStream, buffer : haxe.ds.Vector<Int>) : Void {
-        try {
+        var jfin_N67090 : Int = 0; var jfinExc_N67090 : Dynamic = null;
+        do {
+            try {
+            {
             dataOutputStream = (cast StreamUtil.getInstance().get(inputStream, dataOutputStream, buffer) : AbDataOutputStream);
             dataOutputStream.flush();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67090 : Dynamic) { jfin_N67090 = 1; jfinExc_N67090 = jfinx_N67090; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
         }
+        if (jfin_N67090 == 1) throw jfinExc_N67090;
     }
 
     public function copy(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], AbFileInputStream) && Std.isOfType(args[0], AbDataOutputStream)) {
+        if (args.length == 2 && Std.isOfType(args[0], AbFileInputStream) && Std.isOfType(args[1], AbDataOutputStream)) {
             this.copy_AbFileInputStream_AbDataOutputStream(args[0], args[1]);
             return null;
         }
@@ -115,26 +154,31 @@ class FileUtil {
 
     // throws Exception
     private function copy_AbFileInputStream_AbDataOutputStream(dataInputStream : AbFileInputStream, dataOutputStream : AbDataOutputStream) : Void {
-        try {
+        var jfin_N67338 : Int = 0; var jfinExc_N67338 : Dynamic = null;
+        do {
+            try {
+            {
             dataOutputStream = (cast StreamUtil.getInstance().get(dataInputStream, dataOutputStream, haxe.ds.Vector.fromArrayCopy([for (index in 0...16384) 0])) : AbDataOutputStream);
             dataOutputStream.flush();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67338 : Dynamic) { jfin_N67338 = 1; jfinExc_N67338 = jfinx_N67338; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
             StreamUtil.getInstance().close(dataInputStream);
         }
+        if (jfin_N67338 == 1) throw jfinExc_N67338;
     }
 
     // throws Exception
     private function fixPath(file : AbFile, path : AbPath, realPath : AbPath, cloud : String) : AbPath {
-        var beginIndex : Int = file.getPath().indexOf(cloud) + cloud.length;
+        var beginIndex : Int = jre.lang.JavaNumber.toInt(file.getPath().indexOf(cloud) + cloud.length);
         var endIndex : Int = file.getPath().indexOf(file.getName());
         var fixedPathString : String = realPath.toFileSystemString() + file.getPath().substring(beginIndex, endIndex);
         var fixedPath : AbPath = new AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING);
         this.directory.create(fixedPath);
         final string : String = fixedPath.toFileSystemString();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+        if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
             this.logUtil.putF(string, this, "fixPath");
         }
         var outPath : AbPath = new AbPath(string, file.getName());
@@ -142,7 +186,7 @@ class FileUtil {
     }
 
     public function copyToCloud(...args : Dynamic) : Dynamic {
-        if (args.length == 4 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[0], AbPath) && Std.isOfType(args[0], AbPath) && Std.isOfType(args[0], String)) {
+        if (args.length == 4 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], AbPath) && Std.isOfType(args[2], AbPath) && Std.isOfType(args[3], String)) {
             this.copyToCloud_AbFile_AbPath_AbPath_String(args[0], args[1], args[2], args[3]);
             return null;
         }
@@ -174,7 +218,7 @@ class FileUtil {
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 return;
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     var stringBuffer : StringMaker = new StringMaker();
                     stringBuffer.append("Out File: ");
                     stringBuffer.append(outFile.getPath());
@@ -188,7 +232,7 @@ class FileUtil {
             var fileInputStream : AbFileInputStream = new AbFileLocalInputStream(file);
             this.copy(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Error Copying File File: ");
                 stringBuffer.append(Std.string(file));
@@ -211,7 +255,7 @@ class FileUtil {
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 return;
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append("Out File: ");
                     stringBuffer.append(outFile.getPath());
@@ -225,7 +269,7 @@ class FileUtil {
             var fileInputStream : AbFileInputStream = new AbFileLocalInputStream(file);
             this.copy(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Error Copying File File: ");
                 stringBuffer.append(Std.string(file));
@@ -241,7 +285,7 @@ class FileUtil {
         if (toFile.exists()) {
             var stringBuffer : StringMaker = new StringMaker();
             if (overwriteAll) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append("Overwriting File: ");
                     stringBuffer.append(toFile.getPath());
@@ -250,7 +294,7 @@ class FileUtil {
                 toFile.delete();
                 toFile.createNewFile();
             } else if (toFile.lastModified() < fromFile.lastModified() && overwriteNewer) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append("Newer by: ");
                     stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(fromFile.lastModified() - toFile.lastModified()));
@@ -262,7 +306,7 @@ class FileUtil {
                 toFile.delete();
                 toFile.createNewFile();
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append("File Already Exists");
                     if (overwriteNewer) {
@@ -302,10 +346,10 @@ class FileUtil {
     // throws Exception
     private function copyFile_AbFile_AbFile_boolean_boolean(fromFile : AbFile, toFile : AbFile, overwriteNewer : Bool, overwriteAll : Bool) : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Copying ");
-                stringBuffer.appendlong(haxe.Int64.ofInt(fromFile.length()));
+                stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(fromFile.length()));
                 stringBuffer.append(" bytes from File: ");
                 stringBuffer.append(fromFile.getPath());
                 stringBuffer.append(" to: ");
@@ -319,7 +363,7 @@ class FileUtil {
             var fileInputStream : AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile);
             this.copy(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Error Copying File fromFile: ");
                 stringBuffer.append(Std.string(fromFile));
@@ -358,7 +402,7 @@ class FileUtil {
         stringBuffer.append(file.getPath());
         stringBuffer.append(" Total: ");
         stringBuffer.appendint(size);
-        final portion : Int = Std.int(size / total) + 1;
+        final portion : Int = jre.lang.JavaMath.idiv(size, total) + 1;
         final start : Int = portion * current;
         var end : Int = start + portion;
         if (end > size) {
@@ -368,7 +412,7 @@ class FileUtil {
         stringBuffer.appendint(start);
         stringBuffer.append(" - ");
         stringBuffer.appendint(end);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+        if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
             this.logUtil.putF(Std.string(stringBuffer), getInstance(), "copySomeFilesToDirectory()");
         }
         var nextFile : AbFile = null;
@@ -377,9 +421,9 @@ class FileUtil {
             if (nextFile.isDirectory()) {
             } else {
                 var path : String = new AbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath();
-                var beginIndex : Int = fromDirectoryAbPath.getPath().length();
-                if (path.indexOf(URLGLOBALS.getWebappPath()) < 0) {
-                    beginIndex -= new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath().length();
+                var beginIndex : Int = jre.lang.JavaString.length(fromDirectoryAbPath.getPath());
+                if (path.indexOf(jre.lang.JavaString.text(URLGLOBALS.getWebappPath())) < 0) {
+                    beginIndex -= jre.lang.JavaString.length(new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath());
                 }
                 var newPath : String = toDirectoryAbPath.toFileSystemString() + path.substring(beginIndex);
                 var toFile : AbFile = AbFile.createAbFileFromAbPath(new AbPath(newPath, StringUtil.getInstance().EMPTY_STRING));
@@ -391,7 +435,7 @@ class FileUtil {
     // throws Exception
     private function copyDirectory(fromFile : AbFile, to : AbFile) : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 final stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Copying Directory from: ");
                 stringBuffer.append(fromFile.getPath());
@@ -406,7 +450,7 @@ class FileUtil {
             }
             final fileArray : haxe.ds.Vector<AbFile> = FileWrapperUtil.wrapFiles(fromFile.listFiles());
             final size : Int = fileArray.length;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 final stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Copying ");
                 stringBuffer.appendint(size);
@@ -428,7 +472,7 @@ class FileUtil {
                 }
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 final stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Error Copying Directory fromFile: ");
                 stringBuffer.append(Std.string(fromFile));
@@ -445,7 +489,7 @@ class FileUtil {
     public function copy_AbPath_AbPath(fromAbPath : AbPath, to : AbPath) : Bool {
         final COPY : String = "copy";
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 final stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Copying AbPaths from: ");
                 stringBuffer.append(Std.string(fromAbPath));
@@ -465,7 +509,7 @@ class FileUtil {
                 if (toLocationFile.isDirectory()) {
                     var file : AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName());
                     this.copyFile(fromLocationFile, file);
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Copied file=");
                         stringBuffer.append(fromLocationFile.getName());
@@ -477,7 +521,7 @@ class FileUtil {
                     }
                 } else {
                     this.copyFile(fromLocationFile, toLocationFile);
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Copied file with new name ");
                         stringBuffer.append(" from: ");
@@ -488,8 +532,8 @@ class FileUtil {
                     }
                 }
             } else if (fromLocationFile.isDirectory() && toLocationFile.isDirectory()) {
-                if (fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == jre.io.File.separatorChar) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (jre.lang.JavaString.charAt(fromAbPath.toFileSystemString(), jre.lang.JavaString.length(fromAbPath.toFileSystemString()) - 1) == File.separatorChar) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copying subdirectories", getInstance(), COPY);
                     }
                     var fileArray : haxe.ds.Vector<AbFile> = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles());
@@ -504,22 +548,22 @@ class FileUtil {
                             throw new jre.lang.JavaException("File Copy Error");
                         }
                     }
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copied subdirectories", getInstance(), COPY);
                     }
                 } else {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copyinhg directory", getInstance(), COPY);
                     }
                     this.copyDirectory(fromLocationFile, toLocationFile);
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copied directory", getInstance(), COPY);
                     }
                 }
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 final stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Error Copying fromAbPath: ");
                 stringBuffer.append(Std.string(fromAbPath));
@@ -536,7 +580,7 @@ class FileUtil {
         var skipFile : String = null;
         for (index in 0...size) {
             skipFile = skipFiles[index];
-            if (file.getPath().compareTo(skipFile) == 0) {
+            if (jre.lang.JavaObject.compareTo(file.getPath(), skipFile) == 0) {
                 return true;
             }
         }
@@ -549,7 +593,10 @@ class FileUtil {
     // throws Exception
     public function write_String_String(filePath : String, string : String) : Void {
         var dataOutputStream : AbDataOutputStream = null;
-        try {
+        var jfin_N80532 : Int = 0; var jfinExc_N80532 : Dynamic = null;
+        do {
+            try {
+            {
             PreLogUtil.put(Std.string(new StringMaker().append(this.WRITE_LABEL).append(filePath).append(this.DATA_LABEL).append(string)), this, this.WRITE_METHOD);
             final fileInputStreamFactory : FileStreamFactory = FileStreamFactory.getInstance();
             final fileOutputStream : OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath);
@@ -557,10 +604,12 @@ class FileUtil {
             dataOutputStream.write(jre.lang.JavaString.getBytes(string), 0, string.length);
             dataOutputStream.flush();
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N80532 : Dynamic) { jfin_N80532 = 1; jfinExc_N80532 = jfinx_N80532; }
+        } while (false);
         {
             StreamUtil.getInstance().close(dataOutputStream);
         }
+        if (jfin_N80532 == 1) throw jfinExc_N80532;
     }
 
     public function loadFileAsList(file : AbFile, max : Int, byteArray1 : haxe.ds.Vector<Int>) : BasicArrayList {

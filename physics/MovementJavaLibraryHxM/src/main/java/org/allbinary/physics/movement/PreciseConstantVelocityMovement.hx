@@ -13,12 +13,13 @@ class PreciseConstantVelocityMovement extends BasicConstantVelocityMovement {
     private var accumulatedZ : Int = 0;
     public function new(basicDecimal : BasicDecimal, velocityProperties : BasicVelocityProperties) {
         super(basicDecimal, velocityProperties);
+        this.factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE;
     }
 
     public override function init(speedBasicDecimal : BasicDecimal, angle : Int, otherAngle : Int) : Void {
     }
 
-    private final factorValue : Int = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE;
+    private final factorValue : Int;
     // throws Exception
     public override function process(layer : AllBinaryGameLayer) : Void {
         final mathUtil : MathUtil = MathUtil.getInstance();
@@ -26,7 +27,7 @@ class PreciseConstantVelocityMovement extends BasicConstantVelocityMovement {
         this.accumulatedX = jre.lang.JavaNumber.toInt((this.accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()));
         this.accumulatedY = jre.lang.JavaNumber.toInt((this.accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()));
         this.accumulatedZ = jre.lang.JavaNumber.toInt((this.accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()));
-        layer.moveDXYZ(Std.int(this.accumulatedX / this.factorValue), Std.int(this.accumulatedY / this.factorValue), Std.int(this.accumulatedZ / this.factorValue));
+        layer.moveDXYZ(jre.lang.JavaMath.idiv(this.accumulatedX, this.factorValue), jre.lang.JavaMath.idiv(this.accumulatedY, this.factorValue), jre.lang.JavaMath.idiv(this.accumulatedZ, this.factorValue));
         if (mathUtil.abs(this.accumulatedX) > this.factorValue) {
             this.accumulatedX = 0;
         }

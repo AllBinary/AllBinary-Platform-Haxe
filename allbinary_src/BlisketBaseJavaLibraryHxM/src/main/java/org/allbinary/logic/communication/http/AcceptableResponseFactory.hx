@@ -16,8 +16,35 @@
 package org.allbinary.logic.communication.http;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AcceptableResponseFactory {
-    private static final instance : AcceptableResponseFactory = new AcceptableResponseFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AcceptableResponseFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AcceptableResponseFactory;
+    private static function get_instance() : AcceptableResponseFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AcceptableResponseFactory
+    #else
+    private static final instance : AcceptableResponseFactory = new AcceptableResponseFactory()
+    #end
+    ;
     public static function getInstance() : AcceptableResponseFactory {
         return AcceptableResponseFactory.instance;
     }

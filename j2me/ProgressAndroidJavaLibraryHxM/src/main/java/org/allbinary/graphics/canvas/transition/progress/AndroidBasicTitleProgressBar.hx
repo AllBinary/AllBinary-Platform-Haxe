@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.canvas.transition.progress;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import android.app.Activity;
 import org.allbinary.AndroidUtil;
 import org.allbinary.image.GameFeatureImageCacheFactory;
@@ -45,18 +45,27 @@ import org.allbinary.thread.NullRunnable;
 
 class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChangeEventListener {
     public static final RESOURCE : String = "ProgressImage";
-    private var showTitleProgressBarRunnable : ARunnable = NullRunnable.getInstance();
-    private var dismissTitleProgressBarRunnable : ARunnable = NullRunnable.getInstance();
-    private var titleProgressDialogPortionSetProgressRunnable : ARunnable = NullRunnable.getInstance();
-    private var titleProgressDialogSetProgressRunnable : ARunnable = NullRunnable.getInstance();
-    private var midletActivity : Activity = AndroidUtil.NULL_ACTIVITY;
-    private var portion : Int = 0;
-    private final IMAGE : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...4) null]);
-    private var image : Image = NullImage.NULL_IMAGE;
-    private var animation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+    private var showTitleProgressBarRunnable : ARunnable;
+    private var dismissTitleProgressBarRunnable : ARunnable;
+    private var titleProgressDialogPortionSetProgressRunnable : ARunnable;
+    private var titleProgressDialogSetProgressRunnable : ARunnable;
+    private var midletActivity : Activity;
+    private var portion : Int;
+    private final IMAGE : haxe.ds.Vector<Image>;
+    private var image : Image;
+    private var animation : Animation;
     private static var background : Int = 0;
     public function new(title : String, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, backgroundBasicColor, foregroundBasicColor);
+        this.showTitleProgressBarRunnable = NullRunnable.getInstance();
+        this.dismissTitleProgressBarRunnable = NullRunnable.getInstance();
+        this.titleProgressDialogPortionSetProgressRunnable = NullRunnable.getInstance();
+        this.titleProgressDialogSetProgressRunnable = NullRunnable.getInstance();
+        this.midletActivity = AndroidUtil.NULL_ACTIVITY;
+        this.portion = 0;
+        this.IMAGE = haxe.ds.Vector.fromArrayCopy([for (index in 0...4) null]);
+        this.image = NullImage.NULL_IMAGE;
+        this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         this.init();
         DisplayChangeEventHandler.getInstance().addListenerInterface(this);
         final size : Int = this.IMAGE.length;
@@ -65,7 +74,15 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
         }
     }
 
-    private function init() : Void {
+    public override function init(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.init_();
+            return null;
+        }
+        return super.init(...args);
+    }
+
+    private function init_() : Void {
         try {
             if (AndroidBasicTitleProgressBar.background != 0) {
                 ResourceUtil.getInstance().addResource(AndroidBasicTitleProgressBar.RESOURCE, AndroidBasicTitleProgressBar.background);
@@ -96,7 +113,7 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
     private function updateCurrent() : Void {
         try {
             if (!this.isBackground()) {
-                this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+                this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
             } else if (AndroidBasicTitleProgressBar.background != 0) {
                 var displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
                 var currentImage : Image = null;
@@ -106,7 +123,7 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
                     currentImage = this.getImage(2);
                 }
                 if (currentImage == null) {
-                    this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+                    this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
                 } else {
                     this.animation = new ImageAnimation(currentImage, AnimationBehavior.getInstance());
                 }
@@ -116,17 +133,17 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
         }
     }
 
-    public override function onEvent(eventObject : AllBinaryEventObject) : Void {
+    public function onEvent(eventObject : AllBinaryEventObject) : Void {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
 
-    public override function onDisplayChangeEvent(displayChangeEvent : DisplayChangeEvent) : Void {
+    public function onDisplayChangeEvent(displayChangeEvent : DisplayChangeEvent) : Void {
         try {
             this.loadProgressImages();
             this.updateCurrent();
         } catch (e : haxe.Exception) {
             this.logUtil.putF(this.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT);
-            this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+            this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         }
     }
 
@@ -142,10 +159,10 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
             }
         } catch (e : IllegalArgumentException) {
             this.logUtil.putF("IllegalArgumentException " + ExceptionUtil.getInstance().getStackTrace(e), this, "loadProgressImages");
-            this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+            this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         } catch (e : haxe.Exception) {
             this.logUtil.putF(this.commonStrings.EXCEPTION_LABEL + ExceptionUtil.getInstance().getStackTrace(e), this, "loadProgressImages");
-            this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+            this.animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
         }
     }
 
@@ -227,12 +244,12 @@ class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChan
         if (image != NullImage.NULL_IMAGE) {
             if (Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN)) {
                 if (this.IMAGE[index] == NullImage.NULL_IMAGE) {
-                    this.IMAGE[index] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight - 20.0, image.getHeight(), false);
+                    this.IMAGE[index] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, lastWidth, jre.lang.JavaNumber.toFloat(image.getWidth()), lastHeight - 20.0, jre.lang.JavaNumber.toFloat(image.getHeight()), false);
                 }
             } else {
                 var nextIndex : Int = index + 1;
                 if (this.IMAGE[nextIndex] == NullImage.NULL_IMAGE) {
-                    this.IMAGE[nextIndex] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight - 28.0, image.getHeight(), false);
+                    this.IMAGE[nextIndex] = ImageScaleUtil.getInstance().createImage2(ImageCacheFactory.getInstance(), image, lastWidth, jre.lang.JavaNumber.toFloat(image.getWidth()), lastHeight - 28.0, jre.lang.JavaNumber.toFloat(image.getHeight()), false);
                 }
             }
         }

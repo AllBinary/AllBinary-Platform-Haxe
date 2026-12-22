@@ -26,8 +26,35 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullPathFindingLayer implements PathFindingLayerInterface {
-    public static final NULL_PATH_FINDING_LAYER : NullPathFindingLayer = new NullPathFindingLayer();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_PATH_FINDING_LAYER = new NullPathFindingLayer();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_PATH_FINDING_LAYER : NullPathFindingLayer;
+    private static function get_NULL_PATH_FINDING_LAYER() : NullPathFindingLayer { ensureJavaStaticFields(); return jvalue_NULL_PATH_FINDING_LAYER; }
+    public static var NULL_PATH_FINDING_LAYER(get, never) : NullPathFindingLayer
+    #else
+    public static final NULL_PATH_FINDING_LAYER : NullPathFindingLayer = new NullPathFindingLayer()
+    #end
+    ;
     public function getName() : String {
         throw new jre.lang.JavaException();
     }

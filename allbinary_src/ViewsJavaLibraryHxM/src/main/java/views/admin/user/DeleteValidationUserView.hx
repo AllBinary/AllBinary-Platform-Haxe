@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.user;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.business.user.username.UserName;
 import org.allbinary.data.tables.user.UserEntityFactory;
@@ -26,21 +26,31 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DeleteValidationUserView extends UserView implements ValidationComponentInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_DeleteValidationUserView : LogUtil;
     private var userName : String;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_DeleteValidationUserView = LogUtil.getInstance();
         var httpServletRequest : HttpServletRequest = (cast this.getPageContext().getRequest() : HttpServletRequest);
-        var hashMap : HashMap = new RequestParams(httpServletRequest).toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = new RequestParams(httpServletRequest).toHashMap();
         this.userName = new UserName(hashMap).get();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("User Name: " + this.userName, this, this.commonStrings.CONSTRUCTOR);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_DeleteValidationUserView.putF("User Name: " + this.userName, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         try {
             if (UserName.getInstance().isValid(this.userName) == true) {
                 this.user = UserEntityFactory.getInstance().getUser(this.userName);
@@ -52,14 +62,21 @@ class DeleteValidationUserView extends UserView implements ValidationComponentIn
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_DeleteValidationUserView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             if (UserName.getInstance().isValid(this.userName) == true) {
@@ -72,8 +89,8 @@ class DeleteValidationUserView extends UserView implements ValidationComponentIn
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_DeleteValidationUserView.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }

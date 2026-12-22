@@ -33,17 +33,17 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 
 class RunnableCanvas extends MyCanvas implements RunnableInterface {
-    public final nullUtil : NullUtil = NullUtil.getInstance();
-    public final stdUtil : StdUtil = StdUtil.getInstance();
-    public final systemWrapper : ABSystemWrapper = ABSystemWrapper.getInstance();
-    public final tsUtil : TsUtil = TsUtil.getInstance();
-    private var thread : Thread = NullThread.NULL_THREAD;
-    private var currentThread : Thread = NullThread.NULL_THREAD;
+    public final nullUtil : NullUtil;
+    public final stdUtil : StdUtil;
+    public final systemWrapper : ABSystemWrapper;
+    public final tsUtil : TsUtil;
+    private var thread : Thread;
+    private var currentThread : Thread;
     private var running : Bool = false;
-    public final loopTimeHelper : TimeDelayHelper = new TimeDelayHelper(NullWaitGameRunnable.getInstance().WAIT);
-    public var runnableCanvasRefreshHelper : Processor = Processor.getInstance();
-    public final commonLabels : CommonLabels = CommonLabels.getInstance();
-    public final threadObjectUtil : ThreadObjectUtil = ThreadObjectUtil.getInstance();
+    public final loopTimeHelper : TimeDelayHelper;
+    public var runnableCanvasRefreshHelper : Processor;
+    public final commonLabels : CommonLabels;
+    public final threadObjectUtil : ThreadObjectUtil;
     public final SET_RUNNING : String = "setRunning";
     private final IS_RUNNING : String = "isRunning";
     private final THREAD : String = "Thread: ";
@@ -54,6 +54,18 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
     private final PROCESS_LOOP_SLEEP : String = "processLoopSleep";
     public function new(commandListener : CommandListener, childNameList : BasicArrayList, hasParam : Bool) {
         super(CommonStrings.getInstance().UNKNOWN, childNameList);
+        this.nullUtil = NullUtil.getInstance();
+        this.stdUtil = StdUtil.getInstance();
+        this.systemWrapper = ABSystemWrapper.getInstance();
+        this.tsUtil = TsUtil.getInstance();
+        this.thread = NullThread.NULL_THREAD;
+        this.currentThread = NullThread.NULL_THREAD;
+        this.loopTimeHelper = new TimeDelayHelper(NullWaitGameRunnable.getInstance().WAIT);
+        this.runnableCanvasRefreshHelper = Processor.getInstance();
+        this.commonLabels = CommonLabels.getInstance();
+        this.threadObjectUtil = ThreadObjectUtil.getInstance();
+        this.pauseWait = 0;
+        this.notified = false;
         this.logUtil.putF(Std.string(new StringMaker().append("RunnableCanvas delay: ").appendint(jre.lang.JavaNumber.toInt(this.loopTimeHelper.delay))), this, this.commonStrings.CONSTRUCTOR);
         this.runnableCanvasRefreshHelper = new RunnableCanvasRefreshHelper(this);
         if (commandListener != null) {
@@ -83,8 +95,11 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
         this.running = running;
         if (!this.running) {
             this.thread = NullThread.NULL_THREAD;
-            // synchronized (this)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67638 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN67638 { ::jre::lang::JavaMonitor lock; ~JScopeN67638() { lock->leave(); } } jscopeN67638{ {0} }', jmonitorN67638);
+        #end
                 this.threadObjectUtil.notifyObject(this);
             }
         }
@@ -114,7 +129,7 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
         return this.loopTimeHelper;
     }
 
-    private var pauseWait : haxe.Int64 = 0;
+    private var pauseWait : haxe.Int64;
     public function setWait(wait : Int) : Void {
         this.loopTimeHelper.delay = wait;
         this.pauseWait = haxe.Int64.ofInt(wait) * 3;
@@ -141,12 +156,15 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
         }
     }
 
-    private var notified : Bool = false;
+    private var notified : Bool;
     // throws Exception
     private function stopWaiting() : Void {
         this.notified = true;
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN68973 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN68973 { ::jre::lang::JavaMonitor lock; ~JScopeN68973() { lock->leave(); } } jscopeN68973{ {0} }', jmonitorN68973);
+        #end
             this.threadObjectUtil.notifyObject(this);
         }
         this.repaint();

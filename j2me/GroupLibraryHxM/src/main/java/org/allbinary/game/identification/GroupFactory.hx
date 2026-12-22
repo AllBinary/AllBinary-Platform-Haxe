@@ -86,7 +86,7 @@ class GroupFactory {
                 stringMaker.delete(0, stringMaker.length());
                 name = Std.string(stringMaker.append(TEAM).appendint(size));
             }
-            this.list.add(new Group(name, (size + 3)));
+            this.list.add(new Group(name, ((((size + 3)) << 16) >> 16)));
             size++;
         }
     }

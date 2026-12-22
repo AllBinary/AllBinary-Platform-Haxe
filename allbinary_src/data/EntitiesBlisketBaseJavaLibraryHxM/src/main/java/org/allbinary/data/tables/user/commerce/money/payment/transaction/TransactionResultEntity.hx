@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.money.payment.transaction;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -30,27 +30,30 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TransactionResultEntity extends AbSqlBean implements TransactionResultEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final tableName : String = "vresults";
+    public final logUtil_TransactionResultEntity : LogUtil;
+    private final tableName_TransactionResultEntity : String = "vresults";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_TransactionResultEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_TransactionResultEntity);
     }
 
     public function remove(userName : String, orderNumber : String) : Void {
         try {
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereHashMap.put(OrderData.ID, (cast orderNumber : String));
             whereHashMap.put(UserData.USERNAME, userName);
             super.deleteWhere(whereHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "remove");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "remove");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "remove", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransactionResultEntity.put(this.commonStrings.FAILURE, this, "remove", e);
             }
         }
     }
@@ -66,34 +69,34 @@ class TransactionResultEntity extends AbSqlBean implements TransactionResultEnti
             values.add(time);
             values.add(time);
             super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "add");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "add");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "add", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransactionResultEntity.put(this.commonStrings.FAILURE, this, "add", e);
             }
         }
     }
 
     public function getTransactionResultInterface(orderNumber : String) : TransactionResultInterface {
         try {
-            var resultHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var updateKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var resultHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var updateKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             updateKeyAndValue.put(OrderData.ID, orderNumber);
             resultHashMap = super.getRow(updateKeyAndValue);
             if (resultHashMap != null) {
                 var transactionResult : TransactionResult = new TransactionResult(resultHashMap);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF(this.commonStrings.SUCCESS, this, "getTransactionResultInterface");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_TransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "getTransactionResultInterface");
                 }
                 return (cast transactionResult : TransactionResultInterface);
             } else {
                 return null;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "getTransactionResultInterface", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_TransactionResultEntity.put(this.commonStrings.FAILURE, this, "getTransactionResultInterface", e);
             }
             return null;
         }
@@ -102,7 +105,7 @@ class TransactionResultEntity extends AbSqlBean implements TransactionResultEnti
     public function createTableStatement() : String {
         final paymentTransactionKeysFactory : PaymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance();
         final stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName).append(this.sqlStrings.START).append(OrderData.ID).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName_TransactionResultEntity).append(this.sqlStrings.START).append(OrderData.ID).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(UserData.USERNAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
         stringBuffer.append(Std.string(paymentTransactionKeysFactory.RESULT)).append(this.sqlTypeStrings.MAX_INT_NOT_NULL).append(Std.string(paymentTransactionKeysFactory.PNREF)).append(this.sqlTypeStrings.TWELVE_CHAR_COLUMN_NOT_NULL);
         stringBuffer.append(Std.string(paymentTransactionKeysFactory.RESPMSG)).append(this.sqlTypeStrings.BLOB_NOT_NULL).append(Std.string(paymentTransactionKeysFactory.AUTHCODE)).append(this.sqlTypeStrings.SIX_CHAR_COLUMN_NOT_NULL).append(Std.string(paymentTransactionKeysFactory.AVSADDR)).append(this.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL);
         stringBuffer.append(Std.string(paymentTransactionKeysFactory.AVSZIP)).append(this.sqlTypeStrings.ONE_CHAR_COLUMN_NOT_NULL).append(Std.string(paymentTransactionKeysFactory.ORIGRESULT)).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(Std.string(paymentTransactionKeysFactory.STATUS)).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
@@ -115,11 +118,18 @@ class TransactionResultEntity extends AbSqlBean implements TransactionResultEnti
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 

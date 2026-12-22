@@ -23,11 +23,12 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
 class ConstrainedMotionRectangles extends MotionRectangles {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private static final NAME : String = "constrainedMotionRectangles_";
     private var motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface = null;
     public function new(motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface, motionRectangles : MotionRectangles) {
         super(NAME, motionRectangles.getImageComparisonResult());
+        this.logUtil = LogUtil.getInstance();
         this.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface);
     }
 

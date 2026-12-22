@@ -35,11 +35,12 @@ class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
     private final total : Int;
     public function new(animationInterface : Animation, sourceLayerInterface : AllBinaryLayer, weaponLayerCircularStaticPool : WeaponLayerCircularPool, total : Int, weaponProperties : WeaponProperties, scoreableInterface : ScoreableInterface, relativeRelationship : RelativeRelationship) {
         super(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
+        this.noDecimalTrigTable = NoDecimalTrigTable.getInstance();
         this.total = total;
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool;
     }
 
-    private final noDecimalTrigTable : NoDecimalTrigTable = NoDecimalTrigTable.getInstance();
+    private final noDecimalTrigTable : NoDecimalTrigTable;
     // throws Exception
     public override function processScore(allbinaryLayerManager : AllBinaryLayerManager, angle : Int, otherAngle : Int, weaponProperties : WeaponProperties, scoreableInterface : ScoreableInterface) : Void {
         final sourceLayerInterface : AllBinaryLayer = this.getOwnerLayerInterface();
@@ -52,13 +53,13 @@ class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
         var cosine : haxe.Int64 = haxe.Int64.ofInt(0);
         var beamY : Int = 0;
         var weaponLayer : WeaponLayer = null;
-        final increment : Int = Std.int(reducedWidth / (this.total - 1));
+        final increment : Int = jre.lang.JavaMath.idiv(reducedWidth, (this.total - 1));
         var next : Int = -halfWidth;
         for (index in 0...this.total) {
             sine = jre.lang.JavaNumber.toInt64((next * this.noDecimalTrigTable.sin(angle)));
-            beamX = jre.lang.JavaNumber.toInt((sine / this.noDecimalTrigTable.SCALE));
+            beamX = jre.lang.JavaNumber.toInt((jre.lang.JavaMath.ldiv(sine, this.noDecimalTrigTable.SCALE)));
             cosine = jre.lang.JavaNumber.toInt64((next * this.noDecimalTrigTable.cos(angle)));
-            beamY = -jre.lang.JavaNumber.toInt((cosine / this.noDecimalTrigTable.SCALE));
+            beamY = -jre.lang.JavaNumber.toInt((jre.lang.JavaMath.ldiv(cosine, this.noDecimalTrigTable.SCALE)));
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties, scoreableInterface);
             allbinaryLayerManager.append(weaponLayer);
             next += increment;

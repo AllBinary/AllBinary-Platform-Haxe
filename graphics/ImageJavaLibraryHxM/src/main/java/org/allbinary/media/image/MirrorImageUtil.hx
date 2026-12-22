@@ -15,15 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import java.awt.*;
+//import java.awt.Graphics2D;
 //import java.awt.geom.AffineTransform;
 //import java.awt.image.AffineTransformOp;
 //import java.awt.image.BufferedImage;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MirrorImageUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MirrorImageUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : MirrorImageUtil = new MirrorImageUtil();
+    #if cpp
+    private static var jvalue_instance : MirrorImageUtil;
+    private static function get_instance() : MirrorImageUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MirrorImageUtil
+    #else
+    private static final instance : MirrorImageUtil = new MirrorImageUtil()
+    #end
+    ;
     public static function getInstance() : MirrorImageUtil {
         return MirrorImageUtil.instance;
     }
@@ -58,7 +85,7 @@ class MirrorImageUtil {
         var height : Int = bufferedImage.getHeight();
         var cellHeight : Int = height;
         var cellWidth : Int = height;
-        var numberOfFramesPerOrientation : Int = Std.int(width / cellWidth);
+        var numberOfFramesPerOrientation : Int = jre.lang.JavaMath.idiv(width, cellWidth);
         var numberOfFrames : Int = numberOfFramesPerOrientation;
         if (verticle) {
             numberOfFrames *= 2;

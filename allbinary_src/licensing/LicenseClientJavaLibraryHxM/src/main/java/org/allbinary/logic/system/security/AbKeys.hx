@@ -20,9 +20,36 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbKeys {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbKeys();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : AbKeys = new AbKeys();
+    #if cpp
+    private static var jvalue_instance : AbKeys;
+    private static function get_instance() : AbKeys { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbKeys
+    #else
+    private static final instance : AbKeys = new AbKeys()
+    #end
+    ;
     public static function getInstance() : AbKeys {
         return AbKeys.instance;
     }

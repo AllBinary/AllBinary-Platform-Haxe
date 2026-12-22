@@ -26,7 +26,19 @@ import org.w3c.dom.NodeList;
 
 class ContextConfigurationView implements DomNodeInterface {
     private var contextConfigurationInterface : ContextConfigurationInterface;
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ContextConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newContextConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final contextConfigurationInterface : ContextConfigurationInterface = args[0];
+            this._newContextConfigurationView1(contextConfigurationInterface);
+        }
+    }
+
+    private function _newContextConfigurationView0(node : Node) : Void {
         var childNodeList : NodeList = node.getChildNodes();
         this.contextConfigurationInterface = new ContextConfiguration();
         var emailConfigurationNode : Node = DomSearchHelper.getNode(EmailServerConfigurationData.NAME, childNodeList);
@@ -34,8 +46,7 @@ class ContextConfigurationView implements DomNodeInterface {
         this.contextConfigurationInterface.setEmailServerConfigurationInterface((cast emailServerConfigurationView.getEmailConfigurationInterface() : EmailServerConfigurationInterface));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(contextConfigurationInterface : ContextConfigurationInterface) {
+    private function _newContextConfigurationView1(contextConfigurationInterface : ContextConfigurationInterface) : Void {
         this.contextConfigurationInterface = contextConfigurationInterface;
     }
 

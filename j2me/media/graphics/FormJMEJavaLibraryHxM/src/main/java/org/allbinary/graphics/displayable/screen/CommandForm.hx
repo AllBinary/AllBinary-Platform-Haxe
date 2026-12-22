@@ -31,8 +31,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.util.ABStack;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CommandForm extends Form implements MyCommandInterface implements MenuListener {
-    private static var NULL_COMMAND_FORM : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COMMAND_FORM = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COMMAND_FORM : Any;
+    private static function get_NULL_COMMAND_FORM() : Any { ensureJavaStaticFields(); return jvalue_NULL_COMMAND_FORM; }
+    private static function set_NULL_COMMAND_FORM(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_COMMAND_FORM = v; }
+    private static var NULL_COMMAND_FORM(get, set) : Any
+    #else
+    private static var NULL_COMMAND_FORM : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullCommandForm() : CommandForm {
         if (CommandForm.NULL_COMMAND_FORM == NullUtil.getInstance().NULL_OBJECT) {
             CommandForm.NULL_COMMAND_FORM = new CommandForm(NullCommandListener.NULL_COMMAND_LISTENER, StringUtil.getInstance().EMPTY_STRING, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE);
@@ -40,12 +68,14 @@ class CommandForm extends Form implements MyCommandInterface implements MenuList
         return (cast CommandForm.NULL_COMMAND_FORM : CommandForm);
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private final repaintProcessor : Processor;
     private var commandStack : ABStack<Any>;
     public function new(commandListener : CommandListener, formTitle : String, backgrounBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(formTitle);
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
         this.repaintProcessor = ScreenRepaintProcessorFactory.getInstance().create(this);
         this.commandStack = StdUtil.getInstance().createStack();
         try {

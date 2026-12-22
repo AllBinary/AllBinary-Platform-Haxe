@@ -15,12 +15,14 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user;
 
-//import java.io.Serializable;
-//import java.util.HashMap;
+import jre.io.Serializable;
+import jre.util.HashMap;
 
 interface UserFactoryInterface extends Serializable {
+    function getInstanceFor(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function getInstance(hashMap : HashMap) : UserInterface;
+    function getInstanceFor_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : UserInterface;
 
 }
 

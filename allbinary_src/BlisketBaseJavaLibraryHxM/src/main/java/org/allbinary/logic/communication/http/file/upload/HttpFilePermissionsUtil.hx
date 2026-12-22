@@ -18,8 +18,35 @@ package org.allbinary.logic.communication.http.file.upload;
 import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.logic.io.path.AbPath;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HttpFilePermissionsUtil {
-    private static final instance : HttpFilePermissionsUtil = new HttpFilePermissionsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HttpFilePermissionsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HttpFilePermissionsUtil;
+    private static function get_instance() : HttpFilePermissionsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HttpFilePermissionsUtil
+    #else
+    private static final instance : HttpFilePermissionsUtil = new HttpFilePermissionsUtil()
+    #end
+    ;
     public static function getInstance() : HttpFilePermissionsUtil {
         return HttpFilePermissionsUtil.instance;
     }

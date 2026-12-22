@@ -20,9 +20,10 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class TerrainEvent extends AllBinaryEventObject {
-    private var basicTerrainInfo : BasicTerrainInfo = BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO;
+    private var basicTerrainInfo : BasicTerrainInfo;
     public function new(basicTerrainInfo : Any) {
         super(basicTerrainInfo);
+        this.basicTerrainInfo = BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO;
         this.setBasicTerrainInfo(this.basicTerrainInfo);
     }
 

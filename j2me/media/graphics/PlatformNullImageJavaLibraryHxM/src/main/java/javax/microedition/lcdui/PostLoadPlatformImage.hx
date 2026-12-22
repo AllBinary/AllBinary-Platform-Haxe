@@ -17,8 +17,35 @@ package javax.microedition.lcdui;
 
 
 //PlatformNullImageJavaLibrary
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PostLoadPlatformImage extends PlatformImage {
-    private static final instance : PostLoadPlatformImage = new PostLoadPlatformImage();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PostLoadPlatformImage();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PostLoadPlatformImage;
+    private static function get_instance() : PostLoadPlatformImage { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PostLoadPlatformImage
+    #else
+    private static final instance : PostLoadPlatformImage = new PostLoadPlatformImage()
+    #end
+    ;
     public static function getInstance() : PostLoadPlatformImage {
         return PostLoadPlatformImage.instance;
     }

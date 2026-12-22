@@ -15,34 +15,44 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.customer.affiliate;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.advertisement.affiliate.sales.AffiliateSales;
 import org.allbinary.business.user.modules.User;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 
 class AffiliateUser extends User {
     private var affiliateSales : AffiliateSales;
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AffiliateUser);
+        if (args.length == 0) {
+            super();
+            this._newAffiliateUser0();
+        }
+        else if (args.length == 1) {
+            final userHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super(userHashMap);
+            this._newAffiliateUser1(userHashMap);
+        }
+    }
+
+    private function _newAffiliateUser0() : Void {
         this.affiliateSales = new AffiliateSales();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userHashMap : HashMap) {
-        super(userHashMap);
+    private function _newAffiliateUser1(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.affiliateSales = new AffiliateSales();
     }
 
-    public function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
         super.validateSession(weblisketSession);
         this.updateSession(weblisketSession);
     }
 
-    public function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
         weblisketSession.setStoreName(this.getPermissions());
     }
 
-    public function isSessionValid() : Null<Bool> {
+    public override function isSessionValid() : Null<Bool> {
         return this.affiliateSales.isValid();
     }
 

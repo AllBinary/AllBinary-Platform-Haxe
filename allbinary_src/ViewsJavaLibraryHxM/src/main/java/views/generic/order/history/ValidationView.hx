@@ -18,25 +18,41 @@ package views.generic.order.history;
 import org.allbinary.globals.MESSAGES;
 import org.allbinary.logic.control.validate.ValidationComponentInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
 
 class ValidationView extends OrderHistoryView implements ValidationComponentInterface {
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         return true;
     }
 
-    public function toValidationInfoDoc() : org.w3c.dom.Document {
+    public function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : org.w3c.dom.Document) : org.w3c.dom.Node {
+    public function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 
-    public function validationInfo() : String {
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
+    public function validationInfo_() : String {
         return MESSAGES.CONTACTADMIN;
     }
 

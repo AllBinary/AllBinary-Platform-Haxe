@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.transform.info;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -24,7 +24,7 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 
 interface TransformInfoEntityInterface extends BasicDataTableInterface {
     // throws Exception
-    function get(name : String, propertiesHashMap : HashMap, pageContext : PageContext) : TransformInfoInterface;
+    function get(name : String, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : TransformInfoInterface;
 
     // throws Exception
     function getObjectConfigs(storeName : String) : BasicArrayList;
@@ -34,9 +34,11 @@ interface TransformInfoEntityInterface extends BasicDataTableInterface {
 
     function delete(name : String) : Void;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert(...args : Dynamic) : Dynamic;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

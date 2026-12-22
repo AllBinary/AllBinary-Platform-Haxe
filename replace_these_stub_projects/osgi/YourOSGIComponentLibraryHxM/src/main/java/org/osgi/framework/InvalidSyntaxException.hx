@@ -2,7 +2,7 @@
 package org.osgi.framework;
 
 
-class InvalidSyntaxException extends haxe.Exception {
+class InvalidSyntaxException extends jre.lang.JavaException {
     public function new() {
         super();
     }

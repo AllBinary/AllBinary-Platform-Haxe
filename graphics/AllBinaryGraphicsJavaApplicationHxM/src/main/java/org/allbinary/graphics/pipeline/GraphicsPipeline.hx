@@ -33,7 +33,7 @@ class GraphicsPipeline extends BasicGraphicsPipeline {
             var secondPoint : GPoint = (cast pointBasicArrayList.get(index) : GPoint);
             var secondX : Float = (secondPoint.getX() * Math.cos(aTheta)) - (secondPoint.getY() * Math.sin(aTheta));
             var secondY : Float = (secondPoint.getX() * Math.sin(aTheta)) + (secondPoint.getY() * Math.cos(aTheta));
-            var point : GPoint = PointFactory.getInstance().createXY((Std.int(secondX)), (Std.int(secondY)));
+            var point : GPoint = PointFactory.getInstance().createXY((jre.lang.JavaMath.d2i(secondX)), (jre.lang.JavaMath.d2i(secondY)));
             newVector.add(point);
         }
         this.pointBasicArrayList = newVector;

@@ -19,8 +19,35 @@ import jre.util.Arrays;
 import org.allbinary.TsUtil;
 import org.allbinary.logic.util.visitor.Visitor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class OrderedObjectArrayPermutationUtil {
-    private static final instance : OrderedObjectArrayPermutationUtil = new OrderedObjectArrayPermutationUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new OrderedObjectArrayPermutationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : OrderedObjectArrayPermutationUtil;
+    private static function get_instance() : OrderedObjectArrayPermutationUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : OrderedObjectArrayPermutationUtil
+    #else
+    private static final instance : OrderedObjectArrayPermutationUtil = new OrderedObjectArrayPermutationUtil()
+    #end
+    ;
     public static function getInstance() : OrderedObjectArrayPermutationUtil {
         return OrderedObjectArrayPermutationUtil.instance;
     }

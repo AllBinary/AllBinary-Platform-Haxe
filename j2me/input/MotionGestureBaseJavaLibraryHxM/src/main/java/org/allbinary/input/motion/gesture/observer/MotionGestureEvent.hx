@@ -26,12 +26,16 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.string.CommonLabels;
 
 class MotionGestureEvent extends AllBinaryEventObject {
-    private var motionGesture : MotionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION;
+    private var motionGesture : MotionGestureInput;
     private final id : Int;
-    private var previousPoint : GPoint = PointFactory.getInstance().ZERO_ZERO;
-    private var currentPoint : GPoint = PointFactory.getInstance().ZERO_ZERO;
+    private var previousPoint : GPoint;
+    private var currentPoint : GPoint;
     public function new(source : Any, id : Int, motionGesture : MotionGestureInput) {
         super(source);
+        this.motionGesture = TouchMotionGestureFactory.getInstance().NO_MOTION;
+        this.previousPoint = PointFactory.getInstance().ZERO_ZERO;
+        this.currentPoint = PointFactory.getInstance().ZERO_ZERO;
+        this.commonLabels = CommonLabels.getInstance();
         this.id = id;
         this.setMotionGesture(motionGesture);
     }
@@ -62,7 +66,7 @@ class MotionGestureEvent extends AllBinaryEventObject {
 
     private static final PREVIOUS : String = " Previous: ";
     private static final HASHCODE : String = " hashcode: ";
-    private final commonLabels : CommonLabels = CommonLabels.getInstance();
+    private final commonLabels : CommonLabels;
     public function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
         final stringUtil : StringUtil = StringUtil.getInstance();

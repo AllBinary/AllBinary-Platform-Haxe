@@ -26,17 +26,20 @@ import org.allbinary.logic.util.visitor.Visitor;
 import org.allbinary.time.GameTickTimeDelayHelperFactory;
 
 class BasicRandomAI extends BasicAI {
-    private var i_random : Int = 0;
+    private var i_random : Int;
     private final inputProbability : InputProbability;
     private final visitor : Visitor;
-    private final keyArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9] : Array<Int>));
+    private final keyArray : haxe.ds.Vector<Int>;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput, inputProbability : InputProbability, visitor : Visitor) {
         super(ownerLayerInterface, gameInput);
+        this.i_random = 0;
+        this.keyArray = haxe.ds.Vector.fromArrayCopy(([Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9] : Array<Int>));
+        this.myRandomFactory = MyRandomFactory.getInstance();
         this.inputProbability = inputProbability;
         this.visitor = visitor;
     }
 
-    private final myRandomFactory : MyRandomFactory = MyRandomFactory.getInstance();
+    private final myRandomFactory : MyRandomFactory;
     // throws Exception
     public override function processAI(allBinaryLayerManager : AllBinaryLayerManager) : Void {
         if (this.inputProbability.getTimeDelayHelper().isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)) {

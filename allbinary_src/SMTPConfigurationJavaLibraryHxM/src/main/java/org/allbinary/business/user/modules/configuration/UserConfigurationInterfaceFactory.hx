@@ -31,14 +31,27 @@ class UserConfigurationInterfaceFactory {
     public function new() {
     }
 
+    public static function getInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], Document)) {
+            return UserConfigurationInterfaceFactory.getInstance_Document(args[0]);
+        }
+        if (args.length == 1) {
+            return UserConfigurationInterfaceFactory.getInstance_UserRole(args[0]);
+        }
+        if (args.length == 0) {
+            return UserConfigurationInterfaceFactory.getInstance_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public static function getInstance(document : Document) : UserConfigurationInterface {
+    public static function getInstance_Document(document : Document) : UserConfigurationInterface {
         var configurationNode : Node = DomSearchHelper.getNode(UserConfigurationData.NAME, document.getChildNodes());
         return (cast new UserConfigurationView(configurationNode).getUserConfigurationInterface() : UserConfigurationInterface);
     }
 
     // throws Exception
-    public static function getInstance(userRole : UserRole) : UserConfigurationInterface {
+    public static function getInstance_UserRole(userRole : UserRole) : UserConfigurationInterface {
         var abPath : AbPath = new AbPath(URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, UserConfigurationInterfaceFactory.configurationName + Std.string(userRole) + AbPathData.getInstance().EXTENSION_SEP + UserConfigurationData.UNCRYPTED_EXTENSION);
         var documentString : String = new CryptFileReader(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION).get(abPath);
         var document : Document = DomDocumentHelper.create(documentString);
@@ -46,7 +59,7 @@ class UserConfigurationInterfaceFactory {
     }
 
     // throws Exception
-    public static function getInstance() : UserConfigurationInterface {
+    public static function getInstance_() : UserConfigurationInterface {
         return new UserConfiguration();
     }
 

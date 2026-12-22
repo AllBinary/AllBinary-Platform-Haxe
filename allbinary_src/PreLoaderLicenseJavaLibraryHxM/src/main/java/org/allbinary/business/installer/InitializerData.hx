@@ -17,8 +17,35 @@ package org.allbinary.business.installer;
 
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InitializerData {
-    private static final instance : InitializerData = new InitializerData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InitializerData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InitializerData;
+    private static function get_instance() : InitializerData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InitializerData
+    #else
+    private static final instance : InitializerData = new InitializerData()
+    #end
+    ;
     public static function getInstance() : InitializerData {
         return InitializerData.instance;
     }

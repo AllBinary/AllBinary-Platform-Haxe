@@ -27,15 +27,42 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instanceC : RTSLayerSelectedLogHelper = new RTSLayerSelectedLogHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instanceC = new RTSLayerSelectedLogHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instanceC : RTSLayerSelectedLogHelper;
+    private static function get_instanceC() : RTSLayerSelectedLogHelper { ensureJavaStaticFields(); return jvalue_instanceC; }
+    private static var instanceC(get, never) : RTSLayerSelectedLogHelper
+    #else
+    private static final instanceC : RTSLayerSelectedLogHelper = new RTSLayerSelectedLogHelper()
+    #end
+    ;
     public static function getInstance() : RTSLayerSelectedLogHelper {
         return RTSLayerSelectedLogHelper.instanceC;
     }
 
-    private final commonSeps : CommonSeps = CommonSeps.getInstance();
-    private final positionStrings : PositionStrings = PositionStrings.getInstance();
+    private final commonSeps : CommonSeps;
+    private final positionStrings : PositionStrings;
     private final TRACKTO_TURNTO : String = "trackTo:turnTo";
     public override function setClosestGeographicMapCellHistory(associatedAdvancedRTSGameLayer : PathFindingLayerInterface, pathsList : BasicArrayList) : Void {
         final stringBuffer : StringMaker = new StringMaker();
@@ -143,6 +170,9 @@ class RTSLayerSelectedLogHelper extends RTSLayerLogHelper {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonSeps = CommonSeps.getInstance();
+        this.positionStrings = PositionStrings.getInstance();
     }
 }
 

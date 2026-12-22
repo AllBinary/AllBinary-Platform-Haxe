@@ -42,7 +42,7 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
     }
     #end
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     #if cpp
     private static var jvalue_instance : LayerManagerLogging;
     private static function get_instance() : LayerManagerLogging { ensureJavaStaticFields(); return jvalue_instance; }
@@ -55,7 +55,7 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
         return LayerManagerLogging.instance;
     }
 
-    private final stringBuilder : StringMaker = new StringMaker();
+    private final stringBuilder : StringMaker;
     private final APPEND : String = "append";
     private final APPEND_ : String = " append: ";
     private final _AT_ : String = " at: ";
@@ -123,6 +123,8 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.stringBuilder = new StringMaker();
     }
 }
 

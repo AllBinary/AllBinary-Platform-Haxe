@@ -33,10 +33,12 @@ class VectorAnimation extends IndexedAnimation implements VectorAnimationInterfa
         return new VectorAnimation(currentPoints, basicColor, animationBehavior);
     }
 
-    private var currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>> = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY;
-    private var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(0);
+    private var currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>;
+    private var circularIndexUtil : CircularIndexUtil;
     public function new(currentPoints : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>>, basicColor : BasicColor, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.currentPoints = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY;
+        this.circularIndexUtil = CircularIndexUtil.createInstance(0);
         this.setPoints(currentPoints);
         this.setBasicColorP(basicColor);
     }

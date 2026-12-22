@@ -49,25 +49,31 @@ import org.allbinary.thread.ThreadPool;
     private final TEXT : String;
     private final updateMyFontProcessor : MyFontProcessor;
     private var myFontProcessor : MyFontProcessor;
-    public var allbinaryMidlet : AllBinaryMidlet = AllBinaryMidlet.getNullInstance();
+    public var allbinaryMidlet : AllBinaryMidlet;
     private var value : Float = 0.0;
     private var text : String;
-    private var background : Bool = true;
+    private var background : Bool;
     public var paintable : PaintableInterface;
-    public var inProgress : Bool = false;
-    private final IN_GAME_PROCESSOR : Processor = new ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
-    public var inGameProcessor : Processor = Processor.getInstance();
-    public var progressEndListener : ProgressEndListener = ProgressEndListener.instance;
+    public var inProgress : Bool;
+    private final IN_GAME_PROCESSOR : Processor;
+    public var inGameProcessor : Processor;
+    public var progressEndListener : ProgressEndListener;
     public function new(title : String, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(NullCommandListener.NULL_COMMAND_LISTENER, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, false);
         this.GAUGE_PAINTABLE = new ProgressPaintable(this);
         this.TEXT = this.commonStrings.LOADING;
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.allbinaryMidlet = AllBinaryMidlet.getNullInstance();
         this.text = this.TEXT;
+        this.background = true;
         this.paintable = this.GAUGE_PAINTABLE;
+        this.inProgress = false;
+        this.IN_GAME_PROCESSOR = new ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
+        this.inGameProcessor = Processor.getInstance();
+        this.progressEndListener = ProgressEndListener.instance;
         this.backgroundBasicColor = backgroundBasicColor;
-        this.gauge = new ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, Std.int(this.maxValue), 0, backgroundBasicColor, foregroundBasicColor);
+        this.gauge = new ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, jre.lang.JavaMath.d2i(this.maxValue), 0, backgroundBasicColor, foregroundBasicColor);
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {

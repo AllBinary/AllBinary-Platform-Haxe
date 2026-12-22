@@ -45,24 +45,54 @@ import org.allbinary.thread.PathFindingThreadPool;
 import org.allbinary.thread.ThreadPool;
 import org.allbinary.time.TimeDelayHelper;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.game.layer.unit) class UnitWaypointBehavior2 extends UnitWaypointBehavior {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final unitWaypointStrings_UnitWaypointBehavior2 : UnitWaypointStrings = UnitWaypointStrings.getInstance();
-    private final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
-    private final layerDistanceUtil : LayerDistanceUtil = LayerDistanceUtil.getInstance();
-    private final pathFindingThreadPool : ThreadPool = PathFindingThreadPool.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_runningWaypointPathList = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    private final unitWaypointStrings_UnitWaypointBehavior2 : UnitWaypointStrings;
+    private final basicColorFactory : BasicColorFactory;
+    private final layerDistanceUtil : LayerDistanceUtil;
+    private final pathFindingThreadPool : ThreadPool;
     private final progressTimeDelayHelper : TimeDelayHelper;
     private final wanderPathsList : BasicArrayList;
     private final waypointPathRunnable : WaypointPathRunnableBase;
-    private var sensorRange : Int = 0;
-    private var closeRange : Int = 0;
-    private var nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private var afterNextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private var sensorRange : Int;
+    private var closeRange : Int;
+    private var nextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition;
+    private var afterNextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition;
     private var waitingOnTargetPath : Bool = false;
     private var waitingOnWaypointPath : Bool = false;
-    private var targetWithoutCachedPathLayerInterface : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    private var targetWithoutCachedPathLayerInterface : CollidableDestroyableDamageableLayer;
     public function new(ownerAdvancedRTSGameLayer : UnitLayer, fakeWaypoint : AdvancedRTSGameLayer) {
         super(ownerAdvancedRTSGameLayer, fakeWaypoint);
+        this.logUtil = LogUtil.getInstance();
+        this.unitWaypointStrings_UnitWaypointBehavior2 = UnitWaypointStrings.getInstance();
+        this.basicColorFactory = BasicColorFactory.getInstance();
+        this.layerDistanceUtil = LayerDistanceUtil.getInstance();
+        this.pathFindingThreadPool = PathFindingThreadPool.getInstance();
+        this.sensorRange = 0;
+        this.closeRange = 0;
+        this.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.afterNextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance();
         this.buildingSteeringVisitor = new UWB2_BuildingSteeringVisitor_18be6je(this);
         this.progressTimeDelayHelper = new TimeDelayHelper(5000);
         this.wanderPathsList = new BasicArrayListD();
@@ -161,7 +191,7 @@ import org.allbinary.time.TimeDelayHelper;
     }
 
     public override function setTarget(...args : Dynamic) : Dynamic {
-        if (args.length == 2) {
+        if (args.length == 2 && Std.isOfType(args[0], AdvancedRTSGameLayer) && Std.isOfType(args[1], Int)) {
             this.setTarget_AdvancedRTSGameLayer_int(args[0], args[1]);
             return null;
         }
@@ -381,7 +411,14 @@ import org.allbinary.time.TimeDelayHelper;
         }
     }
 
-    private static final runningWaypointPathList : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jvalue_runningWaypointPathList : BasicArrayList;
+    private static function get_runningWaypointPathList() : BasicArrayList { ensureJavaStaticFields(); return jvalue_runningWaypointPathList; }
+    private static var runningWaypointPathList(get, never) : BasicArrayList
+    #else
+    private static final runningWaypointPathList : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     // throws Exception
     private function runWaypointPathTask(waypointLayer : AdvancedRTSGameLayer) : Void {
         this.setWaypointPathsList(UnitWaypointBehavior2.runningWaypointPathList);

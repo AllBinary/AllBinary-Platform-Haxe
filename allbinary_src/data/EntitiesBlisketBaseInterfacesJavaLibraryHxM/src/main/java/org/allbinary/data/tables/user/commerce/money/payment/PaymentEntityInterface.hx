@@ -33,7 +33,9 @@ interface PaymentEntityInterface extends BasicDataTableInterface {
 
     function remove(userName : String, index : Null<Int>) : Void;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert(...args : Dynamic) : Dynamic;
+
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
 
 }
 

@@ -18,8 +18,8 @@ package org.allbinary.media.image;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.image.ImageCache;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -28,9 +28,36 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.microemu.android.device.AndroidImageInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageScaleUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageScaleUtil = new ImageScaleUtil();
+    #if cpp
+    private static var jvalue_instance : ImageScaleUtil;
+    private static function get_instance() : ImageScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageScaleUtil
+    #else
+    private static final instance : ImageScaleUtil = new ImageScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageScaleUtil {
         return ImageScaleUtil.instance;
     }
@@ -60,15 +87,15 @@ class ImageScaleUtil {
     public function createImage(imageCache : ImageCache, originalImage : Image, scaleX : Float, scaleY : Float, cached : Bool) : Image {
         final originalAndroidImage : AndroidImageInterface = (cast originalImage : AndroidImageInterface);
         final originalBitmap : Bitmap = originalAndroidImage.getBitmap();
-        final width : Int = Std.int((originalBitmap.getWidth() * scaleX));
-        final height : Int = Std.int((originalBitmap.getHeight() * scaleY));
+        final width : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalBitmap.getWidth()) *scaleX));
+        final height : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalBitmap.getHeight()) *scaleY));
         final index : Int = this.imageBasicArrayList.indexOf(originalImage);
         var alreadyAvailable : Bool = false;
         if (index >= 0) {
             final scaleX2Float : Null<Float> = (cast this.scaleXBasicArrayList.get(index) : Null<Float>);
-            final scaleX2 : Float = scaleX2Float;
+            final scaleX2 : Float = jre.lang.JavaNumber.toFloat(scaleX2Float);
             final scaleY2Float : Null<Float> = (cast this.scaleYBasicArrayList.get(index) : Null<Float>);
-            final scaleY2 : Float = scaleY2Float;
+            final scaleY2 : Float = jre.lang.JavaNumber.toFloat(scaleY2Float);
             if (scaleX2 == scaleX && scaleY2 == scaleY) {
                 alreadyAvailable = true;
             }
@@ -89,7 +116,7 @@ class ImageScaleUtil {
     private function getScaledImage(imageCache : ImageCache, originalImage : Image, scaleX : Float, scaleY : Float, width : Int, height : Int, cached : Bool) : Image {
         var image : Image = NullImage.NULL_IMAGE;
         if (cached) {
-            image = imageCache.get(Type.getClassName(Type.getClass(this)), width, height);
+            image = imageCache.get(std.Type.getClassName(std.Type.getClass(this)), width, height);
         } else {
             image = imageCache.get(this.commonStrings.CREATE_IMAGE, width, height);
         }
@@ -99,7 +126,7 @@ class ImageScaleUtil {
             image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
-            throw new haxe.Exception("Not Mutable");
+            throw new jre.lang.JavaException("Not Mutable");
         }
     }
 

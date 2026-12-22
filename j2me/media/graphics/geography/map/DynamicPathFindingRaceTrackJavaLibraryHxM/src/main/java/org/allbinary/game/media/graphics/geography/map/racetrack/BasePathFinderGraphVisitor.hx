@@ -37,11 +37,11 @@ class BasePathFinderGraphVisitor<V, E> extends PathFinderGraphVisitorBase {
     }
 
     // throws Exception
-    public function visit(graph : SimpleWeightedGraph, startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList) : Void {
+    public function visit_SimpleWeightedGraph_BasicArrayList_BasicArrayList(graph : SimpleWeightedGraph, startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList) : Void {
     }
 
     // throws Exception
-    public function fixPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, pathList : BasicArrayList) : Void {
+    public override function fixPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, pathList : BasicArrayList) : Void {
         {
             var index : Int = startPathFindingNodeList.size() - 1;
             while (index >= 0) {
@@ -53,7 +53,7 @@ class BasePathFinderGraphVisitor<V, E> extends PathFinderGraphVisitorBase {
         }
     }
 
-    public function isValid(graphPath : GraphPath) : Bool {
+    public function isValid_GraphPath(graphPath : GraphPath) : Bool {
         if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
         } else {
@@ -61,7 +61,7 @@ class BasePathFinderGraphVisitor<V, E> extends PathFinderGraphVisitorBase {
         }
     }
 
-    public function getInvalidReason(graphPath : GraphPath) : String {
+    public function getInvalidReason_GraphPath(graphPath : GraphPath) : String {
         final stringBuffer : StringMaker = new StringMaker();
         if (graphPath.getEdgeList().size() < this.edgeMinimum) {
             stringBuffer.append("Ignoring Small: " + graphPath.getEdgeList().size());
@@ -72,7 +72,7 @@ class BasePathFinderGraphVisitor<V, E> extends PathFinderGraphVisitorBase {
         if (graphPath.getWeight() >= this.maxPathWeight) {
             stringBuffer.append(" To High Weighted Path: " + graphPath.getWeight());
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

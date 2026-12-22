@@ -19,6 +19,19 @@ import org.allbinary.game.identification.Group;
 
 class CapitalEventHandlerFactory {
     private static final capitalEventHandlerArray : haxe.ds.Vector<CapitalEventHandler> = haxe.ds.Vector.fromArrayCopy([for (index in 0...10) null]);
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        {
+            var index : Int = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1;
+            while (index >= 0) {
+            CapitalEventHandlerFactory.capitalEventHandlerArray[index] = new CapitalEventHandler();
+                index--;
+            }
+        }
+        return true;
+    }
+    #else
     static function __init__() {
         {
             var index : Int = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1;
@@ -28,6 +41,7 @@ class CapitalEventHandlerFactory {
             }
         }
     }
+    #end
     public static function getInstance(groupInterface : Group) : CapitalEventHandler {
         final groupId : Int = jre.lang.JavaNumber.toInt(groupInterface.getGroupId());
         return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId];

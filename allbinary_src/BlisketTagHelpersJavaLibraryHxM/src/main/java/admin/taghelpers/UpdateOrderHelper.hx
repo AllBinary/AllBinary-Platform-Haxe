@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -30,9 +30,11 @@ import org.allbinary.business.user.commerce.shipping.ShippingMethodData;
 import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UpdateOrderHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var request : HttpServletRequest;
     private var entryId : String = null;
     private var orderId : String = null;
@@ -71,8 +73,9 @@ class UpdateOrderHelper extends TagHelper {
     private var userCancelComment : String = null;
     private var storeComment : String = null;
     private var storeCancelComment : String = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.getFormData();
     }
@@ -120,8 +123,8 @@ class UpdateOrderHelper extends TagHelper {
     public function update() : String {
         try {
             var success : String = "Successful update";
-            var orderHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var orderHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             orderHashMap.put(EntryData.getInstance().ID, this.entryId);
             orderHashMap.put(OrderData.ID, this.orderId);
             orderHashMap.put(UserData.USERNAME, userName);
@@ -159,13 +162,13 @@ class UpdateOrderHelper extends TagHelper {
             orderHashMap.put(OrderData.STORECANCELCOMMENT, this.storeCancelComment);
             whereHashMap.put(OrderData.ID, orderId);
             OrderHistoryEntityFactory.getInstance().update(whereHashMap, orderHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update order table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;

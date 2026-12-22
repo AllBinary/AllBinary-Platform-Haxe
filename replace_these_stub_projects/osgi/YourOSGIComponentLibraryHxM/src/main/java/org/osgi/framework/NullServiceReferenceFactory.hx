@@ -16,8 +16,35 @@
 package org.osgi.framework;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullServiceReferenceFactory {
-    private static final instance : NullServiceReferenceFactory = new NullServiceReferenceFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NullServiceReferenceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NullServiceReferenceFactory;
+    private static function get_instance() : NullServiceReferenceFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NullServiceReferenceFactory
+    #else
+    private static final instance : NullServiceReferenceFactory = new NullServiceReferenceFactory()
+    #end
+    ;
     public static function getInstance() : NullServiceReferenceFactory {
         return NullServiceReferenceFactory.instance;
     }

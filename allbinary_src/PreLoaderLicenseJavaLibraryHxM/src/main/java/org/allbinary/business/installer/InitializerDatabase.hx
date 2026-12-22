@@ -27,6 +27,8 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InitializerDatabase {
     public var logUtil : LogUtil = LogUtil.getInstance();
@@ -42,7 +44,8 @@ class InitializerDatabase {
     private static final MINPASSWORD : Int = 0;
     private var initDb : DynamicInitDb = null;
     public function new(...args : Dynamic) {
-        if (args.length == 2 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[0], Map)) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InitializerDatabase);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : Std.isOfType(args[0], AbeClientInformationInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Map" : Std.isOfType(args[1], Map))) {
             final abeClientInformation : AbeClientInformationInterface = args[0];
             final map : Map<Dynamic, Dynamic> = args[1];
             this._newInitializerDatabase0(abeClientInformation, map);
@@ -104,10 +107,10 @@ class InitializerDatabase {
 
     private function isJdbcDriverValid(jdbcDriverClassPathString : String) : Bool {
         try {
-            Class.forName(jdbcDriverClassPathString).newInstance();
+            jre.lang.JavaClass.forName(jdbcDriverClassPathString).newInstance();
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e);
             }

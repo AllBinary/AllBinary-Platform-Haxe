@@ -15,14 +15,41 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCopyUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageCopyUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageCopyUtil = new ImageCopyUtil();
+    #if cpp
+    private static var jvalue_instance : ImageCopyUtil;
+    private static function get_instance() : ImageCopyUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageCopyUtil
+    #else
+    private static final instance : ImageCopyUtil = new ImageCopyUtil()
+    #end
+    ;
     public static function getInstance() : ImageCopyUtil {
         return ImageCopyUtil.instance;
     }
@@ -44,14 +71,14 @@ class ImageCopyUtil {
             image.getGraphics().drawImage(originalImage, 0, 0, this.anchor);
             return image;
         } else {
-            throw new haxe.Exception("Not Mutable");
+            throw new jre.lang.JavaException("Not Mutable");
         }
     }
 
     // throws Exception
     public function createImageScale(originalImage : Image, canvasScale : Float, resize : Bool) : Image {
-        var newWidth : Int = Std.int((originalImage.getWidth() * canvasScale));
-        var newHeight : Int = Std.int((originalImage.getHeight() * canvasScale));
+        var newWidth : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getWidth()) *canvasScale));
+        var newHeight : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getHeight()) *canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;
@@ -62,13 +89,13 @@ class ImageCopyUtil {
         }
         final image : Image = this.imageCreationUtil.createImageWH(newWidth, newHeight);
         if (image.isMutable()) {
-            final halfWidthDelta : Int = (newWidth - originalImage.getWidth()) / 2;
-            final halfHeightDelta : Int = (newHeight - originalImage.getHeight()) / 2;
+            final halfWidthDelta : Int = jre.lang.JavaNumber.divide((newWidth - originalImage.getWidth()), 2);
+            final halfHeightDelta : Int = jre.lang.JavaNumber.divide((newHeight - originalImage.getHeight()), 2);
             final graphics : Graphics = image.getGraphics();
             graphics.drawImage(originalImage, halfWidthDelta, halfHeightDelta, this.anchor);
             return image;
         } else {
-            throw new haxe.Exception("Not Mutable");
+            throw new jre.lang.JavaException("Not Mutable");
         }
     }
 

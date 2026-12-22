@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import admin.taghelpers.BasicOptionItemsHelperFactory;
 import admin.taghelpers.BasicOptionItemsRequestHelperFactory;
 
 class BasicOptionItemsTag extends TableTag {
-    private var propertiesHashMap : HashMap = null;
+    private var propertiesHashMap_BasicOptionItemsTag : HashMap<Dynamic, Dynamic> = null;
     public function new() {
         super();
         this.setTagHelperFactory(new BasicOptionItemsHelperFactory());

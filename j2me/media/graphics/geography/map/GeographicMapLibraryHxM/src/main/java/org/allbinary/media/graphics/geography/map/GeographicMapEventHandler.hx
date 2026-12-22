@@ -22,15 +22,44 @@ import org.allbinary.logic.util.event.EventStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicMapEventHandler extends BasicEventHandler {
-    private static var instance : GeographicMapEventHandler = new GeographicMapEventHandler();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GeographicMapEventHandler();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GeographicMapEventHandler;
+    private static function get_instance() : GeographicMapEventHandler { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : GeographicMapEventHandler) : GeographicMapEventHandler { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : GeographicMapEventHandler
+    #else
+    private static var instance : GeographicMapEventHandler = new GeographicMapEventHandler()
+    #end
+    ;
     public static function getInstance() : GeographicMapEventHandler {
         return GeographicMapEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(gameLayer : AllBinaryGameLayer) : Void {

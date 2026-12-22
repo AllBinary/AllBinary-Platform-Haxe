@@ -47,7 +47,7 @@ class AppUrlGlobals extends UrlGlobalsInterface {
     public static final NULL_APP_URL_GLOBALS : AppUrlGlobals = new AppUrlGlobals()
     #end
     ;
-    private var path : String = StringUtil.getInstance().EMPTY_STRING;
+    private var path : String;
     public override function isTestingMode() : Bool {
         return false;
     }
@@ -75,6 +75,7 @@ class AppUrlGlobals extends UrlGlobalsInterface {
 
     public function new() {
         super();
+        this.path = StringUtil.getInstance().EMPTY_STRING;
     }
 }
 

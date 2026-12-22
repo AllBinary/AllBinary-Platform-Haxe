@@ -57,7 +57,7 @@ class ImageColorRangeResults {
     }
 
     public function getPercent() : Float {
-        return (haxe.Int64.toInt(this.getMatchingPixelsChecked()) / haxe.Int64.toInt(this.getTotalPixelsChecked()));
+        return (jre.lang.JavaNumber.toFloat(this.getMatchingPixelsChecked())/ jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.toFloat(this.getTotalPixelsChecked())));
     }
 
 }

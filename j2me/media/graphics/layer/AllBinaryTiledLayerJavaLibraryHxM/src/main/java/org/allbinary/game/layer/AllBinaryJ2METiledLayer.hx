@@ -26,6 +26,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
     public final debugColor : Int;
     public function new(dataId : Null<Int>, tiledLayer : TiledLayer, mapTwoDArray : haxe.ds.Vector<haxe.ds.Vector<Int>>, debugColor : Int) {
         super(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight());
+        this.font2 = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4);
         this.tiledLayerP = tiledLayer;
         this.debugColor = debugColor;
         this.setCells(mapTwoDArray);
@@ -35,7 +36,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
         this.tiledLayerP.paint(graphics);
     }
 
-    public final font2 : Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4);
+    public final font2 : Font;
     public function paintDebug(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
         graphics.setFont(this.font2);
@@ -66,7 +67,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
                     tile = this.tiledLayerP.getAnimatedTile(tile);
                 }
                 if (tile == 0) {
-                    continue;
+                    { columnIndex++; x += tileWidth; continue; }
                 }
                 tile--;
                 stringMaker.delete(0, stringMaker.length());

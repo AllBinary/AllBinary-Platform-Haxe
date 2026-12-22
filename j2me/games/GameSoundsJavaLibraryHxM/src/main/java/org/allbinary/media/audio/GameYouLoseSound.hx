@@ -17,8 +17,36 @@ package org.allbinary.media.audio;
 
 
 //Use 8hz16bitmono for most J2ME
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameYouLoseSound extends CompositeSound {
-    private static var soundInterface : Sound = new GameYouLoseSound();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_soundInterface = new GameYouLoseSound();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_soundInterface : Sound;
+    private static function get_soundInterface() : Sound { ensureJavaStaticFields(); return jvalue_soundInterface; }
+    private static function set_soundInterface(v : Sound) : Sound { ensureJavaStaticFields(); return jvalue_soundInterface = v; }
+    private static var soundInterface(get, set) : Sound
+    #else
+    private static var soundInterface : Sound = new GameYouLoseSound()
+    #end
+    ;
     public function new() {
         super("resource:/wav/youlose.wav");
     }

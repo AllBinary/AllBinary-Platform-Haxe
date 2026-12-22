@@ -15,11 +15,11 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.log;
 
-import jsinterop.annotations.JsType;
+//import jsinterop.annotations.JsType;
 
 class ExceptionFactory {
     public static function createThrowable(message : String) : haxe.Exception {
-        return new haxe.Exception(message);
+        return new jre.lang.JavaException(message);
     }
 
     public function new() {

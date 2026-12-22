@@ -29,13 +29,16 @@ class TimeHudWidget extends BasicHud {
     }
 
     private final TIME_STRING : String = "Time ";
-    private final TIME_CHAR_ARRAY : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy((["T".code, "i".code, "m".code, "e".code, " ".code] : Array<Int>));
+    private final TIME_CHAR_ARRAY : haxe.ds.Vector<Int>;
     private var offset : Int = 0;
-    private var string : haxe.ds.Vector<Int> = PrimitiveLongSingleton.getInstance().ZERO;
-    private var totalDigits : Int = 1;
+    private var string : haxe.ds.Vector<Int>;
+    private var totalDigits : Int;
     private final timer : HudTimer;
     public function new(location : Int, direction : Int, bufferZone : Int, basicColor : BasicColor, timer : HudTimer) {
         super(location, direction, bufferZone, basicColor);
+        this.TIME_CHAR_ARRAY = haxe.ds.Vector.fromArrayCopy((["T".code, "i".code, "m".code, "e".code, " ".code] : Array<Int>));
+        this.string = PrimitiveLongSingleton.getInstance().ZERO;
+        this.totalDigits = 1;
         this.timer = timer;
         this.set();
         this.updateMaxHeight = 14;

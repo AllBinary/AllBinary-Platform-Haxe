@@ -32,7 +32,7 @@ class GenericModuleFactory extends AbstractInputAutomationFactory {
 
     // throws Exception
     // synchronized
-    public function getInstance() : RunnableInterface {
+    public override function getInstanceFor() : RunnableInterface {
         var genericProfile : GenericProfile = ((cast this.getConfigurationJPanel() : GenericModuleConfigurationJPanel)).getSelectedGenericProfile();
         var inputAutomationActionInterface : InputAutomationActionInterface = (cast new GenericInputAutomationAction() : InputAutomationActionInterface);
         return (cast new GenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, new NoMotionRectangleConstraints(), new NoImageComparatorConstraints()) : RunnableInterface);

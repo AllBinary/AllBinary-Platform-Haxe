@@ -24,6 +24,22 @@ import org.allbinary.string.CommonStrings;
 
 class ColorCacheFactory {
     private static var cacheInterface : AutomaticCacheInterface = null;
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        final logUtil : LogUtil = LogUtil.getInstance();
+        final commonStrings : CommonStrings = CommonStrings.getInstance();
+        final STATIC_BLOCK : String = "Static Block";
+        try {
+            logUtil.putF(commonStrings.START, ColorCacheFactory, STATIC_BLOCK);
+            ColorCacheFactory.cacheInterface = AutomaticCacheInterfaceFactory.getInstance(new ColorCacheableFactory(), CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX);
+            logUtil.putF(commonStrings.END, ColorCacheFactory, STATIC_BLOCK);
+        } catch (e : haxe.Exception) {
+            logUtil.put(commonStrings.EXCEPTION, ColorCacheFactory, STATIC_BLOCK, e);
+        }
+        return true;
+    }
+    #else
     static function __init__() {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -36,6 +52,7 @@ class ColorCacheFactory {
             logUtil.put(commonStrings.EXCEPTION, ColorCacheFactory, STATIC_BLOCK, e);
         }
     }
+    #end
     public function new() {
     }
 

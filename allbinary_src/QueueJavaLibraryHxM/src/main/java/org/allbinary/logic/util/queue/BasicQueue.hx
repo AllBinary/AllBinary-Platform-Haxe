@@ -23,15 +23,30 @@ class BasicQueue {
     public function new() {
     }
 
+    public function offer(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.offer_Any(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: offer");
+    }
+
     // throws Exception
     // synchronized
-    public function offer(anyType : Any) : Bool {
+    public function offer_Any(anyType : Any) : Bool {
         this.queueVector.add(anyType);
         return true;
     }
 
+    public function remove(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.remove_Any(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: remove");
+    }
+
     // synchronized
-    public function remove(anyType : Any) : Void {
+    public function remove_Any(anyType : Any) : Void {
         this.queueVector.remove(anyType);
     }
 

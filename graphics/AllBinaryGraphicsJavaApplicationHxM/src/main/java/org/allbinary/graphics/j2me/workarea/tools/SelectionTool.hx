@@ -15,8 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.tools;
 
-//import java.awt.*;
-//import java.util.HashMap;
+//import java.awt.Color;
+//import java.awt.Graphics;
+import jre.util.HashMap;
 //import javax.swing.tree.MutableTreeNode;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.PointFactory;
@@ -28,6 +29,8 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.math.RectangleCollisionPointUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Node;
+import jre.awt.event.KeyEvent;
+//import java.awt.event.MouseEvent;
 
 class SelectionTool implements GraphicItemInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -93,10 +96,10 @@ class SelectionTool implements GraphicItemInterface {
     private var controlIdDown : Bool = false;
     private function makeSelection() : Void {
         var xRect : Int = this.getXRect();
-        var xRect2 : Int = Math.abs(this.endPoint.getX() - this.startPoint.getX()) + xRect;
+        var xRect2 : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaMath.abs(this.endPoint.getX() - this.startPoint.getX()) + xRect);
         var yRect : Int = this.getYRect();
-        var yRect2 : Int = Math.abs(this.endPoint.getY() - this.startPoint.getY()) + yRect;
-        var hashMap : HashMap = this.canvasJPanel.getGraphicItemHashMap();
+        var yRect2 : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaMath.abs(this.endPoint.getY() - this.startPoint.getY()) + yRect);
+        var hashMap : HashMap<Dynamic, Dynamic> = this.canvasJPanel.getGraphicItemHashMap();
         final graphicItemArray : haxe.ds.Vector<Any> = hashMap.keySet().toArray();
         final size : Int = graphicItemArray.length;
         for (index in 0...size) {
@@ -113,7 +116,7 @@ class SelectionTool implements GraphicItemInterface {
         }
     }
 
-    private final rectColor : Color = new Color(Std.int(BasicColorFactory.getInstance().RED));
+    private final rectColor : Color = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().RED));
     public function getXRect() : Int {
         var xDiff : Int = this.endPoint.getX() - this.startPoint.getX();
         var xRect : Int = this.startPoint.getX();
@@ -135,9 +138,9 @@ class SelectionTool implements GraphicItemInterface {
     public function paint(g : Graphics, canvasAngle : Null<Float>, dimension : IntegerDimension, x : Int, y : Int) : Void {
         g.setColor(this.rectColor);
         var xRect : Int = this.getXRect();
-        var width : Int = Math.abs(this.endPoint.getX() - this.startPoint.getX());
+        var width : Int = jre.lang.JavaMath.abs(this.endPoint.getX() - this.startPoint.getX());
         var yRect : Int = this.getYRect();
-        var height : Int = Math.abs(this.endPoint.getY() - this.startPoint.getY());
+        var height : Int = jre.lang.JavaMath.abs(this.endPoint.getY() - this.startPoint.getY());
         g.drawRect(xRect, yRect, width, height);
     }
 
@@ -150,7 +153,15 @@ class SelectionTool implements GraphicItemInterface {
         return null;
     }
 
-    public function addPoint(point : GPoint) : Void {
+    public function addPoint(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.addPoint_GPoint(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: addPoint");
+    }
+
+    public function addPoint_GPoint(point : GPoint) : Void {
     }
 
     private static final NAME : String = "Selection Tool";
@@ -164,48 +175,48 @@ class SelectionTool implements GraphicItemInterface {
 
     private var startPoint : GPoint = PointFactory.getInstance().ZERO_ZERO;
     private var endPoint : GPoint;
-    public function mouseClicked(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseClicked(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
     }
 
-    public function mouseMoved(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseMoved(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
     }
 
-    public function mouseEntered(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseEntered(mouseEvent : MouseEvent) : Void {
     }
 
-    public function mouseExited(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseExited(mouseEvent : MouseEvent) : Void {
     }
 
-    public function mousePressed(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
         this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_PRESSED);
         this.startPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY());
         this.endPoint = this.startPoint;
     }
 
-    public function mouseReleased(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
         this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_RELEASED);
         this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY());
         this.active = false;
         this.makeSelection();
     }
 
-    public function mouseDragged(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
         this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY());
     }
 
-    public function keyPressed(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyPressed(keyEvent : KeyEvent) : Void {
         if (keyEvent.getKeyCode() == keyEvent.VK_CONTROL) {
             this.controlIdDown = true;
         }
     }
 
-    public function keyReleased(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyReleased(keyEvent : KeyEvent) : Void {
         if (keyEvent.getKeyCode() == keyEvent.VK_CONTROL) {
             this.controlIdDown = false;
         }
     }
 
-    public function keyTyped(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyTyped(keyEvent : KeyEvent) : Void {
     }
 
     // throws Exception

@@ -101,20 +101,25 @@ class HighScoreNamePersistanceSingleton {
     // throws Exception
     public function delete(abeClientInformation : AbeClientInformationInterface, gameInfo : GameInfo, deleteId : Int) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N67232 : Int = 0; var jfinExc_N67232 : Dynamic = null;
+        do {
+            try {
+            try {
             this.logUtil.putF(Std.string(new StringMaker().append("Deleting: ").appendint(deleteId)), this, this.commonStrings.delete);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67232 : Dynamic) { jfin_N67232 = 1; jfinExc_N67232 = jfinx_N67232; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put("Closing RecordStore", this, this.commonStrings.delete);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N67232 == 1) throw jfinExc_N67232;
     }
 
     public function getIds() : BasicArrayList {
@@ -123,7 +128,10 @@ class HighScoreNamePersistanceSingleton {
 
     public function load(abeClientInformation : AbeClientInformationInterface, gameInfo : GameInfo) : String {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N67779 : Int = 0; var jfinExc_N67779 : Dynamic = null;
+        do {
+            try {
+            try {
             if (this.name == StringUtil.getInstance().EMPTY_STRING) {
                 final LOADING_ID : String = "Loading id: ";
                 recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
@@ -148,7 +156,8 @@ class HighScoreNamePersistanceSingleton {
             this.save(abeClientInformation, gameInfo, this.name);
             this.logUtil.putF(Std.string(new StringMaker().append(this.commonStrings.EXCEPTION_LABEL).append(ExceptionUtil.getInstance().getStackTrace(e))), this, this.commonStrings.LOAD);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67779 : Dynamic) { jfin_N67779 = 1; jfinExc_N67779 = jfinx_N67779; }
+        } while (false);
         {
             try {
                 if (recordStore != null) {
@@ -159,12 +168,16 @@ class HighScoreNamePersistanceSingleton {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.LOAD, e);
             }
         }
+        if (jfin_N67779 == 1) throw jfinExc_N67779;
         return this.name;
     }
 
     public function save(abeClientInformation : AbeClientInformationInterface, gameInfo : GameInfo, name : String) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N69188 : Int = 0; var jfinExc_N69188 : Dynamic = null;
+        do {
+            try {
+            try {
             this.logUtil.putF(Std.string(new StringMaker().append("Saving: ").append(name)), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             final byteArrayOutputStream : ByteArrayOutputStream = new ByteArrayOutputStream();
@@ -176,7 +189,8 @@ class HighScoreNamePersistanceSingleton {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N69188 : Dynamic) { jfin_N69188 = 1; jfinExc_N69188 = jfinx_N69188; }
+        } while (false);
         {
             try {
                 if (recordStore != null) {
@@ -187,6 +201,7 @@ class HighScoreNamePersistanceSingleton {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
             }
         }
+        if (jfin_N69188 == 1) throw jfinExc_N69188;
     }
 
     public function new() {

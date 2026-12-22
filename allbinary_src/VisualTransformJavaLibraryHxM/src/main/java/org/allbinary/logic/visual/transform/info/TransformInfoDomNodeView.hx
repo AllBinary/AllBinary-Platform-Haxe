@@ -22,23 +22,42 @@ import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 class TransformInfoDomNodeView extends TransformInfoDomNode implements DomNodeInterface {
-    public function new(transformInfoInterface : TransformInfoInterface, mapping : String) {
-        super(transformInfoInterface, mapping);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoDomNodeView);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final mapping : String = args[1];
+            super(transformInfoInterface, mapping);
+            this._newTransformInfoDomNodeView0(transformInfoInterface, mapping);
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            super(transformInfoInterface);
+            this._newTransformInfoDomNodeView1(transformInfoInterface);
+        }
+        else if (args.length == 2) {
+            final name : String = args[0];
+            final mappedName : String = args[1];
+            super(name, mappedName);
+            this._newTransformInfoDomNodeView2(name, mappedName);
+        }
+        else if (args.length == 1) {
+            final name : String = args[0];
+            super(name, null);
+            this._newTransformInfoDomNodeView3(name);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface) {
-        super(transformInfoInterface);
+    private function _newTransformInfoDomNodeView0(transformInfoInterface : TransformInfoInterface, mapping : String) : Void {
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String, mappedName : String) {
-        super(name, mappedName);
+    private function _newTransformInfoDomNodeView1(transformInfoInterface : TransformInfoInterface) : Void {
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(name : String) {
-        super(name, null);
+    private function _newTransformInfoDomNodeView2(name : String, mappedName : String) : Void {
+    }
+
+    private function _newTransformInfoDomNodeView3(name : String) : Void {
     }
 
     // throws Exception

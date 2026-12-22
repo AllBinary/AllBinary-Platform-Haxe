@@ -27,12 +27,15 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class SaveCapturedImageWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_SaveCapturedImageWorker : LogUtil;
+    public final commonStrings_SaveCapturedImageWorker : CommonStrings;
     private var running : Bool = false;
-    private var capturedImageWorkerResultsEventVector : BasicArrayList = new BasicArrayListD();
+    private var capturedImageWorkerResultsEventVector : BasicArrayList;
     public function new() {
         super();
+        this.logUtil_SaveCapturedImageWorker = LogUtil.getInstance();
+        this.commonStrings_SaveCapturedImageWorker = CommonStrings.getInstance();
+        this.capturedImageWorkerResultsEventVector = new BasicArrayListD();
     }
 
     // synchronized
@@ -56,7 +59,7 @@ class SaveCapturedImageWorker extends BasicEventHandler implements CapturedImage
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_SaveCapturedImageWorker.putF(this.commonStrings_SaveCapturedImageWorker.START, this, this.commonStrings_SaveCapturedImageWorker.RUN);
             this.setRunning(true);
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             timeHelper.setStartTimeTNT();
@@ -64,11 +67,11 @@ class SaveCapturedImageWorker extends BasicEventHandler implements CapturedImage
             var screenBufferedImage : BufferedImage = capturedImageWorkerResultsEvent.getBufferedImage();
             new CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent.getFrame());
             this.capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent);
-            this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);
+            this.logUtil_SaveCapturedImageWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_SaveCapturedImageWorker.RUN);
             this.setRunning(false);
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_SaveCapturedImageWorker.putF(this.commonStrings_SaveCapturedImageWorker.END, this, this.commonStrings_SaveCapturedImageWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_SaveCapturedImageWorker.put(this.commonStrings_SaveCapturedImageWorker.EXCEPTION, this, this.commonStrings_SaveCapturedImageWorker.RUN, e);
         }
     }
 

@@ -18,7 +18,7 @@ package org.allbinary.logic.communication.java.vm.stats;
 
 class JvmStatisticsData {
     public function new() {
-        super();
+        // super() of Object
     }
 
     public static final JVM_STATISTICS : String = "JVM_STATISTICS_";

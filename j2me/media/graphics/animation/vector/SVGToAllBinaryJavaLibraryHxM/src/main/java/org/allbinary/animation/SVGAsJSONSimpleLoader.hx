@@ -26,8 +26,35 @@ import org.json.me.JSONArray;
 import org.json.me.JSONException;
 import org.json.me.JSONObject;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SVGAsJSONSimpleLoader {
-    private static final instance : SVGAsJSONSimpleLoader = new SVGAsJSONSimpleLoader();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SVGAsJSONSimpleLoader();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SVGAsJSONSimpleLoader;
+    private static function get_instance() : SVGAsJSONSimpleLoader { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SVGAsJSONSimpleLoader
+    #else
+    private static final instance : SVGAsJSONSimpleLoader = new SVGAsJSONSimpleLoader()
+    #end
+    ;
     public static function getInstance() : SVGAsJSONSimpleLoader {
         return SVGAsJSONSimpleLoader.instance;
     }

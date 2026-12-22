@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.context.module.storefronts;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFront;
@@ -26,24 +26,27 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "storefronts";
+    public final logUtil_StoreFrontsEntity : LogUtil;
+    public final tableName_StoreFrontsEntity : String = "storefronts";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_StoreFrontsEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_StoreFrontsEntity);
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StoreFrontsEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StoreFrontsEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
@@ -51,21 +54,21 @@ class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface 
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(StoreFrontData.getInstance().NAME, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StoreFrontsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StoreFrontsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
 
     // throws Exception
     public function getStoreFrontInterface(name : String) : StoreFront {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(StoreFrontData.getInstance().NAME, name);
-        var storeHashMap : HashMap = super.getRow(keysAndValues);
+        var storeHashMap : HashMap<Dynamic, Dynamic> = super.getRow(keysAndValues);
         if (storeHashMap != null) {
             return new StoreFront(storeHashMap);
         } else {
@@ -78,7 +81,7 @@ class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface 
         return storeFrontNames;
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(StoreFrontData.getInstance().NAME, (cast updatedValues.get(StoreFrontData.getInstance().NAME) : String), updatedValues);
     }
 
@@ -86,7 +89,7 @@ class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface 
         var storeFrontData : StoreFrontData = StoreFrontData.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.sqlStrings.CREATE_TABLE);
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_StoreFrontsEntity);
         stringBuffer.append(this.sqlStrings.START);
         stringBuffer.append(storeFrontData.NAME);
         stringBuffer.append(this.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL);
@@ -140,7 +143,7 @@ class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface 
         stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
         stringBuffer.append(EntryData.getInstance().TIMECREATED);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
-        stringBuffer.append(EntryData.getInstance().getInstance().LASTMODIFIED);
+        stringBuffer.append(EntryData.getInstance().getInstanceFor().LASTMODIFIED);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
         stringBuffer.append(this.sqlStrings.PRIMARY_KEY);
         stringBuffer.append(storeFrontData.NAME);
@@ -148,11 +151,18 @@ class StoreFrontsEntity extends AbSqlBean implements StoreFrontsEntityInterface 
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 

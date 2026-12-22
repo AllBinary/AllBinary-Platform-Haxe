@@ -33,8 +33,20 @@ class ComparisonImageInputOutput implements ImageIOInterface {
     public function new() {
     }
 
+    public function save(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.save_Long(args[0]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.save_ImageComparisonResult_Long(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: save");
+    }
+
     // throws Exception
-    public function save(frame : Null<haxe.Int64>) : Void {
+    public function save_Long(frame : Null<haxe.Int64>) : Void {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         if (frame > 0) {
             final imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable = (cast ((cast ImageComparisonResultCacheSingleton.getInstance() : AutomaticCacheInterface)).get(frame) : ImageComparisonResultFrameCacheable);
@@ -50,22 +62,22 @@ class ComparisonImageInputOutput implements ImageIOInterface {
     }
 
     // throws Exception
-    public function save(imageComparisonResult : ImageComparisonResult, frame : Null<haxe.Int64>) : Void {
+    public function save_ImageComparisonResult_Long(imageComparisonResult : ImageComparisonResult, frame : Null<haxe.Int64>) : Void {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         final filePathStringBuffer : StringMaker = new StringMaker();
         filePathStringBuffer.append(ImageOutputData.SAVE_PATH);
-        filePathStringBuffer.append(LongUtil.fillIn(frame.toString()));
+        filePathStringBuffer.append(LongUtil.fillIn(Std.string(frame)));
         filePathStringBuffer.append(ComparisonImageInputOutput.ROOT_NAME);
         final filePathStringBuffer1 : StringMaker = new StringMaker();
-        filePathStringBuffer1.append(filePathStringBuffer.toString());
+        filePathStringBuffer1.append(Std.string(filePathStringBuffer));
         filePathStringBuffer1.append("_1");
         filePathStringBuffer1.append(MediaDataFactory.getInstance().JPG.getExtension());
-        var filePath1 : String = filePathStringBuffer1.toString();
+        var filePath1 : String = Std.string(filePathStringBuffer1);
         final filePathStringBuffer2 : StringMaker = new StringMaker();
-        filePathStringBuffer2.append(filePathStringBuffer.toString());
+        filePathStringBuffer2.append(Std.string(filePathStringBuffer));
         filePathStringBuffer2.append("_2");
         filePathStringBuffer2.append(MediaDataFactory.getInstance().JPG.getExtension());
-        var filePath2 : String = filePathStringBuffer2.toString();
+        var filePath2 : String = Std.string(filePathStringBuffer2);
         final bufferedImageCacheables : haxe.ds.Vector<BufferedImageCacheable> = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult);
         this.logUtil.putF("Comparison Image File Path 1: " + filePath1, this, commonStrings.SAVE);
         this.logUtil.putF("Comparison Image File Path 2: " + filePath2, this, commonStrings.SAVE);

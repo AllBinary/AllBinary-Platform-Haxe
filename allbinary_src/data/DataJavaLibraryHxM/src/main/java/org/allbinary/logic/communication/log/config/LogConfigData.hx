@@ -16,8 +16,35 @@
 package org.allbinary.logic.communication.log.config;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogConfigData {
-    private static final instance : LogConfigData = new LogConfigData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogConfigData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogConfigData;
+    private static function get_instance() : LogConfigData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogConfigData
+    #else
+    private static final instance : LogConfigData = new LogConfigData()
+    #end
+    ;
     public static function getInstance() : LogConfigData {
         return LogConfigData.instance;
     }

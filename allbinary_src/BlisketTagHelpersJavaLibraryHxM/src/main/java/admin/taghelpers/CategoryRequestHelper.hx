@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
-//import java.util.Map;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Map;
+import jre.util.Set;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.category.CategoryComponent;
@@ -40,25 +40,28 @@ import org.allbinary.logic.visual.transform.info.TransformInfoBasic;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CategoryRequestHelper extends ModifyTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var pageContext : PageContext = null;
-    private var hashMap : HashMap = null;
+    private var hashMap : HashMap<Dynamic, Dynamic> = null;
     private var request : HttpServletRequest = null;
     private var categoryLoaderInterface : CategoryLoaderInterface = null;
     private var categoryInterface : CategoryInterface = null;
     private var childCategoryInterface : CategoryInterface = null;
     private var transformInfoInterface : TransformInfoInterface = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         try {
             this.request = (cast pageContext.getRequest() : HttpServletRequest);
             this.pageContext = pageContext;
             this.hashMap = hashMap;
             this.getXmlData();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "CategoryRequestHelper()", e);
             }
         }
@@ -67,9 +70,9 @@ class CategoryRequestHelper extends ModifyTable {
     private static final categoryRequest : String = Std.string(new StringMaker().append("<").append(CategoryData.getInstance().REQUEST).append(">"));
     public function getXmlData() : Void {
         try {
-            var map : Map = this.request.getParameterMap();
+            var map : Map<Dynamic, Dynamic> = this.request.getParameterMap();
             final categoryData : CategoryData = CategoryData.getInstance();
-            final keys : Set = map.keySet();
+            final keys : Set<Dynamic> = map.keySet();
             final keyArray : haxe.ds.Vector<Any> = keys.toArray();
             final size : Int = keyArray.length;
             if (size > 0) {
@@ -81,12 +84,12 @@ class CategoryRequestHelper extends ModifyTable {
                         break;
                     }
                 }
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF(xmlRequest, this, "getXmlData()");
                 }
                 var document : Document = DomDocumentHelper.create(xmlRequest);
                 var requestNode : Node = DomSearchHelper.getNode(categoryData.REQUEST, document.getChildNodes());
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF(XmlDocumentHelper.toString(document), this, "getXmlData()");
                 }
                 this.setCategoryLoader(requestNode);
@@ -94,17 +97,17 @@ class CategoryRequestHelper extends ModifyTable {
                 var categoryNode : Node = DomSearchHelper.getNode(categoryData.NAME, parentCategoryNode.getChildNodes());
                 this.categoryInterface = (cast new StoreCategoryFactory(this.transformInfoInterface).getRootInstanceFromNode(categoryNode) : CategoryInterface);
                 this.categoryInterface = this.categoryLoaderInterface.get(this.categoryInterface);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.categoryInterface.log();
                     this.logUtil.putF("Loaded Parent Category", this, "getXmlData()");
                 }
                 var childCategoryNode : Node = DomSearchHelper.getNodeNoThrow(categoryData.NAME, requestNode.getChildNodes());
                 if (childCategoryNode != null) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.logUtil.putF("Loading Child Category", this, "getXmlData()");
                     }
-                    this.childCategoryInterface = (cast new StoreCategoryFactory(this.transformInfoInterface).getInstance(childCategoryNode) : CategoryInterface);
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                    this.childCategoryInterface = (cast new StoreCategoryFactory(this.transformInfoInterface).getInstanceFor(childCategoryNode) : CategoryInterface);
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.childCategoryInterface.log();
                         this.logUtil.putF("Loaded Child Category", this, "getXmlData()");
                     }
@@ -113,7 +116,7 @@ class CategoryRequestHelper extends ModifyTable {
                 }
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "getXmlData()", e);
             }
         }
@@ -128,57 +131,57 @@ class CategoryRequestHelper extends ModifyTable {
                 var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(storeName);
                 this.transformInfoInterface = (cast new TransformInfoBasic(storeFrontInterface, this.hashMap, this.pageContext) : TransformInfoInterface);
                 if (this.transformInfoInterface == null) {
-                    throw new haxe.Exception("TransformInfo null");
+                    throw new jre.lang.JavaException("TransformInfo null");
                 }
                 var storeCategoryFactory : StoreCategoryFactory = new StoreCategoryFactory(this.transformInfoInterface);
                 this.categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory);
             } else {
-                throw new haxe.Exception("Store Name Error: " + storeName);
+                throw new jre.lang.JavaException("Store Name Error: " + storeName);
             }
         }
     }
 
-    public function insert() : String {
+    public override function insert() : String {
         try {
             var success : String = "Successfully Added the following to the Category table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("inserting", this, "insert()");
             }
             this.categoryLoaderInterface.insert(this.categoryInterface, this.childCategoryInterface);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add item to Category";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e);
             }
             return error;
         }
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         try {
             var success : String = "Successfully Removed " + CategoryData.getInstance().NAME + "=" + this.childCategoryInterface.getPath();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Deleting", this, "delete()");
             }
             this.categoryLoaderInterface.delete(this.categoryInterface, this.childCategoryInterface);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             try {
                 var error : String = "Failed to remove category: " + this.childCategoryInterface.getPath();
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
                 }
                 return error;
             } catch (e2 : haxe.Exception) {
                 var error : String = "Failed to remove category and show the path of the failed category";
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e2);
                 }
                 return error;
@@ -190,13 +193,13 @@ class CategoryRequestHelper extends ModifyTable {
         try {
             var document : Document = new CategoryComponent(this.childCategoryInterface).toXmlDoc();
             var xmlString : String = XmlDocumentHelper.toString(document);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(xmlString, this, "viewCategory()");
             }
             return xmlString;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to get Category";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e);
             }
             return error;
@@ -206,29 +209,29 @@ class CategoryRequestHelper extends ModifyTable {
     public function viewCategories() : String {
         try {
             var success : String = StringUtil.getInstance().EMPTY_STRING;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "viewCategories()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to view Categories table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e);
             }
             return error;
         }
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
             var success : String = "New Item Successfully added";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to add Item";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;

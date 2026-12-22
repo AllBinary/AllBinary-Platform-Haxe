@@ -55,20 +55,25 @@ class BasicPersitance {
     // throws Exception
     public function delete(abeClientInformation : AbeClientInformationInterface, deleteId : Int) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N66725 : Int = 0; var jfinExc_N66725 : Dynamic = null;
+        do {
+            try {
+            try {
             this.logUtil.putF(Std.string(new StringMaker().append(this.persistanceStrings.DELETING_WITH_ID).appendint(deleteId)), this, this.commonStrings.delete);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66725 : Dynamic) { jfin_N66725 = 1; jfinExc_N66725 = jfinx_N66725; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.delete);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N66725 == 1) throw jfinExc_N66725;
     }
 
     public function getRecordId(abeClientInformation : AbeClientInformationInterface) : String {

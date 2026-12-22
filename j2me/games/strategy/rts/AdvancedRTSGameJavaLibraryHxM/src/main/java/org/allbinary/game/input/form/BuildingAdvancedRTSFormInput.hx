@@ -40,6 +40,7 @@ class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
     public final atLeastOneHouseGameNotificationEvent : GameNotificationEvent;
     public function new(groupInterface : haxe.ds.Vector<Group>, isUnitProducer : Bool) {
         super(groupInterface, isUnitProducer);
+        this.BUILD_BUILDING_RTS_LAYER_EVENT = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
         this.atLeastOneHouseGameNotificationEvent = new GameNotificationEvent(this, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE);
     }
@@ -75,7 +76,7 @@ class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
         return super.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface);
     }
 
-    private final BUILD_BUILDING_RTS_LAYER_EVENT : RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
+    private final BUILD_BUILDING_RTS_LAYER_EVENT : RTSLayerEvent;
     // throws Exception
     public override function add(rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerManager : AllBinaryLayerManager, layerInterface : RTSLayer) : Void {
         this.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface);

@@ -16,8 +16,35 @@
 package org.allbinary.media.graphics.geography.map.drop;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullDropCellPositionGenerator extends BaseDropCellPositionGenerator {
-    private static final instance : NullDropCellPositionGenerator = new NullDropCellPositionGenerator();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new NullDropCellPositionGenerator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : NullDropCellPositionGenerator;
+    private static function get_instance() : NullDropCellPositionGenerator { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : NullDropCellPositionGenerator
+    #else
+    private static final instance : NullDropCellPositionGenerator = new NullDropCellPositionGenerator()
+    #end
+    ;
     public static function getInstance() : NullDropCellPositionGenerator {
         return NullDropCellPositionGenerator.instance;
     }

@@ -51,7 +51,7 @@ class NullReader extends Reader {
         if (args.length == 0) {
             return this.read_();
         }
-        if (args.length == 3) {
+        if (args.length == 3 && (args[0] == null || jre.lang.JavaObject.isArray(args[0])) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
             return this.read_charArray_int_int(args[0], args[1], args[2]);
         }
         return super.read(...args);

@@ -48,24 +48,33 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListenerInterface implements DestroyedEventListenerInterface {
-    private final mathUtil : MathUtil = MathUtil.getInstance();
-    private final directionFactory : DirectionFactory = DirectionFactory.getInstance();
-    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(500);
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final mathUtil : MathUtil;
+    private final directionFactory : DirectionFactory;
+    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper;
+    private final timeDelayHelper : TimeDelayHelper;
+    private final list : BasicArrayList;
     private final directionalInterface : DirectionalInterface;
     private final velocityInterface : BasicVelocityProperties;
-    private final directionToKeyMap : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy(([Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT] : Array<Int>));
+    private final directionToKeyMap : haxe.ds.Vector<Int>;
     private var initialDropped : Bool = false;
     private var diveP : Bool = false;
-    private var directionOfTarget : Direction = Direction.getInstance(0);
+    private var directionOfTarget : Direction;
     private final MIN_DISTANCE : Int = 40;
-    private var lastTrackingLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    private var lastTrackingLayerInterface : AllBinaryLayer;
     private final artificialIntelligenceInterface : ArtificialIntelligenceInterface;
     private final aiVistor : Visitor;
-    private var lastDirection : Direction = DirectionFactory.getInstance().NO_DIRECTION;
+    private var lastDirection : Direction;
     public function new(ownerLayerInterface : AllBinaryLayer, artificialIntelligenceInterface : ArtificialIntelligenceInterface, gameInput : GameInput, visitor : Visitor) {
         super(ownerLayerInterface, gameInput);
+        this.mathUtil = MathUtil.getInstance();
+        this.directionFactory = DirectionFactory.getInstance();
+        this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+        this.timeDelayHelper = new TimeDelayHelper(500);
+        this.list = new BasicArrayListD();
+        this.directionToKeyMap = haxe.ds.Vector.fromArrayCopy(([Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT] : Array<Int>));
+        this.directionOfTarget = Direction.getInstance(0);
+        this.lastTrackingLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+        this.lastDirection = DirectionFactory.getInstance().NO_DIRECTION;
         this.aiVistor = visitor;
         this.artificialIntelligenceInterface = artificialIntelligenceInterface;
         var directionalCompositeInterface : DirectionalCompositeInterface = (cast this.getOwnerLayerInterface() : DirectionalCompositeInterface);
@@ -266,6 +275,7 @@ class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListe
         if (this.getOwnerLayerInterface() == destroyedEvent.getLayerInterface()) {
             TrackingEventHandler.getInstance().removeListener(this);
             DestroyedEventHandler.getInstance().removeListener(this);
+            this.list.clear();
         }
     }
 

@@ -6,9 +6,10 @@ import javax.microedition.lcdui.NullImage;
 import org.allbinary.graphics.color.BasicColor;
 
 class ABCustomImageItem extends ABCustomItem {
-    public var yOffset : Int = 0;
+    public var yOffset : Int;
     public function new(label : String, image : Image, layout : Int, altText : String, basicColor : BasicColor, yOffset : Int) {
         super(label, basicColor, basicColor);
+        this.yOffset = 0;
     }
 
     public function getImage() : Image {

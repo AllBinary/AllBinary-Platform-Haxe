@@ -21,8 +21,35 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbSqlTableUtil {
-    private static final instance : AbSqlTableUtil = new AbSqlTableUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AbSqlTableUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : AbSqlTableUtil;
+    private static function get_instance() : AbSqlTableUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AbSqlTableUtil
+    #else
+    private static final instance : AbSqlTableUtil = new AbSqlTableUtil()
+    #end
+    ;
     public static function getInstance() : AbSqlTableUtil {
         return AbSqlTableUtil.instance;
     }

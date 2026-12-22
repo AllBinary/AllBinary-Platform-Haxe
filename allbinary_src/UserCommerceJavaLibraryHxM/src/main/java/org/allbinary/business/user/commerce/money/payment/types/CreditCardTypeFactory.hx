@@ -16,8 +16,35 @@
 package org.allbinary.business.user.commerce.money.payment.types;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CreditCardTypeFactory {
-    private static final instance : CreditCardTypeFactory = new CreditCardTypeFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CreditCardTypeFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : CreditCardTypeFactory;
+    private static function get_instance() : CreditCardTypeFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CreditCardTypeFactory
+    #else
+    private static final instance : CreditCardTypeFactory = new CreditCardTypeFactory()
+    #end
+    ;
     public static function getInstance() : CreditCardTypeFactory {
         return CreditCardTypeFactory.instance;
     }

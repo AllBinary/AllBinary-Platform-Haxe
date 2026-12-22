@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import java.util.HashMap;
-//import java.util.Iterator;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Iterator;
+import jre.util.Set;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -33,32 +33,46 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor implements ProfileActionScriptInputInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_BasicProfileActionScriptInput : LogUtil;
     private var inputRobotInterface : InputRobotInterface = null;
     private var time : Int = 0;
-    public function new(label : String, node : Node) {
-        super(label, node);
-        this.logUtil.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicProfileActionScriptInput);
+        if (args.length == 2) {
+            final label : String = args[0];
+            final node : Node = args[1];
+            super(label, node);
+        this.logUtil_BasicProfileActionScriptInput = LogUtil.getInstance();
+            this._newBasicProfileActionScriptInput0(label, node);
+        }
+        else if (args.length == 1) {
+            final label : String = args[0];
+            super(label);
+        this.logUtil_BasicProfileActionScriptInput = LogUtil.getInstance();
+            this._newBasicProfileActionScriptInput1(label);
+        }
+    }
+
+    private function _newBasicProfileActionScriptInput0(label : String, node : Node) : Void {
+        this.logUtil_BasicProfileActionScriptInput.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
         final actionNode : Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes());
         final inputTypeString : String = DomNodeHelper.getTextNodeValue(actionNode);
         final timeNode : Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes());
         if (timeNode != null) {
             final delayString : String = DomNodeHelper.getTextNodeValue(timeNode);
-            this.setTime(Std.int(Std.string(delayString)));
+            this.setTime(jre.lang.JavaObject.intValue(Std.string(delayString)));
         } else {
             this.setTime(0);
         }
         this.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(label : String) {
-        super(label);
-        this.logUtil.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
+    private function _newBasicProfileActionScriptInput1(label : String) : Void {
+        this.logUtil_BasicProfileActionScriptInput.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
         final inputRobotFactory : InputRobotFactory = InputRobotFactory.getInstance();
         final hashtable : ABHashtable<Any, Any> = (cast inputRobotFactory.get() : ABHashtable<Any, Any>);
-        final set : Set = hashtable.keySet();
-        final iterator : Iterator = set.iterator();
+        final set : Set<Dynamic> = hashtable.keySet();
+        final iterator : Iterator<Dynamic> = set.iterator();
         this.setInputRobotInterface(inputRobotFactory.get((cast iterator.next() : String)));
         this.setTime(0);
     }
@@ -71,16 +85,16 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
         this.time = time;
     }
 
-    public function BasicProfileActionScriptInput_toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function BasicProfileActionScriptInput_toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(GenericProfileActionScriptInputData.TYPE, this.getInputRobotInterface().getName());
         hashMap.put(GenericProfileActionScriptInputData.DELAY, Std.string(this.getTime()));
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil_BasicProfileActionScriptInput.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, this.BasicProfileActionScriptInput_toHashMap());
         return node;
     }
@@ -104,7 +118,7 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
         }
         stringBuffer.append(" Time: ");
         stringBuffer.appendlong(haxe.Int64.ofInt(this.getTime()));
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

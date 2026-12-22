@@ -32,6 +32,8 @@ import org.allbinary.logic.communication.smtp.info.EmailInfo;
 import org.allbinary.logic.communication.smtp.info.StoreEmailInfo;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderStatusEmail {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -57,7 +59,7 @@ class OrderStatusEmail {
     // throws Exception
     private function notifyStoreAdmin() : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Order Email", this, "emailStoreAdmin");
             }
             var adminEmailSubject : String = "Order " + this.orderHistory.getStatus() + " Attempt";
@@ -67,12 +69,12 @@ class OrderStatusEmail {
             var storeAdminEmailInfo : EmailInfo = new EmailInfo(storeAdminBasicEmailInfo);
             var adminEmailInfo : EmailInfo = new EmailInfo(adminBasicEmailInfo);
             var userEmailEventNameData : UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory.getStatus());
-            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, userEmailEventNameData);
-            var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(userEmailEventNameData, this.abeClientInformation, this.storeFrontInterface);
+            var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, userEmailEventNameData);
+            var storeAdminUserEmailEventHandler : UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(userEmailEventNameData, this.abeClientInformation, this.storeFrontInterface);
             storeAdminUserEmailEventHandler.receiveEmailInfo(userEmailEventNameData, storeAdminEmailInfo);
             adminUserEmailEventHandler.receiveEmailInfo(userEmailEventNameData, adminEmailInfo);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "emailAdmin", e);
             }
         }
@@ -81,7 +83,7 @@ class OrderStatusEmail {
     // throws Exception
     private function notifyUser() : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email User", this, "notifyUser()");
             }
             var subject : String = "Order " + this.orderHistory.getStatus() + " Attempt";
@@ -89,10 +91,10 @@ class OrderStatusEmail {
             var basicEmailInfo : BasicEmailInfo = (cast new StoreEmailInfo(this.storeFrontInterface, subject, textBody) : BasicEmailInfo);
             var emailInfo : EmailInfo = new EmailInfo(basicEmailInfo);
             var userEmailEventNameData : UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory.getStatus());
-            var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, userEmailEventNameData, this.user);
+            var userEmailEventHandler : UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, userEmailEventNameData, this.user);
             userEmailEventHandler.receiveEmailInfo(userEmailEventNameData, emailInfo);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "notifyUser", e);
             }
             throw e;

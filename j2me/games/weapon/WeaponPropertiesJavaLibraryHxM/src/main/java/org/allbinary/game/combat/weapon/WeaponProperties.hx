@@ -52,12 +52,13 @@ class WeaponProperties extends SimpleWeaponProperties {
     ;
     private var reloadTime : haxe.Int64 = haxe.Int64.ofInt(0);
     private var targetingTime : haxe.Int64 = haxe.Int64.ofInt(0);
-    private var speed : BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL;
+    private var speed : BasicDecimal;
     private static var messageSent : Bool = false;
     private final MAX : haxe.Int64 = haxe.Int64.ofInt(10240);
     private final ZERO : Int = 0;
     public function new(reloadTime : haxe.Int64, targetingTime : haxe.Int64, speed : haxe.Int64, damage : Int, dissipation : Int) {
         super();
+        this.speed = BasicDecimal.ZERO_BIGDECIMAL;
         if (speed < this.MAX && speed != haxe.Int64.ofInt(0) && !WeaponProperties.messageSent) {
             final MESSAGE : String = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ";
             final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -72,8 +73,8 @@ class WeaponProperties extends SimpleWeaponProperties {
         if (dissipation != this.ZERO) {
             final unscaledDamage : haxe.Int64 = this.speed.getUnscaled() * damage;
             final scaledDissipation : Int = dissipation * this.speed.getScaledFactorValue();
-            final value : haxe.Int64 = (unscaledDamage / haxe.Int64.ofInt(scaledDissipation));
-            this.setRange(Std.int(haxe.Int64.toInt((value * 9)) / 10));
+            final value : haxe.Int64 = (jre.lang.JavaMath.ldiv(unscaledDamage, haxe.Int64.ofInt(scaledDissipation)));
+            this.setRange(Std.int(((value * 9)).low / 10));
         }
     }
 

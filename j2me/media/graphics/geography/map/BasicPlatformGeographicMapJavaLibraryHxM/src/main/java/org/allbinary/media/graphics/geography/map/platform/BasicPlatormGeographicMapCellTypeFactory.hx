@@ -24,13 +24,14 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.EnumerationUtil;
 
 class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory {
-    private final enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance();
+    private final enumerationUtil : EnumerationUtil;
     public final BLOCK_CELL_TYPE : BasicPlatormGeographicMapCellType;
     public final JUMP_THRU_CELL_TYPE : BasicPlatormGeographicMapCellType;
     public final LADDER_CELL_TYPE : BasicPlatormGeographicMapCellType;
     private final maxTileId : Int;
     public function new(tileTypeToTileIdsMap : ABHashtable<Any, Any>, maxTileId : Int) {
         super();
+        this.enumerationUtil = EnumerationUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         this.logUtil.putF(commonStrings.START, this, commonStrings.INIT);
         this.maxTileId = maxTileId;

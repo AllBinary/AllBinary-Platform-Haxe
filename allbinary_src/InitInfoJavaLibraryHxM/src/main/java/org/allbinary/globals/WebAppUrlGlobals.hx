@@ -20,7 +20,7 @@ import org.allbinary.logic.string.StringValidationUtil;
 
 class WebAppUrlGlobals extends UrlGlobalsInterface {
     private var path : String = null;
-    private var isWebappPathSet : Bool = false;
+    private var isWebappPathSet : Bool;
     public override function isTestingMode() : Bool {
         return InitInfo.getInstance().isTesting();
     }
@@ -31,7 +31,7 @@ class WebAppUrlGlobals extends UrlGlobalsInterface {
 
     // synchronized
     public function setWebappPath(path : String) : Void {
-        path = path;
+        // path = path; (assigns the value to itself)
         this.isWebappPathSet = true;
     }
 
@@ -53,6 +53,7 @@ class WebAppUrlGlobals extends UrlGlobalsInterface {
 
     public function new() {
         super();
+        this.isWebappPathSet = false;
     }
 }
 

@@ -26,8 +26,36 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class DestroyedLayerProcessor extends BasicLayerProcessor {
-    private static var DESTROYED_LAYER_PROCESSOR : BasicLayerProcessor = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_DESTROYED_LAYER_PROCESSOR : BasicLayerProcessor;
+    private static function get_DESTROYED_LAYER_PROCESSOR() : BasicLayerProcessor { ensureJavaStaticFields(); return jvalue_DESTROYED_LAYER_PROCESSOR; }
+    private static function set_DESTROYED_LAYER_PROCESSOR(v : BasicLayerProcessor) : BasicLayerProcessor { ensureJavaStaticFields(); return jvalue_DESTROYED_LAYER_PROCESSOR = v; }
+    private static var DESTROYED_LAYER_PROCESSOR(get, set) : BasicLayerProcessor
+    #else
+    private static var DESTROYED_LAYER_PROCESSOR : BasicLayerProcessor = BasicLayerProcessor.NULL_LAYER_PROCESSOR
+    #end
+    ;
     public function new() {
         super();
     }
@@ -55,6 +83,7 @@ class DestroyedLayerProcessor extends BasicLayerProcessor {
                 allBinaryLayerManager.remove(layerInterface);
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface);
                 destroyedEventHandler.fireEvent(destroyedEvent);
+                layerInterface.release();
             } else {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
             }

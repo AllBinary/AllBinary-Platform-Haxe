@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -29,11 +29,13 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonPhoneStrings;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicItem implements ItemInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var basicItemData : BasicItemData = BasicItemData.getInstance();
     public var itemId : String;
     public var number : String;
     public var inBaskets : String;
@@ -64,8 +66,19 @@ class BasicItem implements ItemInterface {
     private var downloadable : Bool = false;
     public var timeEntered : String;
     public var lastModified : String;
-    public function new(itemHashMap : HashMap) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicItem);
+        if (args.length == 1) {
+            final itemHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newBasicItem0(itemHashMap);
+        }
+        else if (args.length == 0) {
+            this._newBasicItem1();
+        }
+    }
+
+    private function _newBasicItem0(itemHashMap : HashMap<Dynamic, Dynamic>) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "Constructor(HashMap)");
         }
         this.itemId = (cast itemHashMap.get(basicItemData.ID) : String);
@@ -99,9 +112,8 @@ class BasicItem implements ItemInterface {
         this.specials = (cast itemHashMap.get(basicItemData.SPECIALS) : String);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+    private function _newBasicItem1() : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
         var EMPTY : String = StringUtil.getInstance().EMPTY_STRING;
@@ -232,7 +244,7 @@ class BasicItem implements ItemInterface {
         this.downloads = value;
         if (!StringValidationUtil.getInstance().isEmpty(this.downloads)) {
             var downloadInteger : Null<Int> = Std.string(this.downloads);
-            if (Std.int(downloadInteger) != 0) {
+            if (jre.lang.JavaNumber.toInt(downloadInteger) != 0) {
                 this.setDownloadable(true);
             }
         }
@@ -384,15 +396,22 @@ class BasicItem implements ItemInterface {
 
     public function getTotal() : Money {
         var itemTotal : Money = new Money(this.price);
-        itemTotal.multiply(Std.int(this.number));
+        itemTotal.multiply(jre.lang.JavaObject.intValue(this.number));
         return itemTotal;
     }
 
-    public function toHashMap() : HashMap {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toHashMap");
         }
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(basicItemData.ID, this.itemId);
         hashMap.put(basicItemData.NUMBER, this.number);
         hashMap.put(basicItemData.INBASKETS, this.inBaskets);
@@ -426,8 +445,15 @@ class BasicItem implements ItemInterface {
         return hashMap;
     }
 
-    public function toVector() : BasicArrayList {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toVector");
         }
         var values : BasicArrayList = new BasicArrayListD();

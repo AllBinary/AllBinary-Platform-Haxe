@@ -16,8 +16,35 @@
 package org.allbinary.media.graphics.geography.map.racetrack;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RaceTrackGeographicMapCellTypes {
-    private static final instance : RaceTrackGeographicMapCellTypes = new RaceTrackGeographicMapCellTypes();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RaceTrackGeographicMapCellTypes();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : RaceTrackGeographicMapCellTypes;
+    private static function get_instance() : RaceTrackGeographicMapCellTypes { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RaceTrackGeographicMapCellTypes
+    #else
+    private static final instance : RaceTrackGeographicMapCellTypes = new RaceTrackGeographicMapCellTypes()
+    #end
+    ;
     public static function getInstance() : RaceTrackGeographicMapCellTypes {
         return RaceTrackGeographicMapCellTypes.instance;
     }

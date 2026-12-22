@@ -4,8 +4,36 @@ package org.allbinary.game.input;
 import android.view.KeyEvent;
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidAPI12KeyFactory extends AndroidAPI9KeyFactory {
-    private static var instance12 : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance12 = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance12 : Any;
+    private static function get_instance12() : Any { ensureJavaStaticFields(); return jvalue_instance12; }
+    private static function set_instance12(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance12 = v; }
+    private static var instance12(get, set) : Any
+    #else
+    private static var instance12 : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getAPI12Instance() : AndroidAPI12KeyFactory {
         if (AndroidAPI12KeyFactory.instance12 == NullUtil.getInstance().NULL_OBJECT) {
             AndroidAPI12KeyFactory.instance12 = new AndroidAPI12KeyFactory();

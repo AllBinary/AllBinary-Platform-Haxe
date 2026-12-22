@@ -26,19 +26,53 @@ import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.AbCryptUtil;
+import org.allbinary.globals.URLGLOBALS;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AbeClassLoader extends ClassLoader {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final abCryptUtil : AbCryptUtil = AbCryptUtil.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_classes = StdUtil.getInstance().createHashMap();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    private final abCryptUtil : AbCryptUtil;
     private final LOAD_CLASS : String = "loadClass";
-    private static var classes : Map<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
-    private final ENCRYPTED_EXTENSION : String = AbPathData.getInstance().EXTENSION_SEP + "abc";
+    #if cpp
+    private static var jvalue_classes : Map<Dynamic, Dynamic>;
+    private static function get_classes() : Map<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_classes; }
+    private static function set_classes(v : Map<Dynamic, Dynamic>) : Map<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_classes = v; }
+    private static var classes(get, set) : Map<Dynamic, Dynamic>
+    #else
+    private static var classes : Map<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap()
+    #end
+    ;
+    private final ENCRYPTED_EXTENSION : String;
     private static var PATH : String;
     private var key : String;
     public function new(parent : ClassLoader, key : String) {
         super(parent);
+        this.logUtil = LogUtil.getInstance();
+        this.abCryptUtil = AbCryptUtil.getInstance();
+        this.ENCRYPTED_EXTENSION = AbPathData.getInstance().EXTENSION_SEP + "abc";
         this.key = key;
-        AbeClassLoader.PATH = org.allbinary.globals.URLGLOBALS.getWebappPath() + "WEB-INF/classes/";
+        AbeClassLoader.PATH = URLGLOBALS.getWebappPath() + "WEB-INF/classes/";
     }
 
     public function findLoadedClass1(name : String) : Class<Dynamic> {
@@ -97,7 +131,7 @@ class AbeClassLoader extends ClassLoader {
             resolveClass(myClass);
             return myClass;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 logBuffer.logAll();
                 this.logUtil.put("Failure loading: " + name + "\nwith: " + loadedWith, this, this.LOAD_CLASS, e);
             }
@@ -109,23 +143,23 @@ class AbeClassLoader extends ClassLoader {
         var in_ : FileInputStream = null;
         var cname : String = StringUtil.getInstance().EMPTY_STRING;
         try {
-            cname = AbeClassLoader.PATH + StringTools.replace(name, ".".code, AbPathData.getInstance().SEPARATORCHAR) + this.ENCRYPTED_EXTENSION;
+            cname = AbeClassLoader.PATH + StringTools.replace(name, jre.lang.JavaString.text(".".code), jre.lang.JavaString.text(AbPathData.getInstance().SEPARATORCHAR)) + this.ENCRYPTED_EXTENSION;
             in_ = new FileInputStream(cname);
             final decrypted : haxe.ds.Vector<Int> = this.abCryptUtil.decrypt(in_, this.key);
             return decrypted;
         } catch (e : IOException) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + name + " File: " + cname, "AbeClassLoader", "loadClassBytes", e);
             }
             StreamUtil.getInstance().close(in_);
         } catch (e : haxe.Exception) {
             final loadedWith : String = "loadClassBytes";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, this, "loadClassBytes", e);
             }
         } catch (e : NoClassDefFoundError) {
             final loadedWith : String = "loadClassBytes";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, this, "loadClassBytes");
             }
         }
@@ -146,15 +180,15 @@ class AbeClassLoader extends ClassLoader {
                         return normalClass;
                     }
                 } catch (e : ClassNotFoundException) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                         this.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, this, this.LOAD_CLASS);
                     }
                 } catch (e : haxe.Exception) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                         this.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, this, this.LOAD_CLASS);
                     }
                 } catch (e : NoClassDefFoundError) {
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                         this.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, this, this.LOAD_CLASS);
                     }
                 }
@@ -169,14 +203,14 @@ class AbeClassLoader extends ClassLoader {
                 }
                 AbeClassLoader.classes.put(name, myClass);
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                     this.logUtil.putF("Already Loaded: " + name + " with: " + loadedWith, this, this.LOAD_CLASS);
                 }
             }
             resolveClass(myClass);
             return myClass;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().LOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                 this.logUtil.put("Failure loading: " + name, "AbeClassLoader", this.LOAD_CLASS, e);
             }
             return null;

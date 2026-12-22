@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.event;
 
-//import java.util.EventObject;
+import jre.util.EventObject;
 import org.allbinary.logic.communication.smtp.info.EmailInfo;
 import org.allbinary.logic.string.StringMaker;
 
@@ -41,7 +41,7 @@ class EmailEvent extends EventObject {
         this.attempts = attempts;
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("EmailEvent Log: \n");
         stringBuffer.append("Event Name: ");

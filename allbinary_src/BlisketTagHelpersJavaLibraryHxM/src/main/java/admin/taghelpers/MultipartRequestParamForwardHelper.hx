@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -27,6 +27,8 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 import tags.HelperTag;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class MultipartRequestParamForwardHelper {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -55,7 +57,7 @@ class MultipartRequestParamForwardHelper {
             }
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, "forward()", e);
             }
         }
@@ -66,7 +68,7 @@ class MultipartRequestParamForwardHelper {
         final AMP : String = commonSeps.AMPERSAND;
         final QUESTION : String = commonSeps.QUESTION;
         final EQUALS : String = commonSeps.EQUALS;
-        final hashMap : HashMap = this.requestMapInterface.getRequestHashMap();
+        final hashMap : HashMap<Dynamic, Dynamic> = this.requestMapInterface.getRequestHashMap();
         var stringBuffer : StringMaker = new StringMaker();
         var size : Int = this.paramVector.size();
         for (index in 0...size) {
@@ -85,7 +87,7 @@ class MultipartRequestParamForwardHelper {
     }
 
     private function shouldForward() : Bool {
-        final hashMap : HashMap = this.requestMapInterface.getRequestHashMap();
+        final hashMap : HashMap<Dynamic, Dynamic> = this.requestMapInterface.getRequestHashMap();
         var requestCommand : String = (cast hashMap.get(GLOBALS2.ADMINCOMMAND) : String);
         if (StringValidationUtil.getInstance().isEmpty(this.command) || (!StringValidationUtil.getInstance().isEmpty(requestCommand) && Reflect.compare(this.command, requestCommand) == 0)) {
             return true;

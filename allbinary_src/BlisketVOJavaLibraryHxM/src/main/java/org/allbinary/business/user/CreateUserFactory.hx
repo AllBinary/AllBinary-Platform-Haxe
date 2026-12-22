@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.role.UserRole;
 import org.allbinary.business.user.role.UserRoleB;
 import org.allbinary.business.user.role.UserRoleData;
@@ -26,17 +26,17 @@ class CreateUserFactory {
     }
 
     // throws Exception
-    public static function getInstance(hashMap : HashMap) : UserInterface {
+    public static function getInstance(hashMap : HashMap<Dynamic, Dynamic>) : UserInterface {
         if (hashMap != null) {
             var roleString : String = (cast hashMap.get(Std.string(UserRoleData.NAME)) : String);
             if (!StringValidationUtil.getInstance().isEmpty(roleString)) {
                 var role : UserRole = UserRoleB.getRole(roleString);
-                return role.getUserFactory().getInstance(hashMap);
+                return role.getUserFactory().getInstanceFor(hashMap);
             } else {
-                throw new haxe.Exception("No Role Specified");
+                throw new jre.lang.JavaException("No Role Specified");
             }
         } else {
-            throw new haxe.Exception("Null HashMap");
+            throw new jre.lang.JavaException("Null HashMap");
         }
     }
 

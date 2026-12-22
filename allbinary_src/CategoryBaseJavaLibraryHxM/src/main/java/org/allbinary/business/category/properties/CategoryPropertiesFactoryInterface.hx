@@ -17,7 +17,7 @@ package org.allbinary.business.category.properties;
 
 
 interface CategoryPropertiesFactoryInterface {
-    function getInstance() : CategoryPropertiesInterface;
+    function getInstanceFor() : CategoryPropertiesInterface;
 
 }
 

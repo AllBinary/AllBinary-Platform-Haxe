@@ -15,27 +15,39 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user.event;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEmailEventConfiguration implements UserEmailEventConfigurationInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
     private var name : String = null;
     private var eventListenerClassPath : String = null;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserEmailEventConfiguration);
+        if (args.length == 0) {
+            this._newUserEmailEventConfiguration0();
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newUserEmailEventConfiguration1(hashMap);
+        }
+    }
+
+    private function _newUserEmailEventConfiguration0() : Void {
         this.setName(StringUtil.getInstance().EMPTY_STRING);
         this.setEventListenerClassPath(StringUtil.getInstance().EMPTY_STRING);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("New", this, " Constructor");
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newUserEmailEventConfiguration1(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.setName((cast hashMap.get(UserEmailEventConfigurationData.NAME) : String));
         this.setEventListenerClassPath((cast hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH) : String));
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Log: " + this.log(), this, " Constructor");
         }
     }

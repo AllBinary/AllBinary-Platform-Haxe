@@ -29,6 +29,7 @@ class CustomMapGenerator extends CustomMapGeneratorBase {
     private final geographicMapCellTypeFactory : GeographicMapCellTypeFactory;
     public function new(raceTrackGeographicMap : RaceTrackGeographicMap) {
         super();
+        this.dropCellPositionHistory = DropCellPositionHistory.getInstance();
         this.raceTrackGeographicMap = raceTrackGeographicMap;
         this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory();
         final mapArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = raceTrackGeographicMap.getRaceTrackData().getMapArray();
@@ -58,7 +59,7 @@ class CustomMapGenerator extends CustomMapGeneratorBase {
         }
     }
 
-    private final dropCellPositionHistory : DropCellPositionHistory = DropCellPositionHistory.getInstance();
+    private final dropCellPositionHistory : DropCellPositionHistory;
     // throws Exception
     public override function getCustomType(column : Int, row : Int, currentType : Int) : Int {
         final emptyType : Int = this.geographicMapCellTypeFactory.getEmptyType();

@@ -53,9 +53,10 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         return TrueTypeFontUtil.instance;
     }
 
-    public var fontImage : OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE;
+    public var fontImage : OpenGLESImage;
     public function new() {
         super(1);
+        this.fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
     }
 
     public override function getAsTextureSize(textureSize : Int) : Int {

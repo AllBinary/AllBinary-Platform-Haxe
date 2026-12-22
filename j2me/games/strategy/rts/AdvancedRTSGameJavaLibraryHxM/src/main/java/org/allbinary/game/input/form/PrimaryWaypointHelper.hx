@@ -19,8 +19,35 @@ import org.allbinary.game.layer.NullPathFindingLayer;
 import org.allbinary.game.layer.PathFindingLayerInterface;
 import org.allbinary.game.layer.waypoint.WaypointLayer;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PrimaryWaypointHelper {
-    private static final instance : PrimaryWaypointHelper = new PrimaryWaypointHelper();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PrimaryWaypointHelper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PrimaryWaypointHelper;
+    private static function get_instance() : PrimaryWaypointHelper { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PrimaryWaypointHelper
+    #else
+    private static final instance : PrimaryWaypointHelper = new PrimaryWaypointHelper()
+    #end
+    ;
     public static function getInstance() : PrimaryWaypointHelper {
         return PrimaryWaypointHelper.instance;
     }

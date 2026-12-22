@@ -24,6 +24,7 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 
 class Replace {
     private var logUtil : LogUtil = LogUtil.getInstance();
@@ -33,7 +34,8 @@ class Replace {
     private var FOUND_KEY : String = "found key total: ";
     private var hashMap : HashMap<Dynamic, Dynamic>;
     public function new(...args : Dynamic) {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[0], String)) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Replace);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
             final key : String = args[0];
             final value : String = args[1];
             this._newReplace0(key, value);
@@ -51,7 +53,7 @@ class Replace {
 
     private function _newReplace0(key : String, value : String) : Void {
         this.hashMap = StdUtil.getInstance().createHashMap();
-        this.hashMap.put(haxe.ds.Vector.fromArrayCopy([key]), haxe.ds.Vector.fromArrayCopy([value]));
+        this.hashMap.put(haxe.ds.Vector.fromArrayCopy(([key] : Array<String>)), haxe.ds.Vector.fromArrayCopy(([value] : Array<String>)));
     }
 
     private function _newReplace1(keys : haxe.ds.Vector<String>, values : haxe.ds.Vector<String>) : Void {
@@ -121,7 +123,7 @@ class Replace {
             }
         }
         if (totalNumberOfReplaces > 0) {
-            if (LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().REPLACE)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE)) {
                 this.logUtil.putF("Total Number Of Replaces: " + totalNumberOfReplaces, this, this.ALL);
             }
         }
@@ -144,7 +146,7 @@ class Replace {
                 final begin : Int = replace.indexOf(key, index);
                 if (begin != -1) {
                     trace(this.FOUND_KEY);
-                    final end : Int = replace.indexOf(String.fromCharCode("\n".code), begin + key.length) + 1;
+                    final end : Int = jre.lang.JavaNumber.toInt(replace.indexOf(String.fromCharCode("\n".code), begin + key.length) + 1);
                     if (end >= 0) {
                         newStringBuffer.append(replace.substring(0, begin));
                         index = newStringBuffer.length();
@@ -157,7 +159,7 @@ class Replace {
                 }
             }
         }
-        if (LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().REPLACE)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE)) {
             this.logUtil.putF("Total Number Of Replaces: " + totalNumberOfReplaces, this, this.ALL);
         }
         return replace;

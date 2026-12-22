@@ -32,13 +32,13 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
 class PathFinder extends GeographicPathFinderBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
-    private final mathUtil : MathUtil = MathUtil.getInstance();
-    private final openPriorityQueue : ABPriorityQueue<PathFindingNodeCost> = new ABPriorityQueue<PathFindingNodeCost>();
-    private final closedSet : ABHashSet<PathFindingNodeCost> = new ABHashSet<PathFindingNodeCost>();
-    private var geographicMapInterface : Any = NullUtil.getInstance().NULL_OBJECT;
-    private var costArray : haxe.ds.Vector<haxe.ds.Vector<PathFindingNodeCost>> = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
+    public final logUtil : LogUtil;
+    private final basicArrayListUtil : BasicArrayListUtil;
+    private final mathUtil : MathUtil;
+    private final openPriorityQueue : ABPriorityQueue<PathFindingNodeCost>;
+    private final closedSet : ABHashSet<PathFindingNodeCost>;
+    private var geographicMapInterface : Any;
+    private var costArray : haxe.ds.Vector<haxe.ds.Vector<PathFindingNodeCost>>;
     // throws Exception
     public function init(geographicMapInterface : BasicGeographicMap) : Void {
         this.geographicMapInterface = geographicMapInterface;
@@ -247,6 +247,13 @@ class PathFinder extends GeographicPathFinderBase {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
+        this.mathUtil = MathUtil.getInstance();
+        this.openPriorityQueue = new ABPriorityQueue<PathFindingNodeCost>();
+        this.closedSet = new ABHashSet<PathFindingNodeCost>();
+        this.geographicMapInterface = NullUtil.getInstance().NULL_OBJECT;
+        this.costArray = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
     }
 }
 

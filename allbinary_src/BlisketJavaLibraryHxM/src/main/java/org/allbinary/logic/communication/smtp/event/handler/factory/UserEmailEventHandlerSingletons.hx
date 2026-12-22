@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.event.handler.factory;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.UserInterface;
@@ -27,30 +27,59 @@ import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandle
 import org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class UserEmailEventHandlerSingletons {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new UserEmailEventHandlerSingletons();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : UserEmailEventHandlerSingletons = new UserEmailEventHandlerSingletons();
+    #if cpp
+    private static var jvalue_instance : UserEmailEventHandlerSingletons;
+    private static function get_instance() : UserEmailEventHandlerSingletons { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : UserEmailEventHandlerSingletons
+    #else
+    private static final instance : UserEmailEventHandlerSingletons = new UserEmailEventHandlerSingletons()
+    #end
+    ;
     public static function getInstance() : UserEmailEventHandlerSingletons {
         return UserEmailEventHandlerSingletons.instance;
     }
 
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final userEmailEventHandlerHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    private final userEmailEventHandlerHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
     public function new() {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, userEmailEventNameData : UserEmailEventNameData, userInterface : UserInterface) : UserEmailEventHandler {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    public function getInstanceFor(abeClientInformation : AbeClientInformationInterface, userEmailEventNameData : UserEmailEventNameData, userInterface : UserInterface) : UserEmailEventHandler {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.GET_INSTANCE);
         }
         var userEmailEventHandler : UserEmailEventHandler = (cast this.userEmailEventHandlerHashMap.get(userEmailEventNameData) : UserEmailEventHandler);
         if (userEmailEventHandler == null) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Creating New Named UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE);
             }
             var newUserEmailEventHandler : UserEmailEventHandler = new UserEmailEventHandler();
@@ -60,7 +89,7 @@ class UserEmailEventHandlerSingletons {
             this.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler);
             return newUserEmailEventHandler;
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Returning existing UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE);
             }
             return userEmailEventHandler;

@@ -18,8 +18,35 @@ package org.allbinary.business.init;
 import org.allbinary.logic.io.file.directory.Directory;
 import org.allbinary.logic.io.path.AbPath;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InitInfo2 {
-    private static final instance : InitInfo2 = new InitInfo2();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InitInfo2();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : InitInfo2;
+    private static function get_instance() : InitInfo2 { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InitInfo2
+    #else
+    private static final instance : InitInfo2 = new InitInfo2()
+    #end
+    ;
     public static function getInstance() : InitInfo2 {
         return InitInfo2.instance;
     }

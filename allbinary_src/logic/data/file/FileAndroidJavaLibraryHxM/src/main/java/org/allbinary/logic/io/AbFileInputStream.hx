@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.io;
 
-//import java.io.FileInputStream;
-//import java.io.FileNotFoundException;
-//import java.io.IOException;
-//import java.io.InputStream;
+import jre.io.FileInputStream;
+import jre.io.FileNotFoundException;
+import jre.io.IOException;
+import jre.io.InputStream;
 //import java.nio.channels.FileChannel;
 
 class AbFileInputStream extends InputStream {
@@ -56,18 +56,31 @@ class AbFileInputStream extends InputStream {
         return this.fileInputStream.getChannel();
     }
 
+    public override function read(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.read_();
+        }
+        if (args.length == 1 && (args[0] == null || jre.lang.JavaObject.isArray(args[0]))) {
+            return this.read_byteArray(args[0]);
+        }
+        if (args.length == 3 && (args[0] == null || jre.lang.JavaObject.isArray(args[0])) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+            return this.read_byteArray_int_int(args[0], args[1], args[2]);
+        }
+        return super.read(...args);
+    }
+
     // throws IOException
-    public override function read() : Int {
+    public override function read_() : Int {
         return this.fileInputStream.read();
     }
 
     // throws IOException
-    public override function read(b : haxe.ds.Vector<Int>) : Int {
+    public override function read_byteArray(b : haxe.ds.Vector<Int>) : Int {
         return this.fileInputStream.read(b);
     }
 
     // throws IOException
-    public override function read(buffer : haxe.ds.Vector<Int>, offset : Int, count : Int) : Int {
+    public override function read_byteArray_int_int(buffer : haxe.ds.Vector<Int>, offset : Int, count : Int) : Int {
         return this.fileInputStream.read(buffer, offset, count);
     }
 

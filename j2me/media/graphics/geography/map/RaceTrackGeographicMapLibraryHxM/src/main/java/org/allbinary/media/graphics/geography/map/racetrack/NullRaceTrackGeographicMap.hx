@@ -23,8 +23,35 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
-    public static final NULL_RACE_TRACK_GEOGRAPHIC_MAP : NullRaceTrackGeographicMap = new NullRaceTrackGeographicMap();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_RACE_TRACK_GEOGRAPHIC_MAP = new NullRaceTrackGeographicMap();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_RACE_TRACK_GEOGRAPHIC_MAP : NullRaceTrackGeographicMap;
+    private static function get_NULL_RACE_TRACK_GEOGRAPHIC_MAP() : NullRaceTrackGeographicMap { ensureJavaStaticFields(); return jvalue_NULL_RACE_TRACK_GEOGRAPHIC_MAP; }
+    public static var NULL_RACE_TRACK_GEOGRAPHIC_MAP(get, never) : NullRaceTrackGeographicMap
+    #else
+    public static final NULL_RACE_TRACK_GEOGRAPHIC_MAP : NullRaceTrackGeographicMap = new NullRaceTrackGeographicMap()
+    #end
+    ;
     public function getId() : Null<Int> {
         throw new jre.lang.JavaException();
     }

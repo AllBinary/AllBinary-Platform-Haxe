@@ -30,14 +30,20 @@ import org.allbinary.thread.SynchObject;
 
 //ImageCacheOpenGLESJavaLibrary
 class OpenGLImageCache extends ImageCache {
-    private final imageCache : ImageCache = ImageCacheFactory.getInstance();
-    private final preResourceImageUtil : PreResourceImageUtil = PreResourceImageUtil.getInstance();
-    private var gl : GL10 = NullGL10.NULL_GL10;
-    private final lock_OpenGLImageCache : SynchObject = new SynchObject();
-    private final list : BasicArrayList = new BasicArrayListD();
-    private var renderer : AllBinaryRendererBase3 = new AllBinaryRendererBase3();
+    private final imageCache : ImageCache;
+    private final preResourceImageUtil : PreResourceImageUtil;
+    private var gl : GL10;
+    private final lock_OpenGLImageCache : SynchObject;
+    private final list : BasicArrayList;
+    private var renderer : AllBinaryRendererBase3;
     public function new() {
         super();
+        this.imageCache = ImageCacheFactory.getInstance();
+        this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+        this.gl = NullGL10.NULL_GL10;
+        this.lock_OpenGLImageCache = new SynchObject();
+        this.list = new BasicArrayListD();
+        this.renderer = new AllBinaryRendererBase3();
     }
 
     public override function addListener(renderer : Any) : Void {
@@ -47,8 +53,11 @@ class OpenGLImageCache extends ImageCache {
     // throws Exception
     public function update(gl : GL10) : Void {
         this.gl = gl;
-        // synchronized (this.lock_OpenGLImageCache)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN66346 = jre.lang.JavaMonitor.enter(this.lock_OpenGLImageCache);
+        untyped __cpp__('struct JScopeN66346 { ::jre::lang::JavaMonitor lock; ~JScopeN66346() { lock->leave(); } } jscopeN66346{ {0} }', jmonitorN66346);
+        #end
             {
                 var index : Int = this.list.size() - 1;
                 while (index >= 0) {
@@ -75,8 +84,11 @@ class OpenGLImageCache extends ImageCache {
         height = textureSize;
         final image2 : Image = this.imageCache.get(caller, width, height);
         final image : Image = this.preResourceImageUtil.encapsulate(image2);
-        // synchronized (this.lock_OpenGLImageCache)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67010 = jre.lang.JavaMonitor.enter(this.lock_OpenGLImageCache);
+        untyped __cpp__('struct JScopeN67010 { ::jre::lang::JavaMonitor lock; ~JScopeN67010() { lock->leave(); } } jscopeN67010{ {0} }', jmonitorN67010);
+        #end
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
             }
@@ -88,8 +100,11 @@ class OpenGLImageCache extends ImageCache {
     public override function createImageFromInputStream(key : Any, inputStream : InputStream) : Image {
         final cachedImage : Image = this.imageCache.getWithKey(key);
         final image : Image = this.preResourceImageUtil.encapsulate(cachedImage);
-        // synchronized (this.lock_OpenGLImageCache)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67359 = jre.lang.JavaMonitor.enter(this.lock_OpenGLImageCache);
+        untyped __cpp__('struct JScopeN67359 { ::jre::lang::JavaMonitor lock; ~JScopeN67359() { lock->leave(); } } jscopeN67359{ {0} }', jmonitorN67359);
+        #end
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
             }
@@ -103,8 +118,11 @@ class OpenGLImageCache extends ImageCache {
 
     public override function init_Image(image : Image) : Void {
         try {
-            // synchronized (this.lock_OpenGLImageCache)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67631 = jre.lang.JavaMonitor.enter(this.lock_OpenGLImageCache);
+        untyped __cpp__('struct JScopeN67631 { ::jre::lang::JavaMonitor lock; ~JScopeN67631() { lock->leave(); } } jscopeN67631{ {0} }', jmonitorN67631);
+        #end
                 if (this.list.contains(image)) {
                     throw new jre.lang.JavaException();
                 }

@@ -29,10 +29,16 @@ import org.allbinary.platform.opengles.PlatformTextureBaseFactory;
 
 //This is not actually VBO impl
 class OpenGLESGL11VBOImage extends OpenGLESImage {
-    private final glUtil : GLUtil = GLUtil.getInstance();
-    private var textureVertexFloatBuffer : FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+    private final glUtil : GLUtil;
+    private var textureVertexFloatBuffer : FloatBuffer;
     public function new(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) {
         super(image, bitmapFactory, textureFactory);
+        this.glUtil = GLUtil.getInstance();
+        this.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.regionRectangleFloatArray = haxe.ds.Vector.fromArrayCopy(([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] : Array<Float>));
+        this.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.regionTextureRectangleFloatArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...8) 0.0]);
+        this.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.initVertices();
         this.regionRectangleVertexFloatBuffer.put(FloatBuffer.wrap(this.regionRectangleFloatArray));
         this.regionTextureVertexFloatBuffer.put(FloatBuffer.wrap(this.regionTextureRectangleFloatArray));
@@ -59,10 +65,10 @@ class OpenGLESGL11VBOImage extends OpenGLESImage {
         }
     }
 
-    public final regionRectangleFloatArray : haxe.ds.Vector<Float> = haxe.ds.Vector.fromArrayCopy(([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] : Array<Float>));
-    public var regionRectangleVertexFloatBuffer : FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer();
-    private final regionTextureRectangleFloatArray : haxe.ds.Vector<Float> = haxe.ds.Vector.fromArrayCopy([for (index in 0...8) 0.0]);
-    private var regionTextureVertexFloatBuffer : FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+    public final regionRectangleFloatArray : haxe.ds.Vector<Float>;
+    public var regionRectangleVertexFloatBuffer : FloatBuffer;
+    private final regionTextureRectangleFloatArray : haxe.ds.Vector<Float>;
+    private var regionTextureVertexFloatBuffer : FloatBuffer;
     public override function drawRegion(gl : GL10, viewHeight : Int, x_src : Float, y_src : Float, width : Float, height : Float, x : Int, y : Int, z : Int) : Void {
         this.regionRectangleFloatArray[0] = x;
         this.regionRectangleFloatArray[7] = viewHeight - y;

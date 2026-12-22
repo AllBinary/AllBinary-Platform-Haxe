@@ -22,10 +22,11 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 
 class ImmediateCommandFormInputProcessor extends CommandFormInputProcessor {
-    private final timeHelper : TimeDelayHelper = new TimeDelayHelper(25);
+    private final timeHelper : TimeDelayHelper;
     public var gameCommandCanvas : GameCommandCanvas;
     public function new(gameKeyEventList : BasicArrayList, playerInputId : Int, gameCommandCanvas : GameCommandCanvas, form : ScrollSelectionForm) {
         super(gameKeyEventList, playerInputId, gameCommandCanvas, form);
+        this.timeHelper = new TimeDelayHelper(25);
         this.gameCommandCanvas = gameCommandCanvas;
     }
 

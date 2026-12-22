@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.jsp.JspTagException;
 //import javax.servlet.jsp.tagext.TagSupport;
 import admin.taghelpers.StoreFrontsHelperFactory;
@@ -24,11 +24,14 @@ import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.LicensingException;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFrontsTag extends TableTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StoreFrontsTag : LogUtil;
     public function new() {
         super();
+        this.logUtil_StoreFrontsTag = LogUtil.getInstance();
         this.setTagHelperFactory(new StoreFrontsHelperFactory());
         this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
     }
@@ -36,16 +39,16 @@ class StoreFrontsTag extends TableTag {
     // throws LicensingException
     private function generateSelect() : String {
         try {
-            var anyType : Any = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("generateSelect", null);
+            var anyType : Any = this.getTagHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "generateSelect");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to generate storefronts select";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e);
             }
             return error;
         }
@@ -54,16 +57,16 @@ class StoreFrontsTag extends TableTag {
     // throws LicensingException
     private function install() : String {
         try {
-            var anyType : Any = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("install", null);
+            var anyType : Any = this.getTagRequestHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "install");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to generate storefronts select";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e);
             }
             return error;
         }
@@ -72,37 +75,37 @@ class StoreFrontsTag extends TableTag {
     // throws LicensingException
     private function sendStoreCreatedEmails() : String {
         try {
-            var anyType : Any = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), pageContext);
-            var method : Method = Type.getClass(anyType).getMethod("sendStoreCreatedEmails", null);
+            var anyType : Any = this.getTagRequestHelperFactoryInterface().getInstanceFor(this.getPropertiesHashMap(), pageContext);
+            var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(anyType), "sendStoreCreatedEmails");
             var result : String = (cast method.invoke(anyType, null) : String);
             return result;
         } catch (e : LicensingException) {
             throw e;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to send email";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "sendStoreCreatedEmails()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "sendStoreCreatedEmails()", e);
             }
             return error;
         }
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
                     var storeFrontData : StoreFrontData = StoreFrontData.getInstance();
-                    if (this.getCommand().compareTo(storeFrontData.SELECT) == 0) {
+                    if (jre.lang.JavaObject.compareTo(this.getCommand(), storeFrontData.SELECT) == 0) {
                         this.pageContext.getOut().print(this.generateSelect());
-                    } else if (this.getCommand().compareTo(storeFrontData.INSTALL) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), storeFrontData.INSTALL) == 0) {
                         this.getPropertiesHashMap().put("current", this.getCurrent());
                         this.getPropertiesHashMap().put("total", this.getTotal());
-                        if (Std.int(this.getCurrent()) == Std.int(this.getTotal())) {
+                        if (jre.lang.JavaObject.intValue(this.getCurrent()) == jre.lang.JavaObject.intValue(this.getTotal())) {
                             return TagSupport.EVAL_BODY_INCLUDE;
                         }
                         this.install();
-                    } else if (this.getCommand().compareTo(storeFrontData.INSTALL_COMPLETE) == 0) {
+                    } else if (jre.lang.JavaObject.compareTo(this.getCommand(), storeFrontData.INSTALL_COMPLETE) == 0) {
                         this.sendStoreCreatedEmails();
                     } else {
                         return super.doStartTag();

@@ -22,10 +22,10 @@ class IntArrayUtil {
     }
 
     public static function toString(...args : Dynamic) : Dynamic {
-        if (args.length == 1) {
+        if (args.length == 1 && (args[0] == null || jre.lang.JavaObject.isArray(args[0]))) {
             return IntArrayUtil.toString_intArray(args[0]);
         }
-        if (args.length == 1) {
+        if (args.length == 1 && (args[0] == null || jre.lang.JavaObject.isArray(args[0]))) {
             return IntArrayUtil.toString_intArrayArray(args[0]);
         }
         if (args.length == 1) {

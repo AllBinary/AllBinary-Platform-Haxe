@@ -56,7 +56,7 @@ class FrameUtil {
     }
 
     public function getFrameForAngle(angle : Int, angleIncrement : Int) : Int {
-        return Std.int(this.adjustAngleToFrameAngle(angle) / angleIncrement);
+        return jre.lang.JavaMath.idiv(this.adjustAngleToFrameAngle(angle), angleIncrement);
     }
 
     public function getFrameAngle(frame : Int, angleIncrement : Int) : Int {

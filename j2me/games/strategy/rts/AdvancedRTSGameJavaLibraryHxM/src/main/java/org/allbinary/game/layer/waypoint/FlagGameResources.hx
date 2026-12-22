@@ -20,12 +20,16 @@ import org.allbinary.game.layer.resources.GameGraphicsResourceUtil;
 import org.allbinary.logic.string.StringUtil;
 
 class FlagGameResources extends BasicGameResources {
-    public var NAME : String = StringUtil.getInstance().EMPTY_STRING;
-    public var RESOURCE_ICON_ANIMATION : String = StringUtil.getInstance().EMPTY_STRING;
-    public var RESOURCE_ICON_BUILD : String = StringUtil.getInstance().EMPTY_STRING;
-    public var RESOURCE_ICON : String = StringUtil.getInstance().EMPTY_STRING;
+    public var NAME : String;
+    public var RESOURCE_ICON_ANIMATION : String;
+    public var RESOURCE_ICON_BUILD : String;
+    public var RESOURCE_ICON : String;
     public function new() {
         super();
+        this.NAME = StringUtil.getInstance().EMPTY_STRING;
+        this.RESOURCE_ICON_ANIMATION = StringUtil.getInstance().EMPTY_STRING;
+        this.RESOURCE_ICON_BUILD = StringUtil.getInstance().EMPTY_STRING;
+        this.RESOURCE_ICON = StringUtil.getInstance().EMPTY_STRING;
     }
 
     private static final ICON : String = "_icon";

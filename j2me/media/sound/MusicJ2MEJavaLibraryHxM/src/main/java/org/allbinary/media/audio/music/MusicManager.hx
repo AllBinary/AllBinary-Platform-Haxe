@@ -2,8 +2,8 @@
 package org.allbinary.media.audio.music;
 
 import org.allbinary.thread.ARunnable;
-//import javax.microedition.media.Player;
-//import javax.microedition.media.PlayerListener;
+import javax.microedition.media.Player;
+import javax.microedition.media.PlayerListener;
 import org.allbinary.AvianUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.string.StringMaker;
@@ -20,27 +20,14 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
-class MusicManager {
+@:allow(org.allbinary.media.audio.music) class MusicManager {
     private final commonStrings : CommonStrings = CommonStrings.getInstance();
     private final commonSeps : CommonSeps = CommonSeps.getInstance();
     private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
     private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     private final playerStateUtil : PlayerStateUtil = PlayerStateUtil.getInstance();
     private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(0);
-    //Handle Media ending for Avian
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class MusicManagerPlayerListener implements PlayerListener {
-        public function playerUpdate(player : Player, event : String, eventData : Any) : Void {
-            PreLogUtil.put(event, this, commonStrings.PROCESS);
-            if (event == PlayerListener.END_OF_MEDIA || event == PlayerListener.STOPPED || event == PlayerListener.CLOSED) {
-                reset();
-            }
-        }
-
-        public function new() {
-        }
-    }
-    private final playerListener : PlayerListener = new MusicManagerPlayerListener();
+    private final playerListener : PlayerListener;
     private final PLAY : String = "Play ";
     private final SONG : String = " for: ";
     private final NEXT_SONG : String = CommonLabels.getInstance().NEXT + " Song: ";
@@ -52,10 +39,11 @@ class MusicManager {
     private final songList : BasicArrayList;
     private var currentSongSound : Sound = NoSound.getInstance();
     private var nextSongSound : Sound = NoSound.getInstance();
-    private var reset : Bool = false;
+    private var resetField : Bool = false;
     private var noDuration : Bool = false;
     private var stopped : Bool = true;
     public function new(musicServiceClass : Class<Dynamic>, songList : BasicArrayList) {
+        this.playerListener = new MusicManager_MusicManagerPlayerListener(this, this);
         this.songList = songList;
     }
 
@@ -68,14 +56,14 @@ class MusicManager {
     }
 
     public function nextSong(nextSongSound : Sound, leftVolume : Int, rightVolume : Int) : Void {
-        PreLogUtil.put(new StringMaker().append(NEXT_SONG).append(nextSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
+        PreLogUtil.put(Std.string(new StringMaker().append(NEXT_SONG).append(nextSongSound.getResource())), this, this.commonStrings.PROCESS);
         this.nextSongSound = nextSongSound;
         this.reset();
         this.stopped = false;
     }
 
     public function reset() : Void {
-        this.reset = true;
+        this.resetField = true;
     }
 
     public function process() : Void {
@@ -86,8 +74,8 @@ class MusicManager {
             if (this.songList.size() == 0) {
                 return;
             }
-            if ((this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) && !this.noDuration) || this.reset) {
-                this.reset = false;
+            if ((this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) && !this.noDuration) || this.resetField) {
+                this.resetField = false;
                 this.noDuration = false;
                 final endingCurrentSongSound : Sound = this.currentSongSound;
                 final nextSongSound : Sound = this.nextSongSound;
@@ -98,27 +86,27 @@ class MusicManager {
                     this.currentSongSound = nextSongSound;
                 }
                 final startingCurrentSongSound : Sound = this.currentSongSound;
-                final duration : haxe.Int64 = haxe.Int64.ofInt(this.currentSongSound.getDuration());
-                this.timeDelayHelper.delay = haxe.Int64.toInt(duration);
+                final duration : haxe.Int64 = jre.lang.JavaNumber.toInt64(this.currentSongSound.getDuration());
+                this.timeDelayHelper.delay = (duration).low;
                 if (duration <= 0) {
                     final NO_DURATION_FOR : String = "No Duration for: ";
-                    PreLogUtil.put(new StringMaker().append(NO_DURATION_FOR).append(this.currentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
+                    PreLogUtil.put(Std.string(new StringMaker().append(NO_DURATION_FOR).append(this.currentSongSound.getResource())), this, this.commonStrings.PROCESS);
                     this.currentSongSound.getPlayerP().addPlayerListener(playerListener);
                     this.noDuration = true;
                 }
                 if (endingCurrentSongSound != NoSound.getInstance()) {
-                    if (endingCurrentSongSound == startingCurrentSongSound && endingCurrentSongSound.getPlayerP().getState() == Player.STARTED) {
-                        PreLogUtil.put(new StringMaker().append(this.ALREADY_PLAYING).append(endingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
-                        PreLogUtil.put(new StringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS);
+                    if (endingCurrentSongSound == startingCurrentSongSound && endingCurrentSongSound.getPlayerP().getState() == javax.microedition.media.Player.PlayerFields.STARTED) {
+                        PreLogUtil.put(Std.string(new StringMaker().append(this.ALREADY_PLAYING).append(endingCurrentSongSound.getResource())), this, this.commonStrings.PROCESS);
+                        PreLogUtil.put(Std.string(new StringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration)), this, this.commonStrings.PROCESS);
                         endingCurrentSongSound.getPlayerP().stop();
                         this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound);
                     } else {
-                        if (endingCurrentSongSound.getPlayerP().getState() == Player.STARTED) {
-                            PreLogUtil.put(new StringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS);
+                        if (endingCurrentSongSound.getPlayerP().getState() == javax.microedition.media.Player.PlayerFields.STARTED) {
+                            PreLogUtil.put(Std.string(new StringMaker().append(this.STOPPING).append(endingCurrentSongSound.getResource()).append(this.SONG).appendlong(duration)), this, this.commonStrings.PROCESS);
                             endingCurrentSongSound.getPlayerP().stop();
                             this.waitForStateChange(endingCurrentSongSound, startingCurrentSongSound);
                         } else {
-                            PreLogUtil.put(new StringMaker().append(this.ALREADY_ENDED).append(this.PLAY).append(startingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
+                            PreLogUtil.put(Std.string(new StringMaker().append(this.ALREADY_ENDED).append(this.PLAY).append(startingCurrentSongSound.getResource())), this, this.commonStrings.PROCESS);
                             if (AvianUtil.isAvian()) {
                                 endingCurrentSongSound.getPlayerP().stop();
                                 startingCurrentSongSound.getPlayerP().stop();
@@ -127,7 +115,7 @@ class MusicManager {
                         }
                     }
                 } else {
-                    PreLogUtil.put(new StringMaker().append(this.PLAY).append(this.currentSongSound.getResource()).append(this.SONG).appendlong(duration).toString(), this, this.commonStrings.PROCESS);
+                    PreLogUtil.put(Std.string(new StringMaker().append(this.PLAY).append(this.currentSongSound.getResource()).append(this.SONG).appendlong(duration)), this, this.commonStrings.PROCESS);
                     this.currentSongSound.getPlayerP().start();
                 }
             }
@@ -142,11 +130,11 @@ class MusicManager {
 
     // throws Exception
     private function waitForStateChange(endingCurrentSongSound : Sound, startingCurrentSongSound : Sound) : Void {
-        while (endingCurrentSongSound.getPlayerP().getState() == Player.STARTED) {
+        while (endingCurrentSongSound.getPlayerP().getState() == javax.microedition.media.Player.PlayerFields.STARTED) {
             PreLogUtil.put(this.WAITING_FOR_MEDIA_TO_END, this, this.commonStrings.PROCESS);
             Sys.sleep(haxe.Int64.toInt(100) / 1000);
         }
-        PreLogUtil.put(new StringMaker().append(this.playerStateUtil.convert(endingCurrentSongSound.getPlayerP().getState())).append(this.commonSeps.SPACE).append(this.PLAY).append(startingCurrentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
+        PreLogUtil.put(Std.string(new StringMaker().append(this.playerStateUtil.convert(endingCurrentSongSound.getPlayerP().getState())).append(this.commonSeps.SPACE).append(this.PLAY).append(startingCurrentSongSound.getResource())), this, this.commonStrings.PROCESS);
         startingCurrentSongSound.getPlayerP().start();
     }
 
@@ -156,11 +144,11 @@ class MusicManager {
             final currentSongSound : Sound = this.currentSongSound;
             if (currentSongSound != NoSound.getInstance()) {
                 this.stopped = true;
-                PreLogUtil.put(new StringMaker().append(this.ENDING).append(currentSongSound.getResource()).toString(), this, this.commonStrings.PROCESS);
+                PreLogUtil.put(Std.string(new StringMaker().append(this.ENDING).append(currentSongSound.getResource())), this, this.commonStrings.PROCESS);
                 currentSongSound.getPlayerP().stop();
             }
             this.timeDelayHelper.setStartTime(0);
-            PreLogUtil.put(new StringMaker().append(this.commonStrings.END).append(StringUtil.getInstance().toString(currentSongSound)).toString(), this, this.commonStrings.END);
+            PreLogUtil.put(Std.string(new StringMaker().append(this.commonStrings.END).append(StringUtil.getInstance().toString(currentSongSound))), this, this.commonStrings.END);
         } catch (e : haxe.Exception) {
             var resource : String = StringUtil.getInstance().EMPTY_STRING;
             if (currentSongSound != NoSound.getInstance()) {

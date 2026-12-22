@@ -15,100 +15,39 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.canvas.transition.progress;
 
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.android.activity.NullProgressActivity;
 import org.allbinary.android.activity.ProgressActivityInterface;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
-class AndroidTitleProgressBar extends ProgressCanvas {
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class TitleProgressBarSetProgressRunnable implements Runnable {
-        private final androidTitleProgressBar : AndroidTitleProgressBar;
-        public function new(androidTitleProgressBar : AndroidTitleProgressBar) {
-            this.androidTitleProgressBar = androidTitleProgressBar;
-        }
-
-        public function run() : Void {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            final commonStrings : CommonStrings = CommonStrings.getInstance();
-            try {
-                final value : Int = Std.int(this.androidTitleProgressBar.getValue());
-                this.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value);
-            } catch (e : haxe.Exception) {
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class TitleProgressBarPortionSetProgressRunnable implements Runnable {
-        private final androidTitleProgressBar : AndroidTitleProgressBar;
-        public function new(androidTitleProgressBar : AndroidTitleProgressBar) {
-            this.androidTitleProgressBar = androidTitleProgressBar;
-        }
-
-        public function run() : Void {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            final commonStrings : CommonStrings = CommonStrings.getInstance();
-            try {
-                final value : Int = Std.int((this.androidTitleProgressBar.getValue() + this.androidTitleProgressBar.getMaxValue() / this.androidTitleProgressBar.portion));
-                this.androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value);
-            } catch (e : haxe.Exception) {
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class ShowTitleProgressBarRunnable implements Runnable {
-        private final androidTitleProgressBar : AndroidTitleProgressBar;
-        public function new(androidTitleProgressBar : AndroidTitleProgressBar) {
-            this.androidTitleProgressBar = androidTitleProgressBar;
-        }
-
-        public function run() : Void {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            final commonStrings : CommonStrings = CommonStrings.getInstance();
-            try {
-                final maxValue : Int = Std.int(this.androidTitleProgressBar.getMaxValue());
-                this.androidTitleProgressBar.progressActivity.onShowTitleProgressBar(maxValue, false);
-            } catch (e : haxe.Exception) {
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-    }
-    // Java inner class: Haxe does not nest classes so move this to its own module
-    class DismissTitleProgressBarRunnable implements Runnable {
-        private final androidTitleProgressBar : AndroidTitleProgressBar;
-        public function new(androidTitleProgressBar : AndroidTitleProgressBar) {
-            this.androidTitleProgressBar = androidTitleProgressBar;
-        }
-
-        public function run() : Void {
-            final logUtil : LogUtil = LogUtil.getInstance();
-            final commonStrings : CommonStrings = CommonStrings.getInstance();
-            try {
-                this.androidTitleProgressBar.progressActivity.onDismissTitleProgressBar();
-            } catch (e : haxe.Exception) {
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
-    }
-    private var showTitleProgressBarRunnable : ShowTitleProgressBarRunnable = new ShowTitleProgressBarRunnable(this);
-    private var dismissTitleProgressBarRunnable : DismissTitleProgressBarRunnable = new DismissTitleProgressBarRunnable(this);
-    private var progressDialogPortionSetProgressRunnable : TitleProgressBarPortionSetProgressRunnable = new TitleProgressBarPortionSetProgressRunnable(this);
-    private var progressDialogSetProgressRunnable : TitleProgressBarSetProgressRunnable = new TitleProgressBarSetProgressRunnable(this);
-    private var progressActivity : ProgressActivityInterface = NullProgressActivity.NULL_PROGRESS_ACTIVITY;
-    private var portion : Int = 0;
+@:allow(org.allbinary.graphics.canvas.transition.progress) class AndroidTitleProgressBar extends ProgressCanvas {
+    private var showTitleProgressBarRunnable : ATPB_ShowTitleProgressBarRunnabl_14p40qh;
+    private var dismissTitleProgressBarRunnable : ATPB_DismissTitleProgressBarRunn_0y7pj0u;
+    private var progressDialogPortionSetProgressRunnable : ATPB_TitleProgressBarPortionSetP_1wrmela;
+    private var progressDialogSetProgressRunnable : ATPB_TitleProgressBarSetProgress_1ws28sg;
+    private var progressActivity : ProgressActivityInterface;
+    private var portion : Int;
     public function new(title : String, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(title, backgroundBasicColor, foregroundBasicColor);
+        this.showTitleProgressBarRunnable = new ATPB_ShowTitleProgressBarRunnabl_14p40qh(this, this);
+        this.dismissTitleProgressBarRunnable = new ATPB_DismissTitleProgressBarRunn_0y7pj0u(this, this);
+        this.progressDialogPortionSetProgressRunnable = new ATPB_TitleProgressBarPortionSetP_1wrmela(this, this);
+        this.progressDialogSetProgressRunnable = new ATPB_TitleProgressBarSetProgress_1ws28sg(this, this);
+        this.progressActivity = NullProgressActivity.NULL_PROGRESS_ACTIVITY;
+        this.portion = 0;
     }
 
-    public function init(activity : ProgressActivityInterface) : Void {
+    public override function init(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], ProgressActivityInterface)) {
+            this.init_ProgressActivityInterface(args[0]);
+            return null;
+        }
+        return super.init(...args);
+    }
+
+    public function init_ProgressActivityInterface(activity : ProgressActivityInterface) : Void {
         this.progressActivity = activity;
     }
 

@@ -33,19 +33,23 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
         return new OwnershipPaintable();
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    public final logUtil : LogUtil;
+    private final displayInfo : DisplayInfoSingleton;
     private var myFontProcessor : MyFontProcessor;
     private final COPYRIGHT : String = "AllBinary Copyright (c) 2011";
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE;
+    private var basicColor : BasicColor;
     private var color : Int;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     private var COPYRIGHT_Y : Int = 0;
     private var beginWidth : Int = 0;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.basicColor = BasicColorFactory.getInstance().WHITE;
         this.color = jre.lang.JavaObject.intValue(this.basicColor);
+        this.anchor = Anchor.TOP_LEFT;
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {

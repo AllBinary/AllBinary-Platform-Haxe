@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package tags;
 
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Method;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.JspTagException;
 import admin.taghelpers.TagHelperFactoryInterface;
@@ -24,27 +24,30 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ModifyTag extends HelperTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_ModifyTag : LogUtil;
     public function new(tagHelperFactoryInterface : TagHelperFactoryInterface) {
         super(tagHelperFactoryInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_ModifyTag = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+            this.logUtil_ModifyTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     // throws LicensingException
     public function insert() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.getHelper());
-            var method : Method = helperClass.getMethod("insert", null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.getHelper());
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "insert");
             var result : String = (cast method.invoke(this.getHelper(), null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to insert";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_ModifyTag.put(this.commonStrings.EXCEPTION, this, "insert()", e);
             }
             return error;
         }
@@ -53,14 +56,14 @@ class ModifyTag extends HelperTag {
     // throws LicensingException
     public function delete() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.getHelper());
-            var method : Method = helperClass.getMethod(commonStrings.delete, null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.getHelper());
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, commonStrings.delete);
             var result : String = (cast method.invoke(this.getHelper(), null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to delete";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_ModifyTag.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;
         }
@@ -69,14 +72,14 @@ class ModifyTag extends HelperTag {
     // throws LicensingException
     public function update() : String {
         try {
-            var helperClass : Class<Dynamic> = Type.getClass(this.getHelper());
-            var method : Method = helperClass.getMethod("update", null);
+            var helperClass : Class<Dynamic> = std.Type.getClass(this.getHelper());
+            var method : Method = jre.lang.JavaClass.getMethod(helperClass, "update");
             var result : String = (cast method.invoke(this.getHelper(), null) : String);
             return result;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                this.logUtil_ModifyTag.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;
         }
@@ -85,33 +88,33 @@ class ModifyTag extends HelperTag {
     // throws JspTagException
     public function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var request : HttpServletRequest = (cast this.pageContext.getRequest() : HttpServletRequest);
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Command: ");
                 stringBuffer.append(this.getCommand());
                 stringBuffer.append(" Request URI: ");
                 stringBuffer.append(request.getRequestURI());
-                this.logUtil.putF(Std.string(stringBuffer), this, tagStrings.DO_START_TAG);
+                this.logUtil_ModifyTag.putF(Std.string(stringBuffer), this, tagStrings.DO_START_TAG);
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             }
             if (this.getCommand() != null) {
                 this.setHelper();
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
-                if (this.getCommand().compareTo(commonStrings.INSERT) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.INSERT) == 0) {
                     var output : String = this.insert();
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                         this.pageContext.getOut().print(output + "<br />");
                     }
-                } else if (this.getCommand().compareTo(commonStrings.DELETE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.DELETE) == 0) {
                     var output : String = this.delete();
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                         this.pageContext.getOut().print(output + "<br />");
                     }
-                } else if (this.getCommand().compareTo(commonStrings.UPDATE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(this.getCommand(), commonStrings.UPDATE) == 0) {
                     var output : String = this.update();
-                    if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                         this.pageContext.getOut().print(output + "<br />");
                     }
                 }

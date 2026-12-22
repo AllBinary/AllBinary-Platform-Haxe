@@ -20,12 +20,22 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class BasicProfileActionScriptProcessorNode {
-    public function new(node : Node) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicProfileActionScriptProcessorNode);
+        if (args.length == 1) {
+            final node : Node = args[0];
+            this._newBasicProfileActionScriptProcessorNode0(node);
+        }
+        else if (args.length == 0) {
+            this._newBasicProfileActionScriptProcessorNode1();
+        }
+    }
+
+    private function _newBasicProfileActionScriptProcessorNode0(node : Node) : Void {
         var actionNode : Node = DomSearchHelper.getNode(GenericProfileActionScriptProcessorData.NAME, node.getChildNodes());
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
+    private function _newBasicProfileActionScriptProcessorNode1() : Void {
     }
 
     // throws Exception

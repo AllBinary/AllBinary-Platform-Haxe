@@ -26,14 +26,14 @@ class Memory {
         stringBuffer.append("APK Memory: Available: ");
         stringBuffer.appendlong(maxUtilizedMemoryAvailable);
         stringBuffer.append("/");
-        stringBuffer.appendlong(haxe.Int64.ofInt(Runtime.getRuntime().maxMemory()));
+        stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(Runtime.getRuntime().maxMemory()));
         stringBuffer.append(" Used: ");
         stringBuffer.appendlong(memoryUsed);
         stringBuffer.append(" Free: ");
         stringBuffer.appendlong(maxUtilizedMemoryAvailable - memoryUsed);
         stringBuffer.append("/");
-        stringBuffer.appendlong(haxe.Int64.ofInt(Runtime.getRuntime().maxMemory() - memoryUsed));
-        return stringBuffer.toString();
+        stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(Runtime.getRuntime().maxMemory() - memoryUsed));
+        return Std.string(stringBuffer);
     }
 
     public function new() {

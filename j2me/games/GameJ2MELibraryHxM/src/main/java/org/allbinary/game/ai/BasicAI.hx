@@ -28,17 +28,56 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterface {
-    public static final AI_VISITOR : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(2);
-    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(1);
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_AI_VISITOR = SmallIntegerSingletonFactory.getInstance().getAt(2);
+            jvalue_ID = SmallIntegerSingletonFactory.getInstance().getAt(1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_AI_VISITOR : Null<Int>;
+    private static function get_AI_VISITOR() : Null<Int> { ensureJavaStaticFields(); return jvalue_AI_VISITOR; }
+    public static var AI_VISITOR(get, never) : Null<Int>
+    #else
+    public static final AI_VISITOR : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(2)
+    #end
+    ;
+    #if cpp
+    private static var jvalue_ID : Null<Int>;
+    private static function get_ID() : Null<Int> { ensureJavaStaticFields(); return jvalue_ID; }
+    public static var ID(get, never) : Null<Int>
+    #else
+    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(1)
+    #end
+    ;
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
+    public final gameKeyEventFactory : GameKeyEventFactory;
     private final ownerLayerInterface : AllBinaryLayer;
     private final gameInput : GameInput;
-    private var lastKey : Int = -1;
+    private var lastKey : Int;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
+        this.lastKey = -1;
         this.ownerLayerInterface = ownerLayerInterface;
         this.gameInput = gameInput;
     }

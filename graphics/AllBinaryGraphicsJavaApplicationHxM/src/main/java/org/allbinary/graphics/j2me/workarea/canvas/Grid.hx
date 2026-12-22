@@ -19,27 +19,37 @@ import org.allbinary.graphics.GPoint;
 
 class Grid {
     public var grid : GPoint;
-    public var isGridOn : Bool = true;
-    public var isGridPossible : Bool = false;
+    public var isGridOnField : Bool = true;
+    public var isGridPossibleField : Bool = false;
     private var zoom : Int = 3;
     public var isChanged : Bool = true;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Grid);
+        if (args.length == 0) {
+            this._newGrid0();
+        }
+        else if (args.length == 1) {
+            final grid : Grid = args[0];
+            this._newGrid1(grid);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(grid : Grid) {
+    private function _newGrid0() : Void {
+    }
+
+    private function _newGrid1(grid : Grid) : Void {
         this.grid = grid.grid;
-        this.showGrid(grid.isGridOn);
-        this.isGridPossible = grid.isGridPossible;
+        this.showGrid(grid.isGridOnField);
+        this.isGridPossibleField = grid.isGridPossibleField;
         this.setZoom(grid.getZoom());
     }
 
     public function isGridOn() : Bool {
-        return this.isGridOn;
+        return this.isGridOnField;
     }
 
     public function isGridPossible() : Bool {
-        return this.isGridPossible;
+        return this.isGridPossibleField;
     }
 
     public function getGrid() : GPoint {
@@ -51,7 +61,7 @@ class Grid {
     }
 
     public function showGrid(value : Bool) : Void {
-        this.isGridOn = value;
+        this.isGridOnField = value;
     }
 
     public function setZoom(zoom : Int) : Void {

@@ -15,19 +15,22 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.color;
 
+//import java.awt.BorderLayout;
+//import javax.swing.JColorChooser;
+//import javax.swing.JPanel;
 
-class ColorChooser extends javax.swing.JPanel {
+class ColorChooser extends JPanel {
     public function new() {
         super();
         this.initComponents();
     }
 
     private function initComponents() : Void {
-        this.jColorChooser1 = new javax.swing.JColorChooser();
-        setLayout(new java.awt.BorderLayout());
-        add(this.jColorChooser1, java.awt.BorderLayout.CENTER);
+        this.jColorChooser1 = new JColorChooser();
+        setLayout(new BorderLayout());
+        add(this.jColorChooser1, BorderLayout.CENTER);
     }
 
-    private var jColorChooser1 : javax.swing.JColorChooser = null;
+    private var jColorChooser1 : JColorChooser = null;
 }
 

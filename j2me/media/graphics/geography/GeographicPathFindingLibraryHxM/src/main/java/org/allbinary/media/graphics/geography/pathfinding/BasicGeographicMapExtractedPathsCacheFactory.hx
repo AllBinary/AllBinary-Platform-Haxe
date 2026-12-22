@@ -5,8 +5,35 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.logic.util.cache.BaseBasicArrayListCache;
 import org.allbinary.util.BasicArrayListS;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArrayListCache {
-    private static final instance : BasicGeographicMapExtractedPathsCacheFactory = new BasicGeographicMapExtractedPathsCacheFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicGeographicMapExtractedPathsCacheFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : BasicGeographicMapExtractedPathsCacheFactory;
+    private static function get_instance() : BasicGeographicMapExtractedPathsCacheFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicGeographicMapExtractedPathsCacheFactory
+    #else
+    private static final instance : BasicGeographicMapExtractedPathsCacheFactory = new BasicGeographicMapExtractedPathsCacheFactory()
+    #end
+    ;
     public static function getInstance() : BasicGeographicMapExtractedPathsCacheFactory {
         return BasicGeographicMapExtractedPathsCacheFactory.instance;
     }

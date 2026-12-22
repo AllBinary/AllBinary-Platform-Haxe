@@ -26,28 +26,31 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.template.TransformTemplateInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
 import views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class RootContextView extends HttpStoreComponentView implements TransformTemplateInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_RootContextView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "RootContextView()");
+        this.logUtil_RootContextView = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_RootContextView.putF("View Name: " + transformInfoInterface.getName(), this, "RootContextView()");
         }
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("View Name: " + this.getTransformInfoInterface().getName(), this, "view()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_RootContextView.putF("View Name: " + this.getTransformInfoInterface().getName(), this, "view()");
             }
             var viewName : String = this.getName();
-            var componentInterface : TransformInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, viewName, this.getTransformInfoInterface());
+            var componentInterface : TransformInterface = TransformFactory.getInstance().getInstanceFor(this.abeClientInformation, viewName, this.getTransformInfoInterface());
             return componentInterface.view();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_RootContextView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }
@@ -59,23 +62,23 @@ class RootContextView extends HttpStoreComponentView implements TransformTemplat
             var objectConfig : NoTemplateTransformInfoObjectConfig = new NoTemplateTransformInfoObjectConfig(this.getTransformInfoInterface(), this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc());
             var componentsVector : BasicArrayList = objectConfig.getTransforms();
             if (componentsVector.size() == 0) {
-                throw new haxe.Exception("Template View Not Set - No Components");
+                throw new jre.lang.JavaException("Template View Not Set - No Components");
             }
             if (componentsVector.size() > 1) {
-                throw new haxe.Exception("To Many Root Template Views: " + componentsVector.size());
+                throw new jre.lang.JavaException("To Many Root Template Views: " + componentsVector.size());
             }
             var transformInfoInterface : TransformInfo = (cast componentsVector.get(0) : TransformInfo);
             var viewName : String = transformInfoInterface.getName();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Root Template With View Name: " + viewName, this, "getName()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_RootContextView.putF("Root Template With View Name: " + viewName, this, "getName()");
             }
             if (StringValidationUtil.getInstance().isEmpty(viewName)) {
-                throw new haxe.Exception("Template View Not Set - No View Name");
+                throw new jre.lang.JavaException("Template View Not Set - No View Name");
             }
             return viewName;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "getName()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_RootContextView.put(this.commonStrings.EXCEPTION, this, "getName()", e);
             }
             throw e;
         }

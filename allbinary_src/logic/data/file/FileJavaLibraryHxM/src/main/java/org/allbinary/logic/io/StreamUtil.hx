@@ -76,16 +76,22 @@ class StreamUtil {
     // throws Exception
     public function getByteArray(inputStream : InputStream, outputStream2 : ByteArrayOutputStream, byteArray : haxe.ds.Vector<Int>) : haxe.ds.Vector<Int> {
         final outputStream : ByteArrayOutputStream = outputStream2;
-        try {
+        var jfin_N66271 : Int = 0; var jfinExc_N66271 : Dynamic = null; var jfinRet_N66271 : Null<haxe.ds.Vector<Int>> = null;
+        do {
+            try {
+            try {
             this.get(inputStream, outputStream, byteArray);
-            return outputStream.toByteArray();
+            { jfinRet_N66271 = outputStream.toByteArray(); jfin_N66271 = 2; break; }
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66271 : Dynamic) { jfin_N66271 = 1; jfinExc_N66271 = jfinx_N66271; }
+        } while (false);
         {
             this.close(outputStream);
         }
+        if (jfin_N66271 == 1) throw jfinExc_N66271;
+        return jfinRet_N66271;
     }
 
     public function close(closeable : Closeable) : Bool {

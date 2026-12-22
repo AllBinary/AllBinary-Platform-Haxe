@@ -23,10 +23,11 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.layer.AllBinaryLayerManager;
 
 class HorizontalManeuverAI extends BasicAI {
-    public var currentRelativeAngle : Int = 0;
+    public var currentRelativeAngle : Int;
     private var currentSpeed : Int;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput) {
         super(ownerLayerInterface, gameInput);
+        this.currentRelativeAngle = 0;
         this.currentSpeed = 5;
     }
 

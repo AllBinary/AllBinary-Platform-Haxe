@@ -32,24 +32,29 @@ import org.allbinary.input.motion.button.TouchButtonLocationHelper;
 import org.allbinary.logic.math.PrimitiveLongUtil;
 
 class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
-    public final y : Int = jre.lang.JavaNumber.toInt(CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17);
+    public final y : Int;
     private final primitiveLongUtil : PrimitiveLongUtil;
     public final updateMyFontProcessor : MyFontProcessor;
     public var myFontProcessor : MyFontProcessor;
     private var x : Int = 0;
     public var textX : Int = 0;
     public var imageX : Int = 0;
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK;
+    private var basicColor : BasicColor;
     private var color : Int = 0;
     private var width : Int = 0;
     private var height : Int = 0;
-    private var name : String = StringUtil.getInstance().EMPTY_STRING;
-    private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
-    private final backgroundColor : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
+    private var name : String;
+    private var animationInterface : Animation;
+    private final backgroundColor : Int;
     public function new() {
         super();
+        this.y = jre.lang.JavaNumber.toInt(CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17);
         this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
         this.myFontProcessor = this.updateMyFontProcessor;
+        this.basicColor = BasicColorFactory.getInstance().BLACK;
+        this.name = StringUtil.getInstance().EMPTY_STRING;
+        this.animationInterface = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
+        this.backgroundColor = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
         this.update();
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
     }

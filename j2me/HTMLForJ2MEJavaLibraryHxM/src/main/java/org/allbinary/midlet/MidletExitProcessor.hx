@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.midlet;
 
-//import javax.microedition.midlet.MIDlet;
+import javax.microedition.midlet.MIDlet;
 import org.allbinary.canvas.Processor;
 
 class MidletExitProcessor extends Processor {
@@ -26,7 +26,7 @@ class MidletExitProcessor extends Processor {
     }
 
     // throws Exception
-    public function process() : Void {
+    public override function process() : Void {
     }
 
 }

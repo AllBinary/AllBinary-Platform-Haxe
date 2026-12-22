@@ -17,13 +17,14 @@ package org.allbinary.logic.system.security.crypt.jcehelper;
 
 import jre.security.Provider;
 import jre.security.Security;
-//import java.security.spec.KeySpec;
-//import javax.crypto.Cipher;
-//import javax.crypto.SecretKey;
-//import javax.crypto.SecretKeyFactory;
+import jre.security.spec.KeySpec;
+import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
 import org.allbinary.init.crypt.jcehelper.CryptInterface;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
+import com.sun.crypto.provider.SunJCE;
 
 class AbBasicCrypt implements CryptInterface {
     private var cipher : Cipher = null;
@@ -33,7 +34,7 @@ class AbBasicCrypt implements CryptInterface {
     public function new(algorithm : String, key : String) {
         try {
             this.algorithm = algorithm;
-            this.key = key.getBytes();
+            this.key = jre.lang.JavaString.getBytes(key);
             this.init();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -43,7 +44,7 @@ class AbBasicCrypt implements CryptInterface {
 
     private function init() : Void {
         try {
-            var sunJce : Provider = new com.sun.crypto.provider.SunJCE();
+            var sunJce : Provider = new SunJCE();
             Security.addProvider(sunJce);
             var keySpec : KeySpec = KeySpecFactory.getInstance().getInstanceFor(this.algorithm, this.key);
             var keyFactory : SecretKeyFactory = SecretKeyFactory.getInstance(this.algorithm);

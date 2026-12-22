@@ -20,9 +20,10 @@ import org.allbinary.graphics.paint.InitUpdatePaintable;
 import org.allbinary.graphics.paint.NullInitUpdatePaintable;
 
 class RTSLayerInfoPaintable extends InitUpdatePaintable {
-    private var initUpdatePaintable : InitUpdatePaintable = NullInitUpdatePaintable.getInstance();
+    private var initUpdatePaintable : InitUpdatePaintable;
     public function new() {
         super();
+        this.initUpdatePaintable = NullInitUpdatePaintable.getInstance();
     }
 
     public override function update_() : Void {

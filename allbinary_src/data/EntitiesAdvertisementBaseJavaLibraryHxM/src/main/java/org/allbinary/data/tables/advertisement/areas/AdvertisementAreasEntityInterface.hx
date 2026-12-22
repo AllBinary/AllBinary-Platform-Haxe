@@ -15,24 +15,28 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.advertisement.areas;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.advertisement.area.AdvertisementAreaInterface;
 import org.allbinary.data.tables.BasicDataTableInterface;
 
 interface AdvertisementAreasEntityInterface extends BasicDataTableInterface {
-    // throws Exception
-    function get(storeName : String) : BasicArrayList;
+    function get(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function get(storeName : String, advertisementAreaName : String) : AdvertisementAreaInterface;
+    function get_String(storeName : String) : BasicArrayList;
+
+    // throws Exception
+    function get_String_String(storeName : String, advertisementAreaName : String) : AdvertisementAreaInterface;
 
     function delete(value : String) : Void;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert(...args : Dynamic) : Dynamic;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

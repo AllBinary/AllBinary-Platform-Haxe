@@ -15,16 +15,19 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.comparison;
 
-//import java.awt.*;
+//import java.awt.Rectangle;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 import org.allbinary.graphics.GPoint;
 
 interface ImageComparatorConstraintsInterface {
     function getMaxNonMatchingPixelDeltas() : Int;
 
-    function isCollisionWithAvoidRectangles(rectangle : Rectangle) : Bool;
+    function isCollisionWithAvoidRectangles(...args : Dynamic) : Dynamic;
 
-    function isCollisionWithAvoidRectangles(point : GPoint) : Bool;
+    function isCollisionWithAvoidRectangles_Rectangle(rectangle : Rectangle) : Bool;
+
+    function isCollisionWithAvoidRectangles_GPoint(point : GPoint) : Bool;
 
     function isColorAllowed(frame : Int, point : GPoint, color : Color) : Bool;
 

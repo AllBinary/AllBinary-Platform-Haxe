@@ -29,11 +29,14 @@ class IndexedBasicArrayListCache extends BaseBasicArrayListCache implements Cach
         return indexedBasicArrayListCache;
     }
 
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private var size : Int = 0;
-    public var index : Int = 0;
+    public final commonStrings : CommonStrings;
+    private var size : Int;
+    public var index : Int;
     public function new() {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.size = 0;
+        this.index = 0;
     }
 
     // throws Exception

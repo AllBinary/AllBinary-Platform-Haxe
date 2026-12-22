@@ -18,7 +18,8 @@ package org.allbinary.input.automation.actions.script.condition;
 //import java.awt.event.ActionEvent;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
-//import javax.swing.*;
+//import javax.swing.JMenu;
+//import javax.swing.JMenuItem;
 //import javax.swing.tree.TreePath;
 import org.allbinary.input.automation.actions.script.JTreeInterfaceFactory;
 import org.allbinary.input.automation.actions.script.ProfileActionScriptItem;
@@ -38,21 +39,37 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class BasicProfileActionScriptCondition extends ProfileActionScriptItem implements ProfileActionScriptConditionInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_BasicProfileActionScriptCondition : LogUtil;
     private var profileActionProcessorInterfaceVector : BasicArrayList = null;
     private var profileActionConditionInterfaceVector : BasicArrayList = null;
-    public function new(label : String, node : Node) {
-        super(label, node);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicProfileActionScriptCondition);
+        if (args.length == 2) {
+            final label : String = args[0];
+            final node : Node = args[1];
+            super(label, node);
+        this.logUtil_BasicProfileActionScriptCondition = LogUtil.getInstance();
+            this._newBasicProfileActionScriptCondition0(label, node);
+        }
+        else if (args.length == 1) {
+            final label : String = args[0];
+            super(label);
+        this.logUtil_BasicProfileActionScriptCondition = LogUtil.getInstance();
+            this._newBasicProfileActionScriptCondition1(label);
+        }
+    }
+
+    private function _newBasicProfileActionScriptCondition0(label : String, node : Node) : Void {
         this.init();
         var nodeList : NodeList = node.getChildNodes();
         for (index in 0...nodeList.getLength()) {
             var actionItemNode : Node = nodeList.item(index);
             if (actionItemNode.getNodeType() == Node.ELEMENT_NODE) {
-                if (actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData.NAME) == 0) {
+                if (jre.lang.JavaObject.compareTo(actionItemNode.getNodeName(), GenericProfileActionScriptConditionData.NAME) == 0) {
                     this.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode));
-                } else if (actionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(actionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0) {
                     this.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode));
-                } else if (actionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(actionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0) {
                     this.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode));
                 }
             }
@@ -64,21 +81,19 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
         var nodeList : NodeList = node.getChildNodes();
         for (index in 0...nodeList.getLength()) {
             var processorActionItemNode : Node = nodeList.item(index);
-            if (processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptInputData.NAME) == 0) {
+            if (jre.lang.JavaObject.compareTo(processorActionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0) {
                 this.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode));
-            } else if (processorActionItemNode.getNodeName().compareTo(GenericProfileActionScriptOutputData.NAME) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(processorActionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0) {
                 this.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode));
             }
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(label : String) {
-        super(label);
+    private function _newBasicProfileActionScriptCondition1(label : String) : Void {
         this.init();
     }
 
-    private function init() : Void {
+    private override function init() : Void {
         this.setProfileActionProcessorInterfaceVector(new BasicArrayListD());
         this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
         this.getJPopupMenu().add(this.getConditionJPopupMenu());
@@ -87,10 +102,10 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
     }
 
     private function getConditionJPopupMenu() : JMenu {
-        var jMenu : JMenu = new JMenu(NEW_CONDITION);
-        var jMenuItemColorAt : JMenuItem = new JMenuItem(NEW_COLOR_AT);
-        var jMenuItemAlways : JMenuItem = new JMenuItem(NEW_ALWAYS);
-        var jMenuItemTimeInterval : JMenuItem = new JMenuItem(NEW_TIME_INTERVAL);
+        var jMenu : JMenu = new JMenu(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_CONDITION);
+        var jMenuItemColorAt : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_COLOR_AT);
+        var jMenuItemAlways : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_ALWAYS);
+        var jMenuItemTimeInterval : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_TIME_INTERVAL);
         jMenuItemColorAt.addActionListener(this);
         jMenuItemAlways.addActionListener(this);
         jMenuItemTimeInterval.addActionListener(this);
@@ -101,10 +116,10 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
     }
 
     private function getInputJPopupMenu() : JMenu {
-        var jMenu : JMenu = new JMenu(NEW_INPUT);
-        var jMenuItemKey : JMenuItem = new JMenuItem(NEW_KEY_INPUT);
-        var jMenuItemMouse : JMenuItem = new JMenuItem(NEW_MOUSE_INPUT);
-        var jMenuItemJoystick : JMenuItem = new JMenuItem(NEW_JOYSTICK_INPUT);
+        var jMenu : JMenu = new JMenu(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_INPUT);
+        var jMenuItemKey : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_KEY_INPUT);
+        var jMenuItemMouse : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_MOUSE_INPUT);
+        var jMenuItemJoystick : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_JOYSTICK_INPUT);
         jMenuItemKey.addActionListener(this);
         jMenuItemMouse.addActionListener(this);
         jMenuItemJoystick.addActionListener(this);
@@ -115,33 +130,33 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
     }
 
     private function getOutputJPopupMenu() : JMenu {
-        var jMenu : JMenu = new JMenu(NEW_OUTPUT);
-        var jMenuItemImage : JMenuItem = new JMenuItem(NEW_IMAGE_OUTPUT);
+        var jMenu : JMenu = new JMenu(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_OUTPUT);
+        var jMenuItemImage : JMenuItem = new JMenuItem(org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_IMAGE_OUTPUT);
         jMenuItemImage.addActionListener(this);
         jMenu.add(jMenuItemImage);
         return jMenu;
     }
 
     public function addProcessor(profileActionProcessorInterface : ProfileActionScriptProcessorInterface) : Void {
-        this.logUtil.putF(this.commonStrings.START, this, "addInput");
+        this.logUtil_BasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "addInput");
         this.getProfileActionProcessorInterfaceVector().add(profileActionProcessorInterface);
         this.add(profileActionProcessorInterface);
     }
 
     public function removeProcessor(profileActionProcessorInterface : ProfileActionScriptProcessorInterface) : Void {
-        this.logUtil.putF(this.commonStrings.START, this, "removeInput");
+        this.logUtil_BasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "removeInput");
         this.getProfileActionProcessorInterfaceVector().remove(profileActionProcessorInterface);
         this.remove(profileActionProcessorInterface);
     }
 
     public function removeCondition(profileActionScriptNodeInterface : ProfileActionScriptNodeInterface) : Void {
-        this.logUtil.putF(this.commonStrings.START, this, "removeCondition");
+        this.logUtil_BasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "removeCondition");
         this.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface);
         this.remove(profileActionScriptNodeInterface);
     }
 
     public function addCondition(profileActionScriptNodeInterface : ProfileActionScriptNodeInterface) : Void {
-        this.logUtil.putF(this.commonStrings.START, this, "addCondition");
+        this.logUtil_BasicProfileActionScriptCondition.putF(this.commonStrings.START, this, "addCondition");
         this.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface);
         this.add(profileActionScriptNodeInterface);
     }
@@ -172,36 +187,36 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
         this.profileActionConditionInterfaceVector = profileActionConditionInterfaceVector;
     }
 
-    public function actionPerformed(actionEvent : ActionEvent) : Void {
+    public override function actionPerformed(actionEvent : ActionEvent) : Void {
         try {
             super.actionPerformed(actionEvent);
-            if (actionEvent.getActionCommand().compareTo(DELETE) == 0) {
+            if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.DELETE) == 0) {
                 if (Std.isOfType(this.getParent(), ProfileActionScriptNodeInterface)) {
                     var profileActionScriptNodeInterface : ProfileActionScriptNodeInterface = (cast this.getParent() : ProfileActionScriptNodeInterface);
                     profileActionScriptNodeInterface.removeCondition(this);
                     JTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree();
                 }
-            } else if (actionEvent.getActionCommand().compareTo(NEW_COLOR_AT) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_COLOR_AT) == 0) {
                 this.addCondition(new ColorAtActionScriptCondition());
                 this.updateTree();
-            } else if (actionEvent.getActionCommand().compareTo(NEW_ALWAYS) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_ALWAYS) == 0) {
                 this.addCondition(new AlwaysActionScriptCondition());
                 this.updateTree();
-            } else if (actionEvent.getActionCommand().compareTo(NEW_TIME_INTERVAL) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_TIME_INTERVAL) == 0) {
                 this.addCondition(new TimeIntervalActionScriptCondition());
                 this.updateTree();
-            } else if (actionEvent.getActionCommand().compareTo(NEW_KEY_INPUT) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_KEY_INPUT) == 0) {
                 this.addProcessor(new KeyboardActionScriptInput());
                 this.updateTree();
-            } else if (actionEvent.getActionCommand().compareTo(NEW_MOUSE_INPUT) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_MOUSE_INPUT) == 0) {
                 this.addProcessor(new MouseActionScriptInput());
                 this.updateTree();
-            } else if (actionEvent.getActionCommand().compareTo(NEW_IMAGE_OUTPUT) == 0) {
+            } else if (jre.lang.JavaObject.compareTo(actionEvent.getActionCommand(), org.allbinary.input.automation.actions.script.ProfileActionScriptItem.NEW_IMAGE_OUTPUT) == 0) {
                 this.addProcessor(new ImageActionScriptOutput());
                 this.updateTree();
             }
         } catch (e : haxe.Exception) {
-            this.logUtil.put("Error", this, "actionPerformed", e);
+            this.logUtil_BasicProfileActionScriptCondition.put("Error", this, "actionPerformed", e);
         }
     }
 
@@ -219,8 +234,15 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
         JTreeInterfaceFactory.getInstance().getJTreeInterface().getActionScriptJTree().expandPath(treePath);
     }
 
+    public function shouldProcess(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.shouldProcess_Long(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: shouldProcess");
+    }
+
     // throws Exception
-    public function shouldProcess(frame : Null<haxe.Int64>) : Bool {
+    public function shouldProcess_Long(frame : Null<haxe.Int64>) : Bool {
         final profileActionConditionInterfaceVector : BasicArrayList = this.getProfileActionConditionInterfaceVector();
         final size : Int = profileActionConditionInterfaceVector.size();
         for (index in 0...size) {
@@ -233,8 +255,8 @@ class BasicProfileActionScriptCondition extends ProfileActionScriptItem implemen
     }
 
     // throws Exception
-    public function process(frame : Null<haxe.Int64>) : Void {
-        this.logUtil.putF(new StringMaker().append("Start - Processing ").appendint(this.getProfileActionProcessorInterfaceVector().size()).append(" inputs").toString(), this, this.commonStrings.PROCESS);
+    public override function process(frame : Null<haxe.Int64>) : Void {
+        this.logUtil_BasicProfileActionScriptCondition.putF(Std.string(new StringMaker().append("Start - Processing ").appendint(this.getProfileActionProcessorInterfaceVector().size()).append(" inputs")), this, this.commonStrings.PROCESS);
         final profileActionProcessorInterfaceVector : BasicArrayList = this.getProfileActionProcessorInterfaceVector();
         final size : Int = profileActionProcessorInterfaceVector.size();
         for (index in 0...size) {

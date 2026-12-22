@@ -29,9 +29,36 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.logic.math.MathUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.game.layer.building) class BuildingInfoHudPaintable extends SelectionHudPaintable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BuildingInfoHudPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instance : BuildingInfoHudPaintable;
+    private static function get_instance() : BuildingInfoHudPaintable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BuildingInfoHudPaintable
+    #else
+    private static final instance : BuildingInfoHudPaintable = new BuildingInfoHudPaintable()
+    #end
+    ;
     public static function getInstance() : BuildingInfoHudPaintable {
         return BuildingInfoHudPaintable.instance;
     }
@@ -41,10 +68,13 @@ import org.allbinary.logic.math.MathUtil;
     private final efficiencyHud : NumberStringHud;
     private final healthHud : NumberStringHud;
     private final maxHealthHud : NumberStringHud;
-    private var rtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    private var currentHealth : Int = 0;
+    private var rtsLayer : PathFindingLayerInterface;
+    private var currentHealth : Int;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+        this.currentHealth = 0;
         final numberStringHudFactory : NumberStringHudFactory = NumberStringHudFactory.getInstance();
         var productivityHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         var efficiencyHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;

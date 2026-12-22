@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package views.admin.inventory.listings;
 
-//import java.util.HashMap;
-//import java.util.HashSet;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.HashSet;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -51,6 +51,8 @@ import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import views.generic.inventory.InventoryColumnUtil;
 import views.generic.inventory.InventorySearchUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class ProductListing implements ProductListingInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -69,7 +71,7 @@ class ProductListing implements ProductListingInterface {
     }
 
     // throws Exception
-    private function getHashSet(storeFront : StoreFrontInterface) : HashSet {
+    private function getHashSet(storeFront : StoreFrontInterface) : HashSet<Dynamic> {
         var inventoryColumnUtil : InventoryColumnUtil = InventoryColumnUtil.getInstance();
         var keywords : BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, storeFront.getCategoryPath(), basicItemData.KEYWORDS);
         var subStoreVector : BasicArrayList = storeFront.getSubStores();
@@ -80,13 +82,13 @@ class ProductListing implements ProductListingInterface {
             keywords.addAllList(substoreKeywords);
         }
         var uniqueTokens : UniqueTokens = new UniqueTokens();
-        var keywordHashSet : HashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords);
+        var keywordHashSet : HashSet<Dynamic> = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords);
         return keywordHashSet;
     }
 
     // throws Exception
     private function savePage(file : String, data : String) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
             this.logUtil.putF("Creating File: " + file, this, "generateAll()");
         }
         var newFile : AbFile = AbFile.createAbFile(file);
@@ -99,18 +101,18 @@ class ProductListing implements ProductListingInterface {
             idOutData.writeBytes(data);
             idOutData.flush();
             StreamUtil.getInstance().close(idOutData);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                 this.logUtil.putF("Wrote Total Bytes: " + newFile.length(), this, "generateAll()");
             }
         } else {
-            throw new haxe.Exception("Could Not Create: " + file);
+            throw new jre.lang.JavaException("Could Not Create: " + file);
         }
     }
 
     // throws Exception
-    private function create(keywordData : String, keywordFilenameHashMap : HashMap, vector : BasicArrayList, staticPath : AbPath) : Void {
+    private function create(keywordData : String, keywordFilenameHashMap : HashMap<Dynamic, Dynamic>, vector : BasicArrayList, staticPath : AbPath) : Void {
         var stringBuffer : StringMaker = new StringMaker();
-        var hashMap : HashMap = SpecialCharacterUtil.getHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = SpecialCharacterUtil.getHashMap();
         hashMap.put(CommonSeps.getInstance().SPACE, StringUtil.getInstance().EMPTY_STRING);
         var pageName : String = new Replace(hashMap).all(keywordData);
         var searchParams : SearchParams = this.searchRequest.getParams();
@@ -125,7 +127,7 @@ class ProductListing implements ProductListingInterface {
             if (productListingPages[index] == null) {
                 break;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                 this.logUtil.putF("Saving Listing: " + index, this, "generateAll()");
             }
             var indexStr : String = StringUtil.getInstance().EMPTY_STRING;
@@ -141,14 +143,14 @@ class ProductListing implements ProductListingInterface {
             stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT);
             var file : String = Std.string(stringBuffer);
             if (!this.directory.create(staticPath)) {
-                throw new haxe.Exception("Could Not Create Directory: " + staticPath);
+                throw new jre.lang.JavaException("Could Not Create Directory: " + staticPath);
             }
             this.savePage(file, productListingPages[index]);
         }
     }
 
-    private function addStaticPageInfoToDatabase(storeFront : StoreFrontInterface, keywordFilenameHashMap : HashMap) : Void {
-        var keywordHashSet : Set = keywordFilenameHashMap.keySet();
+    private function addStaticPageInfoToDatabase(storeFront : StoreFrontInterface, keywordFilenameHashMap : HashMap<Dynamic, Dynamic>) : Void {
+        var keywordHashSet : Set<Dynamic> = keywordFilenameHashMap.keySet();
         final keywordArray : haxe.ds.Vector<Any> = keywordHashSet.toArray();
         final size : Int = keywordArray.length;
         for (index in 0...size) {
@@ -162,8 +164,18 @@ class ProductListing implements ProductListingInterface {
         }
     }
 
+    public function generateAll(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.generateAll_();
+        }
+        if (args.length == 1) {
+            return this.generateAll_String(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: generateAll");
+    }
+
     // throws Exception
-    public function generateAll() : String {
+    public function generateAll_() : String {
         try {
             final storeFront : StoreFrontInterface = this.searchRequest.getStoreFront();
             final stringBuffer : StringMaker = new StringMaker();
@@ -172,13 +184,13 @@ class ProductListing implements ProductListingInterface {
             stringBuffer.append(AbPathData.getInstance().SEPARATOR);
             stringBuffer.append(storeFront.getStaticPath());
             final staticPath : AbPath = new AbPath(Std.string(stringBuffer), StringUtil.getInstance().EMPTY_STRING);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                 this.logUtil.putF("Store Static Pages Path: " + staticPath, this, "generateAll()");
             }
-            final keywordHashSet : HashSet = this.getHashSet(storeFront);
+            final keywordHashSet : HashSet<Dynamic> = this.getHashSet(storeFront);
             final keywordArray : haxe.ds.Vector<Any> = keywordHashSet.toArray();
             final size : Int = keywordArray.length;
-            var keywordFilenameHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var keywordFilenameHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             if (size == 0) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append("Products For ");
@@ -208,7 +220,7 @@ class ProductListing implements ProductListingInterface {
     }
 
     // throws Exception
-    public function generateAll(storeName : String) : String {
+    public function generateAll_String(storeName : String) : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             if (storeName != null) {

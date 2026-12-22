@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import java.awt.event.KeyEvent;
-//import java.util.HashMap;
+import jre.awt.event.KeyEvent;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.DomNodeHelper;
@@ -33,41 +33,57 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var keyArray : haxe.ds.Vector<Null<Int>> = haxe.ds.Vector.fromArrayCopy([KeySingletonFactory.getInstance(KeyEvent.VK_0)]);
+    public var logUtil_KeyboardActionScriptInput : LogUtil;
+    private var keyArray : haxe.ds.Vector<Null<Int>>;
     private static final NAME : String = "Keyboard";
     private var keyboardActionScriptInputJPanel : KeyboardActionScriptInputJPanel;
     private var press : Bool = false;
     private var release : Bool = false;
     private var delayBetweenKeys : Int = 0;
-    public function new(node : Node) {
-        super(NAME, node);
-        this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(KeyboardActionScriptInput);
+        if (args.length == 1) {
+            final node : Node = args[0];
+            super(NAME, node);
+        this.logUtil_KeyboardActionScriptInput = LogUtil.getInstance();
+        this.keyArray = haxe.ds.Vector.fromArrayCopy(([KeySingletonFactory.getInstance(KeyEvent.VK_0)] : Array<Null<Int>>));
+            this._newKeyboardActionScriptInput0(node);
+        }
+        else if (args.length == 0) {
+            super(NAME);
+        this.logUtil_KeyboardActionScriptInput = LogUtil.getInstance();
+        this.keyArray = haxe.ds.Vector.fromArrayCopy(([KeySingletonFactory.getInstance(KeyEvent.VK_0)] : Array<Null<Int>>));
+            this._newKeyboardActionScriptInput1();
+        }
+    }
+
+    private function _newKeyboardActionScriptInput0(node : Node) : Void {
+        this.logUtil_KeyboardActionScriptInput.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         var actionNode : Node = DomSearchHelper.getNode(KeyboardActionScriptInputData.NAME, node.getChildNodes());
         if (actionNode != null) {
             var nodeList : NodeList = actionNode.getChildNodes();
             var vector : BasicArrayList = new BasicArrayListD();
             for (index in 0...nodeList.getLength()) {
                 var childNode : Node = nodeList.item(index);
-                if (childNode.getNodeName().startsWith(KeyboardActionScriptInputData.KEY)) {
+                if (jre.lang.JavaString.startsWith(childNode.getNodeName(), KeyboardActionScriptInputData.KEY)) {
                     var keyString : String = DomNodeHelper.getTextNodeValue(childNode);
                     vector.add(Std.string(keyString));
-                } else if (childNode.getNodeName().compareTo(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0) {
                     var time : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setDelayBetweenKeys(Std.int(Std.string(time)));
-                } else if (childNode.getNodeName().compareTo(KeyboardActionScriptInputData.PRESS) == 0) {
+                    this.setDelayBetweenKeys(jre.lang.JavaObject.intValue(Std.string(time)));
+                } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.PRESS) == 0) {
                     var value : String = DomNodeHelper.getTextNodeValue(childNode);
                     this.setPress(Std.string(value));
-                } else if (childNode.getNodeName().compareTo(KeyboardActionScriptInputData.RELEASE) == 0) {
+                } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.RELEASE) == 0) {
                     var value : String = DomNodeHelper.getTextNodeValue(childNode);
                     this.setRelease(Std.string(value));
                 } else {
-                    throw new haxe.Exception("Action Script Input Unknown Node");
+                    throw new jre.lang.JavaException("Action Script Input Unknown Node");
                 }
             }
             this.setKeyArray((cast vector.toArrayType(haxe.ds.Vector.fromArrayCopy([for (index in 0...vector.size()) null])) : haxe.ds.Vector<Null<Int>>));
         } else {
-            throw new haxe.Exception("Action Script Input Node Null");
+            throw new jre.lang.JavaException("Action Script Input Node Null");
         }
         this.setAllowsChildren(false);
         if (!this.isPress() && !this.isRelease()) {
@@ -76,9 +92,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
         this.keyboardActionScriptInputJPanel = new KeyboardActionScriptInputJPanel(this);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super(NAME);
+    private function _newKeyboardActionScriptInput1() : Void {
         if (!this.isPress() && !this.isRelease()) {
             this.setNormal();
         }
@@ -126,12 +140,12 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
 
     public function setKeyArray(keyArray : haxe.ds.Vector<Null<Int>>) : Void {
         if (keyArray != null) {
-            this.logUtil.putF(CommonLabels.getInstance().START + keyArray.length, this, "setKeyArray");
+            this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().START + keyArray.length, this, "setKeyArray");
         }
         this.keyArray = keyArray;
     }
 
-    public function showDialog() : Void {
+    public override function showDialog() : Void {
         this.keyboardActionScriptInputJPanel.getKeyActionJDialog().setVisible(true);
     }
 
@@ -140,12 +154,12 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
     }
 
     public function setText(text : String) : Void {
-        this.logUtil.putF(CommonLabels.getInstance().START + text, this, "setText");
+        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().START + text, this, "setText");
         var integerArray : haxe.ds.Vector<Null<Int>> = this.integerArrayValue(text);
         this.setKeyArray(integerArray);
     }
 
-    private static function getText(integerArray : haxe.ds.Vector<Null<Int>>) : String {
+    private static function getTextStatic(integerArray : haxe.ds.Vector<Null<Int>>) : String {
         var index : Int = 0;
         var stringBuffer : StringMaker = new StringMaker();
         while (index < integerArray.length) {
@@ -157,21 +171,21 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
             }
             index++;
         }
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     private function integerArrayValue(text : String) : haxe.ds.Vector<Null<Int>> {
-        this.logUtil.putF(CommonLabels.getInstance().START + text, this, "integerArrayValue");
+        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().START + text, this, "integerArrayValue");
         var vector : BasicArrayList = new BasicArrayListD();
         var index : Int = 0;
         while (index < text.length) {
             var aChar : Int = text.charCodeAt(index);
             if (aChar == "&".code) {
                 if (text.charCodeAt(index + 1) == "#".code) {
-                    var endIndex : Int = text.indexOf(";".code, index + 1);
+                    var endIndex : Int = text.indexOf(String.fromCharCode(";".code), index + 1);
                     if (endIndex != -1) {
                         var nextCharString : String = text.substring(index + 2, endIndex);
-                        this.logUtil.putF(CommonLabels.getInstance().NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
+                        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
                         vector.add(Std.string(nextCharString.substring(index, nextCharString.length)));
                         index = index + nextCharString.length + 3;
                         continue;
@@ -185,35 +199,35 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
         return integerArray;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         for (index in 0...this.getKeyArray().length) {
             hashMap.put(KeyboardActionScriptInputData.KEY + index, Std.string(this.getKeyArray()[index]));
         }
         hashMap.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, Std.string(this.getDelayBetweenKeys()));
         hashMap.put(KeyboardActionScriptInputData.PRESS, Std.string(this.isPress()));
         hashMap.put(KeyboardActionScriptInputData.RELEASE, Std.string(this.isRelease()));
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil_KeyboardActionScriptInput.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = super.toXmlNode(document);
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, this.toHashMap()));
         return node;
     }
 
     // throws Exception
-    public function process(frame : Null<haxe.Int64>) : Void {
+    public override function process(frame : Null<haxe.Int64>) : Void {
         KeyboardInputAutomationProcessor.process(this);
     }
 
     public function log() : Void {
-        this.logUtil.putF(this.toString(), this, "log");
+        this.logUtil_KeyboardActionScriptInput.putF(Std.string(this), this, "log");
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(super.toString());
         stringBuffer.append(" Text: ");
@@ -224,7 +238,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
         stringBuffer.appendboolean(this.isRelease());
         stringBuffer.append(" Between Key Delay: ");
         stringBuffer.appendint(this.getDelayBetweenKeys());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

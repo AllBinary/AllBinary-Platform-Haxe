@@ -18,8 +18,36 @@ package org.allbinary.logic.communication.log.config.type;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogConfigTypes {
-    public static var LOGGING : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_LOGGING = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_LOGGING : BasicArrayList;
+    private static function get_LOGGING() : BasicArrayList { ensureJavaStaticFields(); return jvalue_LOGGING; }
+    private static function set_LOGGING(v : BasicArrayList) : BasicArrayList { ensureJavaStaticFields(); return jvalue_LOGGING = v; }
+    public static var LOGGING(get, set) : BasicArrayList
+    #else
+    public static var LOGGING : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     public function new() {
     }
 

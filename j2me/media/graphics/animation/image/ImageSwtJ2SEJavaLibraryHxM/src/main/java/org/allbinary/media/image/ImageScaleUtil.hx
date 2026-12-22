@@ -79,7 +79,7 @@ class ImageScaleUtil {
         final height : Int = originalImage.getHeight();
         final scaleX : Float = scaleNominatorX / scaleDenominatorX;
         final scaleY : Float = scaleNominatorY / scaleDenominatorY;
-        final scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, Std.int((scaleX * width)), Std.int((scaleY * height)), mutable);
+        final scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, jre.lang.JavaMath.d2i((scaleX * width)), jre.lang.JavaMath.d2i((scaleY * height)), mutable);
         return scaledImage;
     }
 
@@ -92,7 +92,7 @@ class ImageScaleUtil {
     public function scale(originalImage : Image, originalImageArray : haxe.ds.Vector<Image>, ximageToShowArray : haxe.ds.Vector<Image>, unused : Int, scaleX : Float, scaleY : Float, maxScaleX : Float, maxScaleY : Float, mutable : Bool) : Void {
         final width : Int = originalImage.getWidth();
         final height : Int = originalImage.getHeight();
-        final scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, Std.int((scaleX * width)), Std.int((scaleY * height)), mutable);
+        final scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, jre.lang.JavaMath.d2i((scaleX * width)), jre.lang.JavaMath.d2i((scaleY * height)), mutable);
         originalImageArray[0] = scaledImage;
     }
 

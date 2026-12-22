@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.animation.AnimationBehavior;
 import org.allbinary.math.AngleInfo;
 
@@ -34,23 +34,23 @@ class AllBinaryAdjustedHTMLImageRotationAnimation extends AllBinaryHTMLImageRota
         this.dy = dy;
     }
 
-    public function setDx(dx : Int) : Void {
+    public override function setDx(dx : Int) : Void {
         this.dx = dx;
     }
 
-    public function getDx() : Int {
+    public override function getDx() : Int {
         return this.dx;
     }
 
-    public function setDy(dy : Int) : Void {
+    public override function setDy(dy : Int) : Void {
         this.dy = dy;
     }
 
-    public function getDy() : Int {
+    public override function getDy() : Int {
         return this.dy;
     }
 
-    public function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
+    public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         super.paintXY(graphics, x + this.dx, y + this.dy);
     }
 

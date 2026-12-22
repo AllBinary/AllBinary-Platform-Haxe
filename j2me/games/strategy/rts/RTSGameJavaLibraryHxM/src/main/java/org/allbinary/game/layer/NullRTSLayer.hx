@@ -26,8 +26,35 @@ import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.media.audio.Sound;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterface {
-    public static final NULL_RTS_LAYER : NullRTSLayer = new NullRTSLayer();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_RTS_LAYER = new NullRTSLayer();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_RTS_LAYER : NullRTSLayer;
+    private static function get_NULL_RTS_LAYER() : NullRTSLayer { ensureJavaStaticFields(); return jvalue_NULL_RTS_LAYER; }
+    public static var NULL_RTS_LAYER(get, never) : NullRTSLayer
+    #else
+    public static final NULL_RTS_LAYER : NullRTSLayer = new NullRTSLayer()
+    #end
+    ;
     public override function getName() : String {
         throw new jre.lang.JavaException();
     }

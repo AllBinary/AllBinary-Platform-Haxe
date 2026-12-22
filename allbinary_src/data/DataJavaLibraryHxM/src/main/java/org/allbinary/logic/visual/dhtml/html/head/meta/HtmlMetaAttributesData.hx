@@ -16,8 +16,35 @@
 package org.allbinary.logic.visual.dhtml.html.head.meta;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class HtmlMetaAttributesData {
-    private static final instance : HtmlMetaAttributesData = new HtmlMetaAttributesData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new HtmlMetaAttributesData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : HtmlMetaAttributesData;
+    private static function get_instance() : HtmlMetaAttributesData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : HtmlMetaAttributesData
+    #else
+    private static final instance : HtmlMetaAttributesData = new HtmlMetaAttributesData()
+    #end
+    ;
     public static function getInstance() : HtmlMetaAttributesData {
         return HtmlMetaAttributesData.instance;
     }

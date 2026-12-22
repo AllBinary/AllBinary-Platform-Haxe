@@ -17,19 +17,46 @@ package org.allbinary.android;
 
 import jre.util.List;
 import android.app.ActivityManager;
-import android.app.ActivityManager.RunningServiceInfo;
+import android.app.ActivityManager_RunningServiceInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidServicesUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AndroidServicesUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
     public static function getInstance() : AndroidServicesUtil {
         return AndroidServicesUtil.instance;
     }
 
-    private static final instance : AndroidServicesUtil = new AndroidServicesUtil();
+    #if cpp
+    private static var jvalue_instance : AndroidServicesUtil;
+    private static function get_instance() : AndroidServicesUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AndroidServicesUtil
+    #else
+    private static final instance : AndroidServicesUtil = new AndroidServicesUtil()
+    #end
+    ;
     private final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
     private final SERVICE_LIMIT_MAX : Int = 1000;
     private final IS_SERVICE_RUNNING : String = "isServiceRunning";

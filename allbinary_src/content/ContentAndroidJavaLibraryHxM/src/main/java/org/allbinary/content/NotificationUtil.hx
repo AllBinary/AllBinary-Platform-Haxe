@@ -26,9 +26,36 @@ import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NotificationUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new NotificationUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final SINGLETON : NotificationUtil = new NotificationUtil();
+    #if cpp
+    private static var jvalue_SINGLETON : NotificationUtil;
+    private static function get_SINGLETON() : NotificationUtil { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : NotificationUtil
+    #else
+    private static final SINGLETON : NotificationUtil = new NotificationUtil()
+    #end
+    ;
     private var notificationManager : NotificationManager = (cast ResourceUtil.getInstance().getContext().getSystemService(Context.NOTIFICATION_SERVICE) : NotificationManager);
     public static function getInstance() : NotificationUtil {
         return NotificationUtil.SINGLETON;

@@ -21,12 +21,14 @@ import org.allbinary.logic.communication.log.LogUtil;
 import android.app.Activity;
 
 class ShowTitleProgressBarRunnable extends ProgressRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new(midletActivity : Activity, progressCanvas : ProgressCanvas) {
         super(midletActivity, progressCanvas);
+        this.logUtil = LogUtil.getInstance();
+        this.FADE_IN_HALF = haxe.ds.Vector.fromArrayCopy(([TransistionTypes.getInstance().FADE_IN_TO_HALF_ALPHA, TransistionTypes.getInstance().FADE_IN_FROM_HALF_ALPHA] : Array<Int>));
     }
 
-    private final FADE_IN_HALF : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([TransistionTypes.getInstance().FADE_IN_TO_HALF_ALPHA, TransistionTypes.getInstance().FADE_IN_FROM_HALF_ALPHA]);
+    private final FADE_IN_HALF : haxe.ds.Vector<Int>;
     public override function run() : Void {
         try {
             this.midletActivity.onShowProgress(false, this.FADE_IN_HALF);

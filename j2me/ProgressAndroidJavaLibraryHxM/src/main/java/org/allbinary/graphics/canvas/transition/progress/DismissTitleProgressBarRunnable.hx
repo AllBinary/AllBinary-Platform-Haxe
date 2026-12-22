@@ -21,12 +21,14 @@ import org.allbinary.logic.communication.log.LogUtil;
 import android.app.Activity;
 
 class DismissTitleProgressBarRunnable extends ProgressRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new(midletActivity : Activity, progressCanvas : ProgressCanvas) {
         super(midletActivity, progressCanvas);
+        this.logUtil = LogUtil.getInstance();
+        this.ZOOM_OUT_AND_IN = haxe.ds.Vector.fromArrayCopy(([TransistionTypes.getInstance().ZOOM_OUT, TransistionTypes.getInstance().ZOOM_IN] : Array<Int>));
     }
 
-    private final ZOOM_OUT_AND_IN : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([TransistionTypes.getInstance().ZOOM_OUT, TransistionTypes.getInstance().ZOOM_IN]);
+    private final ZOOM_OUT_AND_IN : haxe.ds.Vector<Int>;
     public override function run() : Void {
         try {
             this.midletActivity.onDismissProgress(this.ZOOM_OUT_AND_IN);

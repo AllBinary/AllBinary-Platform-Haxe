@@ -22,9 +22,36 @@ import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class Layer {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_ID = SmallIntegerSingletonFactory.getInstance().getAt(0);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    #if cpp
+    private static var jvalue_ID : Null<Int>;
+    private static function get_ID() : Null<Int> { ensureJavaStaticFields(); return jvalue_ID; }
+    public static var ID(get, never) : Null<Int>
+    #else
+    public static final ID : Null<Int> = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    #end
+    ;
     public var x : Int = 0;
     public var y : Int = 0;
     public var z : Int = 3;

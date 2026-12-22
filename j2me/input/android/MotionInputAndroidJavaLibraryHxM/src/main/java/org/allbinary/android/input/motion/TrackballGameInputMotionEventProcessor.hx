@@ -24,19 +24,50 @@ import org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEven
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TrackballGameInputMotionEventProcessor extends MotionEventProcessor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static var PROCESSOR : TrackballGameInputMotionEventProcessor = new TrackballGameInputMotionEventProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_PROCESSOR = new TrackballGameInputMotionEventProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_PROCESSOR : TrackballGameInputMotionEventProcessor;
+    private static function get_PROCESSOR() : TrackballGameInputMotionEventProcessor { ensureJavaStaticFields(); return jvalue_PROCESSOR; }
+    private static function set_PROCESSOR(v : TrackballGameInputMotionEventProcessor) : TrackballGameInputMotionEventProcessor { ensureJavaStaticFields(); return jvalue_PROCESSOR = v; }
+    private static var PROCESSOR(get, set) : TrackballGameInputMotionEventProcessor
+    #else
+    private static var PROCESSOR : TrackballGameInputMotionEventProcessor = new TrackballGameInputMotionEventProcessor()
+    #end
+    ;
     public static function getInstance() : TrackballGameInputMotionEventProcessor {
         return TrackballGameInputMotionEventProcessor.PROCESSOR;
     }
 
-    private final listener : SingleKeyPressGameKeyFromMotionGestureEventListener = new SingleKeyPressGameKeyFromMotionGestureEventListener();
+    private final listener : SingleKeyPressGameKeyFromMotionGestureEventListener;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.listener = new SingleKeyPressGameKeyFromMotionGestureEventListener();
+        this.commonStrings = CommonStrings.getInstance();
     }
 
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    private final commonStrings : CommonStrings;
     public override function process(motionEvent : MotionEvent) : Void {
         try {
             var x : Float = motionEvent.getX();

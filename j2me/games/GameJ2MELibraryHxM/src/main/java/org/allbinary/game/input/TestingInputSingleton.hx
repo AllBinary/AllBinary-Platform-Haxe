@@ -60,13 +60,15 @@ import org.allbinary.view.ViewPosition;
         return TestingInputSingleton.instance;
     }
 
-    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
     public function new() {
         super(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPosition.getInstanceD());
+        this.inputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.testInputPaintable = NullPaintable.getInstance();
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
 
-    private var testInputPaintable : PaintableInterface = NullPaintable.getInstance();
+    private var testInputPaintable : PaintableInterface;
     public function initInputProcessors() : Void {
     }
 

@@ -29,15 +29,18 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final bufferedImageVector : BasicArrayList = new BasicArrayListD();
+    public final logUtil_ImageComparisonWorker : LogUtil;
+    private final commonStrings_ImageComparisonWorker : CommonStrings;
+    private final bufferedImageVector : BasicArrayList;
     private final imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface;
     private final imageComparator : ImageComparator;
     private var running : Bool = false;
     private var index2 : Int = 0;
     public function new(imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface) {
         super();
+        this.logUtil_ImageComparisonWorker = LogUtil.getInstance();
+        this.commonStrings_ImageComparisonWorker = CommonStrings.getInstance();
+        this.bufferedImageVector = new BasicArrayListD();
         this.imageComparatorConstraintsInterface = imageComparatorConstraintsInterface;
         this.imageComparator = new ImageComparator(imageComparatorConstraintsInterface);
     }
@@ -67,7 +70,7 @@ class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWo
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonWorker.putF(this.commonStrings_ImageComparisonWorker.START, this, this.commonStrings_ImageComparisonWorker.RUN);
             this.setRunning(true);
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             timeHelper.setStartTimeTNT();
@@ -81,19 +84,19 @@ class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWo
                     final imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable = new ImageComparisonResultFrameCacheable(imageComparisonResult, frame);
                     ImageComparisonResultCacheSingleton.getInstance().add(imageComparisonResultFrameCacheable);
                     this.fireEvent(new ImageComparisonResultsEvent(this, imageComparisonResult));
-                    this.logUtil.putF(new StringMaker().append("Image Comparison Result: ").append(imageComparisonResult.toString()).append(" for frame: ").appendlong(frame).toString(), this, this.commonStrings.RUN);
+                    this.logUtil_ImageComparisonWorker.putF(Std.string(new StringMaker().append("Image Comparison Result: ").append(Std.string(imageComparisonResult)).append(" for frame: ").appendlong(frame)), this, this.commonStrings_ImageComparisonWorker.RUN);
                 } else {
-                    this.logUtil.putF("An Image Was Not Valid: Image Worker Event Processing terminated", this, this.commonStrings.RUN);
+                    this.logUtil_ImageComparisonWorker.putF("An Image Was Not Valid: Image Worker Event Processing terminated", this, this.commonStrings_ImageComparisonWorker.RUN);
                 }
             }
             this.bufferedImageVector.remove(0);
             this.index2++;
-            final message : String = new StringMaker().append("Frame: ").appendint(this.index2).append(CommonLabels.getInstance().ELAPSED).appendlong(haxe.Int64.ofInt(timeHelper.getElapsedTNT())).toString();
-            this.logUtil.putF(message, this, this.commonStrings.RUN);
+            final message : String = Std.string(new StringMaker().append("Frame: ").appendint(this.index2).append(CommonLabels.getInstance().ELAPSED).appendlong(jre.lang.JavaNumber.toInt64(timeHelper.getElapsedTNT())));
+            this.logUtil_ImageComparisonWorker.putF(message, this, this.commonStrings_ImageComparisonWorker.RUN);
             this.setRunning(false);
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_ImageComparisonWorker.putF(this.commonStrings_ImageComparisonWorker.END, this, this.commonStrings_ImageComparisonWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_ImageComparisonWorker.put(this.commonStrings_ImageComparisonWorker.EXCEPTION, this, this.commonStrings_ImageComparisonWorker.RUN, e);
         }
     }
 

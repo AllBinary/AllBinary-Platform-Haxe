@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module;
 
-//import java.awt.*;
+import jre.awt.Dimension;
+//import java.awt.Rectangle;
 //import java.awt.image.BufferedImage;
 import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface;
 
@@ -61,7 +62,7 @@ class MotionRectangleConstraints implements MotionRectangleConstraintsInterface 
 
     // throws Exception
     public function isValid(frame : Null<haxe.Int64>, bufferedImage : BufferedImage, rectangle : Rectangle) : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function setMinDimension(minDimension : Dimension) : Void {

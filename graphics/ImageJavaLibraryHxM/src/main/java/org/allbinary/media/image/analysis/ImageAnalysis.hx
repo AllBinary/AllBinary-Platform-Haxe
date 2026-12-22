@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.analysis;
 
-//import java.awt.*;
+//import java.awt.Color;
 //import java.awt.image.BufferedImage;
 import org.allbinary.graphics.color.ColorCacheFactory;
 import org.allbinary.graphics.color.ColorCacheable;
@@ -23,8 +23,35 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageAnalysis {
-    private static final instance : ImageAnalysis = new ImageAnalysis();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageAnalysis();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageAnalysis;
+    private static function get_instance() : ImageAnalysis { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageAnalysis
+    #else
+    private static final instance : ImageAnalysis = new ImageAnalysis()
+    #end
+    ;
     public static function getInstance() : ImageAnalysis {
         return ImageAnalysis.instance;
     }
@@ -36,7 +63,7 @@ class ImageAnalysis {
     // throws Exception
     public function process(bufferedImageArray : haxe.ds.Vector<BufferedImage>, colorRangeInterface : ColorRangeInterface) : haxe.ds.Vector<ImageAnalysisResults> {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(CommonLabels.getInstance().START + colorRangeInterface.toString(), this, commonStrings.PROCESS);
+        this.logUtil.putF(CommonLabels.getInstance().START + Std.string(colorRangeInterface), this, commonStrings.PROCESS);
         var imageAnalysisResultsArray : haxe.ds.Vector<ImageAnalysisResults> = haxe.ds.Vector.fromArrayCopy([for (index in 0...bufferedImageArray.length) null]);
         for (index in 0...bufferedImageArray.length) {
             imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface);
@@ -45,7 +72,7 @@ class ImageAnalysis {
     }
 
     // throws Exception
-    public static function process(bufferedImage : BufferedImage, colorRangeInterface : ColorRangeInterface) : ImageAnalysisResults {
+    public static function processStatic(bufferedImage : BufferedImage, colorRangeInterface : ColorRangeInterface) : ImageAnalysisResults {
         var imageAnalysisResults : ImageAnalysisResults = new ImageAnalysisResults();
         var redTotal : haxe.Int64 = 0;
         var greenTotal : haxe.Int64 = 0;
@@ -64,9 +91,9 @@ class ImageAnalysis {
         }
         var totalPixels : haxe.Int64 = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked();
         final colorAverage : ColorAverage = imageAnalysisResults.getImageColorResults().getColorAverage();
-        colorAverage.setAvgRed(haxe.Int64.toInt(redTotal) / haxe.Int64.toInt(totalPixels));
-        colorAverage.setAvgGreen(haxe.Int64.toInt(greenTotal) / haxe.Int64.toInt(totalPixels));
-        colorAverage.setAvgBlue(haxe.Int64.toInt(blueTotal) / haxe.Int64.toInt(totalPixels));
+        colorAverage.setAvgRed(jre.lang.JavaNumber.toFloat(redTotal)/ jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.toFloat(totalPixels)));
+        colorAverage.setAvgGreen(jre.lang.JavaNumber.toFloat(greenTotal)/ jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.toFloat(totalPixels)));
+        colorAverage.setAvgBlue(jre.lang.JavaNumber.toFloat(blueTotal)/ jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.toFloat(totalPixels)));
         return imageAnalysisResults;
     }
 

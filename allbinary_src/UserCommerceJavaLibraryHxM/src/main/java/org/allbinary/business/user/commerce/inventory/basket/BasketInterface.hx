@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.basket;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.business.user.commerce.money.Money;
 import org.allbinary.business.user.commerce.money.MoneyException;
 
@@ -31,9 +31,9 @@ interface BasketInterface {
 
     function getNumberOfItems() : Null<Int>;
 
-    function getIds() : Set;
+    function getIds() : Set<Dynamic>;
 
-    function getItems() : HashMap;
+    function getItems() : HashMap<Dynamic, Dynamic>;
 
     function getNumberOf(product : String) : Null<Int>;
 

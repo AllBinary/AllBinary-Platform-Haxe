@@ -15,7 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.gui.swing.workers;
 
-//import javax.swing.*;
+//import javax.swing.SwingWorker;
+//import javax.swing.JList;
+//import javax.swing.ListModel;
 
 class JListSwingWorker extends SwingWorker {
     private var jList : JList = null;

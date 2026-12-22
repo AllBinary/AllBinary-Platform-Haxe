@@ -22,9 +22,10 @@ import org.allbinary.game.layer.CollidableCompositeLayer;
 import org.allbinary.logic.communication.log.ForcedLogUtil;
 
 class CollidableDestroyableDamageableBehavior extends CollidableBaseBehavior {
-    public final damageUtil : DamageUtil = DamageUtil.getInstance();
+    public final damageUtil : DamageUtil;
     public function new(collidable : Bool) {
         super(collidable);
+        this.damageUtil = DamageUtil.getInstance();
     }
 
     public override function isCollision(ownerLayer : CollidableCompositeLayer, collisionLayer : CollidableCompositeLayer) : Bool {

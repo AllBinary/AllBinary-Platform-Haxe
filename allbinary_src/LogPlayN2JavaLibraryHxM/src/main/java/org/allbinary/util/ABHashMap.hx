@@ -15,10 +15,11 @@
 // Generated Code Do Not Modify
 package org.allbinary.util;
 
-//import java.util.HashMap;
-//import java.util.Map;
-//import java.util.Set;
-import jsinterop.annotations.JsType;
+import jre.util.HashMap;
+import jre.util.Map;
+import jre.util.Map_Entry;
+import jre.util.Set;
+//import jsinterop.annotations.JsType;
 
 class ABHashMap<K, V> extends HashMap<K, V> {
     public override function size() : Int {
@@ -61,20 +62,20 @@ class ABHashMap<K, V> extends HashMap<K, V> {
         return super.keySet();
     }
 
-    public override function entrySet() : Set<Map.Entry<K, V>> {
+    public override function entrySet() : Set<Map_Entry<K, V>> {
         return super.entrySet();
     }
 
-    public override function getOrDefault(key : Any, defaultValue : V) : V {
+    public function getOrDefault(key : Any, defaultValue : V) : V {
         return super.getOrDefault(key, defaultValue);
     }
 
-    public override function putIfAbsent(key : K, value : V) : V {
+    public function putIfAbsent(key : K, value : V) : V {
         return super.putIfAbsent(key, value);
     }
 
-    public override function clone() : Any {
-        return super.clone();
+    public function clone() : Any {
+        return jre.lang.JavaObject.cloneObject(this);
     }
 
     public function new() {

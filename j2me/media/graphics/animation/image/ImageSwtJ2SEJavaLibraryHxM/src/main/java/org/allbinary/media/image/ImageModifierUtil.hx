@@ -94,9 +94,9 @@ class ImageModifierUtil {
                     gx = (imageData.data[index3 + 1] & 0xFF) << 8;
                     bx = (imageData.data[index3 + 2] & 0xFF);
                     if (rx != 0 || gx != 0 || bx != 0) {
-                        imageData.data[index3] = r;
-                        imageData.data[index3 + 1] = g;
-                        imageData.data[index3 + 2] = b;
+                        imageData.data[index3] = (((r) << 24) >> 24);
+                        imageData.data[index3 + 1] = (((g) << 24) >> 24);
+                        imageData.data[index3 + 2] = (((b) << 24) >> 24);
                     }
                 }
             }
@@ -138,12 +138,12 @@ class ImageModifierUtil {
                 rx = (imageData.data[index] & 0xFF) << 16;
                 gx = (imageData.data[index + 1] & 0xFF) << 8;
                 bx = (imageData.data[index + 2] & 0xFF);
-                rx = Std.int(rx * r);
-                gx = Std.int(gx * g);
-                bx = Std.int(bx * b);
-                imageData.data[index] = rx;
-                imageData.data[index + 1] = gx;
-                imageData.data[index + 2] = bx;
+                rx = jre.lang.JavaMath.d2i(rx * r);
+                gx = jre.lang.JavaMath.d2i(gx * g);
+                bx = jre.lang.JavaMath.d2i(bx * b);
+                imageData.data[index] = (((rx) << 24) >> 24);
+                imageData.data[index + 1] = (((gx) << 24) >> 24);
+                imageData.data[index + 2] = (((bx) << 24) >> 24);
                     index += 4;
                 }
             }
@@ -163,7 +163,7 @@ class ImageModifierUtil {
     }
 
     public function setAlphaSWT(image : Image, alphaInt : Int) : Void {
-        var alpha : Int = alphaInt;
+        var alpha : Int = (((alphaInt) << 24) >> 24);
         var newBufferedImage : org.eclipse.swt.graphics.Image = null;
         if (image.isMutable()) {
             final swtImage : SwtMutableImage = (cast image : SwtMutableImage);

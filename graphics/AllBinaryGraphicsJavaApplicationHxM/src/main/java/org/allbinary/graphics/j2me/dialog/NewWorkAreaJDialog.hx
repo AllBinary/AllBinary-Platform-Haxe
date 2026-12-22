@@ -15,23 +15,30 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.dialog;
 
-//import java.awt.*;
+import jre.awt.Dimension;
+//import java.awt.GridLayout;
 //import java.awt.event.ActionEvent;
 //import java.awt.event.ActionListener;
-//import javax.swing.*;
+//import javax.swing.JTextField;
+//import javax.swing.JButton;
+//import javax.swing.JLabel;
 import org.allbinary.graphics.j2me.GraphicsException;
 import org.allbinary.graphics.j2me.MyFrame;
 import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel;
 import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface;
+import jre.awt.Frame;
+//import java.awt.event.WindowAdapter;
+import jre.awt.event.WindowEvent;
+//import javax.swing.JDialog;
 
-class NewWorkAreaJDialog extends javax.swing.JDialog {
+@:allow(org.allbinary.graphics.j2me.dialog) class NewWorkAreaJDialog extends JDialog {
     private var parent : MyFrame = null;
     private var dimension : Dimension = null;
     private var xSizeJTextField : JTextField = null;
     private var ySizeJTextField : JTextField = null;
     private var nameJTextField : JTextField = null;
     public function new(parent : MyFrame, modal : Bool, dimension : Dimension, newName : String) {
-        super((cast parent : java.awt.Frame), modal);
+        super((cast parent : Frame), modal);
         try {
             this.initComponents();
             this.parent = parent;
@@ -40,15 +47,7 @@ class NewWorkAreaJDialog extends javax.swing.JDialog {
             this.nameJTextField = new JTextField(newName);
             this.dimension = dimension;
             var submitButton : JButton = new JButton("Ok");
-            submitButton.addActionListener(/* anonymous class body:
-                public function actionPerformed(evt : ActionEvent) : Void {
-                    try {
-                        disposeNewDialog();
-                    } catch (e : haxe.Exception) {
-                    }
-                }
-
-*/ new ActionListener());
+            submitButton.addActionListener(new NewWorkAreaJDialog_Anon_init_1(this));
             this.setSize(150, 100);
             this.getContentPane().setLayout(new GridLayout(5, 2));
             this.getContentPane().add(new JLabel("Please enter"));
@@ -75,7 +74,7 @@ class NewWorkAreaJDialog extends javax.swing.JDialog {
             if (newName == null) {
                 throw new GraphicsException("No Name", this, "disposeNewDialog");
             }
-            var workAreaJPanel : WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, Std.int(canvasWidth), Std.int(canvasHeight));
+            var workAreaJPanel : WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, jre.lang.JavaNumber.toInt(canvasWidth), jre.lang.JavaNumber.toInt(canvasHeight));
             workAreaJPanel.setLayout(new GridLayout(1, 1));
             this.parent.add((cast workAreaJPanel : WorkAreaJPanelInterface));
             this.dispose();
@@ -85,16 +84,11 @@ class NewWorkAreaJDialog extends javax.swing.JDialog {
     }
 
     private function initComponents() : Void {
-        addWindowListener(/* anonymous class body:
-            public function windowClosing(evt : java.awt.event.WindowEvent) : Void {
-                closeDialog(evt);
-            }
-
-*/ new java.awt.event.WindowAdapter());
+        addWindowListener(new NewWorkAreaJDialog_Anon_initComponents_1(this));
         pack();
     }
 
-    private function closeDialog(evt : java.awt.event.WindowEvent) : Void {
+    private function closeDialog(evt : WindowEvent) : Void {
         setVisible(false);
         dispose();
     }

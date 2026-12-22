@@ -21,20 +21,33 @@ import org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfosData;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class GeneratorStoreFrontContextView extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_GeneratorStoreFrontContextView : LogUtil;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_GeneratorStoreFrontContextView = LogUtil.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_GeneratorStoreFrontContextView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
+    public override function view(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], String)) {
+            return this.view_String(args[0]);
+        }
+        if (args.length == 0) {
+            return this.view_();
+        }
+        return super.view(...args);
+    }
+
     // throws Exception
-    public function view(group : String) : String {
+    public function view_String(group : String) : String {
         var result : String = TransformsGeneratorUtil.getInstance().generateComponentsFromObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), group);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT)) {
             return result;
         } else {
             return StringUtil.getInstance().EMPTY_STRING;
@@ -42,12 +55,12 @@ class GeneratorStoreFrontContextView extends HttpStoreComponentView {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             return this.view(TransformInfosData.getInstance().ALL);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_GeneratorStoreFrontContextView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

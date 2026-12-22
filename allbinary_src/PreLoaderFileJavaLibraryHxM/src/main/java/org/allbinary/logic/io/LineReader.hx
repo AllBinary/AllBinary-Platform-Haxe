@@ -34,7 +34,7 @@ class LineReader {
             this.fileName = fileName;
             this.idFile = new AbFileInputStream(fileName);
             this.idFile.read(bytes);
-            this.string = haxe.io.Bytes.ofData(bytes).toString();
+            this.string = jre.lang.JavaString.fromBytes(bytes);
         } catch (e : haxe.Exception) {
             this.logUtil.put("File: " + fileName, this, "LineReader", e);
             {

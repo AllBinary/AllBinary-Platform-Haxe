@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition.processors.input;
 
-//import java.awt.event.KeyEvent;
-//import javax.swing.*;
+import jre.awt.event.KeyEvent;
+//import javax.swing.DefaultComboBoxModel;
 import org.allbinary.input.KeySingletonFactory;
 
 class KeyNameDefaultComboBoxModelFactory {

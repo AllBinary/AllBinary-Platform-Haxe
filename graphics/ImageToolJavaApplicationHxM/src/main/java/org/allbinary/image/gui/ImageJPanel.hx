@@ -15,20 +15,26 @@
 // Generated Code Do Not Modify
 package org.allbinary.image.gui;
 
-//import java.awt.*;
+//import java.awt.Graphics;
 //import java.awt.image.BufferedImage;
 import org.allbinary.graphics.displayable.CanvasStrings;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+//import javax.swing.GroupLayout;
+//import javax.swing.JPanel;
 
-class ImageJPanel extends javax.swing.JPanel {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final canvasStrings : CanvasStrings = CanvasStrings.getInstance();
-    private var isDrawn : Bool = false;
+class ImageJPanel extends JPanel {
+    public final logUtil : LogUtil;
+    private final commonStrings : CommonStrings;
+    private final canvasStrings : CanvasStrings;
+    private var isDrawn : Bool;
     private var bufferedImage : BufferedImage;
     public function new(bufferedImage : BufferedImage) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.canvasStrings = CanvasStrings.getInstance();
+        this.isDrawn = false;
         this.initComponents();
         this.bufferedImage = bufferedImage;
         this.setSize(this.bufferedImage.getWidth(null), this.bufferedImage.getHeight(null));
@@ -43,10 +49,10 @@ class ImageJPanel extends javax.swing.JPanel {
     }
 
     private function initComponents() : Void {
-        var layout : javax.swing.GroupLayout = new javax.swing.GroupLayout(this);
+        var layout : GroupLayout = new GroupLayout(this);
         this.setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 300, Short.MAX_VALUE));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 300, Short.MAX_VALUE));
     }
 
 }

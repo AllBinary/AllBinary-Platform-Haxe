@@ -21,14 +21,16 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 
 interface TransformInfoObjectConfigAndManipulatorFactoryInterface {
-    // throws Exception
-    function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface;
+    function getInstanceFor(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface;
+    function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface;
 
     // throws Exception
-    function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface;
+    function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface;
+
+    // throws Exception
+    function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_Document(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface;
 
 }
 

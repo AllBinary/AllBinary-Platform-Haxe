@@ -23,35 +23,57 @@ import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjec
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InsertTemplateCustomizerTransformInfoObjectConfig extends NoTemplateTransformInfoObjectConfig {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public function new(transformInfoInterface : TransformInfoInterface) {
-        super(transformInfoInterface);
+    public var logUtil_InsertTemplateCustomizerTransformInfoObjectConfig : LogUtil;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InsertTemplateCustomizerTransformInfoObjectConfig);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            super(transformInfoInterface);
+        this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newInsertTemplateCustomizerTransformInfoObjectConfig0(transformInfoInterface);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final document : Document = args[1];
+            super(transformInfoInterface, document);
+        this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newInsertTemplateCustomizerTransformInfoObjectConfig1(transformInfoInterface, document);
+        }
+        else if (args.length == 3) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final name : String = args[1];
+            final type : String = args[2];
+            super(transformInfoInterface, name, type);
+        this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig = LogUtil.getInstance();
+            this._newInsertTemplateCustomizerTransformInfoObjectConfig2(transformInfoInterface, name, type);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, document : Document) {
-        super(transformInfoInterface, document);
+    private function _newInsertTemplateCustomizerTransformInfoObjectConfig0(transformInfoInterface : TransformInfoInterface) : Void {
+    }
+
+    private function _newInsertTemplateCustomizerTransformInfoObjectConfig1(transformInfoInterface : TransformInfoInterface, document : Document) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, name : String, type : String) {
-        super(transformInfoInterface, name, type);
+    private function _newInsertTemplateCustomizerTransformInfoObjectConfig2(transformInfoInterface : TransformInfoInterface, name : String, type : String) : Void {
         this.setDocument(this.generate(this.toXmlDoc()));
     }
 
     // throws Exception
     public function set(aParentViewName : String) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("Setting: " + aParentViewName, this, "set()");
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig.putF("Setting: " + aParentViewName, this, "set()");
         }
         var document : Document = this.toXmlDoc();
         var parentComponentsNodeList : NodeList = document.getElementsByTagName(TransformInfosData.getInstance().NAME);
         if (parentComponentsNodeList != null && parentComponentsNodeList.getLength() > 0) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Replacing", this, "set()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig.putF("Replacing", this, "set()");
             }
             var componentNode : Node = parentComponentsNodeList.item(0).getChildNodes().item(0);
             if (componentNode != null) {
@@ -59,8 +81,8 @@ class InsertTemplateCustomizerTransformInfoObjectConfig extends NoTemplateTransf
             }
             parentComponentsNodeList.item(0).appendChild(new TransformInfoDomNodeView(aParentViewName).toXmlNode(document));
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF("Setting", this, "set()");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_InsertTemplateCustomizerTransformInfoObjectConfig.putF("Setting", this, "set()");
             }
             var objectConfigNode : Node = document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0);
             var parentComponentsNode : Node = document.createElement(TransformInfosData.getInstance().NAME);

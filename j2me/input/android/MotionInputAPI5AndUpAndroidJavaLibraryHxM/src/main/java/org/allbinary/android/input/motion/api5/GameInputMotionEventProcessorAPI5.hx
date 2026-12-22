@@ -25,8 +25,36 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.ForcedLogUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcessor {
-    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : Any;
+    private static function get_instance() : Any { ensureJavaStaticFields(); return jvalue_instance; }
+    private static function set_instance(v : Any) : Any { ensureJavaStaticFields(); return jvalue_instance = v; }
+    private static var instance(get, set) : Any
+    #else
+    private static var instance : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getInstance() : GameInputMotionEventProcessorAPI5 {
         if (GameInputMotionEventProcessorAPI5.instance == NullUtil.getInstance().NULL_OBJECT) {
             GameInputMotionEventProcessorAPI5.instance = new GameInputMotionEventProcessorAPI5();
@@ -34,12 +62,14 @@ class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcesso
         return (cast GameInputMotionEventProcessorAPI5.instance : GameInputMotionEventProcessorAPI5);
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    public final logUtil : LogUtil;
+    private final displayInfo : DisplayInfoSingleton;
     private final motionRecognizerArray : haxe.ds.Vector<MotionRecognizer>;
     private final TOTAL_MINUS_ONE : Int;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
         final size : Int = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS;
         this.motionRecognizerArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...size) null]);
         this.TOTAL_MINUS_ONE = size;
@@ -76,8 +106,8 @@ class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcesso
                     final pointerId : Int = motionEvent.getPointerId(pointerIndex);
                     if (this.isValid(pointerId)) {
                         final scalableListener : ScalableListener = this.displayInfo.getScalableListener();
-                        final x : Int = Std.int(((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / scalableListener.getRatio(this.displayInfo.getRatio())));
-                        final y : Int = Std.int(((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / scalableListener.getRatio(this.displayInfo.getRatio())));
+                        final x : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()), scalableListener.getRatio(this.displayInfo.getRatio()))));
+                        final y : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()), scalableListener.getRatio(this.displayInfo.getRatio()))));
                         this.motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                         pointerIndex--;
@@ -90,8 +120,8 @@ class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcesso
                     final pointerId : Int = motionEvent.getPointerId(pointerIndex);
                     if (this.isValid(pointerId)) {
                         final scalableListener : ScalableListener = this.displayInfo.getScalableListener();
-                        final x : Int = Std.int(((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / scalableListener.getRatio(this.displayInfo.getRatio())));
-                        final y : Int = Std.int(((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / scalableListener.getRatio(this.displayInfo.getRatio())));
+                        final x : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()), scalableListener.getRatio(this.displayInfo.getRatio()))));
+                        final y : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()), scalableListener.getRatio(this.displayInfo.getRatio()))));
                         this.motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                         pointerIndex--;
@@ -104,8 +134,8 @@ class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcesso
                     final pointerId : Int = motionEvent.getPointerId(pointerIndex);
                     if (this.isValid(pointerId)) {
                         final scalableListener : ScalableListener = this.displayInfo.getScalableListener();
-                        final x : Int = Std.int(((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / scalableListener.getRatio(this.displayInfo.getRatio())));
-                        final y : Int = Std.int(((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()) / scalableListener.getRatio(this.displayInfo.getRatio())));
+                        final x : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()), scalableListener.getRatio(this.displayInfo.getRatio()))));
+                        final y : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide((motionEvent.getY(pointerIndex) - this.displayInfo.getTop()), scalableListener.getRatio(this.displayInfo.getRatio()))));
                         this.motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0);
                     }
                         pointerIndex--;

@@ -67,7 +67,9 @@ interface StoreFrontInterface extends TableMappingInterface {
 
     function getTagLocation() : String;
 
-    function getPackageLocation() : String;
+    function getPackageLocation(...args : Dynamic) : Dynamic;
+
+    function getPackageLocation_() : String;
 
     function getInventoryControl() : String;
 

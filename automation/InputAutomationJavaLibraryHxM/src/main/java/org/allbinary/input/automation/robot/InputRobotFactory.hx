@@ -17,9 +17,9 @@ package org.allbinary.input.automation.robot;
 
 //import java.awt.GraphicsDevice;
 //import java.awt.GraphicsEnvironment;
-//import java.util.Collection;
-//import java.util.Iterator;
-//import java.util.Set;
+import jre.util.Collection;
+import jre.util.Iterator;
+import jre.util.Set;
 //import javax.help.HelpSet;
 //import javax.help.event.HelpSetEvent;
 //import javax.help.event.HelpSetListener;
@@ -31,8 +31,35 @@ import org.allbinary.logic.system.loader.SecuredNativeLibraryInterface;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.ABHashtable;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InputRobotFactory {
-    private static final inputRobotFactory : InputRobotFactory = new InputRobotFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_inputRobotFactory = new InputRobotFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_inputRobotFactory : InputRobotFactory;
+    private static function get_inputRobotFactory() : InputRobotFactory { ensureJavaStaticFields(); return jvalue_inputRobotFactory; }
+    private static var inputRobotFactory(get, never) : InputRobotFactory
+    #else
+    private static final inputRobotFactory : InputRobotFactory = new InputRobotFactory()
+    #end
+    ;
     // throws Exception
     public static function getInstance() : InputRobotFactory {
         return InputRobotFactory.inputRobotFactory;
@@ -83,7 +110,7 @@ class InputRobotFactory {
 
     // throws Exception
     public function loadLibraries() : Void {
-        final set : Set = this.get().keySet();
+        final set : Set<Dynamic> = this.get().keySet();
         this.logUtil.putF("Loading Libraries", this, "loadLibraries");
         final nameArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = nameArray.length;
@@ -94,10 +121,10 @@ class InputRobotFactory {
     }
 
     // throws Exception
-    public static function loadLibraries(collection : Collection) : Void {
+    public static function loadLibrariesStatic(collection : Collection<Dynamic>) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
         logUtil.putF("Loading Libraries", "InputRobotFactory", "loadLibraries");
-        final iterator : Iterator = collection.iterator();
+        final iterator : Iterator<Dynamic> = collection.iterator();
         while (iterator.hasNext()) {
             InputRobotFactory.loadLibrary((cast iterator.next() : InputRobotInterface));
         }
@@ -116,7 +143,7 @@ class InputRobotFactory {
     // throws Exception
     public function unloadLibraries() : Void {
         this.logUtil.putF("Unloading Libraries", this, "unloadLibraries");
-        final set : Set = this.get().keySet();
+        final set : Set<Dynamic> = this.get().keySet();
         var inputRobotInterface : InputRobotInterface = null;
         final inputRobotArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = inputRobotArray.length;
@@ -130,12 +157,22 @@ class InputRobotFactory {
         }
     }
 
+    public function get(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.get_();
+        }
+        if (args.length == 1) {
+            return this.get_String(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: get");
+    }
+
     // throws Exception
-    public function get() : ABHashtable<Any, Any> {
+    public function get_() : ABHashtable<Any, Any> {
         return this.hashtable;
     }
 
-    public function get(name : String) : InputRobotInterface {
+    public function get_String(name : String) : InputRobotInterface {
         this.logUtil.putF("Getting Robot: " + name, this, "getRobots");
         return (cast this.hashtable.get(name) : InputRobotInterface);
     }

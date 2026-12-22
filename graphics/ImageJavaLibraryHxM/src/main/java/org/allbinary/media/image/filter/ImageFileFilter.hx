@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.filter;
 
-//import java.io.File;
+import jre.io.File;
 //import javax.swing.filechooser.FileFilter;
 
 //TWB - replace with file visitor version
@@ -25,7 +25,7 @@ class ImageFileFilter extends FileFilter {
             return true;
         }
         var s : String = f.getName();
-        var i : Int = s.lastIndexOf(".".code);
+        var i : Int = s.lastIndexOf(String.fromCharCode(".".code));
         if (i > 0 && i < s.length - 1) {
             var ext : String = s.substring(i + 1).toLowerCase();
             if ((ext == "jpg") || (ext == "jpeg")) {

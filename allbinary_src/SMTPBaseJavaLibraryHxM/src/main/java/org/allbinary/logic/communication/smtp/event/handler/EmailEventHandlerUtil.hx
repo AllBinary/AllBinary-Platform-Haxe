@@ -28,10 +28,39 @@ import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData;
 import org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class EmailEventHandlerUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new EmailEventHandlerUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : EmailEventHandlerUtil = new EmailEventHandlerUtil();
+    #if cpp
+    private static var jvalue_instance : EmailEventHandlerUtil;
+    private static function get_instance() : EmailEventHandlerUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : EmailEventHandlerUtil
+    #else
+    private static final instance : EmailEventHandlerUtil = new EmailEventHandlerUtil()
+    #end
+    ;
     public static function getInstance() : EmailEventHandlerUtil {
         return EmailEventHandlerUtil.instance;
     }
@@ -41,7 +70,7 @@ class EmailEventHandlerUtil {
 
     // throws Exception
     public function getEventHandler(abeClientInformation : AbeClientInformationInterface, userEmailEventNameData : UserEmailEventNameData, userVector : BasicArrayList) : UserEmailEventHandler {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Returning UserEmailEventHandler for ");
             stringBuffer.appendint(userVector.size());

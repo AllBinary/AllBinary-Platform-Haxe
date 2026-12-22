@@ -17,8 +17,36 @@ package org.allbinary.media.graphics.geography.map.racetrack;
 
 import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RaceTrackRoadsGeographicMapCellHistoryFactory {
-    private static var geographicMapCellHistory : GeographicMapCellHistory = new GeographicMapCellHistory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_geographicMapCellHistory = new GeographicMapCellHistory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_geographicMapCellHistory : GeographicMapCellHistory;
+    private static function get_geographicMapCellHistory() : GeographicMapCellHistory { ensureJavaStaticFields(); return jvalue_geographicMapCellHistory; }
+    private static function set_geographicMapCellHistory(v : GeographicMapCellHistory) : GeographicMapCellHistory { ensureJavaStaticFields(); return jvalue_geographicMapCellHistory = v; }
+    private static var geographicMapCellHistory(get, set) : GeographicMapCellHistory
+    #else
+    private static var geographicMapCellHistory : GeographicMapCellHistory = new GeographicMapCellHistory()
+    #end
+    ;
     public function new() {
     }
 

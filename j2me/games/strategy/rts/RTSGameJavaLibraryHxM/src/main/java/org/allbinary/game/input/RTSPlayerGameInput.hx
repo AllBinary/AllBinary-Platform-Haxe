@@ -49,20 +49,25 @@ import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositio
 import org.allbinary.string.CommonLabels;
 
 class RTSPlayerGameInput extends PlayerGameInput {
-    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
-    public final removeInputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
+    public final removeInputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
     private final inputList : BasicArrayList;
-    private final isSingleKeyProcessing : Bool = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+    private final isSingleKeyProcessing : Bool;
     private final gameCanvas : AllBinaryGameCanvas;
-    private final motionGestureInputList : BasicArrayList = new BasicArrayListD();
+    private final motionGestureInputList : BasicArrayList;
     private final scrollPlayerGameInput : ScrollMapPlayerGameInput;
     private final selectedRTSLayerPlayerGameInput : SelectedRTSLayersPlayerGameInput;
     private final towerInfoPaintable : RTSLayerInfoPaintable;
     private final rtsPlayerLayerInterface : RTSPlayerLayerInterface;
     private final layerPositionFinderInterface : LayerPositionFinderInterface;
-    private var selectedRtsFormInput : RTSFormInput = NullRTSFormInputFactory.getInstance();
+    private var selectedRtsFormInput : RTSFormInput;
     public function new(gameCanvas : AllBinaryGameCanvas, inputList : BasicArrayList, playerInputId : Int, towerInfoPaintable : RTSLayerInfoPaintable, rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerPositionFinderInterface : LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface : SelectRTSLayerVisitorFactoryInterface) {
         super(inputList, new BasicArrayListD(), playerInputId);
+        this.inputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.removeInputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+        this.motionGestureInputList = new BasicArrayListD();
+        this.selectedRtsFormInput = NullRTSFormInputFactory.getInstance();
         this.initInputProcessors();
         this.gameCanvas = gameCanvas;
         this.inputList = inputList;

@@ -23,6 +23,7 @@ import org.allbinary.logic.string.tokens.Tokenizer;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
+import org.allbinary.globals.URLGLOBALS;
 
 class BasicStoreFront implements BasicStoreFrontInterface {
     private var name : String;
@@ -54,6 +55,7 @@ class BasicStoreFront implements BasicStoreFrontInterface {
     private var timeCreated : String;
     private var lastModified : String;
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicStoreFront);
         if (args.length == 0) {
             this._newBasicStoreFront0();
         }
@@ -99,12 +101,12 @@ class BasicStoreFront implements BasicStoreFrontInterface {
     }
 
     public function getTestHtmlPath() : String {
-        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath();
+        return URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath();
     }
 
     public function getCurrentHostName() : String {
         var location : String = null;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostName();
         } else {
             location = this.getHostName();
@@ -114,7 +116,7 @@ class BasicStoreFront implements BasicStoreFrontInterface {
 
     public function getCurrentHostNamePath() : String {
         var location : String = null;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostNamePath();
         } else {
             location = this.getHostNamePath();
@@ -124,7 +126,7 @@ class BasicStoreFront implements BasicStoreFrontInterface {
 
     public function getCurrentHomeHostName() : String {
         var location : String = null;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostName();
         } else {
             location = this.getHomeHostName();
@@ -134,7 +136,7 @@ class BasicStoreFront implements BasicStoreFrontInterface {
 
     public function getCurrentHomeHostNamePath() : String {
         var location : String = null;
-        if (org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostNamePath();
         } else {
             location = this.getHomeHostNamePath();

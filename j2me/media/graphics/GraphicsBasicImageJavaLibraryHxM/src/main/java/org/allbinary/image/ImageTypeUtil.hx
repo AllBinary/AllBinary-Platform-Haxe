@@ -18,8 +18,36 @@ package org.allbinary.image;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageTypeUtil {
-    private static var SINGLETON : ImageTypeUtil = new ImageTypeUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new ImageTypeUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : ImageTypeUtil;
+    private static function get_SINGLETON() : ImageTypeUtil { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static function set_SINGLETON(v : ImageTypeUtil) : ImageTypeUtil { ensureJavaStaticFields(); return jvalue_SINGLETON = v; }
+    private static var SINGLETON(get, set) : ImageTypeUtil
+    #else
+    private static var SINGLETON : ImageTypeUtil = new ImageTypeUtil()
+    #end
+    ;
     public final PNG : String = "png";
     public final JPG : String = "jpg";
     public final GIF : String = "gif";

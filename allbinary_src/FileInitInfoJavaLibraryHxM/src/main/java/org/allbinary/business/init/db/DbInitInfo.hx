@@ -35,15 +35,20 @@ import org.allbinary.logic.system.security.crypt.WeakCrypt;
 import org.allbinary.string.CommonStrings;
 
 class DbInitInfo extends DbConnectionInfo {
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final directory : Directory = Directory.getInstance();
-    private final httpData : HttpData = HttpData.getInstance();
+    private final commonStrings : CommonStrings;
+    private final directory : Directory;
+    private final httpData : HttpData;
     private final GET_URL : String = "getUrl";
-    private final PACKAGE : String = FREEBLISKET_PATH_GLOBALS.getInstance().DBINITPATH;
+    private final PACKAGE : String;
     private var initFileName : String;
-    private var hasRead : Bool = false;
+    private var hasRead : Bool;
     public function new(initFileName : String, read : Bool) {
         super();
+        this.commonStrings = CommonStrings.getInstance();
+        this.directory = Directory.getInstance();
+        this.httpData = HttpData.getInstance();
+        this.PACKAGE = FREEBLISKET_PATH_GLOBALS.getInstance().DBINITPATH;
+        this.hasRead = false;
         this.initFileName = initFileName;
         if (read) {
             this.updateIfNeeded();
@@ -69,14 +74,17 @@ class DbInitInfo extends DbConnectionInfo {
             final newFile : AbFile = AbFile.createAbFileFromAbPath(FILEABPATH);
             newFile.createNewFile();
             final dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile);
-            try {
-                final cryptedJdbcDriver : haxe.ds.Vector<Int> = new WeakCrypt(1).encrypt(this.getJdbcDriver()).getBytes();
-                final cryptedName : haxe.ds.Vector<Int> = new WeakCrypt(2).encrypt(this.getName()).getBytes();
-                final cryptedUserName : haxe.ds.Vector<Int> = new WeakCrypt(3).encrypt(this.getUserName()).getBytes();
-                final cryptedPassword : haxe.ds.Vector<Int> = new WeakCrypt(4).encrypt(this.getPassword()).getBytes();
-                final cryptedSchema : haxe.ds.Vector<Int> = new WeakCrypt(5).encrypt(this.getSchema()).getBytes();
-                final cryptedServer : haxe.ds.Vector<Int> = new WeakCrypt(6).encrypt(this.getServer()).getBytes();
-                final cryptedPort : haxe.ds.Vector<Int> = new WeakCrypt(7).encrypt(this.getPort()).getBytes();
+            var jfin_N67289 : Int = 0; var jfinExc_N67289 : Dynamic = null;
+            do {
+                try {
+                {
+                final cryptedJdbcDriver : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(1).encrypt(this.getJdbcDriver()));
+                final cryptedName : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(2).encrypt(this.getName()));
+                final cryptedUserName : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(3).encrypt(this.getUserName()));
+                final cryptedPassword : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(4).encrypt(this.getPassword()));
+                final cryptedSchema : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(5).encrypt(this.getSchema()));
+                final cryptedServer : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(6).encrypt(this.getServer()));
+                final cryptedPort : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(7).encrypt(this.getPort()));
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedJdbcDriver));
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedName));
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName));
@@ -86,10 +94,12 @@ class DbInitInfo extends DbConnectionInfo {
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPort));
                 this.hasRead = false;
             }
-            // Java finally: Haxe has no finally so this always runs after the try
+                } catch (jfinx_N67289 : Dynamic) { jfin_N67289 = 1; jfinExc_N67289 = jfinx_N67289; }
+            } while (false);
             {
                 StreamUtil.getInstance().close(dataOutputStream);
             }
+            if (jfin_N67289 == 1) throw jfinExc_N67289;
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 PreLogUtil.putOE("Failed Write: " + Std.string(FILEABPATH), this, "write", e);
@@ -105,14 +115,17 @@ class DbInitInfo extends DbConnectionInfo {
             if (file.isFile()) {
                 final iFile : AbFileInputStream = AbFileInputStream.createFromAbFile(file);
                 final iData : AbDataInputStream = new AbDataInputStream(iFile);
-                try {
-                    final decryptedJdbcDriver : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedName : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedUserName : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedPassword : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedSchema : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedServer : String = DatabaseEncoder.decode(iData.readUTF());
-                    final decryptedPort : String = DatabaseEncoder.decode(iData.readUTF());
+                var jfin_N68969 : Int = 0; var jfinExc_N68969 : Dynamic = null;
+                do {
+                    try {
+                    {
+                    final decryptedJdbcDriver : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedName : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedUserName : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedPassword : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedSchema : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedServer : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                    final decryptedPort : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
                     this.setJdbcDriver(new WeakCrypt(1).decrypt(decryptedJdbcDriver));
                     this.setName(new WeakCrypt(2).decrypt(decryptedName));
                     this.setUserName(new WeakCrypt(3).decrypt(decryptedUserName));
@@ -122,10 +135,12 @@ class DbInitInfo extends DbConnectionInfo {
                     this.setPort(new WeakCrypt(7).decrypt(decryptedPort));
                     final stringUtil : StringUtil = StringUtil.getInstance();
                 }
-                // Java finally: Haxe has no finally so this always runs after the try
+                    } catch (jfinx_N68969 : Dynamic) { jfin_N68969 = 1; jfinExc_N68969 = jfinx_N68969; }
+                } while (false);
                 {
                     StreamUtil.getInstance().close(iData);
                 }
+                if (jfin_N68969 == 1) throw jfinExc_N68969;
             } else {
                 this.hasRead = false;
                 if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {

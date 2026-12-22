@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.order;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -24,7 +24,9 @@ import org.allbinary.business.user.commerce.inventory.order.OrderHistory;
 import org.allbinary.data.tables.BasicDataTableInterface;
 
 interface OrderHistoryEntityInterface extends BasicDataTableInterface {
-    function insert(userName : String, order : Order) : Void;
+    function insert(...args : Dynamic) : Dynamic;
+
+    function insert_String_Order(userName : String, order : Order) : Void;
 
     function setStatus(orderId : String, status : String) : Void;
 
@@ -33,17 +35,19 @@ interface OrderHistoryEntityInterface extends BasicDataTableInterface {
     // throws Exception
     function getStoreOrders(storeFrontInterface : StoreFrontInterface) : BasicArrayList;
 
-    // throws Exception
-    function getOrders(userName : String) : BasicArrayList;
+    function getOrders(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function getOrders(status : String, fromDate : String, toDate : String) : BasicArrayList;
+    function getOrders_String(userName : String) : BasicArrayList;
+
+    // throws Exception
+    function getOrders_String_String_String(status : String, fromDate : String, toDate : String) : BasicArrayList;
 
     // throws Exception
     function getOrder(id : String) : OrderHistory;
 
     // throws Exception
-    function update(whereHashMap : HashMap, orderHashMap : HashMap) : Void;
+    function update(whereHashMap : HashMap<Dynamic, Dynamic>, orderHashMap : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

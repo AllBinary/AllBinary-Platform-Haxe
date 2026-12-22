@@ -32,8 +32,11 @@ class StupidTimer {
                 PreLogUtil.put(Std.string(new StringMaker().append(WAITING_FOR).appendint(index)), this, this.commonStrings.VISIT);
             }
             index++;
-            // synchronized (this)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN66608 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN66608 { ::jre::lang::JavaMonitor lock; ~JScopeN66608() { lock->leave(); } } jscopeN66608{ {0} }', jmonitorN66608);
+        #end
                 this.threadObjectUtil.waitObjectFor(this, 1800);
             }
             if (timeDelayHelper.isTimeTNT()) {
@@ -50,8 +53,11 @@ class StupidTimer {
 
     // throws Exception
     public function stopWaiting() : Void {
-        // synchronized (this)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN67072 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN67072 { ::jre::lang::JavaMonitor lock; ~JScopeN67072() { lock->leave(); } } jscopeN67072{ {0} }', jmonitorN67072);
+        #end
             this.threadObjectUtil.notifyObject(this);
         }
     }

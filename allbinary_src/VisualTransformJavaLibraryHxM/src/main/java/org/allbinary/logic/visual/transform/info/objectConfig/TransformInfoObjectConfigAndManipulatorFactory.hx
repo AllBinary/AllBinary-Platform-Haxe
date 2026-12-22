@@ -23,25 +23,68 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObjectConfigAndManipulatorFactoryBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransformInfoObjectConfigAndManipulatorFactory = new TransformInfoObjectConfigAndManipulatorFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformInfoObjectConfigAndManipulatorFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instance : TransformInfoObjectConfigAndManipulatorFactory;
+    private static function get_instance() : TransformInfoObjectConfigAndManipulatorFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformInfoObjectConfigAndManipulatorFactory
+    #else
+    private static final instance : TransformInfoObjectConfigAndManipulatorFactory = new TransformInfoObjectConfigAndManipulatorFactory()
+    #end
+    ;
     public static function getInstance() : TransformInfoObjectConfigAndManipulatorFactory {
         return TransformInfoObjectConfigAndManipulatorFactory.instance;
     }
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+    }
+
+    public override function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface) && Std.isOfType(args[2], AbPath)) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(args[0], args[1], args[2]);
+        }
+        if (args.length == 2 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface)) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface(args[0], args[1]);
+        }
+        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface) && Std.isOfType(args[2], Document)) {
+            return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_Document(args[0], args[1], args[2]);
+        }
+        return super.getInstanceFor(...args);
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
+    public override function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, objectConfigFileAbPath : AbPath) : TransformInfoObjectConfigInterface {
         try {
             var data : String = new CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(objectConfigFileAbPath);
-            return this.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data));
+            return this.getInstanceFor(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data));
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Could Not Load Object Config", getInstance(), this.commonStrings.GET_INSTANCE, e);
             }
             throw e;
@@ -49,7 +92,7 @@ class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObject
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface {
+    public override function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigInterface {
         try {
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             if (transformInfoInterface != null && !stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())) {
@@ -62,7 +105,7 @@ class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObject
             if (transformInfoInterface != null) {
                 error = error + transformInfoInterface.getName();
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, getInstance(), commonStrings.GET_INSTANCE, e);
             }
             throw e;
@@ -70,7 +113,7 @@ class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObject
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface {
+    public override function getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_Document(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) : TransformInfoObjectConfigInterface {
         try {
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             if (transformInfoInterface != null && !stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())) {
@@ -83,7 +126,7 @@ class TransformInfoObjectConfigAndManipulatorFactory extends TransformInfoObject
             if (transformInfoInterface != null) {
                 error = error + transformInfoInterface.getName();
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, getInstance(), "getInstance(document)", e);
             }
             throw e;

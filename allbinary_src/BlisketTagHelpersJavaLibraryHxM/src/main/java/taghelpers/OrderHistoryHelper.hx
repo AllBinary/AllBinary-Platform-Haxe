@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 //import javax.servlet.jsp.PageContext;
 import admin.taghelpers.TagHelper;
@@ -32,12 +32,14 @@ import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntit
 import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface;
 import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderHistoryHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var weblisketSession : WeblisketSession = null;
     private var storeFrontInterface : StoreFrontInterface = null;
-    private final propertiesHashMap : HashMap;
+    private final propertiesHashMap : HashMap<Dynamic, Dynamic>;
     private final pageContext : PageContext;
     private final request : HttpServletRequest;
     private var streetAddress : StreetAddress = null;
@@ -45,8 +47,9 @@ class OrderHistoryHelper extends TagHelper {
     private var groupId : String = null;
     private var status : String = null;
     private var newStatus : String;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.propertiesHashMap = propertiesHashMap;
         this.pageContext = pageContext;
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
@@ -84,13 +87,13 @@ class OrderHistoryHelper extends TagHelper {
                 orderHistoryEntityInterface.setStatus(this.id, this.newStatus);
                 return "Order " + this.id + " has been cancelled.<br/>";
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "setOrderStatus()");
             }
             return "Error Setting Order Status";
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set order status";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e);
             }
             return error + "<br/>" + "Exception: " + e + "<br/>";

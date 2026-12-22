@@ -18,8 +18,10 @@ package org.allbinary.business.category.properties.root;
 import org.allbinary.logic.io.path.AbPath;
 
 interface RootCategoryPropertiesInterface {
+    function setRootFilePath(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function setRootFilePath(value : AbPath) : Void;
+    function setRootFilePath_AbPath(value : AbPath) : Void;
 
     // throws Exception
     function getRootFilePath() : AbPath;

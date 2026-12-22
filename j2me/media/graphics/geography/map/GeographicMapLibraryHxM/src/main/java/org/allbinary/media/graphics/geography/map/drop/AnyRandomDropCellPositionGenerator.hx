@@ -27,8 +27,8 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 
 class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
-    public final list : BasicArrayList = new BasicArrayListD();
-    public var geographicMapInterface : Any = NullUtil.getInstance().NULL_OBJECT;
+    public final list : BasicArrayList;
+    public var geographicMapInterface : Any;
     // throws Exception
     public override function update(allBinaryGameLayerManager : AllBinaryGameLayerManager, geographicMapInterface : BasicGeographicMap) : Void {
         this.geographicMapInterface = geographicMapInterface;
@@ -58,6 +58,8 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
 
     public function new() {
         super();
+        this.list = new BasicArrayListD();
+        this.geographicMapInterface = NullUtil.getInstance().NULL_OBJECT;
     }
 }
 

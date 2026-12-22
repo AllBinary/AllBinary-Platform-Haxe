@@ -47,10 +47,13 @@ class LicenseServerInitFileUtil {
 
     private function write() : Void {
         var fileOutputStream : OutputStream = this.NULL_OUTPUT_STREAM;
-        try {
+        var jfin_N66496 : Int = 0; var jfinExc_N66496 : Dynamic = null;
+        do {
+            try {
+            try {
             final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
             final filePath : String = LicenseInitInfoUtil.getInstance().INITFILENAME;
-            final inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(filePath);
+            final inputStream : InputStream = resourceUtil.getResourceAsStream(filePath);
             this.logUtil.putF("Writing Default License File", this, this.commonStrings.INIT);
             final fileStreamFactory : FileStreamFactory = FileStreamFactory.getInstance();
             fileOutputStream = fileStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath);
@@ -69,10 +72,12 @@ class LicenseServerInitFileUtil {
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e);
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66496 : Dynamic) { jfin_N66496 = 1; jfinExc_N66496 = jfinx_N66496; }
+        } while (false);
         {
             StreamUtil.getInstance().close(fileOutputStream);
         }
+        if (jfin_N66496 == 1) throw jfinExc_N66496;
     }
 
     public function new() {

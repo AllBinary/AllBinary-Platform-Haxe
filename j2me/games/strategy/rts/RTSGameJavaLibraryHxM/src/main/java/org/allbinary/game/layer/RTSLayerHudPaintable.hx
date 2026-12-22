@@ -23,19 +23,48 @@ import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
 import org.allbinary.game.part.weapon.BasicWeaponPart;
 import org.allbinary.graphics.font.UpdateMyFontInterface;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFontInterface {
-    private static final instance : RTSLayerHudPaintable = new RTSLayerHudPaintable();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new RTSLayerHudPaintable();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : RTSLayerHudPaintable;
+    private static function get_instance() : RTSLayerHudPaintable { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : RTSLayerHudPaintable
+    #else
+    private static final instance : RTSLayerHudPaintable = new RTSLayerHudPaintable()
+    #end
+    ;
     public static function getInstance() : RTSLayerHudPaintable {
         return RTSLayerHudPaintable.instance;
     }
 
-    private var weaponProperties : haxe.ds.Vector<String> = StringUtil.getInstance().getArrayInstance();
-    private var rtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    private var weaponProperties : haxe.ds.Vector<String>;
+    private var rtsLayer : CollidableDestroyableDamageableLayer;
     public var costY : Int = 0;
     public var costY1 : Int = 0;
     private var fontHeight : Int = 0;
     public function new() {
         super();
+        this.weaponProperties = StringUtil.getInstance().getArrayInstance();
+        this.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
     }
 
     public override function updateMeasurement(graphics : Graphics) : Void {

@@ -39,7 +39,7 @@ class NoHighScoresFactory extends HighScoresBase {
     }
     #end
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     #if cpp
     private static var jvalue_instance : NoHighScoresFactory;
     private static function get_instance() : NoHighScoresFactory { ensureJavaStaticFields(); return jvalue_instance; }
@@ -52,9 +52,11 @@ class NoHighScoresFactory extends HighScoresBase {
         return NoHighScoresFactory.instance;
     }
 
-    public final NO_HIGH_SCORES : haxe.ds.Vector<HighScores> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
+    public final NO_HIGH_SCORES : haxe.ds.Vector<HighScores>;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.NO_HIGH_SCORES = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
     }
 
     public override function fetchHighScores(gameInfo : GameInfo, highScoresResultsListener : HighScoresResultsListener) : Void {

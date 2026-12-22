@@ -22,9 +22,10 @@ import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
 class DelayedConstantVelocityMovement extends BasicConstantVelocityMovement {
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(60);
+    private final timeDelayHelper : TimeDelayHelper;
     public function new(basicDecimal : BasicDecimal, velocityProperties : BasicVelocityProperties) {
         super(basicDecimal, velocityProperties);
+        this.timeDelayHelper = new TimeDelayHelper(60);
     }
 
     public override function init(speedBasicDecimal : BasicDecimal, angle : Int, otherAngle : Int) : Void {

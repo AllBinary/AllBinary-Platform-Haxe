@@ -28,7 +28,7 @@ class NullServiceReference {
     }
 
     public function compareTo(o : Any) : Int {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

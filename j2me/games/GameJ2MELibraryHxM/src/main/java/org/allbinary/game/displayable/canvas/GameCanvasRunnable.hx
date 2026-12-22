@@ -22,15 +22,18 @@ import org.allbinary.time.GameTickTimeDelayHelper;
 import org.allbinary.time.GameTickTimeDelayHelperFactory;
 
 class GameCanvasRunnable extends GameRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final gameTickDisplayInfoSingleton : GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
+    public final logUtil : LogUtil;
+    private final gameTickDisplayInfoSingleton : GameTickDisplayInfoSingleton;
     private final allBinaryGameCanvas : AllBinaryGameCanvas;
     public function new(allBinaryGameCanvas : AllBinaryGameCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
+        this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
 
-    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper;
     public override function run() : Void {
         try {
             this.allBinaryGameCanvas.getLoopTimeHelperP().setStartTime(this.gameTickTimeDelayHelper.setStartTime());

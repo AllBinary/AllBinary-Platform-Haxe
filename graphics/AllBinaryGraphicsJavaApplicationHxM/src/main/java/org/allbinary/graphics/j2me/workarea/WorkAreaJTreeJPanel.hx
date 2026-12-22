@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea;
 
-//import javax.swing.*;
+//import javax.swing.JTree;
 //import javax.swing.tree.DefaultMutableTreeNode;
 //import javax.swing.tree.MutableTreeNode;
 //import javax.swing.tree.TreePath;
@@ -30,15 +30,26 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
+//import java.awt.GridLayout;
+//import java.awt.event.MouseAdapter;
+//import java.awt.event.MouseEvent;
+//import javax.swing.JMenuItem;
+//import javax.swing.JPanel;
+//import javax.swing.JPopupMenu;
+//import javax.swing.JScrollPane;
+//import javax.swing.event.PopupMenuEvent;
+//import javax.swing.event.PopupMenuListener;
 
-class WorkAreaJTreeJPanel extends javax.swing.JPanel {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+@:allow(org.allbinary.graphics.j2me.workarea) class WorkAreaJTreeJPanel extends JPanel {
+    public final logUtil : LogUtil;
+    private final commonStrings : CommonStrings;
     private var rootTreeNode : DefaultMutableTreeNode;
     private var workAreaJTree : JTree = null;
     private var highlightedBasicArrayList : BasicArrayList;
     public function new(workAreaName : String) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
         this.initComponents();
         this.rootTreeNode = new DefaultMutableTreeNode(workAreaName);
         this.workAreaPropertiesJPanel.removeAll();
@@ -52,17 +63,22 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
 
     public function updateTree() : Void {
         this.workAreaJTree = new JTree(this.rootTreeNode);
-        this.workAreaJTree.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                workAreaJTreeMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.workAreaJTree.addMouseListener(new WorkAreaJTreeJPanel_Anon_updateTree_1(this));
         this.workAreaPropertiesJPanel.removeAll();
         this.workAreaPropertiesJPanel.add(this.workAreaJTree);
     }
 
-    public function getNode(treePathArray : haxe.ds.Vector<TreePath>) : BasicArrayList {
+    public function getNode(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && (args[0] == null || jre.lang.JavaObject.isArray(args[0]))) {
+            return this.getNode_TreePathArray(args[0]);
+        }
+        if (args.length == 1) {
+            return this.getNode_TreePath(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getNode");
+    }
+
+    public function getNode_TreePathArray(treePathArray : haxe.ds.Vector<TreePath>) : BasicArrayList {
         var basicArrayList : BasicArrayList = new BasicArrayListD();
         if (treePathArray != null) {
             for (index in 0...treePathArray.length) {
@@ -72,7 +88,7 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         return basicArrayList;
     }
 
-    public function getNode(treePath : TreePath) : DefaultMutableTreeNode {
+    public function getNode_TreePath(treePath : TreePath) : DefaultMutableTreeNode {
         if (treePath != null) {
             var obj : haxe.ds.Vector<Any> = treePath.getPath();
             if (obj != null) {
@@ -124,8 +140,20 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         parent.remove(node);
     }
 
+    private function copy(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.copy_();
+            return null;
+        }
+        if (args.length == 1) {
+            this.copy_TreePath(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: copy");
+    }
+
     // throws Exception
-    private function copy() : Void {
+    private function copy_() : Void {
         var treePath : TreePath = this.workAreaJTree.getSelectionPath();
         this.copy(treePath);
         this.updateTree();
@@ -134,7 +162,7 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
     }
 
     // throws Exception
-    private function copy(treePath : TreePath) : Void {
+    private function copy_TreePath(treePath : TreePath) : Void {
         var node : DefaultMutableTreeNode = this.getNode(treePath);
         if (node != null) {
             if (Std.isOfType(node.getUserObject(), CanvasTreeLabel)) {
@@ -161,72 +189,52 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         return this.rootTreeNode;
     }
 
-    public function expand() : Void {
+    public function expand(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.expand_();
+            return null;
+        }
+        if (args.length == 1) {
+            this.expand_TreePath(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: expand");
+    }
+
+    public function expand_() : Void {
         this.workAreaJTree.expandRow(0);
         this.workAreaJTree.expandRow(1);
     }
 
-    public function expand(treePath : TreePath) : Void {
+    public function expand_TreePath(treePath : TreePath) : Void {
         this.workAreaJTree.expandPath(treePath);
     }
 
     private function initComponents() : Void {
-        itemJPopupMenu = new javax.swing.JPopupMenu();
-        this.deleteJMenuItem = new javax.swing.JMenuItem();
-        this.copyJMenuItem = new javax.swing.JMenuItem();
-        this.rotateJMenuItem = new javax.swing.JMenuItem();
-        this.itemJScrollPane1 = new javax.swing.JScrollPane();
-        this.workAreaPropertiesJPanel = new javax.swing.JPanel();
-        itemJPopupMenu.addPopupMenuListener(/* anonymous class body:
-            public function popupMenuCanceled(evt : javax.swing.event.PopupMenuEvent) : Void {
-            }
-
-            public function popupMenuWillBecomeInvisible(evt : javax.swing.event.PopupMenuEvent) : Void {
-                itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
-            }
-
-            public function popupMenuWillBecomeVisible(evt : javax.swing.event.PopupMenuEvent) : Void {
-                itemJPopupMenuPopupMenuWillBecomeVisible(evt);
-            }
-
-*/ new javax.swing.event.PopupMenuListener());
+        itemJPopupMenu = new JPopupMenu();
+        this.deleteJMenuItem = new JMenuItem();
+        this.copyJMenuItem = new JMenuItem();
+        this.rotateJMenuItem = new JMenuItem();
+        this.itemJScrollPane1 = new JScrollPane();
+        this.workAreaPropertiesJPanel = new JPanel();
+        itemJPopupMenu.addPopupMenuListener(new WAJTJP_Anon_initComponents_1_0d5tmpm(this));
         this.deleteJMenuItem.setText("Delete");
-        this.deleteJMenuItem.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                deleteJMenuItemMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.deleteJMenuItem.addMouseListener(new WAJTJP_Anon_initComponents_2_1elyfls(this));
         this.itemJPopupMenu.add(this.deleteJMenuItem);
         this.copyJMenuItem.setText("Copy");
-        this.copyJMenuItem.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                copyJMenuItemMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.copyJMenuItem.addMouseListener(new WAJTJP_Anon_initComponents_3_1hnn7di(this));
         this.itemJPopupMenu.add(this.copyJMenuItem);
         this.rotateJMenuItem.setText("Rotate 45*");
-        this.rotateJMenuItem.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                rotateJMenuItemMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.rotateJMenuItem.addMouseListener(new WAJTJP_Anon_initComponents_4_0qd50ad(this));
         this.itemJPopupMenu.add(this.rotateJMenuItem);
-        setLayout(new java.awt.GridLayout(1, 1));
-        this.workAreaPropertiesJPanel.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                workAreaPropertiesJPanelMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
-        this.workAreaPropertiesJPanel.setLayout(new java.awt.GridLayout(1, 0));
+        setLayout(new GridLayout(1, 1));
+        this.workAreaPropertiesJPanel.addMouseListener(new WAJTJP_Anon_initComponents_5_0b3n19f(this));
+        this.workAreaPropertiesJPanel.setLayout(new GridLayout(1, 0));
         this.itemJScrollPane1.setViewportView(this.workAreaPropertiesJPanel);
         add(this.itemJScrollPane1);
     }
 
-    private function rotateJMenuItemMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function rotateJMenuItemMousePressed(evt : MouseEvent) : Void {
         try {
             var treePath : TreePath = this.workAreaJTree.getSelectionPath();
             this.rotate(treePath, 45);
@@ -238,7 +246,7 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         }
     }
 
-    private function workAreaJTreeMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function workAreaJTreeMousePressed(evt : MouseEvent) : Void {
         try {
             var selectedTreePathArray : haxe.ds.Vector<TreePath> = this.workAreaJTree.getSelectionPaths();
             var list : BasicArrayList = this.getNode(selectedTreePathArray);
@@ -270,13 +278,13 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         }
     }
 
-    private function itemJPopupMenuPopupMenuWillBecomeInvisible(evt : javax.swing.event.PopupMenuEvent) : Void {
+    private function itemJPopupMenuPopupMenuWillBecomeInvisible(evt : PopupMenuEvent) : Void {
     }
 
-    private function itemJPopupMenuPopupMenuWillBecomeVisible(evt : javax.swing.event.PopupMenuEvent) : Void {
+    private function itemJPopupMenuPopupMenuWillBecomeVisible(evt : PopupMenuEvent) : Void {
     }
 
-    private function copyJMenuItemMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function copyJMenuItemMousePressed(evt : MouseEvent) : Void {
         try {
             this.copy();
         } catch (e : haxe.Exception) {
@@ -284,7 +292,7 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         }
     }
 
-    private function deleteJMenuItemMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function deleteJMenuItemMousePressed(evt : MouseEvent) : Void {
         try {
             var selectedTreePathArray : haxe.ds.Vector<TreePath> = this.workAreaJTree.getSelectionPaths();
             for (index in 0...selectedTreePathArray.length) {
@@ -299,14 +307,14 @@ class WorkAreaJTreeJPanel extends javax.swing.JPanel {
         }
     }
 
-    private function workAreaPropertiesJPanelMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function workAreaPropertiesJPanelMousePressed(evt : MouseEvent) : Void {
     }
 
-    private var copyJMenuItem : javax.swing.JMenuItem = null;
-    private var deleteJMenuItem : javax.swing.JMenuItem = null;
-    private var itemJPopupMenu : javax.swing.JPopupMenu = null;
-    private var itemJScrollPane1 : javax.swing.JScrollPane = null;
-    private var rotateJMenuItem : javax.swing.JMenuItem = null;
-    private var workAreaPropertiesJPanel : javax.swing.JPanel = null;
+    private var copyJMenuItem : JMenuItem = null;
+    private var deleteJMenuItem : JMenuItem = null;
+    private var itemJPopupMenu : JPopupMenu = null;
+    private var itemJScrollPane1 : JScrollPane = null;
+    private var rotateJMenuItem : JMenuItem = null;
+    private var workAreaPropertiesJPanel : JPanel = null;
 }
 

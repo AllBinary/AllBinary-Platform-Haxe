@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.sort;
 
-//import java.util.Comparator;
+import jre.util.Comparator;
 
-class StringComparator implements Comparator {
+class StringComparator implements Comparator<Any> {
     public function new() {
     }
 

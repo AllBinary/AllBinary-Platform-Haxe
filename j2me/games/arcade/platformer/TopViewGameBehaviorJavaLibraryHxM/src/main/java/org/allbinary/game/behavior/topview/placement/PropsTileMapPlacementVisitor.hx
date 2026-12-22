@@ -22,8 +22,8 @@ import org.mapeditor.core.TileLayer;
 import org.mapeditor.core.TiledMap;
 
 class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final randomFactory : MyRandomFactory = MyRandomFactory.getInstance();
+    public final logUtil : LogUtil;
+    private final randomFactory : MyRandomFactory;
     public override function visit(lastMap : TiledMap, mapData : haxe.ds.Vector<haxe.ds.Vector<Int>>) : Void {
         final layerIndex : Int = 0;
         final tileLayer : TileLayer = ((cast lastMap.getLayer(layerIndex) : TileLayer));
@@ -112,6 +112,8 @@ class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.randomFactory = MyRandomFactory.getInstance();
     }
 }
 

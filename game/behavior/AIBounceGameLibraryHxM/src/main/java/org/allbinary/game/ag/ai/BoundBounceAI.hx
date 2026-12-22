@@ -25,11 +25,12 @@ import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.layer.AllBinaryLayerManager;
 
 class BoundBounceAI extends BasicAI {
-    public var currentRelativeAngle : Int = 0;
+    public var currentRelativeAngle : Int;
     private var layerBounds : LayerBounds;
     private var boundsVisitorInterface : BoundsVisitorInterface;
     public function new(ownerLayerInterface : AllBinaryLayer, gameInput : GameInput, layerBounds : LayerBounds, boundsVisitorInterface : BoundsVisitorInterface) {
         super(ownerLayerInterface, gameInput);
+        this.currentRelativeAngle = 0;
         this.layerBounds = layerBounds;
         this.boundsVisitorInterface = boundsVisitorInterface;
     }

@@ -18,6 +18,7 @@ package org.allbinary.business.init;
 
 class InitException extends jre.lang.JavaException {
     public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InitException);
         if (args.length == 0) {
             super();
             this._newInitException0();

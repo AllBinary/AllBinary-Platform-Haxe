@@ -28,9 +28,11 @@ interface OrderItemsEntityInterface extends BasicDataTableInterface {
 
     function getBasketReview(orderId : String) : BasketReview;
 
-    function insert(userName : String, order : OrderInterface) : Void;
+    function insert(...args : Dynamic) : Dynamic;
 
-    function insert(values : BasicArrayList) : Void;
+    function insert_String_OrderInterface(userName : String, order : OrderInterface) : Void;
+
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
 
 }
 

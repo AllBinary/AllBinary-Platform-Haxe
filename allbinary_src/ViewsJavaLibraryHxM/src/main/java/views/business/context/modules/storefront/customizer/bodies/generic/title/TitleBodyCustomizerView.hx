@@ -29,12 +29,15 @@ import org.apache.commons.lang3.StringEscapeUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TitleBodyCustomizerView extends HttpStoreComponentView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_TitleBodyCustomizerView : LogUtil;
     public var titleBody : TitleBodyValidation = null;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_TitleBodyCustomizerView = LogUtil.getInstance();
     }
 
     // throws Exception
@@ -54,14 +57,14 @@ class TitleBodyCustomizerView extends HttpStoreComponentView implements DomNodeI
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             var success : String = XmlDocumentHelper.toString(this.getDoc());
             var result : String = new StoreTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
             return StringEscapeUtils.unescapeHtml3(result);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_TitleBodyCustomizerView.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

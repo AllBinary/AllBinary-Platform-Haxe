@@ -25,12 +25,13 @@ class HtmlRow extends HtmlTag {
     private final END : String = ">";
     private final START : String = "<tr ";
     private final ENDTAG : String = "</tr>";
-    private var numberOfColumns : Int = 0;
+    private var numberOfColumns : Int;
     private var before : String;
     private var after : String;
     private var htmlCellsVector : BasicArrayList;
     public function new(before : String, after : String) {
         super();
+        this.numberOfColumns = 0;
         this.before = before;
         this.after = after;
         this.htmlCellsVector = new BasicArrayListD();

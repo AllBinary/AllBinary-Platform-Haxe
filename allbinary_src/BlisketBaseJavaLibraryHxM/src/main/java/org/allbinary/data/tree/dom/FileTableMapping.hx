@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tree.dom;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.TableMappingInterface;
@@ -36,8 +36,15 @@ class FileTableMapping implements TableMappingInterface {
         return (cast this.file.getPath() : Any);
     }
 
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
     // throws Exception
-    public function toVector() : BasicArrayList {
+    public function toVector_() : BasicArrayList {
         final filePropertyVector : BasicArrayList = new BasicArrayListD();
         filePropertyVector.add(this.file.getAbsolutePath());
         filePropertyVector.add(this.file.getCanonicalPath());
@@ -47,9 +54,16 @@ class FileTableMapping implements TableMappingInterface {
         return filePropertyVector;
     }
 
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
     // throws Exception
-    public function toHashMap() : HashMap {
-        final filePropertyHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        final filePropertyHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final pathData : AbPathData = AbPathData.getInstance();
         final pathUtil : PathUtil = PathUtil.getInstance();
         final rootFileName : String = pathData.getNameFromPath(pathUtil.getWithoutExtension(this.file.getPath()));

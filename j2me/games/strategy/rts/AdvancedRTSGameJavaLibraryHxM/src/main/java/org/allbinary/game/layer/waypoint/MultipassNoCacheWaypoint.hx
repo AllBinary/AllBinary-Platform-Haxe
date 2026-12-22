@@ -41,10 +41,11 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
 class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventListenerInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public final ownerLayer : PathFindingLayerInterface;
     public function new(ownerLayer : PathFindingLayerInterface, sound : Sound) {
         super(sound);
+        this.logUtil = LogUtil.getInstance();
         this.ownerLayer = ownerLayer;
     }
 

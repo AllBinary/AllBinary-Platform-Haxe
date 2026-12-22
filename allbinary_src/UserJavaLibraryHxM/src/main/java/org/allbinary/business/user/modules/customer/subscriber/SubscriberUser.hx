@@ -15,34 +15,44 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.customer.subscriber;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.modules.User;
 import org.allbinary.business.user.subscription.Subscription;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 
 class SubscriberUser extends User {
     private var subscription : Subscription;
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(SubscriberUser);
+        if (args.length == 0) {
+            super();
+            this._newSubscriberUser0();
+        }
+        else if (args.length == 1) {
+            final userHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super(userHashMap);
+            this._newSubscriberUser1(userHashMap);
+        }
+    }
+
+    private function _newSubscriberUser0() : Void {
         this.subscription = new Subscription();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userHashMap : HashMap) {
-        super(userHashMap);
+    private function _newSubscriberUser1(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.subscription = new Subscription();
     }
 
-    public function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
         super.validateSession(weblisketSession);
         this.updateSession(weblisketSession);
     }
 
-    public function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
         weblisketSession.setStoreName(this.getPermissions());
     }
 
-    public function isSessionValid() : Null<Bool> {
+    public override function isSessionValid() : Null<Bool> {
         return this.subscription.isSubscribed();
     }
 

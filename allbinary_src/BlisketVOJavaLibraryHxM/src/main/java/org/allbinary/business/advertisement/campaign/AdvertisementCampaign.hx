@@ -15,14 +15,14 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.advertisement.campaign;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.DynamicObjectData;
 import org.allbinary.business.advertisement.AdvertisementsInterface;
 import org.allbinary.business.advertisement.search.AdvertisementSearchInterface;
 
 class AdvertisementCampaign implements AdvertisementCampaignInterface {
-    private var hashMap : HashMap;
-    public function new(hashMap : HashMap) {
+    private var hashMap : HashMap<Dynamic, Dynamic>;
+    public function new(hashMap : HashMap<Dynamic, Dynamic>) {
         this.hashMap = hashMap;
     }
 

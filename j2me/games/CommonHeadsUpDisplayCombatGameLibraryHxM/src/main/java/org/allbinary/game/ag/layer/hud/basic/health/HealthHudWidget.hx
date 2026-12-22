@@ -33,9 +33,14 @@ class HealthHudWidget extends BasicHud implements PaintableInterface implements 
     public var healthInterface : Health;
     public var max : Int = 0;
     private var xArray : haxe.ds.Vector<Int>;
-    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper;
     public function new(animationInterface : Animation, healthInterface : Health, location : Int, direction : Int) {
         super(location, direction, 2, BasicColorFactory.getInstance().WHITE);
+        this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+        this.timeDelayHelper = NoTimeDelayHelper.SINGLETON;
+        this.slowBeatTimeDelayHelper = new TimeDelayHelper(1280);
+        this.mediumBeatTimeDelayHelper = new TimeDelayHelper(640);
+        this.fastBeatTimeDelayHelper = new TimeDelayHelper(320);
         this.animationInterface = animationInterface;
         this.healthInterface = healthInterface;
         this.healthInterface.addListener(this);
@@ -60,10 +65,10 @@ class HealthHudWidget extends BasicHud implements PaintableInterface implements 
         this.update();
     }
 
-    private var timeDelayHelper : TimeDelayHelper = NoTimeDelayHelper.SINGLETON;
-    private final slowBeatTimeDelayHelper : TimeDelayHelper = new TimeDelayHelper(1280);
-    private final mediumBeatTimeDelayHelper : TimeDelayHelper = new TimeDelayHelper(640);
-    private final fastBeatTimeDelayHelper : TimeDelayHelper = new TimeDelayHelper(320);
+    private var timeDelayHelper : TimeDelayHelper;
+    private final slowBeatTimeDelayHelper : TimeDelayHelper;
+    private final mediumBeatTimeDelayHelper : TimeDelayHelper;
+    private final fastBeatTimeDelayHelper : TimeDelayHelper;
     public function onHealthChange() : Void {
         this.max = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(this.healthInterface.getHealth(), this.healthScale)));
         this.timeDelayHelper = NoTimeDelayHelper.SINGLETON;

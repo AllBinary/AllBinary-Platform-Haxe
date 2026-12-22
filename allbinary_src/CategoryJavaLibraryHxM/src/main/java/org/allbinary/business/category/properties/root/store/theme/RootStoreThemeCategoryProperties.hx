@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.properties.root.store.theme;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties;
 import org.allbinary.business.context.modules.storefront.StoreFrontFactory;
@@ -31,27 +31,47 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Node;
 
 class RootStoreThemeCategoryProperties extends RootStoreCategoryProperties {
-    public function new(transformInfoInterface : TransformInfoInterface) {
-        super(transformInfoInterface);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(RootStoreThemeCategoryProperties);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            super(transformInfoInterface);
+            this._newRootStoreThemeCategoryProperties0(transformInfoInterface);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final abPath : AbPath = args[1];
+            super(transformInfoInterface, abPath);
+            this._newRootStoreThemeCategoryProperties1(transformInfoInterface, abPath);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Node" : Std.isOfType(args[1], Node))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final node : Node = args[1];
+            super(transformInfoInterface, node);
+            this._newRootStoreThemeCategoryProperties2(transformInfoInterface, node);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final categoryPropertiesHashMap : HashMap<Dynamic, Dynamic> = args[1];
+            super(transformInfoInterface, categoryPropertiesHashMap);
+            this._newRootStoreThemeCategoryProperties3(transformInfoInterface, categoryPropertiesHashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, abPath : AbPath) {
-        super(transformInfoInterface, abPath);
+    private function _newRootStoreThemeCategoryProperties0(transformInfoInterface : TransformInfoInterface) : Void {
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, node : Node) {
-        super(transformInfoInterface, node);
+    private function _newRootStoreThemeCategoryProperties1(transformInfoInterface : TransformInfoInterface, abPath : AbPath) : Void {
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap) {
-        super(transformInfoInterface, categoryPropertiesHashMap);
+    private function _newRootStoreThemeCategoryProperties2(transformInfoInterface : TransformInfoInterface, node : Node) : Void {
+    }
+
+    private function _newRootStoreThemeCategoryProperties3(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : Void {
     }
 
     // throws Exception
-    public function initPath() : Void {
+    public override function initPath() : Void {
         var transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface = (cast this.transformInfoInterface : TransformInfoHttpStoreInterface);
         var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName());
         var stringBuffer : StringMaker = new StringMaker();

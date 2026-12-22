@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.advertisement.areas;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.advertisement.area.AdvertisementArea;
@@ -29,37 +29,50 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AdvertisementAreasEntity extends AbSqlBean implements AdvertisementAreasEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "advertisements";
+    public final logUtil_AdvertisementAreasEntity : LogUtil;
+    public final tableName_AdvertisementAreasEntity : String = "advertisements";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_AdvertisementAreasEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_AdvertisementAreasEntity);
     }
 
     public function delete(value : String) : Void {
         try {
             super.deleteWhere(EntryData.getInstance().ID, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AdvertisementAreasEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_AdvertisementAreasEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
             }
         }
     }
 
+    public function get(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.get_String(args[0]);
+        }
+        if (args.length == 2) {
+            return this.get_String_String(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: get");
+    }
+
     // throws Exception
-    public function get(storeName : String) : BasicArrayList {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+    public function get_String(storeName : String) : BasicArrayList {
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName);
         var hashMapVector : BasicArrayList = super.getRows(keysAndValues);
         var vector : BasicArrayList = new BasicArrayListD();
         final size : Int = hashMapVector.size();
         for (index in 0...size) {
-            var hashMap : HashMap = (cast hashMapVector.get(index) : HashMap);
+            var hashMap : HashMap<Dynamic, Dynamic> = (cast hashMapVector.get(index) : HashMap<Dynamic, Dynamic>);
             if (hashMap != null) {
                 vector.add((cast new AdvertisementArea(hashMap) : AdvertisementAreaInterface));
             }
@@ -68,11 +81,11 @@ class AdvertisementAreasEntity extends AbSqlBean implements AdvertisementAreasEn
     }
 
     // throws Exception
-    public function get(storeName : String, advertisementAreaName : String) : AdvertisementAreaInterface {
-        var keysAndValues : HashMap = StdUtil.getInstance().createHashMap();
+    public function get_String_String(storeName : String, advertisementAreaName : String) : AdvertisementAreaInterface {
+        var keysAndValues : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName);
         keysAndValues.put(AdvertisementAreaData.getInstance().NAME, advertisementAreaName);
-        var hashMap : HashMap = super.getRow(keysAndValues);
+        var hashMap : HashMap<Dynamic, Dynamic> = super.getRow(keysAndValues);
         if (hashMap != null) {
             return (cast new AdvertisementArea(hashMap) : AdvertisementAreaInterface);
         } else {
@@ -90,21 +103,28 @@ class AdvertisementAreasEntity extends AbSqlBean implements AdvertisementAreasEn
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         var returnStr : String = super.createTable(this.createTableStatement());
         return returnStr;
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(AdvertisementAreaData.getInstance().NAME, (cast updatedValues.get(AdvertisementAreaData.getInstance().NAME) : String), updatedValues);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
-    public override function insert(values : BasicArrayList) : Void {
-        super.insert(values);
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
+        super.insert_BasicArrayList(values);
     }
 
 }

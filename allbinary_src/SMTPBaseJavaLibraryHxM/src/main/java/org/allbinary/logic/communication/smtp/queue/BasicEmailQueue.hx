@@ -19,13 +19,43 @@ package org.allbinary.logic.communication.smtp.queue;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.smtp.EmailInterface;
 import org.allbinary.logic.util.queue.BasicQueue;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : BasicEmailQueue = new BasicEmailQueue();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new BasicEmailQueue();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    public final logUtil : LogUtil;
+    #if cpp
+    private static var jvalue_instance : BasicEmailQueue;
+    private static function get_instance() : BasicEmailQueue { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : BasicEmailQueue
+    #else
+    private static final instance : BasicEmailQueue = new BasicEmailQueue()
+    #end
+    ;
     private static var basicEmailQueue : BasicEmailQueue = null;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 
     // synchronized
@@ -36,21 +66,39 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
         return BasicEmailQueue.basicEmailQueue;
     }
 
+    public override function offer(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], EmailInterface)) {
+            return this.offer_EmailInterface(args[0]);
+        }
+        return super.offer(...args);
+    }
+
     // throws Exception
     // synchronized
-    public function offer(emailInterface : EmailInterface) : Bool {
+    public function offer_EmailInterface(emailInterface : EmailInterface) : Bool {
         this.offer((cast emailInterface : Any));
         this.post(emailInterface);
         return true;
     }
 
+    public override function remove(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], EmailInterface)) {
+            this.remove_EmailInterface(args[0]);
+            return null;
+        }
+        if (args.length == 0) {
+            return this.remove_();
+        }
+        return super.remove(...args);
+    }
+
     // synchronized
-    private function remove(emailInterface : EmailInterface) : Void {
+    private function remove_EmailInterface(emailInterface : EmailInterface) : Void {
         this.remove((cast emailInterface : Any));
     }
 
     // synchronized
-    public function remove() : EmailInterface {
+    public function remove_() : EmailInterface {
         return null;
     }
 
@@ -79,16 +127,16 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
     // synchronized
     private function send(emailInterface : EmailInterface) : Bool {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Sending: " + emailInterface.log(), this, "send");
             }
             Transport.send(emailInterface.getMimeMessage());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email Send Debug: " + emailInterface.getDebugInfo(), this, "send");
             }
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.put("Failed Email Send Debug: " + emailInterface.getDebugInfo(), this, "send", e);
             }
             return false;

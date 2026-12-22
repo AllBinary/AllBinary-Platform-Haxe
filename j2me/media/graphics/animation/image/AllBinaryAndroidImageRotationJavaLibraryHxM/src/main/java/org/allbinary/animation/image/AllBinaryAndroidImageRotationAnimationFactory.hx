@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.animation.Animation;
 import org.allbinary.animation.AnimationBehaviorFactory;
 import org.allbinary.game.configuration.GameConfigurationCentral;
@@ -29,7 +29,7 @@ import org.allbinary.math.AngleInfo;
 class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnimationFactory {
     // throws Exception
     public static function createFactory(image : Image, width : Int, height : Int, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryAndroidImageRotationAnimationFactory {
-        return new AllBinaryAndroidImageRotationAnimationFactory(image, width, height, Std.int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false);
+        return new AllBinaryAndroidImageRotationAnimationFactory(image, width, height, (((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, GameConfigurationCentral.getInstance().getGameControlFidelity())))) << 16) >> 16), animationBehaviorFactory, false);
     }
 
     // throws Exception
@@ -39,14 +39,14 @@ class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnimationFa
 
     // throws Exception
     public static function createFactoryU(image : Image, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryAndroidImageRotationAnimationFactory {
-        final androidImageRotationAnimationFactory : AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), Std.int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false);
+        final androidImageRotationAnimationFactory : AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), (((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, GameConfigurationCentral.getInstance().getGameControlFidelity())))) << 16) >> 16), animationBehaviorFactory, false);
         androidImageRotationAnimationFactory.init(-(image.getWidth() >> 2), -(image.getHeight() >> 2));
         return androidImageRotationAnimationFactory;
     }
 
     // throws Exception
     public static function createFactoryDXYU(image : Image, dx : Int, dy : Int, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryAndroidImageRotationAnimationFactory {
-        final androidImageRotationAnimationFactory : AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), Std.int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity())), animationBehaviorFactory, false);
+        final androidImageRotationAnimationFactory : AllBinaryAndroidImageRotationAnimationFactory = new AllBinaryAndroidImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), (((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, GameConfigurationCentral.getInstance().getGameControlFidelity())))) << 16) >> 16), animationBehaviorFactory, false);
         androidImageRotationAnimationFactory.init(dx, dy);
         return androidImageRotationAnimationFactory;
     }
@@ -84,7 +84,7 @@ class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnimationFa
     }
 
     // throws Exception
-    public override function getInstance(instanceId : Int) : Animation {
+    public override function getInstanceFor(instanceId : Int) : Animation {
         final canvasImage : Image = this.getCanvasImage();
         final scaledImage : Image = this.animationFactoryImageScaleUtil.createImage(canvasImage, this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
         final copyOfScaledImage : Image = ImageCopyUtil.getInstance().createImage(scaledImage);

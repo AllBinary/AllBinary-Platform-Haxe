@@ -20,8 +20,35 @@ import org.allbinary.direction.Direction;
 import org.allbinary.direction.DirectionFactory;
 import org.allbinary.graphics.CellPosition;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicMapDirectionUtil {
-    private static final instance : GeographicMapDirectionUtil = new GeographicMapDirectionUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new GeographicMapDirectionUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : GeographicMapDirectionUtil;
+    private static function get_instance() : GeographicMapDirectionUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : GeographicMapDirectionUtil
+    #else
+    private static final instance : GeographicMapDirectionUtil = new GeographicMapDirectionUtil()
+    #end
+    ;
     public static function getInstance() : GeographicMapDirectionUtil {
         return GeographicMapDirectionUtil.instance;
     }

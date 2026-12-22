@@ -23,11 +23,14 @@ import org.allbinary.layer.PositionInterface;
 import org.allbinary.logic.NullUtil;
 
 class LineAnimation extends Animation implements ColorCompositeInterface implements PositionInterface {
-    private var newLine : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...2) 0])]);
-    private var tempLine : haxe.ds.Vector<haxe.ds.Vector<Int>> = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
-    private var line : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...2) 0])]);
+    private var newLine : haxe.ds.Vector<haxe.ds.Vector<Int>>;
+    private var tempLine : haxe.ds.Vector<haxe.ds.Vector<Int>>;
+    private var line : haxe.ds.Vector<haxe.ds.Vector<Int>>;
     public function new(basicColor : BasicColor) {
         super();
+        this.newLine = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...2) 0])]);
+        this.tempLine = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
+        this.line = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) haxe.ds.Vector.fromArrayCopy([for (index2 in 0...2) 0])]);
         this.setBasicColorP(basicColor);
     }
 

@@ -26,15 +26,19 @@ import org.allbinary.graphics.color.BasicColorFactory;
 import org.allbinary.logic.NullUtil;
 
 class MultiSelectPaintable extends SelectionHudPaintable {
-    private final rootNameList : BasicArrayList = new BasicArrayListD();
-    private var totalCharArray : haxe.ds.Vector<Int> = NullUtil.getInstance().NULL_CHAR_ARRAY;
-    private var rootNamesString : String = StringUtil.getInstance().EMPTY_STRING;
+    private final rootNameList : BasicArrayList;
+    private var totalCharArray : haxe.ds.Vector<Int>;
+    private var rootNamesString : String;
     private final TOTAL : String = "Total Selected: ";
-    private final backgroundColor_MultiSelectPaintable : Int = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
+    private final backgroundColor_MultiSelectPaintable : Int;
     private var totalWidth : Int = 0;
     private var textLine2Y : Int = 0;
     public function new() {
         super();
+        this.rootNameList = new BasicArrayListD();
+        this.totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
+        this.rootNamesString = StringUtil.getInstance().EMPTY_STRING;
+        this.backgroundColor_MultiSelectPaintable = jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().GREY);
     }
 
     public override function updateMeasurement(graphics : Graphics) : Void {
@@ -45,7 +49,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     }
 
     public override function update(...args : Dynamic) : Dynamic {
-        if (args.length == 1) {
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
             this.update_BasicArrayList(args[0]);
             return null;
         }

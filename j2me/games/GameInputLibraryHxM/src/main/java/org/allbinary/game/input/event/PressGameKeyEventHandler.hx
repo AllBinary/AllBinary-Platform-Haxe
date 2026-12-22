@@ -57,9 +57,10 @@ class PressGameKeyEventHandler extends BasicEventHandler {
         return PressGameKeyEventHandler.instance;
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(playerGameInput : PlayerGameInput) : Void {

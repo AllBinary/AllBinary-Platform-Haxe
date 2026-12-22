@@ -21,8 +21,35 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerPartialCellPositionsUtil {
-    private static final instance : LayerPartialCellPositionsUtil = new LayerPartialCellPositionsUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerPartialCellPositionsUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerPartialCellPositionsUtil;
+    private static function get_instance() : LayerPartialCellPositionsUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerPartialCellPositionsUtil
+    #else
+    private static final instance : LayerPartialCellPositionsUtil = new LayerPartialCellPositionsUtil()
+    #end
+    ;
     // throws Exception
     public function getAll(geographicMapInterface : BasicGeographicMap, layerInterface : AllBinaryLayer, reusableList : BasicArrayList) : BasicArrayList {
         reusableList.clear();

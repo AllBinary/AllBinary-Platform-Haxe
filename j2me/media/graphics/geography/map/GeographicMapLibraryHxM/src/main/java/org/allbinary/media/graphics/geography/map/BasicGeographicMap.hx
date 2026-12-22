@@ -23,12 +23,13 @@ import org.allbinary.util.BasicArrayList;
 
 class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInterface {
     public static final NULL_BASIC_GEOGRAPHIC_MAP_ARRAY : haxe.ds.Vector<BasicGeographicMap> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
-    private final mathUtil : MathUtil = MathUtil.getInstance();
+    private final mathUtil : MathUtil;
     private final geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory;
     private final geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface;
     private final geographicMapCellTypeFactory_BasicGeographicMap : GeographicMapCellTypeFactory;
     public function new(id : Null<Int>, name : String, cellTypeIdToGeographicMapCellType : haxe.ds.Vector<Int>, tiledLayer : AllBinaryTiledLayer, foregroundBasicColor : BasicColor, backgroundBasicColor : BasicColor, geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory : GeographicMapCellTypeFactory) {
         super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
+        this.mathUtil = MathUtil.getInstance();
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
         this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstanceFor(this);
         this.geographicMapCellTypeFactory_BasicGeographicMap = geographicMapCellTypeFactory;
@@ -52,33 +53,41 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
 
     // throws Exception
     public function getCellPositionNoThrow(direction : Int, oldGeographicMapCellPosition : GeographicMapCellPosition) : GeographicMapCellPosition {
-        switch (direction) {
-            case switchValue if (switchValue == 0):
+        { var jcase_N66859 : Int = switch (direction) { case 0: 0; case 1: 1; case 2: 2; case 3: 3; default: 4; };
+            do {
+                if (jcase_N66859 <= 0) {
                 if (oldGeographicMapCellPosition.getColumn() - 1 >= 0) {
                     return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
-            case switchValue if (switchValue == 1):
+                }
+                if (jcase_N66859 <= 1) {
                 if (oldGeographicMapCellPosition.getColumn() + 1 < this.getAllBinaryTiledLayer().getColumns()) {
                     return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
-            case switchValue if (switchValue == 2):
+                }
+                if (jcase_N66859 <= 2) {
                 if (oldGeographicMapCellPosition.getRow() - 1 >= 0) {
                     return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1);
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
-            case switchValue if (switchValue == 3):
+                }
+                if (jcase_N66859 <= 3) {
                 if (oldGeographicMapCellPosition.getRow() + 1 < this.getAllBinaryTiledLayer().getRows()) {
                     return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1);
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
-            default:
+                }
+                if (jcase_N66859 <= 4) {
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                }
+            } while (false);
+            throw new jre.lang.IllegalStateException("unreachable");
         }
     }
 

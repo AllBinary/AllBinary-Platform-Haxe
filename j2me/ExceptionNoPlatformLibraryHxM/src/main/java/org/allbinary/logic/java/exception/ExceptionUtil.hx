@@ -17,8 +17,35 @@ package org.allbinary.logic.java.exception;
 
 
 //NoPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ExceptionUtil {
-    private static final instance : ExceptionUtil = new ExceptionUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ExceptionUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ExceptionUtil;
+    private static function get_instance() : ExceptionUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ExceptionUtil
+    #else
+    private static final instance : ExceptionUtil = new ExceptionUtil()
+    #end
+    ;
     public static function getInstance() : ExceptionUtil {
         return ExceptionUtil.instance;
     }
@@ -26,9 +53,9 @@ class ExceptionUtil {
     public function new() {
     }
 
-    public final PRETEND_EXCEPTION : haxe.Exception = new haxe.Exception("Not Really An Exception");
+    public final PRETEND_EXCEPTION : haxe.Exception = new jre.lang.JavaException("Not Really An Exception");
     public function getStackTrace(e : haxe.Exception) : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

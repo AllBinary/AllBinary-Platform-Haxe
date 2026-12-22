@@ -20,19 +20,21 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 
 class HitPointGameObject extends MeteredGameObject implements HitPointGameObjectInterface {
-    private var damaged : Bool = false;
-    private var closeDeath : Bool = false;
+    private var damaged : Bool;
+    private var closeDeath : Bool;
     private final HP_LABEL : String = "HP: ";
     private final IS_DAMAGED_LABEL : String = "isDamaged: ";
     private final IS_CLOSE_DEATH_LABEL : String = "isCloseDeath: ";
     public function new(bufferedImage : haxe.ds.Vector<BufferedImage>, minX : Null<Int>, maxX : Null<Int>, y : Null<Int>) {
         super(bufferedImage, minX, maxX, y);
-        if (this.getRatios()[bufferedImage.length - 1] < 1.0) {
+        this.damaged = false;
+        this.closeDeath = false;
+        if (jre.lang.JavaObject.doubleValue(this.getRatios()[bufferedImage.length - 1]) < 1.0) {
             this.setDamaged(true);
         } else {
             this.setDamaged(false);
         }
-        if (this.getRatios()[bufferedImage.length - 1] > 0.25) {
+        if (jre.lang.JavaObject.doubleValue(this.getRatios()[bufferedImage.length - 1]) > 0.25) {
             this.closeDeath = false;
         } else {
             this.closeDeath = true;
@@ -40,7 +42,7 @@ class HitPointGameObject extends MeteredGameObject implements HitPointGameObject
     }
 
     public function isMoreThan(aFloat : Float) : Bool {
-        if (this.getRatios()[this.getRatios().length - 1] > aFloat) {
+        if (jre.lang.JavaObject.doubleValue(this.getRatios()[this.getRatios().length - 1]) > aFloat) {
             return true;
         } else {
             return false;
@@ -63,7 +65,7 @@ class HitPointGameObject extends MeteredGameObject implements HitPointGameObject
         this.damaged = damaged;
     }
 
-    public function toString() : String {
+    public override function toString() : String {
         final commonSeps : CommonSeps = CommonSeps.getInstance();
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.HP_LABEL);
@@ -74,7 +76,7 @@ class HitPointGameObject extends MeteredGameObject implements HitPointGameObject
         stringBuffer.append(commonSeps.NEW_LINE);
         stringBuffer.append(this.IS_CLOSE_DEATH_LABEL);
         stringBuffer.appendboolean(this.isCloseDeath());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

@@ -19,14 +19,16 @@ import org.allbinary.layer.event.LayerManagerEvent;
 import org.allbinary.layer.event.LayerManagerEventHandler;
 
 class AllBinaryLayerManager extends LayerManager {
-    private final layerManagerEventHandler : LayerManagerEventHandler = LayerManagerEventHandler.getInstance();
+    private final layerManagerEventHandler : LayerManagerEventHandler;
     private final createLayerManagerEvent : LayerManagerEvent;
     private final deleteLayerManagerEvent : LayerManagerEvent;
-    private var basicLayerProcessorArray : haxe.ds.Vector<LayerProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
+    private var basicLayerProcessorArray : haxe.ds.Vector<LayerProcessor>;
     public function new() {
         super(LayerManagerNoDebug.getInstance());
+        this.layerManagerEventHandler = LayerManagerEventHandler.getInstance();
         this.createLayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler.CREATE);
         this.deleteLayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler.DELETE);
+        this.basicLayerProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...0) null]);
     }
 
     public function getLayerProcessorArray() : haxe.ds.Vector<LayerProcessor> {

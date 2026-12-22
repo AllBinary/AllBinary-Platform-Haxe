@@ -36,13 +36,17 @@ import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
 class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
-    public final list : BasicArrayList = new BasicArrayListD();
+    public final list : BasicArrayList;
     private final timeDelayHelper : TimeDelayHelper;
     private final STRAIGHTAWAY : Int = 4;
-    public var raceTrackGeographicMap : RaceTrackGeographicMapInterface = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP;
-    public var raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
+    public var raceTrackGeographicMap : RaceTrackGeographicMapInterface;
+    public var raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
+        this.raceTrackGeographicMap = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP;
+        this.raceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
         this.timeDelayHelper = new TimeDelayHelper(10000);
     }
 
@@ -102,7 +106,7 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
         }
     }
 
-    private final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
+    private final basicArrayListUtil : BasicArrayListUtil;
     // throws Exception
     public override function processTick(allBinaryLayerManager : AllBinaryLayerManager) : Void {
         if (this.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)) {

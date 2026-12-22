@@ -17,8 +17,36 @@ package org.allbinary.game.layer.hud;
 
 import org.allbinary.logic.string.StringMaker;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LapInfo {
-    public static var NULL_LAP_INFO : LapInfo = new LapInfo(-1);
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_LAP_INFO = new LapInfo(-1);
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_LAP_INFO : LapInfo;
+    private static function get_NULL_LAP_INFO() : LapInfo { ensureJavaStaticFields(); return jvalue_NULL_LAP_INFO; }
+    private static function set_NULL_LAP_INFO(v : LapInfo) : LapInfo { ensureJavaStaticFields(); return jvalue_NULL_LAP_INFO = v; }
+    public static var NULL_LAP_INFO(get, set) : LapInfo
+    #else
+    public static var NULL_LAP_INFO : LapInfo = new LapInfo(-1)
+    #end
+    ;
     private var numberOfLaps : Int;
     private var totalLaps : Int;
     public function new(totalLaps : Int) {

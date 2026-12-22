@@ -41,26 +41,38 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
 class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEventListenerInterface {
-    public final commonSeps : CommonSeps = CommonSeps.getInstance();
-    private final unitWaypointStrings : UnitWaypointStrings = UnitWaypointStrings.getInstance();
-    private var longWeaponRange : Int = 0;
-    private var sensorAction : SensorAction = SensorActionFactory.getInstance().ATTACK;
+    public final commonSeps : CommonSeps;
+    private final unitWaypointStrings : UnitWaypointStrings;
+    private var longWeaponRange : Int;
+    private var sensorAction : SensorAction;
     private final completeTimeDelayHelper : TimeDelayHelper;
     public final currentGeographicMapCellHistoryP : GeographicMapCellHistory;
-    private var lastPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private var currentPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private var lastPathGeographicMapCellPosition : GeographicMapCellPosition;
+    private var currentPathGeographicMapCellPosition : GeographicMapCellPosition;
     private final FAKE_WAYPOINT_LAYER : CollidableDestroyableDamageableLayer;
     public final targetList : BasicArrayList;
     private final possibleTargetList : BasicArrayList;
     public final associatedAdvancedRTSGameLayer : UnitLayer;
-    private var moving : Bool = false;
-    private var movingFromStopped : Bool = false;
-    public var waypointPathsListP : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
-    private var currentTargetDistance : Int = Integer.MAX_VALUE;
-    public var currentTargetLayerInterfaceP : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    private var moving : Bool;
+    private var movingFromStopped : Bool;
+    public var waypointPathsListP : BasicArrayList;
+    private var currentTargetDistance : Int;
+    public var currentTargetLayerInterfaceP : CollidableDestroyableDamageableLayer;
     private var trackingWaypoint : Bool = false;
     public function new(associatedAdvancedRTSGameLayer : UnitLayer, fakeWaypoint : CollidableDestroyableDamageableLayer) {
         super();
+        this.commonSeps = CommonSeps.getInstance();
+        this.unitWaypointStrings = UnitWaypointStrings.getInstance();
+        this.longWeaponRange = 0;
+        this.sensorAction = SensorActionFactory.getInstance().ATTACK;
+        this.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.moving = false;
+        this.movingFromStopped = false;
+        this.waypointPathsListP = BasicArrayListUtil.getInstance().getImmutableInstance();
+        this.currentTargetDistance = Integer.MAX_VALUE;
+        this.currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance();
+        this.repeatedToLong = new TimeDelayHelper(22000);
         this.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer;
         this.completeTimeDelayHelper = new TimeDelayHelper(30000);
         this.targetList = new BasicArrayListD();
@@ -183,7 +195,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
         }
     }
 
-    private final repeatedToLong : TimeDelayHelper = new TimeDelayHelper(22000);
+    private final repeatedToLong : TimeDelayHelper;
     public override function needToMove() : Bool {
         this.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove(this.associatedAdvancedRTSGameLayer, this);
         if (this.isTrackingWaypoint() || this.sensorAction == SensorActionFactory.getInstance().EVADE || (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentTargetDistance() >= this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight())) {

@@ -20,7 +20,9 @@ import org.allbinary.business.category.CategoryInterface;
 interface CategoryModifierTreeInterface {
     function insert(parentCategoryInterface : CategoryInterface, newChildCategoryInterface : CategoryInterface) : Void;
 
-    function delete(parentCategoryInterface : CategoryInterface, newChildCategoryInterface : CategoryInterface) : Void;
+    function delete(...args : Dynamic) : Dynamic;
+
+    function delete_CategoryInterface_CategoryInterface(parentCategoryInterface : CategoryInterface, newChildCategoryInterface : CategoryInterface) : Void;
 
 }
 

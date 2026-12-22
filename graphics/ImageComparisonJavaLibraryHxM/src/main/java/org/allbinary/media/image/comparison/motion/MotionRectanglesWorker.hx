@@ -29,14 +29,17 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class MotionRectanglesWorker extends BasicEventHandler implements ImageComparisonResultsListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final imageComparisonInfoVector : BasicArrayList = new BasicArrayListD();
+    public final logUtil_MotionRectanglesWorker : LogUtil;
+    public final commonStrings_MotionRectanglesWorker : CommonStrings;
+    private final imageComparisonInfoVector : BasicArrayList;
     private final motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface;
     private var index : haxe.Int64 = haxe.Int64.ofInt(0);
     private var running : Bool = false;
     public function new(motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface) {
         super();
+        this.logUtil_MotionRectanglesWorker = LogUtil.getInstance();
+        this.commonStrings_MotionRectanglesWorker = CommonStrings.getInstance();
+        this.imageComparisonInfoVector = new BasicArrayListD();
         this.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface;
     }
 
@@ -61,13 +64,13 @@ class MotionRectanglesWorker extends BasicEventHandler implements ImageCompariso
 
     public function run() : Void {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.RUN);
+            this.logUtil_MotionRectanglesWorker.putF(this.commonStrings_MotionRectanglesWorker.START, this, this.commonStrings_MotionRectanglesWorker.RUN);
             this.setRunning(true);
             final timeHelper : TimeDelayHelper = new TimeDelayHelper(1000);
             timeHelper.setStartTimeTNT();
             final imageComparisonResultsEvent : ImageComparisonResultsEvent = (cast this.imageComparisonInfoVector.get(0) : ImageComparisonResultsEvent);
             final imageComparisonInfo : ImageComparisonResult = (cast imageComparisonResultsEvent.getImageComparisonResult() : ImageComparisonResult);
-            this.logUtil.putF(imageComparisonInfo.toString(), this, this.commonStrings.RUN);
+            this.logUtil_MotionRectanglesWorker.putF(Std.string(imageComparisonInfo), this, this.commonStrings_MotionRectanglesWorker.RUN);
             final allMotionRectangles : AllMotionRectangles = new AllMotionRectangles(imageComparisonInfo);
             AllMotionRectanglesResultsCacheSingleton.getInstance().add(new MotionRectanglesResultsFrameCacheable(allMotionRectangles, imageComparisonInfo.getFrameTwo()));
             final consolidatedMotionRectangles : ConsolidateMotionRectangles = new ConsolidateMotionRectangles(allMotionRectangles);
@@ -78,11 +81,11 @@ class MotionRectanglesWorker extends BasicEventHandler implements ImageCompariso
             this.fireEvent(new MotionRectanglesResultsEvent(this, imageComparisonInfo.getFrameTwo(), (cast constrainedMotionRectangles : MotionRectangles)));
             this.imageComparisonInfoVector.remove(imageComparisonResultsEvent);
             this.index++;
-            this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);
+            this.logUtil_MotionRectanglesWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_MotionRectanglesWorker.RUN);
             this.setRunning(false);
-            this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.RUN);
+            this.logUtil_MotionRectanglesWorker.putF(this.commonStrings_MotionRectanglesWorker.END, this, this.commonStrings_MotionRectanglesWorker.RUN);
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+            this.logUtil_MotionRectanglesWorker.put(this.commonStrings_MotionRectanglesWorker.EXCEPTION, this, this.commonStrings_MotionRectanglesWorker.RUN, e);
         }
     }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.staticpages;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -27,31 +27,35 @@ import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.control.search.SearchData;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
+    public final logUtil_StaticPagesEntity : LogUtil;
+    public final basicItemData : BasicItemData;
     private final TABLENAME : String = "staticpages";
     public function new() {
         super(new StaticPagesDbInitInfo());
+        this.logUtil_StaticPagesEntity = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
         this.setTableName(this.TABLENAME);
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StaticPagesEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_StaticPagesEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
 
     public function getFile(store : String, keywords : String) : String {
-        var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         whereHashMap.put(StoreFrontData.getInstance().NAME, store);
         whereHashMap.put(basicItemData.KEYWORDS, keywords);
         var file : String = super.getField(whereHashMap, SearchData.PAGE);
@@ -62,12 +66,12 @@ class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInterface 
         super.deleteWhere(basicItemData.KEYWORDS, keywords);
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         var returnStr : String = super.dropTable();
         return returnStr;
     }
 
-    public function update(updatedValues : HashMap) : Void {
+    public function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(basicItemData.KEYWORDS, (cast updatedValues.get(basicItemData.KEYWORDS) : String), updatedValues);
     }
 
@@ -77,7 +81,14 @@ class StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInterface 
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 

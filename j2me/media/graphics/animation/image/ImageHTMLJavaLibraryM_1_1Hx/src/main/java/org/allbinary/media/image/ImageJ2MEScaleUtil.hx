@@ -15,16 +15,44 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 import playn.core.CanvasImage;
 import playn.core.CanvasSurface;
+import playn.core.CoreImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageJ2MEScaleUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageJ2MEScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
+    #if cpp
+    private static var jvalue_instance : ImageJ2MEScaleUtil;
+    private static function get_instance() : ImageJ2MEScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageJ2MEScaleUtil
+    #else
+    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageJ2MEScaleUtil {
         return ImageJ2MEScaleUtil.instance;
     }
@@ -46,13 +74,13 @@ class ImageJ2MEScaleUtil {
 
     // throws Exception
     public function scale(image : Image, width : Int, height : Int) : Image {
-        var originalPlayNImage : playn.core.Image = null;
+        var originalPlayNImage : CoreImage = null;
         if (image.isMutable()) {
             final originalHTMLImage : PlaynMutableImage = (cast image : PlaynMutableImage);
-            originalPlayNImage = (cast originalHTMLImage.getImage() : playn.core.Image);
+            originalPlayNImage = (cast originalHTMLImage.getImage() : CoreImage);
         } else {
             final originalHTMLImage : PlaynImmutableImage = (cast image : PlaynImmutableImage);
-            originalPlayNImage = (cast originalHTMLImage.getImage() : playn.core.Image);
+            originalPlayNImage = (cast originalHTMLImage.getImage() : CoreImage);
         }
         final scaledImage : Image = Image.createImage(width, height);
         final htmlImage : PlaynMutableImage = (cast scaledImage : PlaynMutableImage);

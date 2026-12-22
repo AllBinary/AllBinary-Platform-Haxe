@@ -25,7 +25,7 @@ class ClassUtil {
     }
 
     public static function viewAll(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String)) {
+        if (args.length == 2 && Std.isOfType(args[1], String)) {
             return ClassUtil.viewAll_Any_String(args[0], args[1]);
         }
         if (args.length == 2) {
@@ -36,7 +36,7 @@ class ClassUtil {
 
     public static function viewAll_Any_String(anyType : Any, lineBreak : String) : String {
         if (anyType != null) {
-            return ClassUtil.viewAll(Type.getClass(anyType), lineBreak);
+            return ClassUtil.viewAll(std.Type.getClass(anyType), lineBreak);
         } else {
             return "Object Null";
         }
@@ -48,7 +48,7 @@ class ClassUtil {
             var classes : haxe.ds.Vector<Class<Dynamic>> = myClass.getClasses();
             stringBuffer.append(lineBreak);
             stringBuffer.append("Class: ");
-            stringBuffer.append(Type.getClassName(myClass));
+            stringBuffer.append(std.Type.getClassName(myClass));
             stringBuffer.append(" uses ");
             stringBuffer.appendint(classes.length);
             stringBuffer.append(" other classes");

@@ -21,9 +21,36 @@ import org.allbinary.graphics.Anchor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.microemu.device.j2se.J2SEImmutableImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCopyUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageCopyUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ImageCopyUtil = new ImageCopyUtil();
+    #if cpp
+    private static var jvalue_instance : ImageCopyUtil;
+    private static function get_instance() : ImageCopyUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageCopyUtil
+    #else
+    private static final instance : ImageCopyUtil = new ImageCopyUtil()
+    #end
+    ;
     public static function getInstance() : ImageCopyUtil {
         return ImageCopyUtil.instance;
     }
@@ -52,8 +79,8 @@ class ImageCopyUtil {
 
     // throws Exception
     public function createImageScale(originalImage : Image, canvasScale : Float, resize : Bool) : Image {
-        var newWidth : Int = jre.lang.JavaNumber.toInt((originalImage.getWidth() * canvasScale));
-        var newHeight : Int = jre.lang.JavaNumber.toInt((originalImage.getHeight() * canvasScale));
+        var newWidth : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getWidth()) *canvasScale));
+        var newHeight : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getHeight()) *canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;

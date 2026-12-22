@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.category.properties.root.store;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -38,60 +38,82 @@ import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class RootStoreCategoryProperties implements RootCategoryPropertiesInterface implements CategoryPropertiesInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final pathData : AbPathData = AbPathData.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var pathData : AbPathData = AbPathData.getInstance();
     private var fileAbPath : AbPath = null;
     private var abPath : AbPath;
     private var category : String;
-    private var isRealRoot : Bool;
+    private var isRealRootField : Bool;
     public var webAppAbPath : AbPath = null;
     public var transformInfoInterface : TransformInfoInterface;
-    public function new(transformInfoInterface : TransformInfoInterface) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(RootStoreCategoryProperties);
+        if (args.length == 1) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            this._newRootStoreCategoryProperties0(transformInfoInterface);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final categoryAbPath : AbPath = args[1];
+            this._newRootStoreCategoryProperties1(transformInfoInterface, categoryAbPath);
+        }
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Node" : Std.isOfType(args[1], Node))) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final node : Node = args[1];
+            this._newRootStoreCategoryProperties2(transformInfoInterface, node);
+        }
+        else if (args.length == 2) {
+            final transformInfoInterface : TransformInfoInterface = args[0];
+            final categoryPropertiesHashMap : HashMap<Dynamic, Dynamic> = args[1];
+            this._newRootStoreCategoryProperties3(transformInfoInterface, categoryPropertiesHashMap);
+        }
+    }
+
+    private function _newRootStoreCategoryProperties0(transformInfoInterface : TransformInfoInterface) : Void {
         this.transformInfoInterface = transformInfoInterface;
         this.abPath = AbPath.createAbPath();
         this.category = CategoryData.getInstance().ROOTCATEGORY;
-        this.isRealRoot = true;
+        this.isRealRootField = true;
         this.initPath();
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, categoryAbPath : AbPath) {
+    private function _newRootStoreCategoryProperties1(transformInfoInterface : TransformInfoInterface, categoryAbPath : AbPath) : Void {
         this.transformInfoInterface = transformInfoInterface;
         this.abPath = categoryAbPath;
         this.category = this.pathData.getNameFromPath(Std.string(categoryAbPath));
         if (StringValidationUtil.getInstance().isEmpty(this.category)) {
-            this.isRealRoot = true;
+            this.isRealRootField = true;
             this.category = CategoryData.getInstance().ROOTCATEGORY;
         }
         this.initPath();
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, node : Node) {
+    private function _newRootStoreCategoryProperties2(transformInfoInterface : TransformInfoInterface, node : Node) : Void {
         this.transformInfoInterface = transformInfoInterface;
         final categoryPath : String = CategoryUtil.getNameFromNode(node);
         this.abPath = new AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING);
         this.category = this.pathData.getNameFromPath(categoryPath);
         if (StringValidationUtil.getInstance().isEmpty(this.category)) {
-            this.isRealRoot = true;
+            this.isRealRootField = true;
             this.category = CategoryData.getInstance().ROOTCATEGORY;
         }
         this.initPath();
         this.log();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap) {
+    private function _newRootStoreCategoryProperties3(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.transformInfoInterface = transformInfoInterface;
         final categoryPath : String = (cast categoryPropertiesHashMap.get(CategoryData.getInstance().NAME) : String);
         this.abPath = new AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING);
         this.category = this.pathData.getNameFromPath(categoryPath);
         if (StringValidationUtil.getInstance().isEmpty(this.category)) {
-            this.isRealRoot = true;
+            this.isRealRootField = true;
             this.category = CategoryData.getInstance().ROOTCATEGORY;
         }
         this.initPath();
@@ -109,7 +131,7 @@ class RootStoreCategoryProperties implements RootCategoryPropertiesInterface imp
     }
 
     public function isRealRoot() : Bool {
-        return this.isRealRoot;
+        return this.isRealRootField;
     }
 
     public function isRoot() : Bool {
@@ -124,7 +146,15 @@ class RootStoreCategoryProperties implements RootCategoryPropertiesInterface imp
         this.abPath = path;
     }
 
-    public function setRootFilePath(value : AbPath) : Void {
+    public function setRootFilePath(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            this.setRootFilePath_AbPath(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setRootFilePath");
+    }
+
+    public function setRootFilePath_AbPath(value : AbPath) : Void {
         this.fileAbPath = value;
     }
 
@@ -153,17 +183,38 @@ class RootStoreCategoryProperties implements RootCategoryPropertiesInterface imp
         this.category = value;
     }
 
-    public function isValid() : Null<Bool> {
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
+    public function isValid_() : Null<Bool> {
         return true;
     }
 
-    public function toHashMap() : HashMap {
-        final categoryHashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toHashMap_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toHashMap");
+    }
+
+    public function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        final categoryHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         categoryHashMap.put(CategoryData.getInstance().NAME, this.getValue());
         return categoryHashMap;
     }
 
-    public function toVector() : BasicArrayList {
+    public function toVector(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.toVector_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: toVector");
+    }
+
+    public function toVector_() : BasicArrayList {
         var categoryVector : BasicArrayList = new BasicArrayListD();
         categoryVector.add(this.getValue());
         return categoryVector;
@@ -179,13 +230,20 @@ class RootStoreCategoryProperties implements RootCategoryPropertiesInterface imp
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws Exception
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         return null;
     }
 
     public function log() : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF(Std.string(new StringMaker().append("filePath = ").append(Std.string(this.fileAbPath)).append("\npath = ").append(Std.string(this.abPath)).append("\ncategory = ").append(this.category)), this, "log()");
         }
     }

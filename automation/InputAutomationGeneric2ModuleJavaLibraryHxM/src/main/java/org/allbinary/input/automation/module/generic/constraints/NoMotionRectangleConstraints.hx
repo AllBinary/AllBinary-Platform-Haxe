@@ -15,7 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.constraints;
 
-//import java.awt.*;
+import jre.awt.Dimension;
+//import java.awt.Rectangle;
 //import java.awt.image.BufferedImage;
 import org.allbinary.input.automation.module.MotionRectangleConstraints;
 
@@ -28,7 +29,7 @@ class NoMotionRectangleConstraints extends MotionRectangleConstraints {
         this.setMaxMotionRectangles(Integer.MAX_VALUE);
     }
 
-    public function isValid(frame : Null<haxe.Int64>, bufferedImage : BufferedImage, rectangle : Rectangle) : Bool {
+    public override function isValid(frame : Null<haxe.Int64>, bufferedImage : BufferedImage, rectangle : Rectangle) : Bool {
         return true;
     }
 

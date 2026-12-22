@@ -23,11 +23,14 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.string.CommonStrings;
 
 class CompleteMotionGestureInputEvent extends AllBinaryEventObject implements CompleteMotionGestureInputInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var name : String = StringUtil.getInstance().EMPTY_STRING;
-    private var motionGestureInput : MotionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION;
+    public final logUtil : LogUtil;
+    private var name : String;
+    private var motionGestureInput : MotionGestureInput;
     public function new(name : String, motionGestureInput : MotionGestureInput) {
         super(motionGestureInput);
+        this.logUtil = LogUtil.getInstance();
+        this.name = StringUtil.getInstance().EMPTY_STRING;
+        this.motionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION;
         this.setName(name);
         try {
             this.setMotionGestureInput(motionGestureInput);

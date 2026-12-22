@@ -27,6 +27,7 @@ class ImageAnimation extends IndexedAnimation {
     private final image : Image;
     public function new(image : Image, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.anchor = Anchor.TOP_LEFT;
         this.image = image;
     }
 
@@ -59,7 +60,7 @@ class ImageAnimation extends IndexedAnimation {
         return PrimitiveIntUtil.getArrayInstance();
     }
 
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawImage(this.image, x, y, this.anchor);
     }

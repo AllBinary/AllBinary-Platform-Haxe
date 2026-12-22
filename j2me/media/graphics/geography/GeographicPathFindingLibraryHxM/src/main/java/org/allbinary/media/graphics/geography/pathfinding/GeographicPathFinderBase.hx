@@ -18,8 +18,35 @@ package org.allbinary.media.graphics.geography.pathfinding;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GeographicPathFinderBase {
-    public static final NULL_GEOGRAPHIC_PATH_FINDER_BASE : GeographicPathFinderBase = new GeographicPathFinderBase();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GEOGRAPHIC_PATH_FINDER_BASE = new GeographicPathFinderBase();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GEOGRAPHIC_PATH_FINDER_BASE : GeographicPathFinderBase;
+    private static function get_NULL_GEOGRAPHIC_PATH_FINDER_BASE() : GeographicPathFinderBase { ensureJavaStaticFields(); return jvalue_NULL_GEOGRAPHIC_PATH_FINDER_BASE; }
+    public static var NULL_GEOGRAPHIC_PATH_FINDER_BASE(get, never) : GeographicPathFinderBase
+    #else
+    public static final NULL_GEOGRAPHIC_PATH_FINDER_BASE : GeographicPathFinderBase = new GeographicPathFinderBase()
+    #end
+    ;
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     // throws Exception
     public function searchTotalPath(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, totalPaths : Int) : BasicArrayList {

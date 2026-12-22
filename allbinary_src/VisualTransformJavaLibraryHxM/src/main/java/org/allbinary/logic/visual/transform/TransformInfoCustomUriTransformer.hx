@@ -26,7 +26,7 @@ import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjec
 class TransformInfoCustomUriTransformer extends BasicTransformer {
     public function new(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) {
         super(abeClientInformation, transformInfoInterface);
-        final transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = (cast TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface) : TransformInfoObjectConfigInterface);
+        final transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = (cast TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstanceFor(abeClientInformation, transformInfoInterface) : TransformInfoObjectConfigInterface);
         this.setURIResolver((cast new CustomUriResolver(transformInfoObjectConfigInterface.getImportUriPath(), (cast this.getURIResolver() : BasicUriResolver)) : URIResolver));
     }
 

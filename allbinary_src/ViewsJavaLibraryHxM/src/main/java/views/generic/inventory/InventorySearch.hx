@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.generic.inventory;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -34,6 +34,8 @@ import org.allbinary.logic.system.security.licensing.ServiceClientInformationInt
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
 import views.admin.inventory.listings.InventoryViewSearchInterface;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class InventorySearch implements InventoryViewSearchInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -41,7 +43,7 @@ class InventorySearch implements InventoryViewSearchInterface {
     public final basicItemData : BasicItemData = BasicItemData.getInstance();
     private final searchRequest : SearchRequest;
     public function new(searchRequest : SearchRequest) {
-        super();
+        // super() of Object
         this.searchRequest = searchRequest;
     }
 
@@ -50,7 +52,7 @@ class InventorySearch implements InventoryViewSearchInterface {
         try {
             var storeFront : StoreFrontInterface = this.searchRequest.getStoreFront();
             var searchParams : SearchParams = this.searchRequest.getParams();
-            var columnValueHashMap : HashMap = searchParams.get();
+            var columnValueHashMap : HashMap<Dynamic, Dynamic> = searchParams.get();
             var file : String = new StaticPagesEntity().getFile(storeFront.getName(), new Replace("-", CommonSeps.getInstance().SPACE).all((cast columnValueHashMap.get(basicItemData.KEYWORDS) : String)));
             if (StringValidationUtil.getInstance().isEmpty(file)) {
                 return null;
@@ -67,10 +69,10 @@ class InventorySearch implements InventoryViewSearchInterface {
                 return filePath;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleStaticPage", e);
             }
-            throw new haxe.Exception("Failed retrieve Single Product Page Static");
+            throw new jre.lang.JavaException("Failed retrieve Single Product Page Static");
         }
     }
 
@@ -78,12 +80,12 @@ class InventorySearch implements InventoryViewSearchInterface {
     public function searchSingleDynamicPage() : String {
         try {
             var str : haxe.ds.Vector<String> = this.search();
-            return str[Std.int(this.searchRequest.getParams().getStartPageInt())];
+            return str[jre.lang.JavaObject.intValue(this.searchRequest.getParams().getStartPageInt())];
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleDynamicPage", e);
             }
-            throw new haxe.Exception("Failed retrieve Single Product Page Dynamically");
+            throw new jre.lang.JavaException("Failed retrieve Single Product Page Dynamically");
         }
     }
 

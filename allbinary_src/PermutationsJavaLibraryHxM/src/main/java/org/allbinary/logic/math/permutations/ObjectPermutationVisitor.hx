@@ -11,10 +11,11 @@ class ObjectPermutationVisitor extends Visitor {
     public final data : haxe.ds.Vector<Any>;
     public function new(data : haxe.ds.Vector<Any>) {
         super();
+        this.stringBuilder = new StringMaker();
         this.data = data;
     }
 
-    private var stringBuilder : StringMaker = new StringMaker();
+    private var stringBuilder : StringMaker;
     public override function visit_Any(anyType : Any) : Any {
         this.stringBuilder.delete(0, stringBuilder.length());
         this.print(this.data, stringBuilder);

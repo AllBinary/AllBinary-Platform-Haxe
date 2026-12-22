@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.lcdui.Graphics;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.animation.AnimationBehavior;
 import org.allbinary.math.AngleInfo;
 import org.allbinary.graphics.color.BasicColor;
@@ -28,16 +28,21 @@ import playn.core.CanvasImage;
 import playn.core.CanvasSurface;
 
 class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
-    private final imageRotationUtil : ImageRotationUtil = ImageRotationUtil.getInstance();
-    private final imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+    private final imageRotationUtil : ImageRotationUtil;
+    private final imageModifierUtil : ImageModifierUtil;
     private final originalImage : Image;
-    private final twoImages : haxe.ds.Vector<Image> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
-    private final canvasSurfaceArray : haxe.ds.Vector<CanvasSurface> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
+    private final twoImages : haxe.ds.Vector<Image>;
+    private final canvasSurfaceArray : haxe.ds.Vector<CanvasSurface>;
     private var imageToShow : Image;
     private var bufferedImageIndex : Int = 0;
-    private var alphaProcessor : AlphaBaseProcessor = AlphaBaseProcessor.getInstance();
+    private var alphaProcessor : AlphaBaseProcessor;
     public function new(originalImage : Image, image : Image, angleInfo : AngleInfo, totalAngle : Int, animationBehavior : AnimationBehavior) {
         super(image, angleInfo, totalAngle, animationBehavior);
+        this.imageRotationUtil = ImageRotationUtil.getInstance();
+        this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
+        this.twoImages = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
+        this.canvasSurfaceArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
+        this.alphaProcessor = AlphaBaseProcessor.getInstance();
         this.originalImage = originalImage;
         this.imageToShow = image;
         this.twoImages[0] = image;
@@ -50,13 +55,13 @@ class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
         final htmlImage : PlaynMutableImage = (cast image : PlaynMutableImage);
         final canvasImage : CanvasImage = (cast htmlImage.getImage() : CanvasImage);
         final canvasSurface : CanvasSurface = htmlImage.getCanvasSurface(canvasImage);
-        canvasSurface.translate(this.originalImage.getWidth() / 2, this.originalImage.getHeight() / 2);
+        canvasSurface.translate(jre.lang.JavaNumber.divide(this.originalImage.getWidth(), 2), jre.lang.JavaNumber.divide(this.originalImage.getHeight(), 2));
         return canvasSurface;
     }
 
-    public function setBasicColorP(basicColor : BasicColor) : Void {
+    public override function setBasicColorP(basicColor : BasicColor) : Void {
         var changed : Bool = false;
-        if (this.getBasicColorP() == null || Std.int(this.getBasicColorP()) != Std.int(basicColor)) {
+        if (this.getBasicColorP() == null || jre.lang.JavaObject.intValue(this.getBasicColorP()) != jre.lang.JavaObject.intValue(basicColor)) {
             changed = true;
         }
         super.setBasicColorP(basicColor);
@@ -65,7 +70,7 @@ class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
         }
     }
 
-    public function setAlpha(alpha : Int) : Void {
+    public override function setAlpha(alpha : Int) : Void {
         var changed : Bool = false;
         if (this.alphaP != alpha) {
             changed = true;
@@ -77,12 +82,12 @@ class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
         }
     }
 
-    public function nextRotation() : Void {
+    public override function nextRotation() : Void {
         super.nextRotation();
         this.updateImage();
     }
 
-    public function previousRotation() : Void {
+    public override function previousRotation() : Void {
         super.previousRotation();
         this.updateImage();
     }
@@ -97,7 +102,7 @@ class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
         this.swap();
     }
 
-    public function setFrame(index : Int) : Void {
+    public override function setFrame(index : Int) : Void {
         super.setFrame(index);
         this.updateImage();
     }
@@ -111,7 +116,7 @@ class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimation {
         }
     }
 
-    public function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
+    public override function paintXY(graphics : Graphics, x : Int, y : Int) : Void {
         graphics.drawImage(this.imageToShow, x, y, this.anchor);
     }
 

@@ -20,10 +20,39 @@ import org.allbinary.business.user.commerce.money.payment.types.PaymentType;
 import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PaymentTransactionInterfaceFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PaymentTransactionInterfaceFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : PaymentTransactionInterfaceFactory = new PaymentTransactionInterfaceFactory();
+    #if cpp
+    private static var jvalue_instance : PaymentTransactionInterfaceFactory;
+    private static function get_instance() : PaymentTransactionInterfaceFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PaymentTransactionInterfaceFactory
+    #else
+    private static final instance : PaymentTransactionInterfaceFactory = new PaymentTransactionInterfaceFactory()
+    #end
+    ;
     public static function getInstance() : PaymentTransactionInterfaceFactory {
         return PaymentTransactionInterfaceFactory.instance;
     }
@@ -32,18 +61,18 @@ class PaymentTransactionInterfaceFactory {
     }
 
     // throws Exception
-    public function getInstance(orderReview : OrderHistory) : PaymentTransactionInterface {
+    public function getInstanceFor(orderReview : OrderHistory) : PaymentTransactionInterface {
         try {
             var gatewayName : String = orderReview.getPaymentMethod();
             if (gatewayName != null) {
                 var paymentType : PaymentType = PaymentTypeUtil.getInstance().get(gatewayName);
                 var paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface = paymentType.getPaymentTransactionInterfaceFactoryInterface();
-                var paymentTransactionInterface : PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview);
+                var paymentTransactionInterface : PaymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstanceFor(orderReview);
                 return paymentTransactionInterface;
             }
-            throw new haxe.Exception("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + gatewayName);
+            throw new jre.lang.JavaException("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + gatewayName);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put("Failed to generate test data", this, commonStrings.GET_INSTANCE, e);
             }

@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.configuration;
 
-//import java.io.File;
-//import java.io.FileInputStream;
-//import java.util.HashMap;
-//import java.util.List;
+import jre.io.File;
+import jre.io.FileInputStream;
+import jre.util.HashMap;
+import jre.util.List;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.input.automation.module.InputAutomationModuleData;
 import org.allbinary.input.automation.module.NewInputAutomationModulesData;
@@ -29,15 +29,36 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class InputAutomationModuleConfigurations {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var hashMap : HashMap = null;
-    public function new(abeClientInformation : AbeClientInformationInterface, file : File) {
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var hashMap : HashMap<Dynamic, Dynamic> = null;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(InputAutomationModuleConfigurations);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : Std.isOfType(args[0], AbeClientInformationInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "File" : Std.isOfType(args[1], File))) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final file : File = args[1];
+            this._newInputAutomationModuleConfigurations0(abeClientInformation, file);
+        }
+        else if (args.length == 2) {
+            final abeClientInformation : AbeClientInformationInterface = args[0];
+            final document : Document = args[1];
+            this._newInputAutomationModuleConfigurations1(abeClientInformation, document);
+        }
+        else if (args.length == 1) {
+            final inputAutomationModuleConfigurationList : List<InputAutomationModuleConfiguration> = args[0];
+            this._newInputAutomationModuleConfigurations2(inputAutomationModuleConfigurationList);
+        }
+        else if (args.length == 0) {
+            this._newInputAutomationModuleConfigurations3();
+        }
+    }
+
+    private function _newInputAutomationModuleConfigurations0(abeClientInformation : AbeClientInformationInterface, file : File) : Void {
         this.setHashMap(new HashMap());
         final bytes : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...100000) 0]);
         final idFile : FileInputStream = new FileInputStream(file);
         final length : Int = idFile.read(bytes);
-        final data : String = haxe.io.Bytes.ofData(bytes).toString();
-        final endIndex : Int = data.lastIndexOf(">".code);
+        final data : String = jre.lang.JavaString.fromBytes(bytes);
+        final endIndex : Int = data.lastIndexOf(String.fromCharCode(">".code));
         final document : Document = DomDocumentHelper.create(data.substring(0, endIndex + 1));
         final nodeList : NodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME);
         if (nodeList.getLength() > 0) {
@@ -50,8 +71,7 @@ class InputAutomationModuleConfigurations {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(abeClientInformation : AbeClientInformationInterface, document : Document) {
+    private function _newInputAutomationModuleConfigurations1(abeClientInformation : AbeClientInformationInterface, document : Document) : Void {
         this.setHashMap(new HashMap());
         final nameNodeList : NodeList = document.getElementsByTagName(InputAutomationModuleData.NAME);
         this.logUtil.putF("Number Of Module(s) Specified: " + nameNodeList.getLength(), this, "Contructor");
@@ -61,8 +81,7 @@ class InputAutomationModuleConfigurations {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(inputAutomationModuleConfigurationList : List<InputAutomationModuleConfiguration>) {
+    private function _newInputAutomationModuleConfigurations2(inputAutomationModuleConfigurationList : List<InputAutomationModuleConfiguration>) : Void {
         this.setHashMap(new HashMap());
         final size : Int = inputAutomationModuleConfigurationList.size();
         var inputAutomationModuleConfiguration : InputAutomationModuleConfiguration = null;
@@ -72,8 +91,7 @@ class InputAutomationModuleConfigurations {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
+    private function _newInputAutomationModuleConfigurations3() : Void {
         this.setHashMap(new HashMap());
     }
 
@@ -85,11 +103,11 @@ class InputAutomationModuleConfigurations {
         this.getHashMap().remove(inputAutomationModuleConfiguration.getClassName());
     }
 
-    public function getHashMap() : HashMap {
+    public function getHashMap() : HashMap<Dynamic, Dynamic> {
         return this.hashMap;
     }
 
-    public function setHashMap(hashMap : HashMap) : Void {
+    public function setHashMap(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.hashMap = hashMap;
     }
 

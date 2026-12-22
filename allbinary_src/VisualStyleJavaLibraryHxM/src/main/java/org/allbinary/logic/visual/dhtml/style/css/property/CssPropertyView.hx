@@ -21,15 +21,34 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class CssPropertyView implements DomNodeInterface {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var cssProperty : CssProperty;
-    public function new(name : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CssPropertyView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+            final name : String = args[0];
+            this._newCssPropertyView0(name);
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newCssPropertyView1(node);
+        }
+        else if (args.length == 1) {
+            final cssProperty : CssProperty = args[0];
+            this._newCssPropertyView2(cssProperty);
+        }
+    }
+
+    private function _newCssPropertyView0(name : String) : Void {
         this.cssProperty = new CssProperty(name);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newCssPropertyView1(node : Node) : Void {
         this.cssProperty = new CssProperty(node);
+    }
+
+    private function _newCssPropertyView2(cssProperty : CssProperty) : Void {
+        this.cssProperty = cssProperty;
     }
 
     public function getProperty() : CssProperty {

@@ -34,8 +34,8 @@ class ColorDelta implements CacheableInterface {
         return this.key;
     }
 
-    public static function getKey(rgb1 : Int, rgb2 : Int) : Any {
-        return new StringMaker().append(Std.string(rgb1)).append(CommonSeps.getInstance().UNDERSCORE).append(Std.string(rgb2)).toString();
+    public static function getKeyStatic(rgb1 : Int, rgb2 : Int) : Any {
+        return Std.string(new StringMaker().append(Std.string(rgb1)).append(CommonSeps.getInstance().UNDERSCORE).append(Std.string(rgb2)));
     }
 
     public function getRgb1() : Int {
@@ -55,7 +55,7 @@ class ColorDelta implements CacheableInterface {
     }
 
     public function toString() : String {
-        return new StringMaker().append("ColorDelta: ").append(StringUtil.getInstance().toString(this.getKey())).append(" RGB1: ").appendint(this.getRgb1()).append(" RGB2: ").appendint(this.getRgb2()).toString();
+        return Std.string(new StringMaker().append("ColorDelta: ").append(StringUtil.getInstance().toString(this.getKey())).append(" RGB1: ").appendint(this.getRgb1()).append(" RGB2: ").appendint(this.getRgb2()));
     }
 
 }

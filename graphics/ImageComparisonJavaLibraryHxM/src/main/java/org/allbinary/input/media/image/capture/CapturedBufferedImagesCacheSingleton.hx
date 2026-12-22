@@ -33,6 +33,23 @@ class CapturedBufferedImagesCacheSingleton {
         return CapturedBufferedImagesCacheSingleton.cacheInterface;
     }
 
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        final logUtil : LogUtil = LogUtil.getInstance();
+        final commonStrings : CommonStrings = CommonStrings.getInstance();
+        final STATIC_BLOCK : String = "Static Block";
+        final instance : String = "CapturedBufferedImagesCacheSingleton";
+        try {
+            logUtil.putF(commonStrings.START, instance, STATIC_BLOCK);
+            CapturedBufferedImagesCacheSingleton.cacheInterface = (cast CacheInterfaceFactory.getInstance((CacheTypeFactory.getInstance().SET), (CachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX)) : AutomaticCacheInterface);
+            logUtil.putF(commonStrings.END, instance, STATIC_BLOCK);
+        } catch (e : haxe.Exception) {
+            logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e);
+        }
+        return true;
+    }
+    #else
     static function __init__() {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
@@ -46,5 +63,6 @@ class CapturedBufferedImagesCacheSingleton {
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e);
         }
     }
+    #end
 }
 

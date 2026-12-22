@@ -18,8 +18,36 @@ package org.allbinary.logic.visual.media;
 import jre.util.HashMap;
 import org.allbinary.logic.StdUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MediaData {
-    private static var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashMap = StdUtil.getInstance().createHashMap();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_hashMap : HashMap<Dynamic, Dynamic>;
+    private static function get_hashMap() : HashMap<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_hashMap; }
+    private static function set_hashMap(v : HashMap<Dynamic, Dynamic>) : HashMap<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_hashMap = v; }
+    private static var hashMap(get, set) : HashMap<Dynamic, Dynamic>
+    #else
+    private static var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap()
+    #end
+    ;
     private var name : String;
     private var type : String;
     private var extension : String;

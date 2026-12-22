@@ -48,7 +48,7 @@ import org.allbinary.logic.string.StringMaker;
 
 //Warning you must have sql root access
 class InitDbCrypted extends AbDatabaseManagement {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_InitDbCrypted : LogUtil;
     private var userDbInitInfo : UserDbInitInfo = null;
     private var inventoryDbInitInfo : InventoryDbInitInfo = null;
     private var historyDbInitInfo : HistoryDbInitInfo = null;
@@ -57,11 +57,12 @@ class InitDbCrypted extends AbDatabaseManagement {
     private final SQL_FILE : String = "initWeblisket.sql";
     public function new(databaseConnectionInfoInterface : DatabaseConnectionInfoInterface) {
         super((cast databaseConnectionInfoInterface : DbConnectionInfo));
+        this.logUtil_InitDbCrypted = LogUtil.getInstance();
     }
 
     public function addUsers() : Null<Bool> {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.METHOD_ADD_USERS);
+            this.logUtil_InitDbCrypted.putF(this.commonStrings.START, this, this.METHOD_ADD_USERS);
             this.userDbInitInfo = new UserDbInitInfo();
             this.inventoryDbInitInfo = new InventoryDbInitInfo();
             this.historyDbInitInfo = new HistoryDbInitInfo();
@@ -71,48 +72,48 @@ class InitDbCrypted extends AbDatabaseManagement {
             var CUSTOMERDBUSER : String = this.userDbInitInfo.getUserName();
             var CUSTOMERDBPASSWORD : String = this.userDbInitInfo.getPassword();
             if (!this.addDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_USER + CUSTOMERDBUSER, this, this.METHOD_ADD_USERS);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + CUSTOMERDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var INVENTORYDB : String = this.inventoryDbInitInfo.getName();
             var INVENTORYDBUSER : String = this.inventoryDbInitInfo.getUserName();
             var INVENTORYDBPASSWORD : String = this.inventoryDbInitInfo.getPassword();
             if (!this.addDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_USER + INVENTORYDBUSER, this, this.METHOD_ADD_USERS);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + INVENTORYDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var HISTORYDB : String = this.historyDbInitInfo.getName();
             var HISTORYDBUSER : String = this.historyDbInitInfo.getUserName();
             var HISTORYDBPASSWORD : String = this.historyDbInitInfo.getPassword();
             if (!this.addDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_USER + HISTORYDBUSER, this, this.METHOD_ADD_USERS);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + HISTORYDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var STATICPAGESDB : String = this.staticpagesDbInitInfo.getName();
             var STATICPAGESDBUSER : String = this.staticpagesDbInitInfo.getUserName();
             var STATICPAGESDBPASSWORD : String = this.staticpagesDbInitInfo.getPassword();
             if (!this.addDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_USER + STATICPAGESDBUSER, this, this.METHOD_ADD_USERS);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + STATICPAGESDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var LOGDB : String = this.logDbInitInfo.getName();
             var LOGDBUSER : String = this.logDbInitInfo.getUserName();
             var LOGDBPASSWORD : String = this.logDbInitInfo.getPassword();
             if (!this.addDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_USER + LOGDBUSER, this, this.METHOD_ADD_USERS);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + LOGDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
-            this.logUtil.putF(this.commonStrings.END, this, this.METHOD_ADD_USERS);
+            this.logUtil_InitDbCrypted.putF(this.commonStrings.END, this, this.METHOD_ADD_USERS);
             return true;
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_USERS, e);
+            this.logUtil_InitDbCrypted.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_USERS, e);
             return true;
         }
     }
 
     public function addDatabases() : Null<Bool> {
         try {
-            this.logUtil.putF(this.commonStrings.START, this, this.METHOD_ADD_DATABASES);
+            this.logUtil_InitDbCrypted.putF(this.commonStrings.START, this, this.METHOD_ADD_DATABASES);
             this.userDbInitInfo = new UserDbInitInfo();
             this.inventoryDbInitInfo = new InventoryDbInitInfo();
             this.historyDbInitInfo = new HistoryDbInitInfo();
@@ -120,36 +121,36 @@ class InitDbCrypted extends AbDatabaseManagement {
             this.logDbInitInfo = new LogDbInitInfo();
             var CUSTOMERDB : String = this.userDbInitInfo.getName();
             if (!this.addDb(CUSTOMERDB)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_DATABASE + CUSTOMERDB, this, this.METHOD_ADD_DATABASES);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_DATABASE + CUSTOMERDB, this, this.METHOD_ADD_DATABASES);
                 return false;
             }
             var INVENTORYDB : String = this.inventoryDbInitInfo.getName();
             if (!this.addDb(INVENTORYDB)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_DATABASE + INVENTORYDB, this, this.METHOD_ADD_DATABASES);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_DATABASE + INVENTORYDB, this, this.METHOD_ADD_DATABASES);
                 return false;
             }
             var HISTORYDB : String = this.historyDbInitInfo.getName();
             if (!this.addDb(HISTORYDB)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_DATABASE + HISTORYDB, this, this.METHOD_ADD_DATABASES);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_DATABASE + HISTORYDB, this, this.METHOD_ADD_DATABASES);
                 return false;
             }
             var STATICPAGESDB : String = this.staticpagesDbInitInfo.getName();
             if (!this.addDb(STATICPAGESDB)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_DATABASE + STATICPAGESDB, this, this.METHOD_ADD_DATABASES);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_DATABASE + STATICPAGESDB, this, this.METHOD_ADD_DATABASES);
                 return false;
             }
             var LOGDB : String = this.logDbInitInfo.getName();
             if (!this.addDb(LOGDB)) {
-                this.logUtil.putF(this.UNABLE_TO_CREATE_DATABASE + LOGDB, this, this.METHOD_ADD_DATABASES);
+                this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_DATABASE + LOGDB, this, this.METHOD_ADD_DATABASES);
                 return false;
             }
-            var file : AbFile = FileFactory.getInstance().getInstance(this.SQL_FILE);
+            var file : AbFile = FileFactory.getInstance().getInstanceFor(this.SQL_FILE);
             file.createNewFile();
             var idOutData : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file);
             idOutData.writeBytes(Std.string(this.sqlCommandLog));
             return true;
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_DATABASES, e);
+            this.logUtil_InitDbCrypted.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_DATABASES, e);
             return true;
         }
     }
@@ -157,11 +158,11 @@ class InitDbCrypted extends AbDatabaseManagement {
     public function addTables() : Null<Bool> {
         try {
             var stringBuffer : StringMaker = new StringMaker();
-            this.logUtil.putF(this.commonStrings.START, this, this.METHOD_ADD_TABLES);
+            this.logUtil_InitDbCrypted.putF(this.commonStrings.START, this, this.METHOD_ADD_TABLES);
             stringBuffer.append(UserEntityFactory.getInstance().createTable());
             stringBuffer.append(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().createTable());
-            stringBuffer.append(BillingAddressesEntityFactory.getInstance().getInstance(this.stringUtil.EMPTY_STRING).createTable());
-            stringBuffer.append(ShippingAddressesEntityFactory.getInstance().getInstance(this.stringUtil.EMPTY_STRING).createTable());
+            stringBuffer.append(BillingAddressesEntityFactory.getInstance().getInstanceFor(this.stringUtil.EMPTY_STRING).createTable());
+            stringBuffer.append(ShippingAddressesEntityFactory.getInstance().getInstanceFor(this.stringUtil.EMPTY_STRING).createTable());
             stringBuffer.append(PaymentEntityFactory.getInstance().getPaymentEntityInstance().createTable());
             stringBuffer.append(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().createTable());
             stringBuffer.append(OrderHistoryEntityFactory.getInstance().createTable());
@@ -174,10 +175,10 @@ class InitDbCrypted extends AbDatabaseManagement {
             stringBuffer.append(LogTableEntityFactory.getInstance().getLogTableEntityInstance().createTable());
             stringBuffer.append(StaticPagesEntityFactory.getInstance().getStaticPagesEntityInstance().createTable());
             stringBuffer.append(TransformInfoEntityBuilder.getInstance().createTable());
-            this.logUtil.putF(ADD_TABLES_RESULTS_LABEL + Std.string(stringBuffer), this, this.METHOD_ADD_TABLES);
+            this.logUtil_InitDbCrypted.putF(ADD_TABLES_RESULTS_LABEL + Std.string(stringBuffer), this, this.METHOD_ADD_TABLES);
             return true;
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_TABLES, e);
+            this.logUtil_InitDbCrypted.put(this.commonStrings.EXCEPTION, this, this.METHOD_ADD_TABLES, e);
             return false;
         }
     }

@@ -20,10 +20,11 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class RunnableCanvasSingleThreadStartRunnable extends GameRunnable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final runnableCanvas : RunnableCanvas;
     public function new(demoCanvas : RunnableCanvas) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.runnableCanvas = demoCanvas;
     }
 

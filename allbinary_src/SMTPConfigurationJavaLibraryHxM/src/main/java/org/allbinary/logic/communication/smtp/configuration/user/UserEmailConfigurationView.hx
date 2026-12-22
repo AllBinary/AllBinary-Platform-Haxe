@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp.configuration.user;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -27,13 +27,27 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEmailConfigurationView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var userEmailConfigurationInterface : UserEmailConfigurationInterface;
-    public function new(node : Node) {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(UserEmailConfigurationView);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+            final node : Node = args[0];
+            this._newUserEmailConfigurationView0(node);
+        }
+        else if (args.length == 1) {
+            final userEmailConfigurationInterface : UserEmailConfigurationInterface = args[0];
+            this._newUserEmailConfigurationView1(userEmailConfigurationInterface);
+        }
+    }
+
+    private function _newUserEmailConfigurationView0(node : Node) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
         }
         this.userEmailConfigurationInterface = (cast new UserEmailConfiguration() : UserEmailConfigurationInterface);
@@ -43,8 +57,7 @@ class UserEmailConfigurationView implements DomNodeInterface {
         this.userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.getUserEmailEventsConfigurationInterface());
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userEmailConfigurationInterface : UserEmailConfigurationInterface) {
+    private function _newUserEmailConfigurationView1(userEmailConfigurationInterface : UserEmailConfigurationInterface) : Void {
         this.userEmailConfigurationInterface = userEmailConfigurationInterface;
     }
 
@@ -55,7 +68,7 @@ class UserEmailConfigurationView implements DomNodeInterface {
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var emailConfigurationMapping : UserEmailConfigurationMapping = new UserEmailConfigurationMapping(this.userEmailConfigurationInterface);
-        var hashMap : HashMap = emailConfigurationMapping.toHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = emailConfigurationMapping.toHashMap();
         var node : Node = ModDomHelper.createNameValueNodes(document, UserEmailConfigurationData.NAME, hashMap);
         var userEmailConfigurationInterface : UserEmailConfigurationInterface = this.getEmailConfigurationInterface();
         var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.getUserEmailEventsConfigurationInterface();

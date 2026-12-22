@@ -18,10 +18,39 @@ package org.allbinary.logic.communication.http;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AcceptableResponseGenerator {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new AcceptableResponseGenerator();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : AcceptableResponseGenerator = new AcceptableResponseGenerator();
+    #if cpp
+    private static var jvalue_instance : AcceptableResponseGenerator;
+    private static function get_instance() : AcceptableResponseGenerator { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : AcceptableResponseGenerator
+    #else
+    private static final instance : AcceptableResponseGenerator = new AcceptableResponseGenerator()
+    #end
+    ;
     public static function getInstance() : AcceptableResponseGenerator {
         return AcceptableResponseGenerator.instance;
     }
@@ -36,7 +65,7 @@ class AcceptableResponseGenerator {
             var acceptableResponseUtil : AcceptableResponseUtil = AcceptableResponseUtil.getInstance();
             var acceptable : String = httpServletRequest.getHeader("accept");
             var result : String = acceptableResponseUtil.getTagName(0);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTP)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP)) {
                 this.logUtil.putF("Request Type: " + acceptable, this, commonStrings.GET);
             }
             if (acceptable != null) {
@@ -47,12 +76,12 @@ class AcceptableResponseGenerator {
                     }
                 }
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTP)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP)) {
                 this.logUtil.putF("Response Type: " + result, this, commonStrings.GET);
             }
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET, e);
             }
             throw e;

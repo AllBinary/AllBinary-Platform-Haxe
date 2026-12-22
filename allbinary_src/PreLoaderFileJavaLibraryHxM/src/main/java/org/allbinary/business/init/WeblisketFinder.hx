@@ -25,9 +25,36 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WeblisketFinder {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new WeblisketFinder();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : WeblisketFinder = new WeblisketFinder();
+    #if cpp
+    private static var jvalue_instance : WeblisketFinder;
+    private static function get_instance() : WeblisketFinder { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : WeblisketFinder
+    #else
+    private static final instance : WeblisketFinder = new WeblisketFinder()
+    #end
+    ;
     public static function getInstance() : WeblisketFinder {
         return WeblisketFinder.instance;
     }
@@ -60,7 +87,7 @@ class WeblisketFinder {
             }
             return filePath.substring(0, end);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstallationPath", e);
             }
             return null;

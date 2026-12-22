@@ -7,7 +7,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.sql;
 
-//import java.net.InetAddress;
+import jre.net.InetAddress;
 import org.allbinary.business.init.db.DatabaseConnectionInfoInterface;
 import org.allbinary.business.init.db.DbConnectionInfo;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -15,33 +15,50 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 
 class AbDatabaseManagement extends AbSqlBean {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public var commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final sqlCommandLog : StringMaker = new StringMaker();
-    private final GRANT_ALL : String = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ";
-    private final DOT_STAR : String = ".*";
-    private final TO : String = " TO ";
-    private final AT_LOCALHOST : String = "@localhost";
-    private final IDENTIFIED_BY : String = " IDENTIFIED BY '";
-    private final WITH_GRANT_OPTION : String = "' WITH GRANT OPTION";
-    private final FAILED : String = "Failed";
-    private final GET_HOST_NAME : String = "getHostName()";
-    private final METHOD_ADD_USER : String = "addUser()";
-    public final METHOD_ADD_USERS : String = "addUsers()";
-    private final METHOD_ADD_DB : String = "addDb()";
-    public final METHOD_ADD_DATABASES : String = "addDatabases()";
-    public final METHOD_ADD_TABLES : String = "addTables()";
-    public final UNABLE_TO_CREATE_USER : String = "Unable to Create User: ";
-    public final UNABLE_TO_CREATE_DATABASE : String = "Unable to Create Database: ";
-    public final UNABLE_TO_CREATE_TABLES : String = "Unable to Create Tables";
-    public final ADD_TABLES_RESULTS_LABEL : String = "Add Table Results: ";
-    public function new(databaseConnectionInfoInterface : DatabaseConnectionInfoInterface) {
-        super((cast databaseConnectionInfoInterface : DbConnectionInfo));
+    public var logUtil_AbDatabaseManagement : LogUtil;
+    public var commonStrings_AbDatabaseManagement : CommonStrings;
+    public var sqlCommandLog : StringMaker;
+    private var GRANT_ALL : String = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ";
+    private var DOT_STAR : String = ".*";
+    private var TO : String = " TO ";
+    private var AT_LOCALHOST : String = "@localhost";
+    private var IDENTIFIED_BY : String = " IDENTIFIED BY '";
+    private var WITH_GRANT_OPTION : String = "' WITH GRANT OPTION";
+    private var FAILED : String = "Failed";
+    private var GET_HOST_NAME : String = "getHostName()";
+    private var METHOD_ADD_USER : String = "addUser()";
+    public var METHOD_ADD_USERS : String = "addUsers()";
+    private var METHOD_ADD_DB : String = "addDb()";
+    public var METHOD_ADD_DATABASES : String = "addDatabases()";
+    public var METHOD_ADD_TABLES : String = "addTables()";
+    public var UNABLE_TO_CREATE_USER : String = "Unable to Create User: ";
+    public var UNABLE_TO_CREATE_DATABASE : String = "Unable to Create Database: ";
+    public var UNABLE_TO_CREATE_TABLES : String = "Unable to Create Tables";
+    public var ADD_TABLES_RESULTS_LABEL : String = "Add Table Results: ";
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AbDatabaseManagement);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "DatabaseConnectionInfoInterface" : Std.isOfType(args[0], DatabaseConnectionInfoInterface))) {
+            final databaseConnectionInfoInterface : DatabaseConnectionInfoInterface = args[0];
+            super((cast databaseConnectionInfoInterface : DbConnectionInfo));
+        this.logUtil_AbDatabaseManagement = LogUtil.getInstance();
+        this.commonStrings_AbDatabaseManagement = CommonStrings.getInstance();
+        this.sqlCommandLog = new StringMaker();
+            this._newAbDatabaseManagement0(databaseConnectionInfoInterface);
+        }
+        else if (args.length == 1) {
+            final connectionInfo : DbConnectionInfo = args[0];
+            super(connectionInfo);
+        this.logUtil_AbDatabaseManagement = LogUtil.getInstance();
+        this.commonStrings_AbDatabaseManagement = CommonStrings.getInstance();
+        this.sqlCommandLog = new StringMaker();
+            this._newAbDatabaseManagement1(connectionInfo);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(connectionInfo : DbConnectionInfo) {
-        super(connectionInfo);
+    private function _newAbDatabaseManagement0(databaseConnectionInfoInterface : DatabaseConnectionInfoInterface) : Void {
+    }
+
+    private function _newAbDatabaseManagement1(connectionInfo : DbConnectionInfo) : Void {
     }
 
     private function getHostName() : String {
@@ -49,13 +66,23 @@ class AbDatabaseManagement extends AbSqlBean {
             var addr : InetAddress = InetAddress.getLocalHost();
             return addr.getHostName();
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.FAILED, this, GET_HOST_NAME, e);
+            this.logUtil_AbDatabaseManagement.put(this.FAILED, this, GET_HOST_NAME, e);
             return null;
         }
     }
 
+    public function addDbUser(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            return this.addDbUser_String_String_String_String(args[0], args[1], args[2], args[3]);
+        }
+        if (args.length == 3) {
+            return this.addDbUser_String_String_String(args[0], args[1], args[2]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: addDbUser");
+    }
+
     // throws Exception
-    public function addDbUser(hostName : String, db : String, userName : String, password : String) : Bool {
+    public function addDbUser_String_String_String_String(hostName : String, db : String, userName : String, password : String) : Bool {
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.GRANT_ALL);
         stringBuffer.append(db);
@@ -73,7 +100,7 @@ class AbDatabaseManagement extends AbSqlBean {
         return true;
     }
 
-    public function addDbUser(db : String, userName : String, password : String) : Bool {
+    public function addDbUser_String_String_String(db : String, userName : String, password : String) : Bool {
         try {
             this.addDbUser(this.AT_LOCALHOST, db, userName, password);
             var hostName : String = this.getHostName();
@@ -82,7 +109,7 @@ class AbDatabaseManagement extends AbSqlBean {
             }
             return true;
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.UNABLE_TO_CREATE_USER + userName, this, this.METHOD_ADD_USER, e);
+            this.logUtil_AbDatabaseManagement.put(this.UNABLE_TO_CREATE_USER + userName, this, this.METHOD_ADD_USER, e);
             return false;
         }
     }
@@ -95,7 +122,7 @@ class AbDatabaseManagement extends AbSqlBean {
             super.executeSQLStatement(sqlStatement);
             return true;
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.UNABLE_TO_CREATE_DATABASE + db, this, this.METHOD_ADD_DB, e);
+            this.logUtil_AbDatabaseManagement.put(this.UNABLE_TO_CREATE_DATABASE + db, this, this.METHOD_ADD_DB, e);
             return false;
         }
     }

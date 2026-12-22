@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.item;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.entry.EntryData;
 import org.allbinary.business.user.address.ShippingAddressData;
 import org.allbinary.business.user.address.StreetAddress;
@@ -33,14 +33,24 @@ class Item extends BasicItem implements OrderItemInterface {
     private var shippedDate : String = null;
     private var shippingAddress : StreetAddress;
     private var special : String = null;
-    public function new(itemHashMap : HashMap) {
-        super(itemHashMap);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Item);
+        if (args.length == 1) {
+            final itemHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super(itemHashMap);
+            this._newItem0(itemHashMap);
+        }
+        else if (args.length == 0) {
+            super();
+            this._newItem1();
+        }
+    }
+
+    private function _newItem0(itemHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.setData(itemHashMap);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super();
+    private function _newItem1() : Void {
         final EMPTY : String = StringUtil.getInstance().EMPTY_STRING;
         this.group = EMPTY;
         this.tax = EMPTY;
@@ -49,7 +59,7 @@ class Item extends BasicItem implements OrderItemInterface {
         this.shippingAddress = new StreetAddress();
     }
 
-    private function setData(itemHashMap : HashMap) : Void {
+    private function setData(itemHashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.group = (cast itemHashMap.get(ShippingMethodData.GROUP) : String);
         this.tax = (cast itemHashMap.get(OrderHistoryData.TAX) : String);
         this.shippingType = (cast itemHashMap.get(ShippingMethodData.NAME) : String);
@@ -112,8 +122,8 @@ class Item extends BasicItem implements OrderItemInterface {
         return this.special;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = super.toHashMap();
+    public override function toHashMap_() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = super.toHashMap_();
         hashMap.put(ShippingMethodData.GROUP, this.group);
         hashMap.put(OrderHistoryData.TAX, this.tax);
         hashMap.put(ShippingMethodData.NAME, this.shippingType);

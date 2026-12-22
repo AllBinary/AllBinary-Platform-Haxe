@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.advertisement.search;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface;
 import org.allbinary.business.advertisement.search.website.AdvertisementWebsiteInterface;
 import org.allbinary.logic.control.contraints.price.PriceConstraintInterface;
@@ -34,7 +34,7 @@ interface AdvertisementSearchInterface {
 
     function getProductsPerPage() : Int;
 
-    function getSearchParams() : HashMap;
+    function getSearchParams() : HashMap<Dynamic, Dynamic>;
 
     function setCategory(advertisementCategoryInterface : AdvertisementCategoryInterface) : Void;
 
@@ -46,7 +46,7 @@ interface AdvertisementSearchInterface {
 
     function setProductsPerPage(productsPerPage : Int) : Void;
 
-    function setSearchParams(columnAndKeywordHashMap : HashMap) : Void;
+    function setSearchParams(columnAndKeywordHashMap : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

@@ -21,10 +21,12 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
 
 class FakeLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface {
-    private var geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap> = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    private var cachedGeographicMapCellTypes : haxe.ds.Vector<GeographicMapCellType> = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    private var geographicMapInterfaceArray : haxe.ds.Vector<BasicGeographicMap>;
+    private var cachedGeographicMapCellTypes : haxe.ds.Vector<GeographicMapCellType>;
     public function new(gameInfo : GameInfo) {
         super(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo);
+        this.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
+        this.cachedGeographicMapCellTypes = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
     }
 
     public function getGeographicMapInterface() : haxe.ds.Vector<BasicGeographicMap> {

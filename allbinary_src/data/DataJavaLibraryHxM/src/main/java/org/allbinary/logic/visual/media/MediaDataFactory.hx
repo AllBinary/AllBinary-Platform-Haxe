@@ -16,8 +16,35 @@
 package org.allbinary.logic.visual.media;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class MediaDataFactory {
-    private static final instance : MediaDataFactory = new MediaDataFactory();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new MediaDataFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : MediaDataFactory;
+    private static function get_instance() : MediaDataFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : MediaDataFactory
+    #else
+    private static final instance : MediaDataFactory = new MediaDataFactory()
+    #end
+    ;
     public static function getInstance() : MediaDataFactory {
         return MediaDataFactory.instance;
     }

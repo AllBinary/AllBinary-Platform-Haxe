@@ -40,7 +40,7 @@ class HtmlTable extends HtmlTag {
     private final RULES : String = "rules";
     private final STYLE : String = "style";
     public final BORDERCOLLAPSE : String = "border-collapse: collapse";
-    private var numberOfColumns : Int = 0;
+    private var numberOfColumns : Int;
     private var before : String;
     private var border : String = null;
     private var cellpadding : String;
@@ -51,6 +51,7 @@ class HtmlTable extends HtmlTag {
     private var htmlRowsVector : BasicArrayList;
     public function new(before : String, cellpadding : String, cellspacing : String, after : String) {
         super();
+        this.numberOfColumns = 0;
         this.before = before;
         this.cellpadding = cellpadding;
         this.cellspacing = cellspacing;

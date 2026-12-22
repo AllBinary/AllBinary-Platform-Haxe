@@ -70,10 +70,12 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
     public final shakeListener : ShakeAnimationListener;
     public final vibration : AllBinaryVibrationME;
     public final duration : Int;
-    private var parentLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    public var waypointBehaviorBase : TickableInterface = NullTickable.getInstance();
+    private var parentLayer : PathFindingLayerInterface;
+    public var waypointBehaviorBase : TickableInterface;
     public function new(remoteInfo : RemoteInfo, parentLayer : PathFindingLayerInterface, advancedRTSProperties : AdvancedRTSProperties, groupInterface : haxe.ds.Vector<Group>, rootName : String, name : String, healthInterface : Health, rtsFormInput : RTSFormInput, animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, rectangle : Rectangle, x : Int, y : Int, viewPosition : ViewPositionBase) {
         super(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+        this.parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+        this.waypointBehaviorBase = NullTickable.getInstance();
         this.setVisible(false);
         this.setWaypointBehavior(new WaypointBehaviorBase());
         this.shakeListener = advancedRTSProperties.shakeListener;

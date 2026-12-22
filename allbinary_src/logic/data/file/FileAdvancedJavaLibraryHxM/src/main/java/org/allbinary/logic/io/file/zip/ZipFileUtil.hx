@@ -30,9 +30,36 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ZipFileUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ZipFileUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : ZipFileUtil = new ZipFileUtil();
+    #if cpp
+    private static var jvalue_instance : ZipFileUtil;
+    private static function get_instance() : ZipFileUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ZipFileUtil
+    #else
+    private static final instance : ZipFileUtil = new ZipFileUtil()
+    #end
+    ;
     public static function getInstance() : ZipFileUtil {
         return ZipFileUtil.instance;
     }
@@ -83,7 +110,10 @@ class ZipFileUtil {
     public function unzip(path : String, zipFile : AbFile, fileName : String) : Void {
         var buffer : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...16384) 0]);
         var inputStream : ZipInputStream = null;
-        try {
+        var jfin_N67641 : Int = 0; var jfinExc_N67641 : Dynamic = null;
+        do {
+            try {
+            {
             inputStream = new ZipInputStream(AbFileInputStream.createFromAbFile(zipFile));
             var zipEntry : ZipEntry = null;
             final stringBuffer : StringMaker = new StringMaker();
@@ -109,10 +139,12 @@ class ZipFileUtil {
                 inputStream.closeEntry();
             }
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N67641 : Dynamic) { jfin_N67641 = 1; jfinExc_N67641 = jfinx_N67641; }
+        } while (false);
         {
             StreamUtil.getInstance().close(inputStream);
         }
+        if (jfin_N67641 == 1) throw jfinExc_N67641;
     }
 
     public function new() {

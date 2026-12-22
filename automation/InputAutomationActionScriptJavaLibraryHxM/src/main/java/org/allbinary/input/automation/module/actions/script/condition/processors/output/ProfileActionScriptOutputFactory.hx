@@ -28,7 +28,7 @@ class ProfileActionScriptOutputFactory {
         if (DomSearchHelper.getNodeNoThrow(ImageActionScriptOutputData.NAME, node.getChildNodes()) != null) {
             profileActionScriptOutputInterface = new ImageActionScriptOutput(node);
         } else {
-            throw new haxe.Exception("No Such ActionScript Output");
+            throw new jre.lang.JavaException("No Such ActionScript Output");
         }
         return profileActionScriptOutputInterface;
     }

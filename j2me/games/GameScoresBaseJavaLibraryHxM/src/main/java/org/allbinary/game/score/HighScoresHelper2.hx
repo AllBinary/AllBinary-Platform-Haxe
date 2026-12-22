@@ -18,8 +18,8 @@ package org.allbinary.game.score;
 import org.allbinary.util.CircularIndexUtil;
 
 class HighScoresHelper2 extends HighScoresHelperBase {
-    private final circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0);
-    private var selectedHighScores : HighScores = NullHighScoresSingletonFactory.getInstance();
+    private final circularIndexUtil : CircularIndexUtil;
+    private var selectedHighScores : HighScores;
     public override function setSelectedHighScores(selectedHighScores : HighScores) : Void {
         this.selectedHighScores = selectedHighScores;
     }
@@ -51,6 +51,8 @@ class HighScoresHelper2 extends HighScoresHelperBase {
 
     public function new() {
         super();
+        this.circularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0);
+        this.selectedHighScores = NullHighScoresSingletonFactory.getInstance();
     }
 }
 

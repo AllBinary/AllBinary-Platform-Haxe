@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.advertisement.area;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.advertisement.campaign.AdvertisementCampaignData;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
@@ -27,7 +27,7 @@ class AdvertisementArea implements AdvertisementAreaInterface {
     private var description : String;
     private var advertisementAreaConstraintsInterface : AdvertisementAreaConstraintsInterface;
     private var campaign : String;
-    public function new(hashMap : HashMap) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>) {
         this.name = (cast hashMap.get(AdvertisementAreaData.getInstance().NAME) : String);
         this.storeName = (cast hashMap.get(StoreFrontData.getInstance().NAME) : String);
         this.description = (cast hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION) : String);
@@ -70,7 +70,7 @@ class AdvertisementArea implements AdvertisementAreaInterface {
     }
 
     public function setConstraints(advertisementConstraintsInterface : AdvertisementAreaConstraintsInterface) : Void {
-        this.advertisementAreaConstraintsInterface = this.advertisementAreaConstraintsInterface;
+        // this.advertisementAreaConstraintsInterface = this.advertisementAreaConstraintsInterface; (assigns the value to itself)
     }
 
     public function setCampaign(campaign : String) : Void {

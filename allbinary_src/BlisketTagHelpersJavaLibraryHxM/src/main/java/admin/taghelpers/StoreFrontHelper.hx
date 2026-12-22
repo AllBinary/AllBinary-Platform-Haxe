@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFront;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -29,7 +29,7 @@ class StoreFrontHelper extends TagHelper {
     private final storeFrontInterface : StoreFrontInterface = null;
     private final currentLocation : String = null;
     private final currentHomeLocation : String = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
         var storeName : String = (cast hashMap.get(StoreFrontData.getInstance().NAME) : String);
         if (storeName != null) {

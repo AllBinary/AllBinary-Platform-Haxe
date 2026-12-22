@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.system.loader;
 
-//import java.lang.reflect.Constructor;
-//import java.lang.reflect.Method;
+import jre.lang.reflect.Constructor;
+import jre.lang.reflect.Method;
 import org.allbinary.string.CommonStrings;
 
 class NativeLibraryHelperWrapper {
@@ -32,13 +32,13 @@ class NativeLibraryHelperWrapper {
         var params : haxe.ds.Vector<Any> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
         params[0] = this.getLibraryName();
         var classes : haxe.ds.Vector<Class<Dynamic>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
-        classes[0] = Type.getClass(this.getLibraryName());
+        classes[0] = std.Type.getClass(this.getLibraryName());
         this.loader = new NativeLibraryClassLoader(jre.lang.ClassLoader.getSystemClassLoader());
         var myClass : Class<Dynamic> = this.loader.loadClass("dynamic.NativeLibraryHelper");
-        var constructor : Constructor = myClass.getConstructor(classes);
+        var constructor : Constructor = jre.lang.JavaClass.getConstructor(myClass);
         this.anyType = constructor.newInstance(params);
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        var method : Method = Type.getClass(this.anyType).getMethod(commonStrings.LOAD, null);
+        var method : Method = jre.lang.JavaClass.getMethod(std.Type.getClass(this.anyType), commonStrings.LOAD);
         method.invoke(this.anyType, null);
     }
 

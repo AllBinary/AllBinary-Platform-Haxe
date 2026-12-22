@@ -24,10 +24,12 @@ import org.allbinary.util.BasicArrayList;
 class TouchButtonsPaintable extends Paintable {
     public final foregroundBasicColor : BasicColor;
     public final foregroundColor : Int;
-    public final basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance();
-    private final touchButtonFactory : TouchButtonFactory = TouchButtonFactory.getInstance();
+    public final basicSetColorUtil : BasicColorSetUtil;
+    private final touchButtonFactory : TouchButtonFactory;
     public function new(basicColor : BasicColor) {
         super();
+        this.basicSetColorUtil = BasicColorSetUtil.getInstance();
+        this.touchButtonFactory = TouchButtonFactory.getInstance();
         this.foregroundBasicColor = basicColor;
         this.foregroundColor = jre.lang.JavaObject.intValue(basicColor);
     }

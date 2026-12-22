@@ -67,7 +67,7 @@ class StaticPathGenerator implements PathGeneratorInterface {
                 list = new BasicArrayListD();
                 final smallIntegerSingletonFactory : SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
                 final geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-                final id : Int = PathData.getInstance().OFFSET + Std.int(mapIdInteger);
+                final id : Int = jre.lang.JavaNumber.toInt(PathData.getInstance().OFFSET + jre.lang.JavaNumber.toInt(mapIdInteger));
                 final basicList : BasicArrayList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id));
                 final size : Int = basicList.size();
                 var pathList : BasicArrayList = null;
@@ -78,7 +78,7 @@ class StaticPathGenerator implements PathGeneratorInterface {
                 pathCacheFactory.add(mapIdInteger, list);
                 pathCacheFactory.remove(smallIntegerSingletonFactory.getAt(id));
             }
-            this.logUtil.putF(new StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list)).toString(), this, commonStrings.GET_INSTANCE);
+            this.logUtil.putF(Std.string(new StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list))), this, commonStrings.GET_INSTANCE);
             return list;
         } catch (e : haxe.Exception) {
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);

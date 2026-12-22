@@ -22,31 +22,35 @@ import org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import views.HttpComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class HttpStoreComponentView extends HttpComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_HttpStoreComponentView : LogUtil;
+    public final commonStrings_HttpStoreComponentView : CommonStrings;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_HttpStoreComponentView = LogUtil.getInstance();
+        this.commonStrings_HttpStoreComponentView = CommonStrings.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_HttpStoreComponentView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings_HttpStoreComponentView.CONSTRUCTOR);
         }
         this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()));
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil.putF(this.commonStrings.START, this, "view");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_HttpStoreComponentView.putF(this.commonStrings_HttpStoreComponentView.START, this, "view");
             }
             this.toXmlDoc();
             var success : String = XmlDocumentHelper.toString(this.getDoc());
             var result : String = new StoreTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_HttpStoreComponentView.put(this.commonStrings_HttpStoreComponentView.EXCEPTION, this, "view", e);
             }
             throw e;
         }

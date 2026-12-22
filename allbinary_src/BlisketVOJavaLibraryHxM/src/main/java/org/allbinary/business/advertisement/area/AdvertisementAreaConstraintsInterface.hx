@@ -21,7 +21,9 @@ import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInter
 interface AdvertisementAreaConstraintsInterface {
     function getDisplayInBrowserContraints() : DisplayInBrowserContraintsInterface;
 
-    function getTwoDimensionContraints() : TwoDimensionalConstraintInterface;
+    function getTwoDimensionContraints(...args : Dynamic) : Dynamic;
+
+    function getTwoDimensionContraints_() : TwoDimensionalConstraintInterface;
 
 }
 

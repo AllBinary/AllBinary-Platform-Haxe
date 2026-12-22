@@ -30,7 +30,7 @@ class SimplePathFinderGraphVisitorFactory extends PathFinderGraphVisitorFactoryB
         this.maxPathWeight = maxPathWeight;
     }
 
-    public function getInstance(geographicMapInterface : BasicGeographicMap) : PathFinderGraphVisitorBase {
+    public override function getInstanceFor(geographicMapInterface : BasicGeographicMap) : PathFinderGraphVisitorBase {
         return new BasePathFinderGraphVisitor(geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight);
     }
 

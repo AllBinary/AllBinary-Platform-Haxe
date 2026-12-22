@@ -16,8 +16,35 @@
 package org.allbinary.game.score.remote;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class RemoteHighScoresProcessorFactory {
-    private static final SINGLETON : RemoteHighScoresProcessorInterface = new RemoteHighScoresProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new RemoteHighScoresProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : RemoteHighScoresProcessorInterface;
+    private static function get_SINGLETON() : RemoteHighScoresProcessorInterface { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : RemoteHighScoresProcessorInterface
+    #else
+    private static final SINGLETON : RemoteHighScoresProcessorInterface = new RemoteHighScoresProcessor()
+    #end
+    ;
     public static function getInstance() : RemoteHighScoresProcessorInterface {
         return RemoteHighScoresProcessorFactory.SINGLETON;
     }

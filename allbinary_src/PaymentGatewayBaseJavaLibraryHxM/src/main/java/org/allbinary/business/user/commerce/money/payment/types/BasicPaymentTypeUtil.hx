@@ -21,8 +21,15 @@ import org.allbinary.logic.StdUtil;
 
 class BasicPaymentTypeUtil {
     private static final instance : BasicPaymentTypeUtil = new BasicPaymentTypeUtil();
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        return true;
+    }
+    #else
     static function __init__() {
     }
+    #end
     public static function getInstance() : BasicPaymentTypeUtil {
         return BasicPaymentTypeUtil.instance;
     }
@@ -40,11 +47,11 @@ class BasicPaymentTypeUtil {
         var size : Int = this.paymentTypeVector.size();
         for (i in 0...size) {
             var paymentType : BasicPaymentType = (cast this.paymentTypeVector.get(i) : BasicPaymentType);
-            if (paymentType.getName().compareTo(paymentTypeString) == 0) {
+            if (jre.lang.JavaObject.compareTo(paymentType.getName(), paymentTypeString) == 0) {
                 return paymentType;
             }
         }
-        throw new haxe.Exception("Unknown PaymentType: " + paymentTypeString);
+        throw new jre.lang.JavaException("Unknown PaymentType: " + paymentTypeString);
     }
 
     public function isContain(paymentType : BasicPaymentType) : Bool {

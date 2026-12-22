@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.actions.script.condition;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.data.tree.dom.ModDomHelper;
@@ -26,37 +26,49 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil_AlwaysActionScriptCondition : LogUtil;
     private var alwaysActionScriptConditionJPanel : AlwaysActionScriptConditionJPanel = null;
     private var isOn : Bool = false;
     private static final NAME : String = "Always On/Off";
-    public function new(node : Node) {
-        super(AlwaysActionScriptCondition.NAME, node);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AlwaysActionScriptCondition);
+        if (args.length == 1) {
+            final node : Node = args[0];
+            super(AlwaysActionScriptCondition.NAME, node);
+        this.logUtil_AlwaysActionScriptCondition = LogUtil.getInstance();
+            this._newAlwaysActionScriptCondition0(node);
+        }
+        else if (args.length == 0) {
+            super(AlwaysActionScriptCondition.NAME);
+        this.logUtil_AlwaysActionScriptCondition = LogUtil.getInstance();
+            this._newAlwaysActionScriptCondition1();
+        }
+    }
+
+    private function _newAlwaysActionScriptCondition0(node : Node) : Void {
         var actionNode : Node = DomSearchHelper.getNode(AlwaysActionScriptConditionData.NAME, node.getChildNodes());
         if (actionNode != null) {
             var nodeList : NodeList = actionNode.getChildNodes();
             for (index in 0...nodeList.getLength()) {
                 var childNode : Node = nodeList.item(index);
-                if (childNode.getNodeName().compareTo(AlwaysActionScriptConditionData.IS_ON) == 0) {
+                if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), AlwaysActionScriptConditionData.IS_ON) == 0) {
                     var booleanString : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setIsOn(booleanString);
+                    this.setIsOn(jre.lang.JavaObject.booleanValue(booleanString));
                 } else {
-                    throw new haxe.Exception("Action Script Condition Unknown Node");
+                    throw new jre.lang.JavaException("Action Script Condition Unknown Node");
                 }
             }
         } else {
-            throw new haxe.Exception("Action Script Condition Node Null");
+            throw new jre.lang.JavaException("Action Script Condition Node Null");
         }
         this.init();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new() {
-        super(AlwaysActionScriptCondition.NAME);
+    private function _newAlwaysActionScriptCondition1() : Void {
         this.init();
     }
 
-    private function init() : Void {
+    private override function init() : Void {
         this.alwaysActionScriptConditionJPanel = new AlwaysActionScriptConditionJPanel(this);
     }
 
@@ -68,34 +80,34 @@ class AlwaysActionScriptCondition extends BasicProfileActionScriptCondition impl
         this.isOn = isOn;
     }
 
-    public function showDialog() : Void {
+    public override function showDialog() : Void {
         this.alwaysActionScriptConditionJPanel.getAlwaysActionJDialog().setVisible(true);
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(AlwaysActionScriptConditionData.IS_ON, Std.string(this.isIsOn()));
-        this.logUtil.putF("HashMap: " + hashMap.toString(), this, "toHashMap()");
+        this.logUtil_AlwaysActionScriptCondition.putF("HashMap: " + Std.string(hashMap), this, "toHashMap()");
         return hashMap;
     }
 
     // throws Exception
-    public function toXmlNode(document : Document) : Node {
+    public override function toXmlNode(document : Document) : Node {
         var node : Node = super.toXmlNode(document);
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, this.toHashMap()));
         return node;
     }
 
     // throws Exception
-    public function shouldProcess(frame : Null<haxe.Int64>) : Bool {
+    public override function shouldProcess_Long(frame : Null<haxe.Int64>) : Bool {
         if (this.isIsOn()) {
-            return super.shouldProcess(frame);
+            return super.shouldProcess_Long(frame);
         }
         return false;
     }
 
     public function log() : Void {
-        this.logUtil.putF("Is On: " + this.isIsOn(), this, "log");
+        this.logUtil_AlwaysActionScriptCondition.putF("Is On: " + this.isIsOn(), this, "log");
     }
 
 }

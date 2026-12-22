@@ -27,9 +27,10 @@ import org.allbinary.math.AngleFactory;
 import org.allbinary.string.CommonStrings;
 
 class CommonGameInitialization extends BaseGameInitialization {
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final commonStrings : CommonStrings;
     public function new(resourceInitializationArray : haxe.ds.Vector<ResourceInitialization>, portion : Int) {
         super(resourceInitializationArray, portion);
+        this.commonStrings = CommonStrings.getInstance();
     }
 
     // throws Exception

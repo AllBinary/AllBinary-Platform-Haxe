@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.style.css;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tree.dom.DomData;
@@ -32,18 +32,31 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class CssElementView implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final TITLE : String = "title";
-    private final DESCRIPTION : String = "description";
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var TITLE : String = "title";
+    private var DESCRIPTION : String = "description";
     private var value : String;
     private var title : String;
     private var description : String;
     public var cssElementVector : BasicArrayList = null;
     public var cssPropertyVector : BasicArrayList;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(CssElementView);
+        if (args.length == 0) {
+            this._newCssElementView0();
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            this._newCssElementView1(node);
+        }
+    }
+
+    private function _newCssElementView0() : Void {
         this.cssPropertyVector = new BasicArrayListD();
         final stringUtil : StringUtil = StringUtil.getInstance();
         this.title = stringUtil.EMPTY_STRING;
@@ -51,8 +64,7 @@ class CssElementView implements DomNodeInterface {
         this.value = stringUtil.EMPTY_STRING;
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
+    private function _newCssElementView1(node : Node) : Void {
         try {
             final valueNode : Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes());
             this.value = DomNodeHelper.getTextNodeValue(valueNode);
@@ -69,21 +81,21 @@ class CssElementView implements DomNodeInterface {
             } else {
                 this.description = StringUtil.getInstance().EMPTY_STRING;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(Std.string(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description)), this, this.commonStrings.CONSTRUCTOR);
             }
             var cssElementStyleNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, node.getChildNodes());
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Child Css Elements: " + cssElementStyleNodeVector.size(), this, "CssElementView()");
             }
             this.cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector);
             final nodeList : NodeList = node.getChildNodes();
             this.cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put(Std.string(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description)), this, this.commonStrings.CONSTRUCTOR, e);
             }
-            throw new haxe.Exception("CssElementView");
+            throw new jre.lang.JavaException("CssElementView");
         }
     }
 
@@ -91,8 +103,8 @@ class CssElementView implements DomNodeInterface {
         return this.value;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(DomData.VALUE, this.value);
         hashMap.put(this.TITLE, this.title);
         hashMap.put(this.DESCRIPTION, this.description);
@@ -101,8 +113,8 @@ class CssElementView implements DomNodeInterface {
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        var hashMap : HashMap = this.toHashMap();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("CssView HashMap: " + Std.string(hashMap), this, "toXmlNode");
         }
         var node : Node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().NAME, hashMap);

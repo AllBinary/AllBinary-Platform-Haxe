@@ -52,7 +52,7 @@ class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
         return UpGameKeyEventHandler.instance;
     }
 
-    private final playerInputIdFactory : LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance();
+    private final playerInputIdFactory : LocalPlayerInputIdFactory;
     public function getInstanceForDevice(deviceId : Int) : UpGameKeyEventHandlerBase {
         final playerInputId : Int = this.playerInputIdFactory.getPlayerForDevice(deviceId);
         return UpGameKeyEventHandler.instanceArray[playerInputId];
@@ -64,6 +64,7 @@ class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
 
     public function new() {
         super();
+        this.playerInputIdFactory = LocalPlayerInputIdFactory.getInstance();
     }
 
     public override function removeAllListeners() : Void {

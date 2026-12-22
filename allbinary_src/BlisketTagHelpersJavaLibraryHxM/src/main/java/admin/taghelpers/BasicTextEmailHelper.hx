@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData;
 import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler;
@@ -27,11 +27,12 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
 
 class BasicTextEmailHelper extends TagHelper {
-    private final abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance();
-    private var hashMap : HashMap;
+    private final abeClientInformation : AbeClientInformationInterface;
+    private var hashMap : HashMap<Dynamic, Dynamic>;
     private var pageContext : PageContext;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance();
         this.pageContext = pageContext;
         this.hashMap = hashMap;
     }
@@ -42,7 +43,7 @@ class BasicTextEmailHelper extends TagHelper {
         var adminEmailTextBody : String = (cast this.hashMap.get("Body") : String);
         var adminBasicEmailInfo : BasicEmailInfo = (cast new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) : BasicEmailInfo);
         var adminEmailInfo : EmailInfo = new EmailInfo(adminBasicEmailInfo);
-        var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.INSTALLER);
+        var adminUserEmailEventHandler : UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstanceFor(this.abeClientInformation, UserEmailEventNameData.INSTALLER);
         adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.INSTALLER, adminEmailInfo);
     }
 

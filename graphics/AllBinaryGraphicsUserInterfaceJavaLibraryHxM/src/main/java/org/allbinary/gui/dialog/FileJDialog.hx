@@ -16,21 +16,43 @@
 package org.allbinary.gui.dialog;
 
 import org.allbinary.thread.ARunnable;
-//import java.io.File;
+import jre.io.File;
 import org.allbinary.logic.communication.log.LogUtil;
+import jre.awt.EventQueue;
+import jre.awt.Frame;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import javax.swing.JDialog;
+//import javax.swing.JFileChooser;
+//import javax.swing.JFrame;
+//import javax.swing.WindowConstants;
+import org.jdesktop.layout.GroupLayout;
 
-class FileJDialog extends javax.swing.JDialog {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+@:allow(org.allbinary.gui.dialog) class FileJDialog extends JDialog {
+    public var logUtil : LogUtil;
     private var finishedListenerInterface : FileJDialogListenerInterface = null;
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(FileJDialog);
+        if (args.length == 0) {
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newFileJDialog0();
+        }
+        else if (args.length == 2) {
+            final parent : Frame = args[0];
+            final modal : Bool = args[1];
+            super(parent, modal);
+        this.logUtil = LogUtil.getInstance();
+            this._newFileJDialog1(parent, modal);
+        }
+    }
+
+    private function _newFileJDialog0() : Void {
         this.initComponents();
         this.getJFileChooser1().setMultiSelectionEnabled(true);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(parent : java.awt.Frame, modal : Bool) {
-        super(parent, modal);
+    private function _newFileJDialog1(parent : Frame, modal : Bool) : Void {
         this.initComponents();
         this.getJFileChooser1().setMultiSelectionEnabled(true);
     }
@@ -40,22 +62,17 @@ class FileJDialog extends javax.swing.JDialog {
     }
 
     private function initComponents() : Void {
-        this.jFileChooser1 = new javax.swing.JFileChooser();
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        this.jFileChooser1.addActionListener(/* anonymous class body:
-            public function actionPerformed(evt : java.awt.event.ActionEvent) : Void {
-                jFileChooser1ActionPerformed(evt);
-            }
-
-*/ new java.awt.event.ActionListener());
-        var layout : org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(getContentPane());
+        this.jFileChooser1 = new JFileChooser();
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        this.jFileChooser1.addActionListener(new FileJDialog_Anon_initComponents_1(this));
+        var layout : GroupLayout = new GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(jFileChooser1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap()));
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(jFileChooser1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 357, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(GroupLayout.TRAILING, layout.createSequentialGroup().addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).add(jFileChooser1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()));
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING).add(layout.createSequentialGroup().addContainerGap().add(jFileChooser1, GroupLayout.PREFERRED_SIZE, 357, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
         pack();
     }
 
-    private function jFileChooser1ActionPerformed(evt : java.awt.event.ActionEvent) : Void {
+    private function jFileChooser1ActionPerformed(evt : ActionEvent) : Void {
         this.logUtil.putF("Starting Action Command: " + evt.getActionCommand(), this, "ActionPerformed");
         var files : haxe.ds.Vector<File> = this.getJFileChooser1().getSelectedFiles();
         if (evt.getActionCommand() == this.getJFileChooser1().CANCEL_SELECTION) {
@@ -69,22 +86,17 @@ class FileJDialog extends javax.swing.JDialog {
     }
 
     public static function main(args : haxe.ds.Vector<String>) : Void {
-        java.awt.EventQueue.invokeLater(/* anonymous class body:
-            public function run() : Void {
-                new FileJDialog(new javax.swing.JFrame(), true).setVisible(true);
-            }
-
-*/ new ARunnable());
+        EventQueue.invokeLater(new FileJDialog_Anon_main_1());
     }
 
-    public function getJFileChooser1() : javax.swing.JFileChooser {
+    public function getJFileChooser1() : JFileChooser {
         return this.jFileChooser1;
     }
 
-    public function setJFileChooser1(jFileChooser1 : javax.swing.JFileChooser) : Void {
+    public function setJFileChooser1(jFileChooser1 : JFileChooser) : Void {
         this.jFileChooser1 = jFileChooser1;
     }
 
-    private var jFileChooser1 : javax.swing.JFileChooser = null;
+    private var jFileChooser1 : JFileChooser = null;
 }
 

@@ -22,7 +22,7 @@ class BufferedImageCacheableFactory implements CacheableInterfaceFactoryInterfac
     public function new() {
     }
 
-    public function getInstance(key : Any) : CacheableInterface {
+    public function getInstanceFor(key : Any) : CacheableInterface {
         return new BufferedImageCacheable((cast key : BufferedImageInfo));
     }
 

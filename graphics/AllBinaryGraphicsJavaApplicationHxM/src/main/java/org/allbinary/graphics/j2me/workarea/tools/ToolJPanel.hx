@@ -15,263 +15,190 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.tools;
 
+//import java.awt.Font;
+//import java.awt.GridLayout;
+//import java.awt.event.MouseAdapter;
+//import java.awt.event.MouseEvent;
+//import javax.swing.JButton;
+//import javax.swing.JList;
+//import javax.swing.JPanel;
 
-class ToolJPanel extends javax.swing.JPanel {
+@:allow(org.allbinary.graphics.j2me.workarea.tools) class ToolJPanel extends JPanel {
     public function new() {
         super();
         this.initComponents();
     }
 
     private function initComponents() : Void {
-        lineJButton = new javax.swing.JButton();
-        this.rectJButton = new javax.swing.JButton();
-        this.arcJButton = new javax.swing.JButton();
-        this.stringJButton = new javax.swing.JButton();
-        this.charJButton = new javax.swing.JButton();
-        this.roundRectJButton = new javax.swing.JButton();
-        this.imageJButton = new javax.swing.JButton();
-        this.fillArcJButton = new javax.swing.JButton();
-        this.fillRectJButton = new javax.swing.JButton();
-        this.fillRoundRectJButton = new javax.swing.JButton();
-        this.dottedLineJButton = new javax.swing.JButton();
-        this.dottedRectButton = new javax.swing.JButton();
-        this.dottedArcJButton = new javax.swing.JButton();
-        this.dottedFillRectJButton = new javax.swing.JButton();
-        this.dottedFillArcJButton = new javax.swing.JButton();
-        this.dottedFillRountRectJButton = new javax.swing.JButton();
-        this.colorJPanel = new javax.swing.JPanel();
-        this.colorJList = new javax.swing.JList();
-        this.setLayout(new java.awt.GridLayout(17, 1));
-        lineJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        lineJButton = new JButton();
+        this.rectJButton = new JButton();
+        this.arcJButton = new JButton();
+        this.stringJButton = new JButton();
+        this.charJButton = new JButton();
+        this.roundRectJButton = new JButton();
+        this.imageJButton = new JButton();
+        this.fillArcJButton = new JButton();
+        this.fillRectJButton = new JButton();
+        this.fillRoundRectJButton = new JButton();
+        this.dottedLineJButton = new JButton();
+        this.dottedRectButton = new JButton();
+        this.dottedArcJButton = new JButton();
+        this.dottedFillRectJButton = new JButton();
+        this.dottedFillArcJButton = new JButton();
+        this.dottedFillRountRectJButton = new JButton();
+        this.colorJPanel = new JPanel();
+        this.colorJList = new JList();
+        this.setLayout(new GridLayout(17, 1));
+        lineJButton.setFont(new Font("Dialog", 0, 10));
         lineJButton.setText(LinesGraphicItem.getStaticName());
-        lineJButton.addMouseListener(/* anonymous class body:
-            public function mouseClicked(evt : java.awt.event.MouseEvent) : Void {
-                lineJButtonMouseClicked(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        lineJButton.addMouseListener(new ToolJPanel_Anon_initComponents_1(this));
         add(this.lineJButton);
-        this.rectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.rectJButton.setFont(new Font("Dialog", 0, 10));
         this.rectJButton.setText("Rect");
-        this.rectJButton.addMouseListener(/* anonymous class body:
-            public function mouseClicked(evt : java.awt.event.MouseEvent) : Void {
-                rectJButtonMouseClicked(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.rectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_2(this));
         add(this.rectJButton);
-        this.arcJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.arcJButton.setFont(new Font("Dialog", 0, 10));
         this.arcJButton.setText("Arc");
-        this.arcJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                arcJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.arcJButton.addMouseListener(new ToolJPanel_Anon_initComponents_3(this));
         add(this.arcJButton);
-        this.stringJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.stringJButton.setFont(new Font("Dialog", 0, 10));
         this.stringJButton.setText("String");
-        this.stringJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                stringJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.stringJButton.addMouseListener(new ToolJPanel_Anon_initComponents_4(this));
         add(this.stringJButton);
-        this.charJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.charJButton.setFont(new Font("Dialog", 0, 10));
         this.charJButton.setText("Char");
-        this.charJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                charJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.charJButton.addMouseListener(new ToolJPanel_Anon_initComponents_5(this));
         add(this.charJButton);
-        this.roundRectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.roundRectJButton.setFont(new Font("Dialog", 0, 10));
         this.roundRectJButton.setText("Round Rect");
-        this.roundRectJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                roundRectJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.roundRectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_6(this));
         add(this.roundRectJButton);
-        this.imageJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.imageJButton.setFont(new Font("Dialog", 0, 10));
         this.imageJButton.setText("Image");
-        this.imageJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                imageJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.imageJButton.addMouseListener(new ToolJPanel_Anon_initComponents_7(this));
         add(this.imageJButton);
-        this.fillArcJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.fillArcJButton.setFont(new Font("Dialog", 0, 10));
         this.fillArcJButton.setText("Fill Arc");
-        this.fillArcJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                fillArcJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.fillArcJButton.addMouseListener(new ToolJPanel_Anon_initComponents_8(this));
         add(this.fillArcJButton);
-        this.fillRectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.fillRectJButton.setFont(new Font("Dialog", 0, 10));
         this.fillRectJButton.setText("Fill Rect");
-        this.fillRectJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                fillRectJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.fillRectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_9(this));
         add(this.fillRectJButton);
-        this.fillRoundRectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.fillRoundRectJButton.setFont(new Font("Dialog", 0, 10));
         this.fillRoundRectJButton.setText("Fill Rnd Rect");
-        this.fillRoundRectJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                fillRoundRectJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.fillRoundRectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_10(this));
         add(this.fillRoundRectJButton);
-        this.dottedLineJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedLineJButton.setFont(new Font("Dialog", 0, 10));
         this.dottedLineJButton.setText("Dot Line");
-        this.dottedLineJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedLineJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedLineJButton.addMouseListener(new ToolJPanel_Anon_initComponents_11(this));
         add(this.dottedLineJButton);
-        this.dottedRectButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedRectButton.setFont(new Font("Dialog", 0, 10));
         this.dottedRectButton.setText("Dot Rect");
-        this.dottedRectButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedRectButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedRectButton.addMouseListener(new ToolJPanel_Anon_initComponents_12(this));
         add(this.dottedRectButton);
-        this.dottedArcJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedArcJButton.setFont(new Font("Dialog", 0, 10));
         this.dottedArcJButton.setText("Dot Arc");
-        this.dottedArcJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedArcJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedArcJButton.addMouseListener(new ToolJPanel_Anon_initComponents_13(this));
         add(this.dottedArcJButton);
-        this.dottedFillRectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedFillRectJButton.setFont(new Font("Dialog", 0, 10));
         this.dottedFillRectJButton.setText("Dot Fill Rect");
-        this.dottedFillRectJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedFillRectJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedFillRectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_14(this));
         add(this.dottedFillRectJButton);
-        this.dottedFillArcJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedFillArcJButton.setFont(new Font("Dialog", 0, 10));
         this.dottedFillArcJButton.setText("Dot Fill Arc");
-        this.dottedFillArcJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedFillArcJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedFillArcJButton.addMouseListener(new ToolJPanel_Anon_initComponents_15(this));
         add(this.dottedFillArcJButton);
-        this.dottedFillRountRectJButton.setFont(new java.awt.Font("Dialog", 0, 10));
+        this.dottedFillRountRectJButton.setFont(new Font("Dialog", 0, 10));
         this.dottedFillRountRectJButton.setText("Dot Fill Rnd Rect");
-        this.dottedFillRountRectJButton.addMouseListener(/* anonymous class body:
-            public function mousePressed(evt : java.awt.event.MouseEvent) : Void {
-                dottedFillRountRectJButtonMousePressed(evt);
-            }
-
-*/ new java.awt.event.MouseAdapter());
+        this.dottedFillRountRectJButton.addMouseListener(new ToolJPanel_Anon_initComponents_16(this));
         add(this.dottedFillRountRectJButton);
-        this.colorJPanel.setLayout(new java.awt.GridLayout(1, 1));
+        this.colorJPanel.setLayout(new GridLayout(1, 1));
         this.colorJPanel.add(this.colorJList);
         add(this.colorJPanel);
     }
 
-    private function dottedFillRountRectJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedFillRountRectJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedFillRountRectJButton.getText());
     }
 
-    private function dottedFillArcJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedFillArcJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedFillArcJButton.getText());
     }
 
-    private function dottedFillRectJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedFillRectJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedFillRectJButton.getText());
     }
 
-    private function dottedArcJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedArcJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedArcJButton.getText());
     }
 
-    private function dottedRectButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedRectButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedRectButton.getText());
     }
 
-    private function dottedLineJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function dottedLineJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.dottedLineJButton.getText());
     }
 
-    private function fillRoundRectJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function fillRoundRectJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.fillRoundRectJButton.getText());
     }
 
-    private function fillRectJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function fillRectJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.fillRectJButton.getText());
     }
 
-    private function fillArcJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function fillArcJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.fillArcJButton.getText());
     }
 
-    private function imageJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function imageJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.imageJButton.getText());
     }
 
-    private function roundRectJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function roundRectJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.roundRectJButton.getText());
     }
 
-    private function charJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function charJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.charJButton.getText());
     }
 
-    private function stringJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function stringJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.stringJButton.getText());
     }
 
-    private function arcJButtonMousePressed(evt : java.awt.event.MouseEvent) : Void {
+    private function arcJButtonMousePressed(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.arcJButton.getText());
     }
 
-    private function rectJButtonMouseClicked(evt : java.awt.event.MouseEvent) : Void {
+    private function rectJButtonMouseClicked(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.rectJButton.getText());
     }
 
-    private function lineJButtonMouseClicked(evt : java.awt.event.MouseEvent) : Void {
+    private function lineJButtonMouseClicked(evt : MouseEvent) : Void {
         ToolFactory.getInstance().setSelectedTool(this.lineJButton.getText());
     }
 
-    private var arcJButton : javax.swing.JButton = null;
-    private var charJButton : javax.swing.JButton = null;
-    private var colorJList : javax.swing.JList = null;
-    private var colorJPanel : javax.swing.JPanel = null;
-    private var dottedArcJButton : javax.swing.JButton = null;
-    private var dottedFillArcJButton : javax.swing.JButton = null;
-    private var dottedFillRectJButton : javax.swing.JButton = null;
-    private var dottedFillRountRectJButton : javax.swing.JButton = null;
-    private var dottedLineJButton : javax.swing.JButton = null;
-    private var dottedRectButton : javax.swing.JButton = null;
-    private var fillArcJButton : javax.swing.JButton = null;
-    private var fillRectJButton : javax.swing.JButton = null;
-    private var fillRoundRectJButton : javax.swing.JButton = null;
-    private var imageJButton : javax.swing.JButton = null;
-    private var lineJButton : javax.swing.JButton = null;
-    private var rectJButton : javax.swing.JButton = null;
-    private var roundRectJButton : javax.swing.JButton = null;
-    private var stringJButton : javax.swing.JButton = null;
+    private var arcJButton : JButton = null;
+    private var charJButton : JButton = null;
+    private var colorJList : JList = null;
+    private var colorJPanel : JPanel = null;
+    private var dottedArcJButton : JButton = null;
+    private var dottedFillArcJButton : JButton = null;
+    private var dottedFillRectJButton : JButton = null;
+    private var dottedFillRountRectJButton : JButton = null;
+    private var dottedLineJButton : JButton = null;
+    private var dottedRectButton : JButton = null;
+    private var fillArcJButton : JButton = null;
+    private var fillRectJButton : JButton = null;
+    private var fillRoundRectJButton : JButton = null;
+    private var imageJButton : JButton = null;
+    private var lineJButton : JButton = null;
+    private var rectJButton : JButton = null;
+    private var roundRectJButton : JButton = null;
+    private var stringJButton : JButton = null;
 }
 

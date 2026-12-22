@@ -47,7 +47,7 @@ class InputAutomationServiceConsumer {
         for (index in 0...size) {
             osgiServiceInterface = (cast vector.get(index) : OSGIServiceInterface);
             if (!getOsgiServiceVisitorInterface().visit(osgiServiceInterface)) {
-                throw new haxe.Exception("Unable to process service: " + osgiServiceInterface);
+                throw new jre.lang.JavaException("Unable to process service: " + osgiServiceInterface);
             }
         }
     }

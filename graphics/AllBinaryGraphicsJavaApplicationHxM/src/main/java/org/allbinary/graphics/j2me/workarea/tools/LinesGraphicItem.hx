@@ -15,7 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.j2me.workarea.tools;
 
-//import java.awt.*;
+//import java.awt.Color;
+//import java.awt.Graphics2D;
+//import java.awt.BasicStroke;
+//import java.awt.Graphics;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.swing.tree.DefaultMutableTreeNode;
@@ -36,11 +39,13 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import jre.awt.event.KeyEvent;
+//import java.awt.event.MouseEvent;
 
 class LinesGraphicItem implements GraphicItemInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final gameInputStrings : GameInputStrings = GameInputStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var commonStrings : CommonStrings = CommonStrings.getInstance();
+    private var gameInputStrings : GameInputStrings = GameInputStrings.getInstance();
     private var treeNode : DefaultMutableTreeNode = null;
     private var pointTreeNodeVector : BasicArrayList = null;
     private var currentMousePoint : GPoint = null;
@@ -53,9 +58,20 @@ class LinesGraphicItem implements GraphicItemInterface {
     private static final CHAR : String = "char";
     private static final IMAGE : String = "image";
     private static var item : Int = 0;
-    private var color : Color = new Color(Std.int(BasicColorFactory.getInstance().WHITE));
+    private var color : Color = new Color(jre.lang.JavaObject.intValue(BasicColorFactory.getInstance().WHITE));
     private var points : Points;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(LinesGraphicItem);
+        if (args.length == 0) {
+            this._newLinesGraphicItem0();
+        }
+        else if (args.length == 1) {
+            final linesNode : Node = args[0];
+            this._newLinesGraphicItem1(linesNode);
+        }
+    }
+
+    private function _newLinesGraphicItem0() : Void {
         this.points = new Points();
         try {
             this.init();
@@ -65,8 +81,7 @@ class LinesGraphicItem implements GraphicItemInterface {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(linesNode : Node) {
+    private function _newLinesGraphicItem1(linesNode : Node) : Void {
         this.points = new Points();
         this.init();
         this.active = false;
@@ -83,7 +98,7 @@ class LinesGraphicItem implements GraphicItemInterface {
             }
         }
         if (numberOfLines == 0) {
-            throw new haxe.Exception("Lines node does not contain a line");
+            throw new jre.lang.JavaException("Lines node does not contain a line");
         }
     }
 
@@ -140,9 +155,21 @@ class LinesGraphicItem implements GraphicItemInterface {
         return LinesGraphicItem.NAME;
     }
 
+    public function addPoint(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], NodeList)) {
+            this.addPoint_NodeList(args[0]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.addPoint_GPoint(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: addPoint");
+    }
+
     // throws Exception
     // synchronized
-    private function addPoint(pointNodes : NodeList) : Void {
+    private function addPoint_NodeList(pointNodes : NodeList) : Void {
         var list : BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(pointNodes);
         var xNode : Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list);
         var xTextNode : Node = xNode.getFirstChild();
@@ -150,12 +177,12 @@ class LinesGraphicItem implements GraphicItemInterface {
         var yNode : Node = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().Y, list);
         var yTextNode : Node = yNode.getFirstChild();
         var yInteger : Null<Int> = yTextNode.getNodeValue();
-        var point : GPoint = PointFactory.getInstance().createXY(Std.int(xInteger), Std.int(yInteger));
+        var point : GPoint = PointFactory.getInstance().createXY(jre.lang.JavaNumber.toInt(xInteger), jre.lang.JavaNumber.toInt(yInteger));
         this.addPoint(point);
     }
 
     // synchronized
-    public function addPoint(point : GPoint) : Void {
+    public function addPoint_GPoint(point : GPoint) : Void {
         this.points.getPoints().add(point);
         this.logUtil.putF(Std.string(point), this, "addPoint");
         this.pointTreeNodeVector.add(new DefaultMutableTreeNode(Std.string(point)));
@@ -270,11 +297,11 @@ class LinesGraphicItem implements GraphicItemInterface {
         this.color = color;
     }
 
-    public function mouseClicked(mouseEvent : java.awt.event.MouseEvent, x : Int, y : Int) : Void {
+    public function mouseClicked(mouseEvent : MouseEvent, x : Int, y : Int) : Void {
         try {
             var mousePoint : GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y);
             if ((mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK) {
-                var point : GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y);
+                var point : GPoint = PointFactory.getInstance().createXY(jre.lang.JavaNumber.divide(mousePoint.getX(), x), jre.lang.JavaNumber.divide(mousePoint.getY(), y));
                 StatusFactory.getInstance().setStatus("Line Point Added: " + Std.string(point));
                 this.addPoint(point);
             } else if ((mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK) {
@@ -287,32 +314,32 @@ class LinesGraphicItem implements GraphicItemInterface {
         }
     }
 
-    public function mouseEntered(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseEntered(mouseEvent : MouseEvent) : Void {
     }
 
-    public function mouseExited(mouseEvent : java.awt.event.MouseEvent) : Void {
+    public function mouseExited(mouseEvent : MouseEvent) : Void {
     }
 
-    public function mousePressed(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
     }
 
-    public function mouseReleased(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
     }
 
-    public function mouseDragged(mouseEvent : java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
+    public function mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Void {
     }
 
-    public function mouseMoved(mouseEvent : java.awt.event.MouseEvent, x : Int, y : Int) : Void {
+    public function mouseMoved(mouseEvent : MouseEvent, x : Int, y : Int) : Void {
         try {
             var mousePoint : GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y);
-            var point : GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y);
+            var point : GPoint = PointFactory.getInstance().createXY(jre.lang.JavaNumber.divide(mousePoint.getX(), x), jre.lang.JavaNumber.divide(mousePoint.getY(), y));
             this.currentMousePoint = point;
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e);
         }
     }
 
-    public function keyPressed(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyPressed(keyEvent : KeyEvent) : Void {
         try {
             var keyCode : Int = keyEvent.getKeyCode();
             if (keyCode == keyEvent.VK_ESCAPE) {
@@ -332,10 +359,10 @@ class LinesGraphicItem implements GraphicItemInterface {
         }
     }
 
-    public function keyReleased(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyReleased(keyEvent : KeyEvent) : Void {
     }
 
-    public function keyTyped(keyEvent : java.awt.event.KeyEvent) : Void {
+    public function keyTyped(keyEvent : KeyEvent) : Void {
     }
 
 }

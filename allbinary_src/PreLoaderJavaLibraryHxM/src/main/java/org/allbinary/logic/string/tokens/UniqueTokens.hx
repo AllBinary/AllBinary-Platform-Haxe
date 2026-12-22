@@ -55,7 +55,7 @@ class UniqueTokens {
     // throws Exception
     public function getWhithoutDashesAndSkipNumberOnlyTokens(stringVector : BasicArrayList) : HashSet<Dynamic> {
         try {
-            var hashSet : HashSet<Dynamic> = new HashSet<Dynamic>();
+            var hashSet : HashSet<Dynamic> = new HashSet();
             var index : Int = 0;
             var commonSeps : CommonSeps = CommonSeps.getInstance();
             while (index < stringVector.size()) {
@@ -90,7 +90,7 @@ class UniqueTokens {
 
     private function numberOnly(subCleaningString : String) : Bool {
         try {
-            Std.parseInt(subCleaningString);
+            jre.lang.Integer.parseInt(subCleaningString);
             return true;
         } catch (e : NumberFormatException) {
             return false;

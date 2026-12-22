@@ -68,7 +68,7 @@ class MusicManager {
             return;
         }
         if (this.timeDelayHelper2.isTime(this.gameTickTimeDelayHelper.startTime)) {
-            if (this.androidServicesUtil.isServiceRunning(this.musicServiceClass.getName())) {
+            if (this.androidServicesUtil.isServiceRunning(std.Type.getClassName(this.musicServiceClass))) {
             } else {
                 this.startNewSong();
             }
@@ -80,8 +80,8 @@ class MusicManager {
             var index : Int = this.songList.size();
             while (--index >= 0) {
             final sound : Sound = (cast this.songList.get(index) : Sound);
-            final duration : haxe.Int64 = haxe.Int64.ofInt(sound.getDuration());
-            PreLogUtil.put(new StringMaker().append(this.PLAY).append(sound.getResource()).append(this.FOR).appendlong(duration).toString(), this, this.commonStrings.PROCESS);
+            final duration : haxe.Int64 = jre.lang.JavaNumber.toInt64(sound.getDuration());
+            PreLogUtil.put(Std.string(new StringMaker().append(this.PLAY).append(sound.getResource()).append(this.FOR).appendlong(duration)), this, this.commonStrings.PROCESS);
             }
         }
     }
@@ -95,10 +95,10 @@ class MusicManager {
                 this.currentSongSound = this.nextSongSound;
                 this.nextSongSound = NoSound.getInstance();
             }
-            final duration : haxe.Int64 = haxe.Int64.ofInt(this.currentSongSound.getDuration());
-            PreLogUtil.put(new StringMaker().append(this.PLAY).append(this.currentSongSound.getResource()).append(this.FOR).appendlong(duration).toString(), this, this.commonStrings.PROCESS);
-            this.timeDelayHelper.delay = haxe.Int64.toInt(duration);
-            this.currentIntent.putExtra(this.musicStrings.SONG_EXTRA, Std.int(this.resourceUtil.getResourceId(this.currentSongSound.getResource())));
+            final duration : haxe.Int64 = jre.lang.JavaNumber.toInt64(this.currentSongSound.getDuration());
+            PreLogUtil.put(Std.string(new StringMaker().append(this.PLAY).append(this.currentSongSound.getResource()).append(this.FOR).appendlong(duration)), this, this.commonStrings.PROCESS);
+            this.timeDelayHelper.delay = (duration).low;
+            this.currentIntent.putExtra(this.musicStrings.SONG_EXTRA, jre.lang.JavaObject.intValue(this.resourceUtil.getResourceId(this.currentSongSound.getResource())));
             this.currentIntent.putExtra(this.musicStrings.LEFT_VOLUME, this.leftVolume);
             this.currentIntent.putExtra(this.musicStrings.RIGHT_VOLUME, this.rightVolume);
             this.resourceUtil.getContext().startService(this.currentIntent);
@@ -124,7 +124,7 @@ class MusicManager {
     }
 
     public static function resume(activity : Activity, musicServiceClass : Class<Dynamic>) : Void {
-        if (AndroidServicesUtil.getInstance().isServiceRunning(musicServiceClass.getName())) {
+        if (AndroidServicesUtil.getInstance().isServiceRunning(std.Type.getClassName(musicServiceClass))) {
             final commonStateStrings : CommonStateStrings = CommonStateStrings.getInstance();
             final musicResumeIntent : Intent = new Intent(activity, musicServiceClass);
             musicResumeIntent.putExtra(commonStateStrings.ON_START_COMMAND, 2);

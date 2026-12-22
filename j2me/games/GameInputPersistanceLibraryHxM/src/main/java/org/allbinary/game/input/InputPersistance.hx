@@ -39,16 +39,21 @@ import org.allbinary.util.ABHashtable;
 
 //GameInputPersistanceLibrary
 class InputPersistance extends BasicPersitance {
-    private final tsUtil : TsUtil = TsUtil.getInstance();
-    private final hashtableUtil : HashtableUtil = HashtableUtil.getInstance();
+    private final tsUtil : TsUtil;
+    private final hashtableUtil : HashtableUtil;
     public function new(name : String) {
         super(name);
+        this.tsUtil = TsUtil.getInstance();
+        this.hashtableUtil = HashtableUtil.getInstance();
     }
 
     // throws Exception
     public function loadAll(abeClientInformation : AbeClientInformationInterface) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N66394 : Int = 0; var jfinExc_N66394 : Dynamic = null;
+        do {
+            try {
+            try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             final recordEnum : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             var gameActionInputId : haxe.Int64 = haxe.Int64.ofInt(0);
@@ -76,13 +81,13 @@ class InputPersistance extends BasicPersitance {
                     var value : Int = 0;
                     while (inputStream.available() > 0) {
                         final gameActionInputIdAsString : String = inputStream.readUTF();
-                        value = Std.parseInt(gameActionInputIdAsString);
+                        value = jre.lang.Integer.parseInt(gameActionInputIdAsString);
                         gameActionInputId = haxe.Int64.ofInt(value);
                         inputStream.readUTF();
-                        value = Std.parseInt(inputStream.readUTF());
+                        value = jre.lang.Integer.parseInt(inputStream.readUTF());
                         inputId = haxe.Int64.ofInt(value);
-                        gameActionInput = gameKeyFactory.getGameKey(haxe.Int64.toInt(gameActionInputId));
-                        input = inputFactory.getInstanceById(haxe.Int64.toInt(inputId));
+                        gameActionInput = gameKeyFactory.getGameKey((gameActionInputId).low);
+                        input = inputFactory.getInstanceById((inputId).low);
                         if (input == inputFactory.NO_INPUT || gameActionInput == null) {
                             stringBuffer.delete(0, stringBuffer.length());
                             if (input == inputFactory.NO_INPUT) {
@@ -112,19 +117,24 @@ class InputPersistance extends BasicPersitance {
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N66394 : Dynamic) { jfin_N66394 = 1; jfinExc_N66394 = jfinx_N66394; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.persistanceStrings.LOAD_ALL);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N66394 == 1) throw jfinExc_N66394;
     }
 
     // throws Exception
     public function save(abeClientInformation : AbeClientInformationInterface, hashtable : ABHashtable<Any, Any>) : Void {
         var recordStore : RecordStore = NullRecordStore.NULL_RECORD_STORE;
-        try {
+        var jfin_N68912 : Int = 0; var jfinExc_N68912 : Dynamic = null;
+        do {
+            try {
+            try {
             final stringBuffer : StringMaker = new StringMaker();
             PreLogUtil.put(Std.string(stringBuffer.append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString(hashtable))), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
@@ -155,13 +165,15 @@ class InputPersistance extends BasicPersitance {
         } catch (e : haxe.Exception) {
             throw e;
         }
-        // Java finally: Haxe has no finally so this always runs after the try
+            } catch (jfinx_N68912 : Dynamic) { jfin_N68912 = 1; jfinExc_N68912 = jfinx_N68912; }
+        } while (false);
         {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.SAVE);
                 recordStore.closeRecordStore();
             }
         }
+        if (jfin_N68912 == 1) throw jfinExc_N68912;
     }
 
 }

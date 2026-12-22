@@ -21,12 +21,15 @@ import org.allbinary.business.init.InitSql;
 import org.allbinary.business.init.db.UserDbInitInfo;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicStoreFrontsEntity extends InitSql {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public final tableName_BasicStoreFrontsEntity : String = "storefronts";
     public function new() {
         super(new UserDbInitInfo());
+        this.logUtil = LogUtil.getInstance();
         this.setTable(this.tableName_BasicStoreFrontsEntity);
     }
 
@@ -38,7 +41,7 @@ class BasicStoreFrontsEntity extends InitSql {
         if (storeHashMap == null) {
             throw new jre.lang.JavaException("No Such Store: " + name);
         }
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().FACTORYERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
             this.logUtil.putF("StoreFront: " + Std.string(storeHashMap), this, "getStore()");
         }
         return (cast new BasicStoreFront(storeHashMap) : BasicStoreFrontInterface);

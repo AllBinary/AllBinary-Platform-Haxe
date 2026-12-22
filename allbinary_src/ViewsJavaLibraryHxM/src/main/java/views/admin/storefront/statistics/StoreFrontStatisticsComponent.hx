@@ -23,13 +23,16 @@ import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import views.business.context.modules.storefront.HttpStoreComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class StoreFrontStatisticsComponent extends HttpStoreComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_StoreFrontStatisticsComponent : LogUtil;
     public var newStoreFrontInterface : StoreFrontInterface;
     private var domNodeInterface : DomNodeInterface;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
+        this.logUtil_StoreFrontStatisticsComponent = LogUtil.getInstance();
         this.newStoreFrontInterface = (cast StoreFrontFactory.getInstance(transformInfoInterface.getStoreName()) : StoreFrontInterface);
         this.domNodeInterface = new RealTimeStoreFrontStatisticsView(new RealTimeStoreFrontStatistics(this.newStoreFrontInterface), this.getWeblisketSession().getRole());
     }
@@ -39,13 +42,13 @@ class StoreFrontStatisticsComponent extends HttpStoreComponentView {
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.addDomNodeInterfaces();
-            return super.view();
+            return super.view_();
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                this.logUtil_StoreFrontStatisticsComponent.put(this.commonStrings.EXCEPTION, this, "view()", e);
             }
             throw e;
         }

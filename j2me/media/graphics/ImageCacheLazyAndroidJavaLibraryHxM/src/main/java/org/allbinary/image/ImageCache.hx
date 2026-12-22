@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.image;
 
-//import java.io.InputStream;
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import jre.io.InputStream;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.TsUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
@@ -28,18 +28,59 @@ import org.allbinary.logic.ABSystemWrapper;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.system.Memory;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageCache extends ImageCacheBase {
-    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache();
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    private final systemWrapper : ABSystemWrapper = ABSystemWrapper.getInstance();
-    private final tsUtil : TsUtil = TsUtil.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_IMAGE_CACHE = new ImageCache();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_IMAGE_CACHE : ImageCache;
+    private static function get_NULL_IMAGE_CACHE() : ImageCache { ensureJavaStaticFields(); return jvalue_NULL_IMAGE_CACHE; }
+    public static var NULL_IMAGE_CACHE(get, never) : ImageCache
+    #else
+    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache()
+    #end
+    ;
+    public final logUtil_ImageCache : LogUtil;
+    public final commonStrings : CommonStrings;
+    private final systemWrapper : ABSystemWrapper;
+    private final tsUtil : TsUtil;
     public function new() {
         super();
+        this.logUtil_ImageCache = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.systemWrapper = ABSystemWrapper.getInstance();
+        this.tsUtil = TsUtil.getInstance();
+    }
+
+    public override function get(...args : Dynamic) : Dynamic {
+        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+            return this.get_String_int_int(args[0], args[1], args[2]);
+        }
+        if (args.length == 1) {
+            return this.get_Any(args[0]);
+        }
+        return super.get(...args);
     }
 
     // throws Exception
-    public override function get(caller : String, width : Int, height : Int) : Image {
+    public override function get_String_int_int(caller : String, width : Int, height : Int) : Image {
         var foundIndex : Int = this.getIndexWH(width, height);
         var image : Image = this.getFromAvailable(foundIndex, width, height);
         if (image == NullImage.NULL_IMAGE) {
@@ -61,21 +102,21 @@ class ImageCache extends ImageCacheBase {
     }
 
     // throws Exception
-    public function get(key : Any) : Image {
+    public function get_Any(key : Any) : Image {
         final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
         final resourceId : Null<Int> = resourceUtil.getResourceId((cast key : String));
         var image : Image = this.getImage(resourceId);
         if (image == NullImage.NULL_IMAGE) {
             final inputStream : InputStream = null;
             try {
-                this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.GET);
+                this.logUtil_ImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET);
                 image = this.createImage(key, inputStream);
             } catch (e : haxe.Exception) {
-                this.logUtil.put("Exception: Trying Again After GC", this, this.commonStrings.GET, e);
-                this.logUtil.putF(new StringMaker().append("InputStream: ").append(inputStream.toString()).toString(), this, this.commonStrings.GET);
+                this.logUtil_ImageCache.put("Exception: Trying Again After GC", this, this.commonStrings.GET, e);
+                this.logUtil_ImageCache.putF(Std.string(new StringMaker().append("InputStream: ").append(Std.string(inputStream))), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
-                this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.GET);
+                this.logUtil_ImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET);
                 Sys.sleep(haxe.Int64.toInt(100) / 1000);
                 image = this.createImage(key, inputStream);
             }
@@ -93,17 +134,24 @@ class ImageCache extends ImageCacheBase {
                 return index;
             }
         }
-        this.logUtil.putF(new StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN);
-        throw new haxe.Exception();
+        this.logUtil_ImageCache.putF(Std.string(new StringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key))), this, this.commonStrings.RUN);
+        throw new jre.lang.JavaException();
+    }
+
+    public override function createImage(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[1], InputStream)) {
+            return this.createImage_Any_InputStream(args[0], args[1]);
+        }
+        return super.createImage(...args);
     }
 
     // throws Exception
-    public function createImage(key : Any, inputStream : InputStream) : Image {
+    public function createImage_Any_InputStream(key : Any, inputStream : InputStream) : Image {
         return Image.createImageLater((cast key : String), -1, -1);
     }
 
     public function isLazy() : Bool {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

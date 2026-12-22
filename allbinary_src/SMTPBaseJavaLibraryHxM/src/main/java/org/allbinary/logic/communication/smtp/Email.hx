@@ -15,10 +15,10 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp;
 
-//import java.io.ByteArrayOutputStream;
-//import java.io.PrintStream;
-//import java.util.HashMap;
-//import java.util.Properties;
+import jre.io.ByteArrayOutputStream;
+import jre.io.PrintStream;
+import jre.util.HashMap;
+import jre.util.Properties;
 //import javax.mail.Address;
 //import javax.mail.Authenticator;
 //import javax.mail.Message;
@@ -37,10 +37,12 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class Email implements EmailInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    private var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var msg : MimeMessage = null;
     private var properties : Properties = null;
     private var bs : ByteArrayOutputStream = null;
@@ -51,19 +53,55 @@ class Email implements EmailInterface {
     private static final SMTP_USER : String = "mail.smtp.user";
     private static final SMTP_RETURN_ADDRESS : String = "mail.from";
     private static final SMTP_LOCAL_HOST : String = "mail.smtp.localhost";
-    public function new(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Email);
+        if (args.length == 7) {
+            final from : String = args[0];
+            final to : String = args[1];
+            final subject : String = args[2];
+            final server : String = args[3];
+            final textBody : String = args[4];
+            final htmlAttachment : String = args[5];
+            final contentBase : String = args[6];
+            this._newEmail0(from, to, subject, server, textBody, htmlAttachment, contentBase);
+        }
+        else if (args.length == 8) {
+            final from : String = args[0];
+            final to : String = args[1];
+            final subject : String = args[2];
+            final server : String = args[3];
+            final textBody : String = args[4];
+            final htmlAttachment : String = args[5];
+            final contentBase : String = args[6];
+            final isDebug : Bool = args[7];
+            this._newEmail1(from, to, subject, server, textBody, htmlAttachment, contentBase, isDebug);
+        }
+    }
+
+    private function _newEmail0(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String) : Void {
         this.isDebug = false;
         this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String, isDebug : Bool) {
+    private function _newEmail1(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String, isDebug : Bool) : Void {
         this.isDebug = isDebug;
         this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
     }
 
+    public function init(...args : Dynamic) : Dynamic {
+        if (args.length == 7) {
+            this.init_String_String_String_String_String_String_String(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+            return null;
+        }
+        if (args.length == 8) {
+            this.init_String_Authenticator_InternetAddressArray_InternetAddressArray_InternetAddressArray_InternetAddressArray_String_MimeBodyPartArray(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: init");
+    }
+
     // throws Exception
-    public function init(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String) : Void {
+    public function init_String_String_String_String_String_String_String(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String) : Void {
         try {
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             var mimeBodyParts : haxe.ds.Vector<MimeBodyPart> = haxe.ds.Vector.fromArrayCopy([for (index in 0...(!stringValidationUtil.isEmpty(htmlAttachment) ? 2 : 1)) null]);
@@ -75,11 +113,11 @@ class Email implements EmailInterface {
                 if (!stringValidationUtil.isEmpty(contentBase)) {
                     internetHeaders.addHeader("Content-Base", contentBase);
                 }
-                mimeBodyParts[1] = new MimeBodyPart(internetHeaders, haxe.io.Bytes.ofString(htmlAttachment));
+                mimeBodyParts[1] = new MimeBodyPart(internetHeaders, jre.lang.JavaString.getBytes(htmlAttachment));
             }
-            this.init(server, (cast null : Authenticator), haxe.ds.Vector.fromArrayCopy([new InternetAddress(from)]), haxe.ds.Vector.fromArrayCopy([new InternetAddress(to)]), (cast null : haxe.ds.Vector<InternetAddress>), (cast null : haxe.ds.Vector<InternetAddress>), subject, mimeBodyParts);
+            this.init(server, (cast null : Authenticator), haxe.ds.Vector.fromArrayCopy(([new InternetAddress(from)] : Array<InternetAddress>)), haxe.ds.Vector.fromArrayCopy(([new InternetAddress(to)] : Array<InternetAddress>)), (cast null : haxe.ds.Vector<InternetAddress>), (cast null : haxe.ds.Vector<InternetAddress>), subject, mimeBodyParts);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "emailConstructor", e);
             }
@@ -88,19 +126,19 @@ class Email implements EmailInterface {
     }
 
     // throws MessagingException
-    public function init(server : String, authenticator : Authenticator, addresses_from : haxe.ds.Vector<InternetAddress>, addresses_to : haxe.ds.Vector<InternetAddress>, addresses_cc : haxe.ds.Vector<InternetAddress>, addresses_bcc : haxe.ds.Vector<InternetAddress>, subject : String, mimeBodyParts : haxe.ds.Vector<MimeBodyPart>) : Void {
+    public function init_String_Authenticator_InternetAddressArray_InternetAddressArray_InternetAddressArray_InternetAddressArray_String_MimeBodyPartArray(server : String, authenticator : Authenticator, addresses_from : haxe.ds.Vector<InternetAddress>, addresses_to : haxe.ds.Vector<InternetAddress>, addresses_cc : haxe.ds.Vector<InternetAddress>, addresses_bcc : haxe.ds.Vector<InternetAddress>, subject : String, mimeBodyParts : haxe.ds.Vector<MimeBodyPart>) : Void {
         this.properties = new Properties();
         this.properties.put(Email.SMTP_HOST, server);
         try {
             var hostName : String = StringUtil.getInstance().EMPTY_STRING;
             if (StringValidationUtil.getInstance().isEmpty(hostName)) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.putF("Unable to get HostName so using fake", this, "init()");
                 }
                 this.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put("Continuing on Exception: Unable to get HostName", this, "init()", e);
             }
             this.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName");
@@ -134,7 +172,7 @@ class Email implements EmailInterface {
 
     public function getDebugInfo() : String {
         if (this.isDebug) {
-            return "More Logging Before This To Standard Out: " + Std.string(this.bs);
+            return "More Logging Before This To Standard Out: " + jre.lang.JavaString.fromAny(this.bs.toString());
         } else {
             return "Debugging Is Off";
         }
@@ -146,9 +184,9 @@ class Email implements EmailInterface {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
         try {
-            var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             hashMap.put(EmailData.SERVER, (cast this.properties.get(Email.SMTP_HOST) : String));
             var addresses : haxe.ds.Vector<Address> = this.msg.getFrom();
             if (addresses != null) {
@@ -184,7 +222,7 @@ class Email implements EmailInterface {
             }
             return hashMap;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "toHashMap()", e);
             }
             throw e;
@@ -199,7 +237,7 @@ class Email implements EmailInterface {
 
     // throws Exception
     public function toXmlDoc() : Document {
-        throw new haxe.Exception(CommonStrings.getInstance().NOT_IMPLEMENTED);
+        throw new jre.lang.JavaException(CommonStrings.getInstance().NOT_IMPLEMENTED);
     }
 
 }

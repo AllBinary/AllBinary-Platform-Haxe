@@ -41,7 +41,21 @@ import org.w3c.dom.NodeList;
 
 class ShippingMethodsFactory {
     private var defaultShippingMethodInterface : ShippingInterface = null;
-    private static final SHIPPINGMETHODSFILEPATHSTRING : String = null;
+    private static var SHIPPINGMETHODSFILEPATHSTRING : String = null;
+    #if cpp
+    @:keep private static final jstaticBlock0 : Bool = runJstaticBlock0();
+    private static function runJstaticBlock0() : Bool {
+        final stringBuffer : StringMaker = new StringMaker();
+        final sep : String = AbPathData.getInstance().SEPARATOR;
+        stringBuffer.append(sep);
+        stringBuffer.append("generic");
+        stringBuffer.append(sep);
+        stringBuffer.append("shipping");
+        stringBuffer.append(sep);
+        SHIPPINGMETHODSFILEPATHSTRING = Std.string(stringBuffer);
+        return true;
+    }
+    #else
     static function __init__() {
         final stringBuffer : StringMaker = new StringMaker();
         final sep : String = AbPathData.getInstance().SEPARATOR;
@@ -52,6 +66,7 @@ class ShippingMethodsFactory {
         stringBuffer.append(sep);
         SHIPPINGMETHODSFILEPATHSTRING = Std.string(stringBuffer);
     }
+    #end
     private static final SHIPPINGMETHODSFILENAME : String = "shippingMethods.xml";
     private var document : Document;
     private var shippingVector : BasicArrayList;
@@ -63,7 +78,7 @@ class ShippingMethodsFactory {
         stringBuffer.append(storeFrontInterface.getName());
         stringBuffer.append(sep);
         stringBuffer.append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING);
-        final abPath : AbPath = (cast new AbPath(Std.string(stringBuffer), this.SHIPPINGMETHODSFILENAME) : AbPath);
+        final abPath : AbPath = (cast new AbPath(Std.string(stringBuffer), ShippingMethodsFactory.SHIPPINGMETHODSFILENAME) : AbPath);
         final data : String = new CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath);
         this.document = DomDocumentHelper.create(data);
         this.shippingVector = new BasicArrayListD();
@@ -74,7 +89,7 @@ class ShippingMethodsFactory {
             final shippingMethodNameNode : Node = DomSearchHelper.getNode(ShippingMethodData.NAME, shippingMethodNodeChildren);
             final classNameNode : Node = DomSearchHelper.getNode(DynamicObjectData.NAME, shippingMethodNameNode.getChildNodes());
             final shippingMethodClassName : String = DomNodeHelper.getTextNodeValue(classNameNode);
-            final shippingMethodInterface : ShippingInterface = (cast AbeFactory.getInstance().getInstance(abeClientInformation, shippingMethodClassName) : ShippingInterface);
+            final shippingMethodInterface : ShippingInterface = (cast AbeFactory.getInstance().getInstanceFor(abeClientInformation, shippingMethodClassName) : ShippingInterface);
             this.shippingVector.add(shippingMethodInterface);
             final defaultShippingMethodNameNode : Node = DomSearchHelper.getNode(ShippingMethodData.DEFAULT, shippingMethodNameNode.getChildNodes());
             final defaultShippingMethodNameNodeValue : String = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode);
@@ -90,7 +105,7 @@ class ShippingMethodsFactory {
     }
 
     // throws Exception
-    public function getInstance() : BasicArrayList {
+    public function getInstanceFor() : BasicArrayList {
         return this.shippingVector;
     }
 

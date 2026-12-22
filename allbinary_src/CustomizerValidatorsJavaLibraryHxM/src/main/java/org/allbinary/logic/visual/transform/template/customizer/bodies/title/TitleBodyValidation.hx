@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.transform.template.customizer.bodies.title;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.data.tree.dom.DomData;
 import org.allbinary.data.tree.dom.DomNodeHelper;
 import org.allbinary.data.tree.dom.DomNodeInterface;
@@ -33,14 +33,36 @@ import org.allbinary.logic.visual.transform.template.customizer.widgets.title.Ti
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class TitleBodyValidation extends Validation implements DomNodeInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil;
     private var body : String;
     private var titleValidation : TitleNotRequiredValidation;
-    public function new() {
-        super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(TitleBodyValidation);
+        if (args.length == 0) {
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newTitleBodyValidation0();
+        }
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Document" : Std.isOfType(args[0], Document))) {
+            final document : Document = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newTitleBodyValidation1(document);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newTitleBodyValidation2(hashMap);
+        }
+    }
+
+    private function _newTitleBodyValidation0() : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         }
         final stringUtil : StringUtil = StringUtil.getInstance();
@@ -48,10 +70,8 @@ class TitleBodyValidation extends Validation implements DomNodeInterface {
         this.titleValidation = new TitleNotRequiredValidation();
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(document : Document) {
-        super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    private function _newTitleBodyValidation1(document : Document) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Constructor(document)");
         }
         var nodeList : NodeList = document.getElementsByTagName(BodyData.getInstance().NAME);
@@ -62,81 +82,79 @@ class TitleBodyValidation extends Validation implements DomNodeInterface {
             var titleNode : Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, aBodyNode.getChildNodes());
             this.titleValidation = new TitleNotRequiredValidation(titleNode);
             if (index > 1) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("To Many Body Nodes", this, this.commonStrings.CONSTRUCTOR);
                 }
             }
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
-        super();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+    private function _newTitleBodyValidation2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.START, this, "Constructor(hashmap)");
         }
         this.getFormData(hashMap);
     }
 
     // throws Exception
-    public function getFormData(hashMap : HashMap) : Void {
+    public function getFormData(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.body = (cast hashMap.get(BodyData.getInstance().NAME) : String);
         this.titleValidation = new TitleNotRequiredValidation(hashMap);
     }
 
-    public function isValid() : Null<Bool> {
+    public override function isValid_() : Null<Bool> {
         try {
             var isValid : Null<Bool> = true;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TitleBodyValidation", this, this.commonStrings.IS_VALID);
             }
             if (!StringValidationUtil.getInstance().isValidNotRequired(this.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB)) {
                 isValid = false;
             }
-            if (!this.titleValidation.isValid()) {
+            if (!jre.lang.JavaObject.booleanValue(this.titleValidation.isValid())) {
                 isValid = false;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TitleBodyValidation: " + isValid, this, this.commonStrings.IS_VALID);
             }
             return isValid;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e);
             }
             return false;
         }
     }
 
-    public function validationInfo() : String {
+    public override function validationInfo_() : String {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             {
                 stringBuffer.append("Error: Data submitted is < ");
-                stringBuffer.appendint(Std.int(BodyData.getInstance().MIN));
+                stringBuffer.appendint(jre.lang.JavaNumber.toInt(BodyData.getInstance().MIN));
                 stringBuffer.append(" or > ");
-                stringBuffer.appendint(Std.int(AbSqlData.MAXBLOB));
+                stringBuffer.appendint(jre.lang.JavaNumber.toInt(AbSqlData.MAXBLOB));
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Validating Form";
         }
     }
 
-    public function toValidationInfoDoc() : Document {
+    public override function toValidationInfoDoc() : Document {
         return null;
     }
 
-    public function toValidationInfoNode(document : Document) : Node {
+    public override function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 
     // throws Exception
     public function toXmlNode(document : Document) : Node {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Title Body: " + this.body, this, "toXmlNode(document)");
         }
         var node : Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, this.body);

@@ -59,7 +59,7 @@ class ByteUtil {
         var currentByte : Int = 0;
         while (index < size) {
             currentByte = array[index];
-            bytes[index] = (currentByte ^ mask);
+            bytes[index] = ((((currentByte ^ mask)) << 24) >> 24);
             index++;
         }
         return bytes;
@@ -70,7 +70,7 @@ class ByteUtil {
         final size : Int = array.length;
         var index : Int = 0;
         while (index < size) {
-            bytes[index] = ~array[index];
+            bytes[index] = (((~array[index]) << 24) >> 24);
             index++;
         }
         return bytes;

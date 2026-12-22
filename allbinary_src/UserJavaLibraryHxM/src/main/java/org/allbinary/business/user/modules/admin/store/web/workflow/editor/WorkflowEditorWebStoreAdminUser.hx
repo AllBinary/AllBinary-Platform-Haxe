@@ -15,26 +15,36 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.admin.store.web.workflow.editor;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.modules.User;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 
 class WorkflowEditorWebStoreAdminUser extends User {
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(WorkflowEditorWebStoreAdminUser);
+        if (args.length == 0) {
+            super();
+            this._newWorkflowEditorWebStoreAdminUser0();
+        }
+        else if (args.length == 1) {
+            final userHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super(userHashMap);
+            this._newWorkflowEditorWebStoreAdminUser1(userHashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userHashMap : HashMap) {
-        super(userHashMap);
+    private function _newWorkflowEditorWebStoreAdminUser0() : Void {
     }
 
-    public function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    private function _newWorkflowEditorWebStoreAdminUser1(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
+    }
+
+    public override function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
         super.validateSession(weblisketSession);
         this.updateSession(weblisketSession);
     }
 
-    public function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
         weblisketSession.setStoreName(this.getPermissions());
     }
 

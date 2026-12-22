@@ -28,6 +28,8 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class Initializer {
     public var logUtil : LogUtil = LogUtil.getInstance();
@@ -71,7 +73,8 @@ class Initializer {
     private static final MIN : Int = 4;
     private static final MINPASSWORD : Int = 0;
     public function new(...args : Dynamic) {
-        if (args.length == 1 && Std.isOfType(args[0], Map)) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(Initializer);
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Map" : Std.isOfType(args[0], Map))) {
             final map : Map<Dynamic, Dynamic> = args[0];
             this._newInitializer0(map);
         }
@@ -150,10 +153,10 @@ class Initializer {
 
     private function isJdbcDriverValid(jdbcDriverClassPathString : String) : Bool {
         try {
-            Class.forName(jdbcDriverClassPathString).newInstance();
+            jre.lang.JavaClass.forName(jdbcDriverClassPathString).newInstance();
             return true;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e);
             }

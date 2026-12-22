@@ -43,30 +43,73 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.ABSystemWrapper;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 @:allow(org.allbinary.image) class ImageCache extends ImageCacheBase {
-    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache();
-    private final tsUtil : TsUtil = TsUtil.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_IMAGE_CACHE = new ImageCache();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_IMAGE_CACHE : ImageCache;
+    private static function get_NULL_IMAGE_CACHE() : ImageCache { ensureJavaStaticFields(); return jvalue_NULL_IMAGE_CACHE; }
+    public static var NULL_IMAGE_CACHE(get, never) : ImageCache
+    #else
+    public static final NULL_IMAGE_CACHE : ImageCache = new ImageCache()
+    #end
+    ;
+    private final tsUtil : TsUtil;
     private final concurrentImageLoadingProcessor : BaseImageLoadingProcessor;
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
-    public final commonSeps : CommonSeps = CommonSeps.getInstance();
-    public final resourceUtil : ResourceUtil = ResourceUtil.getInstance();
-    private final gameGlobalsFactory : GameGlobalsFactory = GameGlobalsFactory.getInstance();
-    private final gdResources : GDResources = GDResources.getInstance();
-    public final loadNowList : BasicArrayList = new BasicArrayListD();
-    public final loadSoonList : BasicArrayList = new BasicArrayListD();
-    public final loadList : BasicArrayList = new BasicArrayListD();
-    public final loadAfterList : BasicArrayList = new BasicArrayListD();
-    private final lock : SynchObject = new SynchObject();
-    private var firstTime : Bool = true;
-    private var totalLoaded : Int = 0;
-    public var progressEndedField : Bool = false;
-    public var hasAnyLazyAnimationFactories : Bool = false;
+    public final commonStrings : CommonStrings;
+    public final commonSeps : CommonSeps;
+    public final resourceUtil : ResourceUtil;
+    private final gameGlobalsFactory : GameGlobalsFactory;
+    private final gdResources : GDResources;
+    public final loadNowList : BasicArrayList;
+    public final loadSoonList : BasicArrayList;
+    public final loadList : BasicArrayList;
+    public final loadAfterList : BasicArrayList;
+    private final lock : SynchObject;
+    private var firstTime : Bool;
+    private var totalLoaded : Int;
+    public var progressEndedField : Bool;
+    public var hasAnyLazyAnimationFactories : Bool;
     private var processor : Processor;
-    private var endProcessor : Processor = Processor.getInstance();
+    private var endProcessor : Processor;
     public function new() {
         super();
+        this.tsUtil = TsUtil.getInstance();
         this.concurrentImageLoadingProcessor = new ConcurrentImageLoadingProcessor(this);
+        this.commonStrings = CommonStrings.getInstance();
+        this.commonSeps = CommonSeps.getInstance();
+        this.resourceUtil = ResourceUtil.getInstance();
+        this.gameGlobalsFactory = GameGlobalsFactory.getInstance();
+        this.gdResources = GDResources.getInstance();
+        this.loadNowList = new BasicArrayListD();
+        this.loadSoonList = new BasicArrayListD();
+        this.loadList = new BasicArrayListD();
+        this.loadAfterList = new BasicArrayListD();
+        this.lock = new SynchObject();
+        this.firstTime = true;
+        this.totalLoaded = 0;
+        this.progressEndedField = false;
+        this.hasAnyLazyAnimationFactories = false;
         this.processor = new ImageCache_FirstProcessor(this);
+        this.endProcessor = Processor.getInstance();
     }
 
     public function firstProcess() : Void {
@@ -105,8 +148,11 @@ import org.allbinary.logic.ABSystemWrapper;
     // throws Exception
     public function loadImageForAnimation() : Void {
         var lazyImageRotationAnimation : LazyImageRotationAnimation = null;
-        // synchronized (this.lock)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN69049 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN69049 { ::jre::lang::JavaMonitor lock; ~JScopeN69049() { lock->leave(); } } jscopeN69049{ {0} }', jmonitorN69049);
+        #end
             if (this.loadNowList.isEmpty()) {
                 this.endProcessor.process();
                 if (this.loadSoonList.isEmpty()) {
@@ -134,14 +180,20 @@ import org.allbinary.logic.ABSystemWrapper;
             lazyImageRotationAnimation = (cast this.loadNowList.get(0) : LazyImageRotationAnimation);
         }
         if (this.loadImageForLazyAnimation(lazyImageRotationAnimation)) {
-            // synchronized (this.lock)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN69619 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN69619 { ::jre::lang::JavaMonitor lock; ~JScopeN69619() { lock->leave(); } } jscopeN69619{ {0} }', jmonitorN69619);
+        #end
                 this.loadNowList.remove(lazyImageRotationAnimation);
             }
             if (lazyImageRotationAnimation.layoutIndex != 0) {
                 final list : BasicArrayList = this.getAssociated(lazyImageRotationAnimation);
-                // synchronized (this.lock)
                 {
+        #if (cpp && allbinary_swt)
+        var jmonitorN69768 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN69768 { ::jre::lang::JavaMonitor lock; ~JScopeN69768() { lock->leave(); } } jscopeN69768{ {0} }', jmonitorN69768);
+        #end
                     final size : Int = list.size();
                     if (size > 0) {
                         this.loadSoonList.addAllList(list);
@@ -182,8 +234,11 @@ import org.allbinary.logic.ABSystemWrapper;
                 this.loadImageForAnimation();
             }
             var lazyImageRotationAnimation : LazyImageRotationAnimation = null;
-            // synchronized (this.lock)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN70545 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN70545 { ::jre::lang::JavaMonitor lock; ~JScopeN70545() { lock->leave(); } } jscopeN70545{ {0} }', jmonitorN70545);
+        #end
                 if (!this.loadAfterList.isEmpty()) {
                     lazyImageRotationAnimation = (cast this.loadAfterList.removeAt(0) : LazyImageRotationAnimation);
                 }
@@ -207,8 +262,11 @@ import org.allbinary.logic.ABSystemWrapper;
     // throws Exception
     private function loadNextImage() : Void {
         var image : Image = null;
-        // synchronized (this.lock)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN71028 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN71028 { ::jre::lang::JavaMonitor lock; ~JScopeN71028() { lock->leave(); } } jscopeN71028{ {0} }', jmonitorN71028);
+        #end
             if (this.loadList.size() == 0) {
                 return;
             }
@@ -244,7 +302,7 @@ import org.allbinary.logic.ABSystemWrapper;
     }
 
     public override function init(...args : Dynamic) : Dynamic {
-        if (args.length == 2) {
+        if (args.length == 2 && Std.isOfType(args[0], Image) && Std.isOfType(args[1], Image)) {
             this.init_Image_Image(args[0], args[1]);
             return null;
         }
@@ -258,7 +316,7 @@ import org.allbinary.logic.ABSystemWrapper;
 
     // throws Exception
     public function creatImage(key : String) : Image {
-        final inputStream : InputStream = jre.lang.ClassLoader.getSystemResourceAsStream(key);
+        final inputStream : InputStream = this.resourceUtil.getResourceAsStream(key);
         final image : Image = ImageFactory.getInstance().createImageFromInputStream(inputStream);
         image.setName(key);
         return image;
@@ -337,8 +395,11 @@ import org.allbinary.logic.ABSystemWrapper;
         final width : Int = gdLazyResources.imageResourceWidthArray[index];
         final height : Int = gdLazyResources.imageResourceHeightArray[index];
         final image : Image = this.createImageLater((cast key : String), width, height);
-        // synchronized (this.lock)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN74604 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN74604 { ::jre::lang::JavaMonitor lock; ~JScopeN74604() { lock->leave(); } } jscopeN74604{ {0} }', jmonitorN74604);
+        #end
             this.loadList.add(image);
         }
         return image;
@@ -351,8 +412,11 @@ import org.allbinary.logic.ABSystemWrapper;
 
     public function getAssociated(lazyImageRotationAnimation : LazyImageRotationAnimation) : BasicArrayList {
         final list : BasicArrayList = new BasicArrayListD();
-        // synchronized (this.lock)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN74980 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN74980 { ::jre::lang::JavaMonitor lock; ~JScopeN74980() { lock->leave(); } } jscopeN74980{ {0} }', jmonitorN74980);
+        #end
             var lazyImageRotationAnimation2 : LazyImageRotationAnimation = null;
             final size : Int = this.loadAfterList.size();
             for (index in 0...size) {
@@ -370,8 +434,11 @@ import org.allbinary.logic.ABSystemWrapper;
     }
 
     public function add(lazyImageRotationAnimation : LazyImageRotationAnimation) : Void {
-        // synchronized (this.lock)
         {
+        #if (cpp && allbinary_swt)
+        var jmonitorN75535 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN75535 { ::jre::lang::JavaMonitor lock; ~JScopeN75535() { lock->leave(); } } jscopeN75535{ {0} }', jmonitorN75535);
+        #end
             this.loadAfterList.add(lazyImageRotationAnimation);
         }
     }
@@ -380,8 +447,11 @@ import org.allbinary.logic.ABSystemWrapper;
     public function insertFirst(lazyImageRotationAnimation : LazyImageRotationAnimation) : Void {
         if (this.loadNowList.contains(lazyImageRotationAnimation)) {
         } else {
-            // synchronized (this.lock)
             {
+        #if (cpp && allbinary_swt)
+        var jmonitorN75685 = jre.lang.JavaMonitor.enter(this.lock);
+        untyped __cpp__('struct JScopeN75685 { ::jre::lang::JavaMonitor lock; ~JScopeN75685() { lock->leave(); } } jscopeN75685{ {0} }', jmonitorN75685);
+        #end
                 this.loadNowList.add(lazyImageRotationAnimation);
                 this.loadAfterList.remove(lazyImageRotationAnimation);
             }

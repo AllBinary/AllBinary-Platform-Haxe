@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.util;
 
-import jsinterop.annotations.JsType;
+//import jsinterop.annotations.JsType;
 
 class ABCharacter {
     public static function toString(ch : Int) : String {

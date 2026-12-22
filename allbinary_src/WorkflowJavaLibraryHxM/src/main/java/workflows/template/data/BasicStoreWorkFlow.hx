@@ -15,13 +15,13 @@
 // Generated Code Do Not Modify
 package workflows.template.data;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
 import org.allbinary.logic.control.workflow.StoreWorkFlowInterface;
 
 class BasicStoreWorkFlow extends BasicWorkFlow implements StoreWorkFlowInterface {
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super(propertiesHashMap, pageContext);
     }
 

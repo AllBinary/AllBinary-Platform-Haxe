@@ -57,7 +57,7 @@ class PrimitiveLongUtil {
         var div : Int = this.powerOfTen;
         var lastValue : Int = 0;
         while (div >= 1) {
-            var digit : Int = Std.int((value - lastValue) / div);
+            var digit : Int = jre.lang.JavaMath.idiv((value - lastValue), div);
             if (digit >= 0 && digit < 10) {
                 if (digit == 0 && index == 0) {
                 } else {

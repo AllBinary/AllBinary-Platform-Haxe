@@ -21,12 +21,14 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 
 class GameNotificationEvent extends AllBinaryEventObject {
-    private var string : String = StringUtil.getInstance().EMPTY_STRING;
+    private var string : String;
     private final seconds : Null<Int>;
-    private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK;
+    private var basicColor : BasicColor;
     private final removeable : Null<Bool>;
     public function new(anyType : Any, string : String, seconds : Null<Int>, basicColor : BasicColor, permanent : Null<Bool>) {
         super(anyType);
+        this.string = StringUtil.getInstance().EMPTY_STRING;
+        this.basicColor = BasicColorFactory.getInstance().BLACK;
         this.setString(string);
         this.seconds = seconds;
         this.setBasicColorP(basicColor);

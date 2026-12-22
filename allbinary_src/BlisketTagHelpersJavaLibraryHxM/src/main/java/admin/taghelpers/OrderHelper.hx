@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -35,16 +35,19 @@ import org.allbinary.logic.communication.http.request.session.WeblisketSession;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var weblisketSession : WeblisketSession;
     private var storeFrontInterface : StoreFrontInterface = null;
-    private var propertiesHashMap : HashMap;
+    private var propertiesHashMap : HashMap<Dynamic, Dynamic>;
     private var pageContext : PageContext;
     private var request : HttpServletRequest;
-    public function new(propertiesHashMap : HashMap, pageContext : PageContext) {
+    public function new(propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.propertiesHashMap = propertiesHashMap;
         this.pageContext = pageContext;
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
@@ -75,7 +78,7 @@ class OrderHelper extends TagHelper {
                 orderInterface.setPaymentMethod(paymentGateway);
                 paymentGatewayBoolean = true;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Successfully set PaymentGateway Order: ");
                 stringBuffer.append(orderInterface.getId());
@@ -85,7 +88,7 @@ class OrderHelper extends TagHelper {
             }
             return paymentGatewayBoolean;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Failed to set PaymentGateway for Order: ");
                 try {
@@ -109,7 +112,7 @@ class OrderHelper extends TagHelper {
             var order : OrderInterface = this.weblisketSession.getOrder();
             order.setStoreName(this.storeFrontInterface.getName());
             var result : String = OrderProcessorUtil.getInstance().process(this.weblisketSession.getUserName(), (cast order : Order));
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully Processed Order: " + result, this, "processOrder()");
             }
             return result;
@@ -122,7 +125,7 @@ class OrderHelper extends TagHelper {
                 stringBuffer.append(" Exception Getting Id");
             }
             final error : String = Std.string(stringBuffer);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
             }
             return error;

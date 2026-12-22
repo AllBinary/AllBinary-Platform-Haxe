@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.inventory.basket;
 
-//import java.io.Serializable;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.io.Serializable;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.business.user.commerce.inventory.item.ItemInterface;
 import org.allbinary.business.user.commerce.money.Money;
 import org.allbinary.business.user.commerce.money.MoneyException;
@@ -26,7 +26,7 @@ import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFac
 import org.allbinary.logic.StdUtil;
 
 class Basket implements BasketInterface implements Serializable {
-    private var items : HashMap = StdUtil.getInstance().createHashMap();
+    private var items : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
     public function new() {
     }
 
@@ -35,7 +35,7 @@ class Basket implements BasketInterface implements Serializable {
             var oldNumStr : String = (cast this.items.get(id) : String);
             var oldNumInt : Null<Int> = Std.string(oldNumStr);
             var numInt : Null<Int> = Std.string(num);
-            var newNumInt : Null<Int> = Std.int(oldNumInt) + Std.int(numInt);
+            var newNumInt : Null<Int> = jre.lang.JavaNumber.toInt(oldNumInt) + jre.lang.JavaNumber.toInt(numInt);
             this.items.put(id, Std.string(newNumInt));
         } else {
             this.items.put(id, num);
@@ -47,7 +47,7 @@ class Basket implements BasketInterface implements Serializable {
     }
 
     public function adjustItem(id : String, num : String) : Void {
-        if (Std.int(Std.string(num)) > 0) {
+        if (jre.lang.JavaObject.intValue(Std.string(num)) > 0) {
             this.items.put(id, num);
         } else {
             this.items.remove(id);
@@ -55,10 +55,10 @@ class Basket implements BasketInterface implements Serializable {
     }
 
     public function getTotalWeight() : String {
-        final itemsAndNumberInBasket : HashMap = this.getItems();
+        final itemsAndNumberInBasket : HashMap<Dynamic, Dynamic> = this.getItems();
         final totalWeight : Money = new Money();
         if (itemsAndNumberInBasket.size() > 0) {
-            final items : Set = itemsAndNumberInBasket.keySet();
+            final items : Set<Dynamic> = itemsAndNumberInBasket.keySet();
             var product : String = null;
             var weightFloat : Null<Float> = null;
             final itemArray : haxe.ds.Vector<Any> = items.toArray();
@@ -66,7 +66,7 @@ class Basket implements BasketInterface implements Serializable {
             for (index in 0...size) {
                 product = (cast itemArray[index] : String);
                 weightFloat = new InventoryEntity().getWeight(product);
-                weightFloat = getNumberOf(product) * weightFloat;
+                weightFloat = jre.lang.JavaObject.floatValue(getNumberOf(product)) * jre.lang.JavaNumber.toFloat(weightFloat);
                 totalWeight.add(Std.string(weightFloat));
             }
         }
@@ -77,12 +77,12 @@ class Basket implements BasketInterface implements Serializable {
         return this.items.size();
     }
 
-    public function getIds() : Set {
-        var set : Set = this.items.keySet();
+    public function getIds() : Set<Dynamic> {
+        var set : Set<Dynamic> = this.items.keySet();
         return set;
     }
 
-    public function getItems() : HashMap {
+    public function getItems() : HashMap<Dynamic, Dynamic> {
         return this.items;
     }
 
@@ -93,10 +93,10 @@ class Basket implements BasketInterface implements Serializable {
 
     // throws MoneyException
     public function getSubTotal() : Money {
-        var itemsAndNumberInBasket : HashMap = this.getItems();
+        var itemsAndNumberInBasket : HashMap<Dynamic, Dynamic> = this.getItems();
         var subTotal : Money = new Money();
         if (itemsAndNumberInBasket.size() > 0) {
-            var items : Set = itemsAndNumberInBasket.keySet();
+            var items : Set<Dynamic> = itemsAndNumberInBasket.keySet();
             var inventoryEntityFactory : InventoryEntityFactory = InventoryEntityFactory.getInstance();
             var inventoryEntity : InventoryEntity = (cast inventoryEntityFactory.getInventoryEntityInstance() : InventoryEntity);
             final itemArray : haxe.ds.Vector<Any> = items.toArray();
@@ -105,7 +105,7 @@ class Basket implements BasketInterface implements Serializable {
                 var product : String = (cast itemArray[index] : String);
                 var itemInterface : ItemInterface = inventoryEntity.getItem(product);
                 var productTotal : Money = itemInterface.getPrice();
-                productTotal.multiply(Std.int(getNumberOf(product)));
+                productTotal.multiply(jre.lang.JavaObject.intValue(getNumberOf(product)));
                 subTotal.add(Std.string(productTotal));
             }
         }

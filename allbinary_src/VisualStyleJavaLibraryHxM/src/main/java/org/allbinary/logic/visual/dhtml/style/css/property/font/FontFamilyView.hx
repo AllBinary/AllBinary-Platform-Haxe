@@ -15,17 +15,28 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.style.css.property.font;
 
+import org.allbinary.logic.visual.dhtml.style.css.property.CssProperty;
 import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView;
 import org.w3c.dom.Node;
 
 class FontFamilyView extends CssPropertyView {
-    public function new() {
-        super(FontFamilyData.getInstance().VALUE);
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(FontFamilyView);
+        if (args.length == 0) {
+            super(new CssProperty(FontFamilyData.getInstance().VALUE));
+            this._newFontFamilyView0();
+        }
+        else if (args.length == 1) {
+            final node : Node = args[0];
+            super(new CssProperty(node));
+            this._newFontFamilyView1(node);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(node : Node) {
-        super(node);
+    private function _newFontFamilyView0() : Void {
+    }
+
+    private function _newFontFamilyView1(node : Node) : Void {
     }
 
 }

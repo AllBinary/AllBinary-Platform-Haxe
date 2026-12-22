@@ -34,6 +34,7 @@ class CustomTextBox extends GameCommandCanvas implements RawKeyEventListener {
     private final textFieldItem : ABTextFieldItem;
     public function new(cmdListener : CommandListener, label : String, text : String, maxSize : Int, constraints : Int, font : Font, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(cmdListener, label, backgroundBasicColor, foregroundBasicColor);
+        this.inputFactory = InputFactory.getInstance();
         final stringUtil : StringUtil = StringUtil.getInstance();
         final textFieldItem : ABTextFieldItem = new ABTextFieldItem(this, new TextItemVisitor(), stringUtil.EMPTY_STRING, stringUtil.EMPTY_STRING, maxSize, 0, stringUtil.EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor);
         textFieldItem.setString(text);
@@ -44,7 +45,7 @@ class CustomTextBox extends GameCommandCanvas implements RawKeyEventListener {
     public function submit() : Void {
     }
 
-    private final inputFactory : InputFactory = InputFactory.getInstance();
+    private final inputFactory : InputFactory;
     public function onEventRaw(keyCode : Int, deviceId : Int, repeated : Bool) : Void {
         this.logUtil.putF(Std.string(new StringMaker().append(this.commonStrings.START).appendint(keyCode)), this, "onEvent");
         this.keyPressedByDevice(keyCode, deviceId);

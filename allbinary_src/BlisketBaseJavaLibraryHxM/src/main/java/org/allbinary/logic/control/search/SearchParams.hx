@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.search;
 
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.HashMap;
+import jre.util.Set;
 //import javax.servlet.http.HttpServletRequest;
 import org.allbinary.data.tree.dom.ModDomHelper;
 import org.allbinary.data.tree.dom.ToDomHelper;
@@ -25,7 +25,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 class SearchParams {
-    private var columnsAndSearchValues : HashMap;
+    private var columnsAndSearchValues : HashMap<Dynamic, Dynamic>;
     private var order : String = null;
     private var sortBy : String = null;
     private var listLength : String = null;
@@ -74,7 +74,7 @@ class SearchParams {
         this.endPage = value;
     }
 
-    public function get() : HashMap {
+    public function get() : HashMap<Dynamic, Dynamic> {
         return this.columnsAndSearchValues;
     }
 
@@ -135,7 +135,7 @@ class SearchParams {
     // throws Exception
     private function getFieldsNode(document : Document) : Node {
         var fieldsNode : Node = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, Std.string(this.columnsAndSearchValues.size()));
-        var set : Set = this.columnsAndSearchValues.keySet();
+        var set : Set<Dynamic> = this.columnsAndSearchValues.keySet();
         final searchValueArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = searchValueArray.length;
         for (index in 0...size) {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package views.admin.inventory;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.commerce.inventory.item.BasicItemData;
 import org.allbinary.business.user.commerce.money.MoneyException;
 import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory;
@@ -38,16 +38,23 @@ class EditValidationView extends InventoryItemView implements ValidationComponen
     }
 
     // throws Exception
-    public function getFormData() : Void {
-        var hashMap : HashMap = new RequestParams(request).toHashMap();
+    public override function getFormData() : Void {
+        var hashMap : HashMap<Dynamic, Dynamic> = new RequestParams(request).toHashMap();
         if (hashMap == null) {
-            throw new haxe.Exception("No Request Params Found");
+            throw new jre.lang.JavaException("No Request Params Found");
         }
         this.id = (cast hashMap.get(basicItemData.ID) : String);
     }
 
+    public function isValid(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.isValid_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: isValid");
+    }
+
     // throws Exception
-    public function isValid() : Null<Bool> {
+    public function isValid_() : Null<Bool> {
         if (this.id == null || !StringValidationUtil.getInstance().isNumber(this.id)) {
             return false;
         }
@@ -55,7 +62,7 @@ class EditValidationView extends InventoryItemView implements ValidationComponen
         if (this.itemInterface == null) {
             return false;
         }
-        var downloadable : Int = Std.parseInt(this.itemInterface.getDownloads());
+        var downloadable : Int = jre.lang.Integer.parseInt(this.itemInterface.getDownloads());
         if (downloadable != 0) {
             var downloadItemsEntity : DownloadItemsEntity = DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance();
             this.downloadableItemVector = downloadItemsEntity.getForItem(this.itemInterface.getId());
@@ -71,8 +78,15 @@ class EditValidationView extends InventoryItemView implements ValidationComponen
         return null;
     }
 
+    public function validationInfo(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.validationInfo_();
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: validationInfo");
+    }
+
     // throws MoneyException
-    public function validationInfo() : String {
+    public function validationInfo_() : String {
         var stringBuffer : StringMaker = new StringMaker();
         if (this.id == null || !StringValidationUtil.getInstance().isNumber(this.id)) {
             stringBuffer.append("Id is not valid.<br />");

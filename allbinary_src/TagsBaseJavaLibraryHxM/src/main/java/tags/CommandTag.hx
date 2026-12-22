@@ -17,10 +17,11 @@ package tags;
 
 
 class CommandTag extends CustomTagSupport {
-    public final tagStrings : TagStrings = TagStrings.getInstance();
+    public final tagStrings_CommandTag : TagStrings;
     private var command : String = null;
     public function new() {
         super();
+        this.tagStrings_CommandTag = TagStrings.getInstance();
     }
 
     public function setCommand(command : String) : Void {

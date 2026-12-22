@@ -19,6 +19,7 @@ package tags.generic.user;
 import org.allbinary.business.user.role.UserRoleData;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import tags.StoreValidationTransformTag;
+import org.allbinary.globals.GLOBALS2;
 
 class UsersTag extends StoreValidationTransformTag {
     private var role : String = null;
@@ -31,19 +32,19 @@ class UsersTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
             this.setName("Generic Users View");
             this.setObjectFile("views.generic.user.UsersValidationView");
             if (this.getCommand() != null) {
                 this.getPropertiesHashMap().put(UserRoleData.NAME, this.role);
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.VIEW) == 0) {
                 } else {
-                    throw new haxe.Exception("No Such View Command: " + this.getCommand());
+                    throw new jre.lang.JavaException("No Such View Command: " + this.getCommand());
                 }
                 return super.doStartTag();
             }
-            throw new haxe.Exception("Command Null");
+            throw new jre.lang.JavaException("Command Null");
         } catch (e : haxe.Exception) {
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
             return SKIP_BODY;

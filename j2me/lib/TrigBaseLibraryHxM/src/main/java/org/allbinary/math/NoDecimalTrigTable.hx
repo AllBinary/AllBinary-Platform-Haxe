@@ -1171,7 +1171,7 @@ class NoDecimalTrigTable {
         var ratio : haxe.Int64 = (MAX_VALUE - 1);
         if (dy != 0) {
             var dxl : haxe.Int64 = (haxe.Int64.ofInt(dx));
-            ratio = haxe.Int64.ofInt(this.SCALE) * dxl / haxe.Int64.ofInt(dy);
+            ratio = jre.lang.JavaMath.ldiv(haxe.Int64.ofInt(this.SCALE) * dxl, haxe.Int64.ofInt(dy));
             if (dx <= 0 && dy < 0) {
                 ratio = this.mathUtil.abslong(ratio);
             }
@@ -1182,9 +1182,9 @@ class NoDecimalTrigTable {
                 while (index > 90) {
                 if (ratio <= this.noDecimalTan[index]) {
                     if (ratio > this.noDecimalTan[index - 1]) {
-                        return (index);
+                        return ((((index) << 16) >> 16));
                     } else if (this.noDecimalTan[index - 1] == MAX_VALUE && ratio > MIN_VALUE) {
-                        return (index);
+                        return ((((index) << 16) >> 16));
                     }
                 }
                     index--;
@@ -1195,7 +1195,7 @@ class NoDecimalTrigTable {
                 var index : Int = 270;
                 while (index > 180) {
                 if (ratio < this.noDecimalTan[index] && ratio >= this.noDecimalTan[index - 1]) {
-                    return (index);
+                    return ((((index) << 16) >> 16));
                 }
                     index--;
                 }
@@ -1206,9 +1206,9 @@ class NoDecimalTrigTable {
                 while (index > 270) {
                 if (ratio < this.noDecimalTan[index]) {
                     if (ratio >= this.noDecimalTan[index - 1]) {
-                        return (index);
+                        return ((((index) << 16) >> 16));
                     } else if (this.noDecimalTan[index - 1] == MAX_VALUE && ratio >= MIN_VALUE) {
-                        return (index);
+                        return ((((index) << 16) >> 16));
                     }
                 }
                     index--;
@@ -1219,7 +1219,7 @@ class NoDecimalTrigTable {
                 var index : Int = 90;
                 while (index > 0) {
                 if (ratio < this.noDecimalTan[index] && ratio >= this.noDecimalTan[index - 1]) {
-                    return (index);
+                    return ((((index) << 16) >> 16));
                 }
                     index--;
                 }

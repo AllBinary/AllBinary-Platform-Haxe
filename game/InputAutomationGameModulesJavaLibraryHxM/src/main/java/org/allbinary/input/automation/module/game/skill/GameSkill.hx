@@ -15,15 +15,43 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.game.skill;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameSkill {
-    private static var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashMap = StdUtil.getInstance().createHashMap();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_hashMap : HashMap<Dynamic, Dynamic>;
+    private static function get_hashMap() : HashMap<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_hashMap; }
+    private static function set_hashMap(v : HashMap<Dynamic, Dynamic>) : HashMap<Dynamic, Dynamic> { ensureJavaStaticFields(); return jvalue_hashMap = v; }
+    private static var hashMap(get, set) : HashMap<Dynamic, Dynamic>
+    #else
+    private static var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap()
+    #end
+    ;
     private var gameSkillType : GameSkillType = null;
     private var extra : String = null;
     private var time : Int = 0;
@@ -36,7 +64,7 @@ class GameSkill {
         this.setExtra(extra);
         this.setTime(time);
         this.vector = new BasicArrayListD();
-        GameSkill.hashMap.put(new StringMaker().append(this.getGameSkillType().getName()).append(CommonSeps.getInstance().SPACE).append(extra).toString(), this);
+        GameSkill.hashMap.put(Std.string(new StringMaker().append(this.getGameSkillType().getName()).append(CommonSeps.getInstance().SPACE).append(extra)), this);
     }
 
     public function getGameSkillType() : GameSkillType {
@@ -72,21 +100,21 @@ class GameSkill {
     }
 
     public static function getInstance(gameSkillType : GameSkillType, extra : String) : GameSkill {
-        return (cast GameSkill.hashMap.get(new StringMaker().append(gameSkillType.getName()).append(CommonSeps.getInstance().SPACE).append(extra).toString()) : GameSkill);
+        return (cast GameSkill.hashMap.get(Std.string(new StringMaker().append(gameSkillType.getName()).append(CommonSeps.getInstance().SPACE).append(extra))) : GameSkill);
     }
 
     public function toString() : String {
         final commonSeps : CommonSeps = CommonSeps.getInstance();
         final stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.GAME_SKILL_LABEL);
-        stringBuffer.append(this.getGameSkillType().toString());
+        stringBuffer.append(Std.string(this.getGameSkillType()));
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(this.EXTRA_LABEL);
         stringBuffer.append(this.getExtra());
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(this.TIME_LABEL);
         stringBuffer.appendlong(haxe.Int64.ofInt(this.getTime()));
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

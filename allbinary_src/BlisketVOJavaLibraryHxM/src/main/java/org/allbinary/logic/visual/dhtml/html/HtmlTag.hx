@@ -15,11 +15,11 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.html;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.logic.StdUtil;
 
 class HtmlTag {
-    public var otherAttributes : HashMap;
+    public var otherAttributes : HashMap<Dynamic, Dynamic>;
     public function new() {
         this.otherAttributes = StdUtil.getInstance().createHashMap();
     }

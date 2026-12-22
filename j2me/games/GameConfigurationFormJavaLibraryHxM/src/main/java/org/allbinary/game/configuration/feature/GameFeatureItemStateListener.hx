@@ -28,9 +28,37 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class GameFeatureItemStateListener implements ItemStateListener {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_toggleList = new BasicArrayListD();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static var toggleList : BasicArrayList = new BasicArrayListD();
+    #if cpp
+    private static var jvalue_toggleList : BasicArrayList;
+    private static function get_toggleList() : BasicArrayList { ensureJavaStaticFields(); return jvalue_toggleList; }
+    private static function set_toggleList(v : BasicArrayList) : BasicArrayList { ensureJavaStaticFields(); return jvalue_toggleList = v; }
+    private static var toggleList(get, set) : BasicArrayList
+    #else
+    private static var toggleList : BasicArrayList = new BasicArrayListD()
+    #end
+    ;
     private var gameOptionsForm : GameOptionsForm;
     public function new(gameOptionsForm : GameOptionsForm) {
         this.gameOptionsForm = gameOptionsForm;

@@ -15,14 +15,14 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.osgi;
 
-//import java.io.File;
-//import java.io.FileFilter;
-//import java.io.FileInputStream;
-//import java.net.URL;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.io.File;
+import jre.io.FileFilter;
+import jre.io.FileInputStream;
+import jre.net.URL;
+import jre.util.HashMap;
+import jre.util.Set;
 //import java.util.jar.JarInputStream;
-//import java.util.jar.Manifest;
+import jre.util.jar.Manifest;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
@@ -83,9 +83,9 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
     }
 
     // throws Exception
-    private function getAllJarSymbolicNameHashMap() : HashMap {
+    private function getAllJarSymbolicNameHashMap() : HashMap<Dynamic, Dynamic> {
         this.logUtil.putF(this.commonStrings.START, this, "getAllJarSymbolicNameHashMap");
-        final hashMap : HashMap = StdUtil.getInstance().createHashMap();
+        final hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final jarFileBasicArrayList : BasicArrayList = this.getJarModuleFileBasicArrayList();
         this.logUtil.putF("Jar Module Files: " + jarFileBasicArrayList, this, "getAllJarSymbolicNameHashMap");
         final size : Int = jarFileBasicArrayList.size();
@@ -98,7 +98,7 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
                 final manifest : Manifest = jarInputStream.getManifest();
                 if (manifest == null) {
                 } else {
-                    var symbolicName : String = manifest.getMainAttributes().getValue(Constants.BUNDLE_SYMBOLICNAME);
+                    var symbolicName : String = manifest.getMainAttributes().getValue(org.osgi.framework.Constants.ConstantsFields.BUNDLE_SYMBOLICNAME);
                     if (symbolicName != null) {
                         hashMap.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE + file.getAbsolutePath()));
                     }
@@ -112,7 +112,7 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
         this.logUtil.putF(this.commonStrings.START, this, "getJarModuleFileBasicArrayList");
         var baseJarPath : String = System.getProperty(JAR_DIR_PROP);
         if (StringTools.startsWith(baseJarPath, InputAutomationNewBundleRunnable.FILE)) {
-            baseJarPath = baseJarPath.substring(InputAutomationNewBundleRunnable.FILE.length());
+            baseJarPath = baseJarPath.substring(jre.lang.JavaString.length(InputAutomationNewBundleRunnable.FILE));
         }
         var jarFileFilter : FileFilter = BasicFileFilterUtil.getInstance(".jar");
         var path : String = baseJarPath + InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
@@ -157,9 +157,9 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
     private function findNewModules() : BasicArrayList {
         this.logUtil.putF(this.commonStrings.START, this, "findNewModules");
         var vector : BasicArrayList = new BasicArrayListD();
-        var hashMap : HashMap = this.getAllJarSymbolicNameHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = this.getAllJarSymbolicNameHashMap();
         this.logUtil.putF("All: " + hashMap, this, "findNewModules");
-        var set : Set = hashMap.keySet();
+        var set : Set<Dynamic> = hashMap.keySet();
         final symbolicNameArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = symbolicNameArray.length;
         for (index in 0...size) {
@@ -175,7 +175,7 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
     private function install(url : URL) : Bundle {
         this.logUtil.putF(CommonLabels.getInstance().START + url, this, "install");
         var bundleContext : BundleContext = InputAutomationBundleActivator.getBundleContext();
-        return bundleContext.installBundle(url.toString());
+        return bundleContext.installBundle(Std.string(url));
     }
 
     public function run() : Void {

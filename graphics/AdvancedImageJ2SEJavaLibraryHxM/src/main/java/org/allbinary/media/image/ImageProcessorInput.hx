@@ -16,13 +16,13 @@
 package org.allbinary.media.image;
 
 //import java.awt.image.BufferedImage;
-//import java.io.File;
+import jre.io.File;
 
 class ImageProcessorInput {
     private var bufferedImageArray : haxe.ds.Vector<BufferedImage>;
     private var files : haxe.ds.Vector<File>;
     public function new(files : haxe.ds.Vector<File>, bufferedImageArray : haxe.ds.Vector<BufferedImage>) {
-        super();
+        // super() of Object
         this.bufferedImageArray = bufferedImageArray;
         this.files = files;
     }

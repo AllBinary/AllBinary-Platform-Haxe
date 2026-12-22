@@ -29,14 +29,14 @@ import org.allbinary.logic.math.PrimitiveLongUtil;
 
 class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements UpdateMyFontInterface {
     private final rtsInterface : RTSInterface;
-    private final primitiveLongUtil : PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
+    private final primitiveLongUtil : PrimitiveLongUtil;
     private final LEVEL : String = "Level";
     private final COST : String = "Cost";
     private final DOLLAR : String = "$";
     private var myFontProcessor : MyFontProcessor;
-    private var costString : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
+    private var costString : haxe.ds.Vector<Int>;
     private var costLength : Int = 0;
-    private var levelString : haxe.ds.Vector<Int> = CharArrayFactory.getInstance().getZeroCharArray();
+    private var levelString : haxe.ds.Vector<Int>;
     private var levelLength : Int = 0;
     private var adjustedCostLabelY : Int = 0;
     private var adjustedCostX : Int = 0;
@@ -45,7 +45,10 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     private var adjustedLevelY : Int = 0;
     public function new(label : String, img : Image, layout : Int, altText : String, basicColor : BasicColor, rtsInterface : RTSInterface) {
         super(label, img, layout, altText, basicColor, 0);
+        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.costString = CharArrayFactory.getInstance().getZeroCharArray();
+        this.levelString = CharArrayFactory.getInstance().getZeroCharArray();
         this.rtsInterface = rtsInterface;
         this.update();
     }

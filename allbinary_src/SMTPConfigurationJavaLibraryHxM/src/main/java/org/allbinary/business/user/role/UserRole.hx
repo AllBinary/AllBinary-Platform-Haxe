@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.role;
 
-//import java.io.Serializable;
+import jre.io.Serializable;
 import org.allbinary.business.user.UserFactoryInterface;
 
 class UserRole implements Serializable {

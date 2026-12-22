@@ -18,9 +18,13 @@ package bundle.input.automation.module.configuration;
 import org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent;
 
 interface InputAutomationConfigurationModuleChangeListener {
-    function onAdd(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void;
+    function onAdd(...args : Dynamic) : Dynamic;
 
-    function onRemove(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void;
+    function onAdd_InputAutomationConfigurationModuleChangeEvent(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void;
+
+    function onRemove(...args : Dynamic) : Dynamic;
+
+    function onRemove_InputAutomationConfigurationModuleChangeEvent(inputAutomationConfigurationChangeEvent : InputAutomationConfigurationModuleChangeEvent) : Void;
 
 }
 

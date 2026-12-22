@@ -23,9 +23,10 @@ import org.allbinary.logic.math.BasicDecimal;
 class SimpleGravityVelocityMovement extends BasicConstantVelocityMovement {
     public function new(speedBasicDecimal : BasicDecimal) {
         super(speedBasicDecimal, new VelocityProperties(jre.lang.JavaNumber.toInt(speedBasicDecimal.getUnscaled()), jre.lang.JavaNumber.toInt(speedBasicDecimal.getUnscaled())));
+        this.gravityUtil = GravityUtil.getInstance();
     }
 
-    private final gravityUtil : GravityUtil = GravityUtil.getInstance();
+    private final gravityUtil : GravityUtil;
     // throws Exception
     public override function process(layer : AllBinaryGameLayer) : Void {
         this.gravityUtil.process(this.getVelocityProperties(), this.gravityUtil.GAME_GRAVITY_VELOCITY);

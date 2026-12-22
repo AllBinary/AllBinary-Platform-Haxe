@@ -44,12 +44,12 @@ import org.allbinary.media.graphics.geography.map.BasicGeographicMap;
 import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
 
 class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
-    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor> = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+    public final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
     private final list : BasicArrayList;
-    public final isSingleKeyProcessing : Bool = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
-    private var selectedRTSLayersList : BasicArrayList = new BasicArrayListD();
-    private var preSelectedRTSLayersList : BasicArrayList = new BasicArrayListD();
-    private var paintSelectedRTSLayersList : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance();
+    public final isSingleKeyProcessing : Bool;
+    private var selectedRTSLayersList : BasicArrayList;
+    private var preSelectedRTSLayersList : BasicArrayList;
+    private var paintSelectedRTSLayersList : BasicArrayList;
     private var rtsPlayerLayerInterface : RTSPlayerLayerInterface;
     private final selectRTSLayerVisitorInterface : Visitor;
     private final upgradeGameNotificationEvent : GameNotificationEvent;
@@ -57,6 +57,11 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     private final downgradeGameNotificationEvent : GameNotificationEvent;
     public function new(towerInfoPaintable : RTSLayerInfoPaintable, rtsPlayerLayerInterface : RTSPlayerLayerInterface, list : BasicArrayList, playerInputId : Int, selectRTSLayerVisitorFactoryInterface : SelectRTSLayerVisitorFactoryInterface) {
         super(list, new BasicArrayListD(), playerInputId);
+        this.inputProcessorArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...InputFactory.getInstance().MAX) null]);
+        this.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+        this.selectedRTSLayersList = new BasicArrayListD();
+        this.preSelectedRTSLayersList = new BasicArrayListD();
+        this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
         this.initInputProcessors();
         this.rtsPlayerLayerInterface = rtsPlayerLayerInterface;
         this.list = list;

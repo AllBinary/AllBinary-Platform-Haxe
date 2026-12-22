@@ -22,10 +22,39 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.logic.visual.transform.TransformInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TransformInfoObjectFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TransformInfoObjectFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : TransformInfoObjectFactory = new TransformInfoObjectFactory();
+    #if cpp
+    private static var jvalue_instance : TransformInfoObjectFactory;
+    private static function get_instance() : TransformInfoObjectFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TransformInfoObjectFactory
+    #else
+    private static final instance : TransformInfoObjectFactory = new TransformInfoObjectFactory()
+    #end
+    ;
     public static function getInstance() : TransformInfoObjectFactory {
         return TransformInfoObjectFactory.instance;
     }
@@ -34,9 +63,9 @@ class TransformInfoObjectFactory {
     }
 
     // throws Exception
-    public function getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInterface {
+    public function getInstanceFor(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInterface {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.putF("Creating View: " + transformInfoInterface.getName(), this, commonStrings.GET_INSTANCE);
             }
@@ -44,7 +73,7 @@ class TransformInfoObjectFactory {
             var classes : haxe.ds.Vector<Class<Dynamic>> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
             classes[0] = TransformInfoInterface;
             params[0] = (cast transformInfoInterface : Any);
-            final anyType : TransformInterface = (cast AbeFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getObjectFile(), classes, params) : TransformInterface);
+            final anyType : TransformInterface = (cast AbeFactory.getInstance().getInstanceFor(abeClientInformation, transformInfoInterface.getObjectFile(), classes, params) : TransformInterface);
             if (anyType == null) {
                 if (transformInfoInterface != null) {
                     var stringBuffer : StringMaker = new StringMaker();
@@ -52,9 +81,9 @@ class TransformInfoObjectFactory {
                     stringBuffer.append(transformInfoInterface.getName());
                     stringBuffer.append("\nNo Such View Object: ");
                     stringBuffer.append(transformInfoInterface.getObjectFile());
-                    throw new haxe.Exception(Std.string(stringBuffer));
+                    throw new jre.lang.JavaException(Std.string(stringBuffer));
                 } else {
-                    throw new haxe.Exception("No Such View Object since transformInfo is null");
+                    throw new jre.lang.JavaException("No Such View Object since transformInfo is null");
                 }
             }
             return anyType;
@@ -63,7 +92,7 @@ class TransformInfoObjectFactory {
             if (transformInfoInterface != null) {
                 error = error + transformInfoInterface.getName();
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(error, this, commonStrings.GET_INSTANCE, e);
             }
@@ -73,7 +102,7 @@ class TransformInfoObjectFactory {
             if (transformInfoInterface != null) {
                 error = error + transformInfoInterface.getName();
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(error, this, commonStrings.GET_INSTANCE, e);
             }

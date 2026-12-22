@@ -15,26 +15,36 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.modules.admin.store.order.ship;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.business.user.modules.User;
 import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface;
 
 class ShipOrderStoreAdminUser extends User {
-    public function new() {
-        super();
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(ShipOrderStoreAdminUser);
+        if (args.length == 0) {
+            super();
+            this._newShipOrderStoreAdminUser0();
+        }
+        else if (args.length == 1) {
+            final userHashMap : HashMap<Dynamic, Dynamic> = args[0];
+            super(userHashMap);
+            this._newShipOrderStoreAdminUser1(userHashMap);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(userHashMap : HashMap) {
-        super(userHashMap);
+    private function _newShipOrderStoreAdminUser0() : Void {
     }
 
-    public function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    private function _newShipOrderStoreAdminUser1(userHashMap : HashMap<Dynamic, Dynamic>) : Void {
+    }
+
+    public override function validateSession(weblisketSession : WeblisketSessionInterface) : Void {
         super.validateSession(weblisketSession);
         this.updateSession(weblisketSession);
     }
 
-    public function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
+    public override function updateSession(weblisketSession : WeblisketSessionInterface) : Void {
         weblisketSession.setStoreName(this.getPermissions());
     }
 

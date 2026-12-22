@@ -30,9 +30,10 @@ class RaceTrackPickupLayer extends PickupLayer {
     private static final NAME : String = "RaceTrackPickupLayer";
     public function new() {
         super(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstanceFor(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition());
+        this.viewPositionEventHandler = ViewPositionEventHandler.getInstance();
     }
 
-    private final viewPositionEventHandler : ViewPositionEventHandler = ViewPositionEventHandler.getInstance();
+    private final viewPositionEventHandler : ViewPositionEventHandler;
     public function setTiledLayer(tiledLayer : AllBinaryTiledLayer) : Void {
         final viewPosition : TileLayerPositionIntoViewPosition = (cast this.getViewPosition() : TileLayerPositionIntoViewPosition);
         viewPosition.setTiledLayer(tiledLayer);

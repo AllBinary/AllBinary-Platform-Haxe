@@ -16,8 +16,35 @@
 package org.allbinary.game.layer;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LayerCaptionResources {
-    private static final instance : LayerCaptionResources = new LayerCaptionResources();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LayerCaptionResources();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LayerCaptionResources;
+    private static function get_instance() : LayerCaptionResources { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LayerCaptionResources
+    #else
+    private static final instance : LayerCaptionResources = new LayerCaptionResources()
+    #end
+    ;
     public static function getInstance() : LayerCaptionResources {
         return LayerCaptionResources.instance;
     }

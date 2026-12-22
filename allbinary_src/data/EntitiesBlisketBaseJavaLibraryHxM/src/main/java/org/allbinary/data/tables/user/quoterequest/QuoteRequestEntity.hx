@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.quoterequest;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.entry.EntryData;
@@ -27,36 +27,39 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final tableName : String = "quoterequest";
+    public final logUtil_QuoteRequestEntity : LogUtil;
+    private final tableName_QuoteRequestEntity : String = "quoterequest";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_QuoteRequestEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_QuoteRequestEntity);
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_QuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_QuoteRequestEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
 
     // throws Exception
     public function get(userName : String, id : Int) : QuoteRequest {
-        var row : HashMap = StdUtil.getInstance().createHashMap();
+        var row : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         row.put(UserData.USERNAME, userName);
         row.put(QuoteRequestData.getInstance().ID, Std.string(id));
-        var quoteRequestHashMap : HashMap = super.getRow(row);
+        var quoteRequestHashMap : HashMap<Dynamic, Dynamic> = super.getRow(row);
         if (quoteRequestHashMap != null) {
-            return new org.allbinary.business.user.quoterequest.QuoteRequest(quoteRequestHashMap);
+            return new QuoteRequest(quoteRequestHashMap);
         } else {
             return null;
         }
@@ -66,15 +69,15 @@ class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityInterfac
         return super.getColumnWhere(QuoteRequestData.getInstance().ID, UserData.USERNAME, userName);
     }
 
-    public function deleteWhere(key : String, value : String) : Void {
+    public override function deleteWhere_String_String(key : String, value : String) : Void {
         try {
-            super.deleteWhere(key, value);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "deleteWhere");
+            super.deleteWhere_String_String(key, value);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_QuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "deleteWhere", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_QuoteRequestEntity.put(this.commonStrings.FAILURE, this, "deleteWhere", e);
             }
         }
     }
@@ -82,7 +85,7 @@ class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityInterfac
     public function createTableStatement() : String {
         var quoteRequestData : QuoteRequestData = QuoteRequestData.getInstance();
         final stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName).append(this.sqlStrings.START);
+        stringBuffer.append(this.sqlStrings.CREATE_TABLE).append(tableName_QuoteRequestEntity).append(this.sqlStrings.START);
         stringBuffer.append(quoteRequestData.ID).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
         stringBuffer.append(UserData.USERNAME);
         stringBuffer.append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL);
@@ -106,16 +109,23 @@ class QuoteRequestEntity extends AbSqlBean implements QuoteRequestEntityInterfac
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
-        var result : String = super.dropTable();
+    public override function dropTable() : String {
+        var result : String = jre.lang.JavaString.fromAny(super.dropTable());
         return result;
     }
 
-    public function update(userName : String, updatedValues : HashMap) : Void {
+    public function update(userName : String, updatedValues : HashMap<Dynamic, Dynamic>) : Void {
         super.updateWhere(UserData.USERNAME, userName, updatedValues);
     }
 

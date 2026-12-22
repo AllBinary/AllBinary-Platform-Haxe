@@ -26,7 +26,7 @@ import org.allbinary.view.ViewPosition;
 import org.allbinary.view.ViewPositionBase;
 
 class AnimationDamageFloaters extends DamageFloaters {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private var layerInterface : AllBinaryLayer;
     private var animationInterfaceArray : haxe.ds.Vector<IndexedAnimation>;
     private final circularIndexUtil : CircularIndexUtil;
@@ -34,6 +34,7 @@ class AnimationDamageFloaters extends DamageFloaters {
     private var dy : Int;
     public function new(layerInterface : AllBinaryLayer, animationInterfaceArray : haxe.ds.Vector<IndexedAnimation>, dx : Int, dy : Int) {
         super();
+        this.logUtil = LogUtil.getInstance();
         this.animationInterfaceArray = animationInterfaceArray;
         {
             var index : Int = this.animationInterfaceArray.length - 1;

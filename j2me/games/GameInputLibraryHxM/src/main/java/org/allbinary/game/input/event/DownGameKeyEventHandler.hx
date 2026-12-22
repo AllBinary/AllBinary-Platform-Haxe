@@ -52,7 +52,7 @@ class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
         return DownGameKeyEventHandler.instance;
     }
 
-    private final playerInputIdFactory : LocalPlayerInputIdFactory = LocalPlayerInputIdFactory.getInstance();
+    private final playerInputIdFactory : LocalPlayerInputIdFactory;
     public function getInstanceForDevice(deviceId : Int) : DownGameKeyEventHandlerBase {
         final playerInputId : Int = this.playerInputIdFactory.getPlayerForDevice(deviceId);
         return DownGameKeyEventHandler.instanceArray[playerInputId];
@@ -64,6 +64,7 @@ class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
 
     public function new() {
         super();
+        this.playerInputIdFactory = LocalPlayerInputIdFactory.getInstance();
     }
 
     public override function removeAllListeners() : Void {

@@ -18,7 +18,7 @@ package org.allbinary.graphics.j2me.workarea.tools;
 import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel;
 
 class SelectionToolFactory implements GraphicsItemInterfaceFactoryInterface {
-    public function getInstance(canvasJPanel : CanvasJPanel) : GraphicItemInterface {
+    public function getInstanceFor(canvasJPanel : CanvasJPanel) : GraphicItemInterface {
         return new SelectionTool(canvasJPanel);
     }
 

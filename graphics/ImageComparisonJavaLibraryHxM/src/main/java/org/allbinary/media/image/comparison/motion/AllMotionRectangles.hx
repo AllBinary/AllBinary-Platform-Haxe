@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image.comparison.motion;
 
-//import java.awt.*;
+//import java.awt.Rectangle;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.media.image.comparison.ImageComparisonResult;
@@ -74,7 +74,7 @@ class AllMotionRectangles extends MotionRectangles {
     private function shouldPixelDeltaPartOfMotionRectangle(motionRectangle : MotionRectangle, pixelDelta : PixelDelta) : Bool {
         var isPixelLeftOfTheRectangle : Bool = false;
         if (motionRectangle.getRectangle().y > pixelDelta.getPoint().getY()) {
-            throw new haxe.Exception("PixelAboveTheRectangle");
+            throw new jre.lang.JavaException("PixelAboveTheRectangle");
         }
         if (motionRectangle.getRectangle().x > pixelDelta.getPoint().getX()) {
             isPixelLeftOfTheRectangle = true;

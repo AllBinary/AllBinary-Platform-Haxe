@@ -75,7 +75,14 @@ class InitSql {
         this.databaseConnectionInfoInterface = databaseConnectionInfoInterface;
     }
 
-    public function createTable(tableData : String) : Bool {
+    public function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.createTable_String(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: createTable");
+    }
+
+    public function createTable_String(tableData : String) : Bool {
         try {
             final stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Creating Table: ");
@@ -126,7 +133,7 @@ class InitSql {
                 }
             }
             var sqlStatement : String = Std.string(stringBuffer);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW);
             }
             var rset : ResultSet = this.executeSQLStatement(sqlStatement);
@@ -139,17 +146,17 @@ class InitSql {
                     var field : String = rset.getString(columnName);
                     result.put(columnName, field);
                 }
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     PreLogUtil.put(this.ROW_VALUE_LABEL + Std.string(result), this.INIT_SQL, this.METHOD_GET_ROW);
                 }
                 return result;
             }
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 PreLogUtil.put(this.NO_RESULTS_IN_RESULT_SET, this.INIT_SQL, this.METHOD_GET_ROW);
             }
             return null;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer, this.INIT_SQL, this.METHOD_GET_ROW, e);
             }
             return null;
@@ -188,11 +195,11 @@ class InitSql {
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             var sqlStatement : String = Std.string(stringBuffer);
             this.executeSQLStatement(sqlStatement);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, METHOD_UPDATE_WHERE);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer, this.INIT_SQL, METHOD_UPDATE_WHERE, e);
             }
         }
@@ -215,11 +222,11 @@ class InitSql {
             stringBuffer.append(this.INSERT_END);
             final sqlStatement : String = Std.string(stringBuffer);
             this.executeSQLStatement(sqlStatement);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + Std.string(stringBuffer), this.INIT_SQL, INSERT, e);
             }
         }
@@ -277,8 +284,8 @@ class InitSql {
         try {
             try {
                 final jdbcDriver : String = this.databaseConnectionInfoInterface.getJdbcDriver();
-                PreLogUtil.put(Std.string(new StringMaker().append("Loading DbConnnectionInfo: ").append(Type.getClassName(Type.getClass(this.databaseConnectionInfoInterface))).append(" Driver: ").append(jdbcDriver)), this.INIT_SQL, "initialize()");
-                Class.forName(jdbcDriver).newInstance();
+                PreLogUtil.put(Std.string(new StringMaker().append("Loading DbConnnectionInfo: ").append(std.Type.getClassName(std.Type.getClass(this.databaseConnectionInfoInterface))).append(" Driver: ").append(jdbcDriver)), this.INIT_SQL, "initialize()");
+                jre.lang.JavaClass.forName(jdbcDriver).newInstance();
             } catch (e : haxe.Exception) {
                 if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     PreLogUtil.putOE("LoadDriver Failed: " + this.databaseConnectionInfoInterface.getJdbcDriver(), this.INIT_SQL, "initialize()", e);

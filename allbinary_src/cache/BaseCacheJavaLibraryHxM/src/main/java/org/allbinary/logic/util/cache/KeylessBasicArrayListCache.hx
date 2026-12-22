@@ -21,10 +21,12 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
 
 class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance();
+    public final logUtil : LogUtil;
+    public final basicArrayListUtil : BasicArrayListUtil;
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicArrayListUtil = BasicArrayListUtil.getInstance();
     }
 
     public function get() : BasicArrayList {

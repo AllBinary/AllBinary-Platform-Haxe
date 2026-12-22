@@ -46,16 +46,16 @@ class BasicColor {
             tempValue = value;
         }
         var alphaInt : Int = ((tempValue >> 24) & 255);
-        this.alpha = alphaInt;
+        this.alpha = (((alphaInt) << 16) >> 16);
         this.alphaComponent = (alphaInt) / 255.0;
         var redInt : Int = ((tempValue >> 16) & 255);
-        this.red = redInt;
+        this.red = (((redInt) << 16) >> 16);
         this.redComponent = (redInt) / 255.0;
         var greenInt : Int = ((tempValue >> 8) & 255);
-        this.green = greenInt;
+        this.green = (((greenInt) << 16) >> 16);
         this.greenComponent = (greenInt) / 255.0;
         var blueInt : Int = ((tempValue) & 255);
-        this.blue = blueInt;
+        this.blue = (((blueInt) << 16) >> 16);
         this.blueComponent = (blueInt) / 255.0;
         this.value = tempValue;
     }

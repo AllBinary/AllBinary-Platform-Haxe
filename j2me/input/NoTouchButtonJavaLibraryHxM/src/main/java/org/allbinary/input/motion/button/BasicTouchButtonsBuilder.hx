@@ -21,13 +21,40 @@ import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.util.BasicArrayListUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicTouchButtonsBuilder extends BaseTouchInput {
-    private static final SINGLETON : BasicTouchButtonsBuilder = new BasicTouchButtonsBuilder();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_SINGLETON = new BasicTouchButtonsBuilder();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_SINGLETON : BasicTouchButtonsBuilder;
+    private static function get_SINGLETON() : BasicTouchButtonsBuilder { ensureJavaStaticFields(); return jvalue_SINGLETON; }
+    private static var SINGLETON(get, never) : BasicTouchButtonsBuilder
+    #else
+    private static final SINGLETON : BasicTouchButtonsBuilder = new BasicTouchButtonsBuilder()
+    #end
+    ;
     public static function getInstance() : BaseTouchInput {
         return BasicTouchButtonsBuilder.SINGLETON;
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public override function getList() : BasicArrayList {
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.GET_LIST);
@@ -41,6 +68,7 @@ class BasicTouchButtonsBuilder extends BaseTouchInput {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

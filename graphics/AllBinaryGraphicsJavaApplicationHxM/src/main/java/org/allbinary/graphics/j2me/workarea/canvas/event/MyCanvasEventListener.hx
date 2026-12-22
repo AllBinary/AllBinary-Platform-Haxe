@@ -19,20 +19,28 @@ package org.allbinary.graphics.j2me.workarea.canvas.event;
 interface MyCanvasEventListener {
     function delete(evt : MyCanvasEvent) : Void;
 
-    // throws Exception
-    function duplicate(evt : MyCanvasEvent) : Void;
+    function duplicate(...args : Dynamic) : Dynamic;
 
-    function select(evt : MyCanvasEvent) : Void;
+    // throws Exception
+    function duplicate_MyCanvasEvent(evt : MyCanvasEvent) : Void;
+
+    function select(...args : Dynamic) : Dynamic;
+
+    function select_MyCanvasEvent(evt : MyCanvasEvent) : Void;
 
     function rotate(evt : MyCanvasEvent) : Void;
 
     function explode(evt : MyCanvasEvent) : Void;
 
-    // throws Exception
-    function autoExplode(evt : MyCanvasEvent) : Void;
+    function autoExplode(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function center(evt : MyCanvasEvent) : Void;
+    function autoExplode_MyCanvasEvent(evt : MyCanvasEvent) : Void;
+
+    function center(...args : Dynamic) : Dynamic;
+
+    // throws Exception
+    function center_MyCanvasEvent(evt : MyCanvasEvent) : Void;
 
 }
 

@@ -72,8 +72,8 @@ class VectorRotationGenerator {
     public function getInstanceFrames(width : Int, height : Int, points : haxe.ds.Vector<haxe.ds.Vector<Int>>, frames : Int) : haxe.ds.Vector<haxe.ds.Vector<haxe.ds.Vector<Int>>> {
         try {
             var totalAngle : Int = this.angleFactory.TOTAL_ANGLE;
-            var angleIncrement : Int = Std.int(totalAngle / frames);
-            var pointsBasicArrayList : BasicArrayList = new BasicArrayListS(Std.int(totalAngle / angleIncrement));
+            var angleIncrement : Int = jre.lang.JavaMath.idiv(totalAngle, frames);
+            var pointsBasicArrayList : BasicArrayList = new BasicArrayListS(jre.lang.JavaMath.idiv(totalAngle, angleIncrement));
             var pointBasicArrayList : BasicArrayList = new BasicArrayListS(points.length);
             var pointFactory : PointFactory = PointFactory.getInstance();
             var size : Int = points.length;

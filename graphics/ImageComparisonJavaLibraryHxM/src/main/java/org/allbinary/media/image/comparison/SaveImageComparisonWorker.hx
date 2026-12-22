@@ -59,7 +59,7 @@ class SaveImageComparisonWorker implements ImageComparisonResultsListener {
             timeHelper.setStartTimeTNT();
             final imageComparisonResultsEvent : ImageComparisonResultsEvent = (cast this.imageComparisonInfoVector.get(0) : ImageComparisonResultsEvent);
             final imageComparisonInfo : ImageComparisonResult = imageComparisonResultsEvent.getImageComparisonResult();
-            this.logUtil.putF(imageComparisonInfo.toString(), this, this.commonStrings.RUN);
+            this.logUtil.putF(Std.string(imageComparisonInfo), this, this.commonStrings.RUN);
             new ComparisonImageInputOutput().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo());
             this.imageComparisonInfoVector.remove(imageComparisonInfo);
             this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN);

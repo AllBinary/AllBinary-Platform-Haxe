@@ -26,13 +26,16 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
 
 class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopViewLayerBehavior {
-    private final gravityUtil : GravityUtil = GravityUtil.getInstance();
-    private final geographicMapBehavior : MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
+    private final gravityUtil : GravityUtil;
+    private final geographicMapBehavior : MultiGeographicMapBehavior;
     private final autoStepBlocks : Bool;
     private final offsetY : Int;
-    private var previousGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private var previousGeographicMapCellPosition : GeographicMapCellPosition;
     public function new(maxGravityActionIndex : Int, autoStepBlocks : Bool, offsetY : Int) {
         super(maxGravityActionIndex);
+        this.gravityUtil = GravityUtil.getInstance();
+        this.geographicMapBehavior = new MultiGeographicMapBehavior();
+        this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         this.autoStepBlocks = autoStepBlocks;
         this.offsetY = offsetY;
     }

@@ -26,9 +26,10 @@ import org.allbinary.string.CommonStrings;
 
 // This is the information sent to the license server
 class AbeClientInformation extends ClientInformation {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public function new(name : String, version : String, specialName : String, shortName : String) {
         super(name, version, specialName, shortName);
+        this.logUtil = LogUtil.getInstance();
     }
 
     public override function init() : Void {

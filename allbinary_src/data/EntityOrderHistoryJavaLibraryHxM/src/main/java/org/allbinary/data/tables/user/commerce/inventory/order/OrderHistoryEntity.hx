@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.order;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
-//import java.util.Random;
+import jre.util.Calendar;
+import jre.util.HashMap;
+import jre.util.Random;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -55,16 +55,31 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final tableName : String = "orderhistory";
+    public final logUtil_OrderHistoryEntity : LogUtil;
+    public final tableName_OrderHistoryEntity : String = "orderhistory";
     public function new() {
         super(new HistoryDbInitInfo());
-        this.setTableName(this.tableName);
+        this.logUtil_OrderHistoryEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_OrderHistoryEntity);
     }
 
-    public function insert(userName : String, order : Order) : Void {
+    public override function insert(...args : Dynamic) : Dynamic {
+        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Order)) {
+            this.insert_String_Order(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+            this.insert_BasicArrayList(args[0]);
+            return null;
+        }
+        return super.insert(...args);
+    }
+
+    public function insert_String_Order(userName : String, order : Order) : Void {
         final vector : BasicArrayList = new BasicArrayListD();
         try {
             final paymentInterface : PaymentInterface = new PaymentEntity().getDefault(userName);
@@ -76,7 +91,7 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
             final shippingCost : Money = shippingInterface.getCost(order);
             final basketInterface : BasketInterface = order.getBasket();
             final subTotal : Money = basketInterface.getSubTotal();
-            final taxRate : Null<Float> = TaxFactory.getInstance().getInstance(abeClientInformation, storeFrontInterface).getTaxRate(shippingAddress, storeFrontInterface);
+            final taxRate : Null<Float> = TaxFactory.getInstance().getInstanceFor(abeClientInformation, storeFrontInterface).getTaxRate(shippingAddress, storeFrontInterface);
             final tax : Money = new Money();
             final total : Money = new Money();
             total.add(Std.string(shippingCost));
@@ -91,7 +106,7 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
             vector.add(userName);
             vector.add(order.getStoreName());
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             vector.add(ZERO);
             vector.add(time);
             vector.add(ZERO);
@@ -153,25 +168,25 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
             vector.add(order.getStoreComments());
             vector.add(order.getStoreCancelComments());
             this.insert(vector);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put("Command Failed: " + vector, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.put("Command Failed: " + vector, this, INSERT, e);
             }
         }
     }
 
-    public function insert(values : BasicArrayList) : Void {
+    public override function insert_BasicArrayList(values : BasicArrayList) : Void {
         try {
-            super.insert(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, INSERT);
+            super.insert_BasicArrayList(values);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, INSERT, e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, INSERT, e);
             }
         }
     }
@@ -179,8 +194,8 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     public function setStatus(orderId : String, status : String) : Void {
         try {
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
-            var updateHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
+            var updateHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             updateHashMap.put(OrderHistoryData.STATUS, status);
             if (Reflect.compare(status, OrderHistoryData.CANCELLED) == 0) {
                 updateHashMap.put(OrderHistoryData.CANCELDATE, time);
@@ -189,8 +204,8 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
             }
             super.updateWhere(OrderData.ID, orderId, updateHashMap);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "setStatus", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, "setStatus", e);
             }
         }
     }
@@ -198,14 +213,14 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     public function setPaymentMethod(orderId : String, paymentMethod : String) : Void {
         try {
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
-            var updateHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
+            var updateHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             updateHashMap.put(PaymentData.METHOD, paymentMethod);
             updateHashMap.put(OrderHistoryData.TRANSDATE, time);
             super.updateWhere(OrderData.ID, orderId, updateHashMap);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "setPaymentMethod", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, "setPaymentMethod", e);
             }
         }
     }
@@ -213,27 +228,40 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     // throws Exception
     public function getStoreOrders(storeFrontInterface : StoreFrontInterface) : BasicArrayList {
         var orderReviewVector : BasicArrayList = new BasicArrayListD();
-        var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         whereHashMap.put(StoreFrontData.getInstance().NAME, storeFrontInterface.getName());
         var orderHashMapVector : BasicArrayList = super.getRows(whereHashMap);
         var size : Int = orderHashMapVector.size();
         for (i in 0...size) {
-            var orderReviewHashMap : HashMap = (cast orderHashMapVector.get(i) : HashMap);
+            var orderReviewHashMap : HashMap<Dynamic, Dynamic> = (cast orderHashMapVector.get(i) : HashMap<Dynamic, Dynamic>);
             var orderReview : OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);
             orderReviewVector.add(orderReview);
         }
         return orderReviewVector;
     }
 
+    public function getOrders(...args : Dynamic) : Dynamic {
+        if (args.length == 1) {
+            return this.getOrders_String(args[0]);
+        }
+        if (args.length == 3) {
+            return this.getOrders_String_String_String(args[0], args[1], args[2]);
+        }
+        if (args.length == 2) {
+            return this.getOrders_String_String(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getOrders");
+    }
+
     // throws Exception
-    public function getOrders(userName : String) : BasicArrayList {
+    public function getOrders_String(userName : String) : BasicArrayList {
         var orderReviewVector : BasicArrayList = new BasicArrayListD();
-        var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         whereHashMap.put(UserData.USERNAME, userName);
         var orderHashMapVector : BasicArrayList = super.getRows(whereHashMap);
         final size : Int = orderHashMapVector.size();
         for (index in 0...size) {
-            var orderReviewHashMap : HashMap = (cast orderHashMapVector.get(index) : HashMap);
+            var orderReviewHashMap : HashMap<Dynamic, Dynamic> = (cast orderHashMapVector.get(index) : HashMap<Dynamic, Dynamic>);
             var orderReview : OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);
             orderReviewVector.add(orderReview);
         }
@@ -241,14 +269,14 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     }
 
     // throws Exception
-    public function getOrders(status : String, fromDate : String, toDate : String) : BasicArrayList {
+    public function getOrders_String_String_String(status : String, fromDate : String, toDate : String) : BasicArrayList {
         var orderReviewVector : BasicArrayList = new BasicArrayListD();
-        var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         whereHashMap.put(OrderHistoryData.STATUS, status);
         var orderHashMapVector : BasicArrayList = super.getRowsWhereBetween(whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate);
         final size : Int = orderHashMapVector.size();
         for (index in 0...size) {
-            var orderReviewHashMap : HashMap = (cast orderHashMapVector.get(index) : HashMap);
+            var orderReviewHashMap : HashMap<Dynamic, Dynamic> = (cast orderHashMapVector.get(index) : HashMap<Dynamic, Dynamic>);
             var orderReview : OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);
             orderReviewVector.add(orderReview);
         }
@@ -256,12 +284,12 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     }
 
     // throws Exception
-    public function getOrders(fromDate : String, toDate : String) : BasicArrayList {
+    public function getOrders_String_String(fromDate : String, toDate : String) : BasicArrayList {
         var orderReviewVector : BasicArrayList = new BasicArrayListD();
         var orderHashMapVector : BasicArrayList = super.getRowsWhereBetween(OrderHistoryData.ORDERDATE, fromDate, toDate);
         final size : Int = orderHashMapVector.size();
         for (index in 0...size) {
-            var orderReviewHashMap : HashMap = (cast orderHashMapVector.get(index) : HashMap);
+            var orderReviewHashMap : HashMap<Dynamic, Dynamic> = (cast orderHashMapVector.get(index) : HashMap<Dynamic, Dynamic>);
             var orderReview : OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);
             orderReviewVector.add(orderReview);
         }
@@ -270,9 +298,9 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
 
     // throws Exception
     public function getOrder(id : String) : OrderHistory {
-        var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         whereHashMap.put(OrderData.ID, id);
-        var orderReviewHashMap : HashMap = super.getRow(whereHashMap);
+        var orderReviewHashMap : HashMap<Dynamic, Dynamic> = super.getRow(whereHashMap);
         if (orderReviewHashMap != null) {
             var orderHistory : OrderHistory = new OrderHistory(new Basket(), orderReviewHashMap);
             return orderHistory;
@@ -285,7 +313,7 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
         var entryData : EntryData = EntryData.getInstance();
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("CREATE TABLE ");
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_OrderHistoryEntity);
         stringBuffer.append(" (");
         stringBuffer.append(entryData.ID);
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL);
@@ -367,16 +395,23 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 
     // throws Exception
-    public function update(whereHashMap : HashMap, orderHashMap : HashMap) : Void {
+    public function update(whereHashMap : HashMap<Dynamic, Dynamic>, orderHashMap : HashMap<Dynamic, Dynamic>) : Void {
         try {
             updateWhere(whereHashMap, orderHashMap);
         } catch (e : haxe.Exception) {

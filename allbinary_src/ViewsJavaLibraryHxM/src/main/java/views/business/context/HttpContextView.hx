@@ -22,28 +22,32 @@ import org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFac
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import views.HttpComponentView;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class HttpContextView extends HttpComponentView {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil_HttpContextView : LogUtil;
+    public final commonStrings_HttpContextView : CommonStrings;
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_HttpContextView = LogUtil.getInstance();
+        this.commonStrings_HttpContextView = CommonStrings.getInstance();
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+            this.logUtil_HttpContextView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings_HttpContextView.CONSTRUCTOR);
         }
         this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()));
     }
 
     // throws Exception
-    public function view() : String {
+    public override function view_() : String {
         try {
             this.toXmlDoc();
             var success : String = XmlDocumentHelper.toString(this.getDoc());
             var result : String = new ContextTransformer(this.abeClientInformation, this.getTransformInfoInterface()).translate(success);
             return result;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "view", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                this.logUtil_HttpContextView.put(this.commonStrings_HttpContextView.EXCEPTION, this, "view", e);
             }
             throw e;
         }

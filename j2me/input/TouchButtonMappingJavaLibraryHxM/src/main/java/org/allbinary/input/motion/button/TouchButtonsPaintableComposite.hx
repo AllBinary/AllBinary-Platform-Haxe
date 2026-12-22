@@ -35,14 +35,18 @@ import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 
 class TouchButtonsPaintableComposite extends ProcessPaintable implements CompleteMotionGestureInputEventListenerInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private var inputMappingInterface : InputMappingInterface;
     public var touchButtonsPaintable : TouchButtonsMappingPaintable;
-    private var timeHelper : TimeDelayHelper = new TimeDelayHelper(250);
-    private var released : Bool = true;
+    private var timeHelper : TimeDelayHelper;
+    private var released : Bool;
     public function new(inputMappingInterface : InputMappingInterface, basicColor : BasicColor) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.timeHelper = new TimeDelayHelper(250);
+        this.released = true;
         this.inputMappingInterface = inputMappingInterface;
         CompleteMotionGestureInputEventHandler.getInstance().addListenerInterface(this);
         this.touchButtonsPaintable = new TouchButtonsMappingPaintable(basicColor);

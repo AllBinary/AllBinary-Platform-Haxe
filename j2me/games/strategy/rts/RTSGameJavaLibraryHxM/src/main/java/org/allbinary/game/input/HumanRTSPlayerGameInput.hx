@@ -62,19 +62,28 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterfac
 import org.allbinary.view.ViewPositionBase;
 
 class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGestureEventListener {
-    private var isDragging : Bool = false;
-    public final gameStateFactory : GameStateFactory = GameStateFactory.getInstance();
-    private final rectangleCollisionUtil : RectangleCollisionUtil = RectangleCollisionUtil.getInstance();
-    private final touchMotionGestureFactory : TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
+    private var isDragging : Bool;
+    public final gameStateFactory : GameStateFactory;
+    private final rectangleCollisionUtil : RectangleCollisionUtil;
+    private final touchMotionGestureFactory : TouchMotionGestureFactory;
     private final PRESSED : MotionGestureInput;
     private final RELEASED : MotionGestureInput;
     private final touchButtonsBuilderFactory : TouchButtonsBuilderFactory;
     private final notYoursGameNotificationEvent : GameNotificationEvent;
-    private var selectedRtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    private var selectedRtsLayer : CollidableDestroyableDamageableLayer;
     public function new(gameCanvas : AllBinaryGameCanvas, inputList : BasicArrayList, playerInputId : Int, towerInfoPaintable : RTSLayerInfoPaintable, rtsPlayerLayerInterface : RTSPlayerLayerInterface, layerPositionFinderInterface : LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface : SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory : TouchButtonsBuilderFactory) {
         super(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface);
+        this.isDragging = false;
+        this.gameStateFactory = GameStateFactory.getInstance();
+        this.rectangleCollisionUtil = RectangleCollisionUtil.getInstance();
+        this.touchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
         this.PRESSED = this.touchMotionGestureFactory.PRESSED;
         this.RELEASED = this.touchMotionGestureFactory.RELEASED;
+        this.selectedRtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+        this.startPoint = PointFactory.getInstance().ZERO_ZERO;
+        this.endPoint = PointFactory.getInstance().ZERO_ZERO;
+        this.SPACE = CommonSeps.getInstance().SPACE;
+        this.multiSelectPaintable = new MultiSelectPaintable();
         this.touchButtonsBuilderFactory = touchButtonsBuilderFactory;
         final basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance();
         this.notYoursGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().NOT_YOURS, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
@@ -119,13 +128,13 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         return false;
     }
 
-    private var startPoint : GPoint = PointFactory.getInstance().ZERO_ZERO;
-    private var endPoint : GPoint = PointFactory.getInstance().ZERO_ZERO;
+    private var startPoint : GPoint;
+    private var endPoint : GPoint;
     public final POSSIBLE : String = "Possible: ";
     public final AT : String = "At: ";
     public final METHOD : String = "makeSelection";
     public final ADDING : String = "Adding: ";
-    public final SPACE : String = CommonSeps.getInstance().SPACE;
+    public final SPACE : String;
     private function makeSelection() : Void {
         final rtsLayerList : BasicArrayList = this.getRtsPlayerLayerInterface().getPlayerOwnedRTSLayers().rtsLayerList;
         var rectX1 : Int = this.startPoint.getX();
@@ -293,7 +302,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         this.updatePaintable();
     }
 
-    private final multiSelectPaintable : MultiSelectPaintable = new MultiSelectPaintable();
+    private final multiSelectPaintable : MultiSelectPaintable;
     public override function updatePaintable() : Void {
         final list : BasicArrayList = this.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList();
         if (list.size() > 1) {

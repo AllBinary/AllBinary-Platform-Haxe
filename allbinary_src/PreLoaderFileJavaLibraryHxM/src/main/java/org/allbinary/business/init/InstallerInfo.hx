@@ -27,10 +27,39 @@ import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.crypt.DatabaseEncoder;
 import org.allbinary.logic.system.security.crypt.WeakCrypt;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class InstallerInfo {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new InstallerInfo();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : InstallerInfo = new InstallerInfo();
+    #if cpp
+    private static var jvalue_instance : InstallerInfo;
+    private static function get_instance() : InstallerInfo { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : InstallerInfo
+    #else
+    private static final instance : InstallerInfo = new InstallerInfo()
+    #end
+    ;
     private static final INITFILENAME : String = "installerdata.dat";
     private static final PACKAGE : String = PATH_GLOBALS.getInstance().INIT_PATH;
     private static var userName : String = StringUtil.getInstance().EMPTY_STRING;
@@ -47,13 +76,13 @@ class InstallerInfo {
             var newFile : AbFile = AbFile.createAbFileFromAbPath(FILEABPATH);
             newFile.createNewFile();
             var dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile);
-            var cryptedUserName : haxe.ds.Vector<Int> = new WeakCrypt(1).encrypt(this.getUserName()).getBytes();
-            var cryptedPassword : haxe.ds.Vector<Int> = new WeakCrypt(2).encrypt(this.getPassword()).getBytes();
+            var cryptedUserName : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(1).encrypt(this.getUserName()));
+            var cryptedPassword : haxe.ds.Vector<Int> = jre.lang.JavaString.bytesOf(new WeakCrypt(2).encrypt(this.getPassword()));
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName));
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword));
             InstallerInfo.hasRead = false;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 this.logUtil.putF("Failed", this, "write");
             }
             throw e;
@@ -69,17 +98,17 @@ class InstallerInfo {
             if (file.isFile()) {
                 var iFile : AbFileLocalInputStream = new AbFileLocalInputStream(file);
                 var iData : AbDataInputStream = new AbDataInputStream(iFile);
-                var decryptedUserName : String = DatabaseEncoder.decode(iData.readUTF());
-                var decryptedPassword : String = DatabaseEncoder.decode(iData.readUTF());
+                var decryptedUserName : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
+                var decryptedPassword : String = jre.lang.JavaString.fromAny(DatabaseEncoder.decode(iData.readUTF()));
                 this.setUserName(new WeakCrypt(1).decrypt(decryptedUserName));
                 this.setPassword(new WeakCrypt(2).decrypt(decryptedPassword));
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {
                     this.logUtil.putF("Not a File - Failed Loading: " + Std.string(FILEABPATH), this, "read");
                 }
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                 this.logUtil.putF("Failed", this, "read");
             }
         }
@@ -105,7 +134,7 @@ class InstallerInfo {
             InstallerInfo.hasRead = true;
             this.read();
             if (InstallerInfo.userName == null || InstallerInfo.password == null) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstanceFor().PRELOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {
                     this.logUtil.putF("Failed", this, "updateIfNeeded");
                 }
             }
@@ -127,7 +156,7 @@ class InstallerInfo {
     // throws Exception
     public function isValid(userName : String, password : String) : Bool {
         this.updateIfNeeded();
-        if (this.userName != null && Reflect.compare(this.userName, userName) == 0 && this.password != null && Reflect.compare(this.password, password) == 0) {
+        if (InstallerInfo.userName != null && Reflect.compare(InstallerInfo.userName, userName) == 0 && InstallerInfo.password != null && Reflect.compare(InstallerInfo.password, password) == 0) {
             return true;
         }
         return false;

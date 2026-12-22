@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.inventory.item;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontInterface;
@@ -32,11 +32,15 @@ interface InventoryEntityInterface extends BasicDataTableInterface {
 
     function getWeight(id : String) : String;
 
-    function deleteWhere(key : String, value : String) : Void;
+    function deleteWhere(...args : Dynamic) : Dynamic;
 
-    function insert(values : BasicArrayList) : Void;
+    function deleteWhere_String_String(key : String, value : String) : Void;
 
-    function update(updatedValues : HashMap) : Void;
+    function insert(...args : Dynamic) : Dynamic;
+
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
+
+    function update(updatedValues : HashMap<Dynamic, Dynamic>) : Void;
 
 }
 

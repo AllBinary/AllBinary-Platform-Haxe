@@ -7,14 +7,16 @@ import org.allbinary.logic.system.SoftwareInformation;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
 class BasicHighScoresFactory extends HighScoresBase {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final abeClientInformation : AbeClientInformationInterface;
     public function new(abeClientInformation : AbeClientInformationInterface, softwareInformation : SoftwareInformation) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.highScoresArray = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
         this.abeClientInformation = abeClientInformation;
     }
 
-    private final highScoresArray : haxe.ds.Vector<HighScores> = haxe.ds.Vector.fromArrayCopy([for (index in 0...1) null]);
+    private final highScoresArray : haxe.ds.Vector<HighScores>;
     private final TOP : String = "Top";
     private final SCORES : String = "Scores";
     private final PERSONAL_HIGH_SCORES : String = "Personal Top Scores";

@@ -24,12 +24,14 @@ import org.allbinary.math.FrameUtil;
 import org.allbinary.util.CircularIndexUtil;
 
 class RotationAnimation extends IndexedAnimation implements RotationAnimationInterface {
-    public final frameUtil : FrameUtil = FrameUtil.getInstance();
-    public final directionUtil : DirectionUtil = DirectionUtil.getInstance();
+    public final frameUtil : FrameUtil;
+    public final directionUtil : DirectionUtil;
     public final angleInfo : AngleInfo;
     public var circularIndexUtil : CircularIndexUtil;
     public function new(angleInfo : AngleInfo, circularIndexUtil : CircularIndexUtil, animationBehavior : AnimationBehavior) {
         super(animationBehavior);
+        this.frameUtil = FrameUtil.getInstance();
+        this.directionUtil = DirectionUtil.getInstance();
         this.angleInfo = angleInfo;
         this.circularIndexUtil = circularIndexUtil;
     }

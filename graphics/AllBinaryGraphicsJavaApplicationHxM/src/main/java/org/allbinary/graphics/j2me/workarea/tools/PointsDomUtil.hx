@@ -22,9 +22,37 @@ import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom;
 import org.allbinary.math.PositionStrings;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Node;
+import org.w3c.dom.Document;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class PointsDomUtil {
-    private static final instance : PointsDomUtil = new PointsDomUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new PointsDomUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : PointsDomUtil;
+    private static function get_instance() : PointsDomUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : PointsDomUtil
+    #else
+    private static final instance : PointsDomUtil = new PointsDomUtil()
+    #end
+    ;
     public static function getInstance() : PointsDomUtil {
         return PointsDomUtil.instance;
     }
@@ -38,7 +66,7 @@ class PointsDomUtil {
     // throws Exception
     public function toDom(canvasDom : CanvasDom, pointVector : BasicArrayList) : Node {
         var tempPointVector : BasicArrayList = PointsUtil.getInstance().doTransforms(pointVector, canvasDom.getAngle(), PointFactory.getInstance().createXY(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight()));
-        var document : org.w3c.dom.Document = WorkAreaJPanel.getDocument();
+        var document : Document = WorkAreaJPanel.getDocument();
         var linesNode : Node = (cast document.createElement(this.LINES) : Node);
         var size2 : Int = tempPointVector.size();
         var size : Int = pointVector.size();
@@ -71,7 +99,7 @@ class PointsDomUtil {
     }
 
     private function getPointNode(point : GPoint, pointName : String) : Node {
-        var document : org.w3c.dom.Document = WorkAreaJPanel.getDocument();
+        var document : Document = WorkAreaJPanel.getDocument();
         var pointNode : Node = (cast document.createElement(pointName) : Node);
         var xNode : Node = (cast document.createElement(PositionStrings.getInstance().X) : Node);
         var xTextNode : Node = (cast document.createTextNode(Std.string(point.getX())) : Node);

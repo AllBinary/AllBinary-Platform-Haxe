@@ -19,9 +19,10 @@ import org.allbinary.input.motion.button.TouchButtonRecognizer;
 
 class OnlyTouchButtonRecognizer extends MotionRecognizer {
     private final touchButtonRecognizer : TouchButtonRecognizer;
-    private var touchButtonProcessing : Bool = false;
+    private var touchButtonProcessing : Bool;
     public function new() {
         super();
+        this.touchButtonProcessing = false;
         this.touchButtonRecognizer = new TouchButtonRecognizer();
     }
 

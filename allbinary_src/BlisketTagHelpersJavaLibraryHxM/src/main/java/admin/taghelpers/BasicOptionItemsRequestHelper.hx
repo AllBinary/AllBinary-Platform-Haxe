@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -29,10 +29,12 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonSeps;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicOptionItemsRequestHelper extends ModifyTable {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final basicItemData : BasicItemData = BasicItemData.getInstance();
+    public final logUtil : LogUtil;
+    public final basicItemData : BasicItemData;
     private var request : HttpServletRequest;
     private var id : String = null;
     private var optionOneTitle : String = null;
@@ -42,8 +44,10 @@ class BasicOptionItemsRequestHelper extends ModifyTable {
     private var optionValue : BasicArrayList = null;
     private var timeEntered : String = null;
     private var lastModified : String = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    public function new(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.basicItemData = BasicItemData.getInstance();
         this.request = (cast pageContext.getRequest() : HttpServletRequest);
         this.getFormData();
     }
@@ -77,8 +81,8 @@ class BasicOptionItemsRequestHelper extends ModifyTable {
         this.lastModified = this.request.getParameter(EntryData.getInstance().LASTMODIFIED);
     }
 
-    private function getHashMap() : HashMap {
-        final values : HashMap = StdUtil.getInstance().createHashMap();
+    private function getHashMap() : HashMap<Dynamic, Dynamic> {
+        final values : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         values.put(basicItemData.ID, id);
         values.put(BasicOptionItemData.OPTION_ONE_ONE_ITEM, this.optionItem.get(0));
         values.put(BasicOptionItemData.OPTION_ONE_ONE_VALUE, this.optionValue.get(0));
@@ -99,15 +103,15 @@ class BasicOptionItemsRequestHelper extends ModifyTable {
         values.put(BasicOptionItemData.OPTION_ONE_NINE_ITEM, this.optionItem.get(8));
         values.put(BasicOptionItemData.OPTION_ONE_NINE_VALUE, this.optionValue.get(8));
         final calendar : Calendar = Calendar.getInstance();
-        final time : String = Std.string(calendar.getTimeInMillis());
+        final time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.put(EntryData.getInstance().LASTMODIFIED, time);
         return values;
     }
 
-    public function insert() : String {
+    public override function insert() : String {
         try {
             final calendar : Calendar = Calendar.getInstance();
-            final time : String = Std.string(calendar.getTimeInMillis());
+            final time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             final values : BasicArrayList = new BasicArrayListD();
             values.add(this.id);
             final size : Int = this.optionValue.size();
@@ -119,48 +123,48 @@ class BasicOptionItemsRequestHelper extends ModifyTable {
             values.add(time);
             BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().insert(values);
             final success : String = "Successfully inserted " + this.id + " into items table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to insert " + this.id + " into items table";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e);
             }
             return error;
         }
     }
 
-    public function delete() : String {
+    public override function delete() : String {
         try {
             BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().delete(this.id);
             var success : String = "Successfully deleted";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to delete";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
             return error;
         }
     }
 
-    public function update() : String {
+    public override function update() : String {
         try {
             var success : String = "Update Pricing Successful";
-            var values : HashMap = this.getHashMap();
+            var values : HashMap<Dynamic, Dynamic> = this.getHashMap();
             BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().update(values);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(Std.string(new StringMaker().append(this.id).append(CommonSeps.getInstance().SPACE).append(success)), this, "update()");
             }
             return success;
         } catch (e : haxe.Exception) {
             var error : String = "Failed to update: " + this.id;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e);
             }
             return error;

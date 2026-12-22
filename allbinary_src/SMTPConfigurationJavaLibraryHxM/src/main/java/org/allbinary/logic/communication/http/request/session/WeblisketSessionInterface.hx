@@ -53,9 +53,11 @@ interface WeblisketSessionInterface {
 
     function setAttempts(value : Null<Int>) : Void;
 
-    function setAuthenticated() : Void;
+    function setAuthenticated(...args : Dynamic) : Dynamic;
 
-    function setAuthenticated(value : Bool) : Void;
+    function setAuthenticated_() : Void;
+
+    function setAuthenticated_boolean(value : Bool) : Void;
 
     function setPassword(password : String) : Void;
 

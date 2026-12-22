@@ -37,14 +37,17 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory;
 
 class HighScoreTextBox extends CustomTextBox {
-    private final virtualKeyboardEventHandler : VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance();
+    private final virtualKeyboardEventHandler : VirtualKeyboardEventHandler;
     private final highScoreUtil : HighScoreUtil;
     private final pleaseWait : Paintable;
-    private var paintable : Paintable = NullPaintable.getInstance();
-    public var submitted : Bool = false;
+    private var paintable : Paintable;
+    public var submitted : Bool;
     public function new(highScoresFactoryInterface : HighScoresFactoryInterface, highScoresHelper : HighScoresHelperBaseInterface, abeClientInformation : AbeClientInformationInterface, gameInfo : GameInfo, cmdListener : CommandListener, name : String, highScore : HighScore, backgrounBasicColor : BasicColor, foregroundBasicColor : BasicColor) {
         super(cmdListener, "New High Score Enter Name:", name, 12, TextField.ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor);
+        this.virtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance();
         this.pleaseWait = new SimpleTextPaintable(this.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE);
+        this.paintable = NullPaintable.getInstance();
+        this.submitted = false;
         this.highScoreUtil = new HighScoreUtil(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore);
         final operatingSystemInterface : GenericOperatingSystem = OperatingSystemFactory.getInstance().getOperatingSystemInstance();
         if (operatingSystemInterface.isOverScan()) {

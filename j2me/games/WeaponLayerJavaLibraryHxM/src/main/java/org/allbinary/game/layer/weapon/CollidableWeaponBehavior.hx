@@ -26,8 +26,36 @@ import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.NullUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CollidableWeaponBehavior extends CollidableDestroyableDamageableBehavior {
-    private static var NULL_COLLIDABLE_WEAPON_BEHAVIOR : Any = NullUtil.getInstance().NULL_OBJECT;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil.getInstance().NULL_OBJECT;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_COLLIDABLE_WEAPON_BEHAVIOR : Any;
+    private static function get_NULL_COLLIDABLE_WEAPON_BEHAVIOR() : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_WEAPON_BEHAVIOR; }
+    private static function set_NULL_COLLIDABLE_WEAPON_BEHAVIOR(v : Any) : Any { ensureJavaStaticFields(); return jvalue_NULL_COLLIDABLE_WEAPON_BEHAVIOR = v; }
+    private static var NULL_COLLIDABLE_WEAPON_BEHAVIOR(get, set) : Any
+    #else
+    private static var NULL_COLLIDABLE_WEAPON_BEHAVIOR : Any = NullUtil.getInstance().NULL_OBJECT
+    #end
+    ;
     public static function getNullInstance() : CollidableWeaponBehavior {
         if (CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR == NullUtil.getInstance().NULL_OBJECT) {
             CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR = new CollidableWeaponBehavior(false);

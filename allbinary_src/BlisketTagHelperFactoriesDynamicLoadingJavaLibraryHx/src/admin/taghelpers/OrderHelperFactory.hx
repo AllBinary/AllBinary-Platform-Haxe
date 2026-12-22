@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.servlet.jsp.PageContext;
 import org.allbinary.logic.system.security.licensing.LicensingException;
 
@@ -25,8 +25,15 @@ class OrderHelperFactory implements TagHelperFactoryInterface {
     public function new() {
     }
 
+    public function getInstanceFor(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return this.getInstanceFor_HashMap_PageContext(args[0], args[1]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws LicensingException
-    public function getInstance(hashMap : HashMap, pageContext : PageContext) : Any {
+    public function getInstanceFor_HashMap_PageContext(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Any {
         return HelperFactory.getInstance(FACTORYNAME, CLASSNAME, hashMap, pageContext);
     }
 

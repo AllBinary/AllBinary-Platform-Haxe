@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.game.paint;
 
-//import javax.microedition.lcdui.Font;
-//import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.graphics.displayable.CanvasStrings;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
@@ -31,26 +31,31 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
         return new AboutPaintable(info, developers);
     }
 
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private final ABOUT : String = CanvasStrings.getInstance().ABOUT;
+    private final displayInfoSingleton : DisplayInfoSingleton;
+    private final ABOUT : String;
     private final info : haxe.ds.Vector<String>;
     private final developers : haxe.ds.Vector<String>;
-    private final paintableArray : haxe.ds.Vector<Paintable> = haxe.ds.Vector.fromArrayCopy([this]);
-    private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this);
+    private final paintableArray : haxe.ds.Vector<Paintable>;
+    private var myFontProcessor : MyFontProcessor;
     private var charHeight : Int = 0;
     private var aboutBeginWidth : Int = 0;
     private var infoBeginWidth : haxe.ds.Vector<Int>;
     private var developersBeginWidth : haxe.ds.Vector<Int>;
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     public function new(info : haxe.ds.Vector<String>, developers : haxe.ds.Vector<String>) {
         super();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        this.ABOUT = CanvasStrings.getInstance().ABOUT;
+        this.paintableArray = haxe.ds.Vector.fromArrayCopy(([this] : Array<Paintable>));
+        this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.anchor = Anchor.TOP_LEFT;
         this.info = info;
         this.infoBeginWidth = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.info.length) 0]);
         this.developers = developers;
         this.developersBeginWidth = haxe.ds.Vector.fromArrayCopy([for (index in 0...this.developers.length) 0]);
     }
 
-    public override function updateMeasurement(graphics : Graphics) : Void {
+    public function updateMeasurement(graphics : Graphics) : Void {
         final font : Font = graphics.getFont();
         this.charHeight = font.getHeight();
         this.aboutBeginWidth = (font.stringWidth(this.ABOUT) >> 1);

@@ -18,11 +18,15 @@ package org.allbinary.logic.communication.smtp.queue;
 import org.allbinary.logic.communication.smtp.EmailInterface;
 
 interface EmailQueueInterface {
-    // throws Exception
-    function offer(emailInterface : EmailInterface) : Bool;
+    function offer(...args : Dynamic) : Dynamic;
 
     // throws Exception
-    function remove() : EmailInterface;
+    function offer_EmailInterface(emailInterface : EmailInterface) : Bool;
+
+    function remove(...args : Dynamic) : Dynamic;
+
+    // throws Exception
+    function remove_() : EmailInterface;
 
 }
 

@@ -28,12 +28,39 @@ import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.view.ViewPositionBase;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class BasicWeaponPart implements PartInterface implements SalvoInterface {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstanceFor(0));
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static function createBasicWeaponPart(animationInterface : Animation) : BasicWeaponPart {
         return new BasicWeaponPart(animationInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER, WeaponProperties.NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.NULL_RELATIVE_RELATIONSHIP);
     }
 
-    public static final NULL_BASIC_WEAPON_PART : BasicWeaponPart = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstanceFor(0));
+    #if cpp
+    private static var jvalue_NULL_BASIC_WEAPON_PART : BasicWeaponPart;
+    private static function get_NULL_BASIC_WEAPON_PART() : BasicWeaponPart { ensureJavaStaticFields(); return jvalue_NULL_BASIC_WEAPON_PART; }
+    public static var NULL_BASIC_WEAPON_PART(get, never) : BasicWeaponPart
+    #else
+    public static final NULL_BASIC_WEAPON_PART : BasicWeaponPart = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstanceFor(0))
+    #end
+    ;
     private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstanceFor(0);
     private var ownerLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
     private var weaponProperties : WeaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES;

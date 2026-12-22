@@ -19,15 +19,15 @@ package org.allbinary.logic.communication.log;
 //NoPlatform
 class LogFactory {
     public static function getInstanceNoF(specialMessage : String, anyType : Any, exception : Any) : Log {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public static function getInstance(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Log {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public static function getInstanceF(specialMessage : String, anyType : Any, functionName : String) : Log {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

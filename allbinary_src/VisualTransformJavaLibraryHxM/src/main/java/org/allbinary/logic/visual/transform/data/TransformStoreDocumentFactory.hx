@@ -23,13 +23,23 @@ class TransformStoreDocumentFactory {
     public function new() {
     }
 
+    public static function getInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            return TransformStoreDocumentFactory.getInstance_PageContext_WeblisketSession(args[0], args[1]);
+        }
+        if (args.length == 1) {
+            return TransformStoreDocumentFactory.getInstance_SearchRequest(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public static function getInstance(pageContext : PageContext, weblisketSession : WeblisketSession) : TransformDocumentInterface {
+    public static function getInstance_PageContext_WeblisketSession(pageContext : PageContext, weblisketSession : WeblisketSession) : TransformDocumentInterface {
         return (cast new TransformStoreDocument(pageContext, weblisketSession) : TransformDocumentInterface);
     }
 
     // throws Exception
-    public static function getInstance(searchRequest : SearchRequest) : TransformDocumentInterface {
+    public static function getInstance_SearchRequest(searchRequest : SearchRequest) : TransformDocumentInterface {
         return (cast new TransformStoreDocument(searchRequest) : TransformDocumentInterface);
     }
 

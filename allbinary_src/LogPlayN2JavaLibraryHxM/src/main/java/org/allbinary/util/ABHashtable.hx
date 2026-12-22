@@ -15,11 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.util;
 
-//import java.util.Enumeration;
-//import java.util.Hashtable;
-//import java.util.Map;
-//import java.util.Set;
-import jsinterop.annotations.JsType;
+import jre.util.Enumeration;
+import jre.util.Hashtable;
+//import jsinterop.annotations.JsType;
 
 class ABHashtable<K, V> extends Hashtable<K, V> {
     public function new() {
@@ -58,8 +56,8 @@ class ABHashtable<K, V> extends Hashtable<K, V> {
         super.clear();
     }
 
-    public override function clone() : Any {
-        return super.clone();
+    public function clone() : Any {
+        return jre.lang.JavaObject.cloneObject(this);
     }
 
     public override function toString() : String {

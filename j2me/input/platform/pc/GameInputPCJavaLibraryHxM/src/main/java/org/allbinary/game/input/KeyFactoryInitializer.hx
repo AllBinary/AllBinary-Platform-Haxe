@@ -20,7 +20,7 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 
 class KeyFactoryInitializer extends Init {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     public override function init() : Void {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
         SmallIntegerSingletonFactory.getInstance().initWithRange(0x2D0, 6);
@@ -28,6 +28,7 @@ class KeyFactoryInitializer extends Init {
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
     }
 }
 

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.types;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData;
@@ -31,19 +31,32 @@ class BasicPaymentType {
     private var value : String = null;
     private var paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface;
     private var paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface;
-    public function new(paymentMethod : String) {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicPaymentType);
+        if (args.length == 1) {
+            final paymentMethod : String = args[0];
+            this._newBasicPaymentType0(paymentMethod);
+        }
+        else if (args.length == 3) {
+            final paymentMethod : String = args[0];
+            final paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface = args[1];
+            final paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface = args[2];
+            this._newBasicPaymentType1(paymentMethod, paymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface);
+        }
+    }
+
+    private function _newBasicPaymentType0(paymentMethod : String) : Void {
         this.init(paymentMethod);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(paymentMethod : String, paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface) {
+    private function _newBasicPaymentType1(paymentMethod : String, paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface) : Void {
         this.init(paymentMethod);
         this.paymentGatewayInterfaceFactoryInterface = paymentGatewayInterfaceFactoryInterface;
         this.paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface;
     }
 
     private function init(paymentMethod : String) : Void {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final UNDERSCORE : String = "_";
         hashMap.put(CommonSeps.getInstance().SPACE, UNDERSCORE);
         hashMap.put(AbPathData.getInstance().EXTENSION_SEP, UNDERSCORE);
@@ -65,7 +78,7 @@ class BasicPaymentType {
     // throws Exception
     public function getPaymentGatewayInterfaceFactoryInterface() : PaymentGatewayInterfaceFactoryInterface {
         if (this.paymentGatewayInterfaceFactoryInterface == null) {
-            throw new haxe.Exception("PaymentGatewayInterfaceFactoryInterface is Null");
+            throw new jre.lang.JavaException("PaymentGatewayInterfaceFactoryInterface is Null");
         }
         return this.paymentGatewayInterfaceFactoryInterface;
     }
@@ -73,7 +86,7 @@ class BasicPaymentType {
     // throws Exception
     public function getPaymentGatewayDomNodeFactoryInterface() : PaymentGatewayDomNodeFactoryInterface {
         if (this.paymentGatewayDomNodeFactoryInterface == null) {
-            throw new haxe.Exception("PaymentGatewayDomNodeFactoryInterface is Null");
+            throw new jre.lang.JavaException("PaymentGatewayDomNodeFactoryInterface is Null");
         }
         return this.paymentGatewayDomNodeFactoryInterface;
     }
@@ -89,8 +102,8 @@ class BasicPaymentType {
         return vector;
     }
 
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(Std.string(PaymentGatewayData.NAME), this.name);
         hashMap.put(Std.string(PaymentGatewayData.VALUE), this.value);
         return hashMap;

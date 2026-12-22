@@ -33,8 +33,35 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.HashtableUtil;
 
 //Android
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ResourceUtil {
-    private static final instance : ResourceUtil = new ResourceUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ResourceUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ResourceUtil;
+    private static function get_instance() : ResourceUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ResourceUtil
+    #else
+    private static final instance : ResourceUtil = new ResourceUtil()
+    #end
+    ;
     public static function getInstance() : ResourceUtil {
         return ResourceUtil.instance;
     }
@@ -99,7 +126,7 @@ class ResourceUtil {
     }
 
     public function setResources(resources : Resources) : Void {
-        this.logUtil.putF(Std.string(new StringMaker().append("Resource Loader: ").append(Type.getClassName(Type.getClass(resources)))), this, "setResources");
+        this.logUtil.putF(Std.string(new StringMaker().append("Resource Loader: ").append(std.Type.getClassName(std.Type.getClass(resources)))), this, "setResources");
         this.resources = resources;
     }
 

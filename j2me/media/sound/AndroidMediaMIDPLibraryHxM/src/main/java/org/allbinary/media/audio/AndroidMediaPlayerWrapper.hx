@@ -26,7 +26,27 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class AndroidMediaPlayerWrapper extends BasicPlayer {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = AndroidMediaPlayerWrapper.createPlayerWrapper();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public static function createPlayerWrapper() : AndroidMediaPlayerWrapper {
         try {
             return new AndroidMediaPlayerWrapper(StringUtil.getInstance().EMPTY_STRING);
@@ -35,11 +55,20 @@ class AndroidMediaPlayerWrapper extends BasicPlayer {
         }
     }
 
-    public static final NULL_ANDROID_MEDIA_PLAYER_WRAPPER : AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.createPlayerWrapper();
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var mediaPlayer : MediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
+    #if cpp
+    private static var jvalue_NULL_ANDROID_MEDIA_PLAYER_WRAPPER : AndroidMediaPlayerWrapper;
+    private static function get_NULL_ANDROID_MEDIA_PLAYER_WRAPPER() : AndroidMediaPlayerWrapper { ensureJavaStaticFields(); return jvalue_NULL_ANDROID_MEDIA_PLAYER_WRAPPER; }
+    public static var NULL_ANDROID_MEDIA_PLAYER_WRAPPER(get, never) : AndroidMediaPlayerWrapper
+    #else
+    public static final NULL_ANDROID_MEDIA_PLAYER_WRAPPER : AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.createPlayerWrapper()
+    #end
+    ;
+    public final logUtil : LogUtil;
+    private var mediaPlayer : MediaPlayer;
     public function new(resource : String) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.mediaPlayer = NullAndroidCanvas.NULL_MEDIA_PLAYER;
         try {
             if (resource == StringUtil.getInstance().EMPTY_STRING) {
             } else {
@@ -134,7 +163,7 @@ class AndroidMediaPlayerWrapper extends BasicPlayer {
     }
 
     public override function getDuration() : haxe.Int64 {
-        return haxe.Int64.ofInt(this.mediaPlayer.getDuration());
+        return jre.lang.JavaNumber.toInt64(this.mediaPlayer.getDuration());
     }
 
     public function setMediaPlayer(mediaPlayer : MediaPlayer) : Void {

@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.communication.smtp;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 //import javax.mail.internet.MimeMessage;
 import org.allbinary.logic.communication.smtp.info.BasicEmailInfo;
 import org.allbinary.logic.communication.smtp.info.EmailInfo;
@@ -47,7 +47,7 @@ class BasicEmail implements EmailInterface {
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
         return this.email.toHashMap();
     }
 

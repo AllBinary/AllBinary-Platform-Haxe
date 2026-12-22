@@ -20,7 +20,7 @@ import org.allbinary.logic.string.StringMaker;
 //NoPlatform
 class Memory {
     public static function getInfo() : String {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
     public function new() {

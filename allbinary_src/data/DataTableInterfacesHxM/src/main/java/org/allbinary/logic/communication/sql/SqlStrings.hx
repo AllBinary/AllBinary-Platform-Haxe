@@ -3,8 +3,35 @@ package org.allbinary.logic.communication.sql;
 
 import org.allbinary.string.CommonSeps;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class SqlStrings {
-    private static final instance : SqlStrings = new SqlStrings();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new SqlStrings();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : SqlStrings;
+    private static function get_instance() : SqlStrings { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : SqlStrings
+    #else
+    private static final instance : SqlStrings = new SqlStrings()
+    #end
+    ;
     public static function getInstance() : SqlStrings {
         return SqlStrings.instance;
     }

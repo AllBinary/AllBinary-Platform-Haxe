@@ -19,12 +19,16 @@ package tags.admin;
 import org.allbinary.logic.communication.http.request.AbResponseHandler;
 import org.allbinary.logic.communication.log.LogUtil;
 import tags.StoreValidationTransformTag;
+import org.allbinary.globals.GLOBALS2;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class DateRangeOrderHistoryTag extends StoreValidationTransformTag {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil_DateRangeOrderHistoryTag : LogUtil;
     private var status : String = null;
     public function new() {
         super();
+        this.logUtil_DateRangeOrderHistoryTag = LogUtil.getInstance();
     }
 
     public function setStatus(value : String) : Void {
@@ -32,21 +36,21 @@ class DateRangeOrderHistoryTag extends StoreValidationTransformTag {
     }
 
     // throws JspTagException
-    public function doStartTag() : Int {
+    public override function doStartTag() : Int {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAG)) {
-                this.logUtil.putF("Tag Start", this, tagStrings.DO_START_TAG);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_DateRangeOrderHistoryTag.putF("Tag Start", this, tagStrings.DO_START_TAG);
             }
             this.setName("Range Order History View");
             this.setObjectFile("views.admin.orderhistory.DateRangeOrderHistoryView");
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (jre.lang.JavaObject.compareTo(this.getCommand(), GLOBALS2.VIEW) == 0) {
                 } else {
-                    throw new haxe.Exception("No Such View Command: " + this.getCommand());
+                    throw new jre.lang.JavaException("No Such View Command: " + this.getCommand());
                 }
                 return super.doStartTag();
             }
-            throw new haxe.Exception("Command Null");
+            throw new jre.lang.JavaException("Command Null");
         } catch (e : haxe.Exception) {
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
             return SKIP_BODY;

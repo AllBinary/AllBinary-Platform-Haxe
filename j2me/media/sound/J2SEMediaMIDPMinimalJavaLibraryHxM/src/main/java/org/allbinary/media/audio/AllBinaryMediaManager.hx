@@ -68,7 +68,7 @@ class AllBinaryMediaManager {
     private static final CREATE_PLAYER : String = "createPlayer";
     // throws Exception
     public static function createPlayer(resource : String) : Player {
-        if (StringTools.startsWith(resource, Manager.TONE_DEVICE_LOCATOR)) {
+        if (resource != null && Manager.TONE_DEVICE_LOCATOR != null && StringTools.startsWith(resource, Manager.TONE_DEVICE_LOCATOR)) {
             return AllBinaryMediaManager.createPlayerFromInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName());
         } else if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             try {

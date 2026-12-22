@@ -15,12 +15,12 @@
 // Generated Code Do Not Modify
 package org.allbinary.input.automation.module.generic.configuration.profile;
 
-//import java.io.DataOutputStream;
-//import java.io.File;
-//import java.io.FileInputStream;
-//import java.io.FileOutputStream;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.io.DataOutputStream;
+import jre.io.File;
+import jre.io.FileInputStream;
+import jre.io.FileOutputStream;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.data.tree.dom.DomNodeInterface;
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
@@ -39,7 +39,7 @@ class GenericProfiles implements DomNodeInterface implements DomDocumentMappingI
     public static final DEFAULT_PROFILES_PATH : String = "./modules/configs/profiles/";
     public static final DEFAULT_PROFILE_ACTIONS_PATH : String = GenericProfiles.DEFAULT_PROFILES_PATH + "actions/";
     public static final DEFAULT_FILE : String = GenericProfiles.DEFAULT_PROFILES_PATH + "profiles.xml";
-    private var hashMap : HashMap;
+    private var hashMap : HashMap<Dynamic, Dynamic>;
     private var profilesDefaultListModelHelper : DefaultListModelHelper;
     private final fileName : String;
     public function new(fileName : String) {
@@ -50,15 +50,15 @@ class GenericProfiles implements DomNodeInterface implements DomDocumentMappingI
             var bytes : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...100000) 0]);
             var idFile : FileInputStream = new FileInputStream(fileName);
             var length : Int = idFile.read(bytes);
-            var data : String = haxe.io.Bytes.ofData(bytes).toString();
-            var endIndex : Int = data.lastIndexOf(">".code);
+            var data : String = jre.lang.JavaString.fromBytes(bytes);
+            var endIndex : Int = data.lastIndexOf(String.fromCharCode(">".code));
             var document : Document = DomDocumentHelper.create(data.substring(0, endIndex + 1));
             var nodeList : NodeList = document.getElementsByTagName(GenericProfilesData.NAME);
             this.logUtil.putF("Number Of Profiles Specified: " + nodeList.getLength(), this, "Contructor");
             if (nodeList != null) {
                 this.initProfiles(nodeList.item(0));
             } else {
-                throw new haxe.Exception(GenericProfileActionData.NAME + " Name Node Node Children");
+                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Name Node Node Children");
             }
             this.logUtil.putF("Loaded: " + this.hashMap.size() + " Configuration Profile Actions", this, "Contructor");
         } else {
@@ -72,7 +72,7 @@ class GenericProfiles implements DomNodeInterface implements DomDocumentMappingI
         var nodeList : NodeList = node.getChildNodes();
         for (index in 0...nodeList.getLength()) {
             var profileNameNode : Node = nodeList.item(index);
-            if (profileNameNode.getNodeName().compareTo(GenericProfileData.NAME) == 0) {
+            if (jre.lang.JavaObject.compareTo(profileNameNode.getNodeName(), GenericProfileData.NAME) == 0) {
                 var genericProfile : GenericProfile = new GenericProfile(profileNameNode);
                 this.hashMap.put(genericProfile.getName(), genericProfile);
                 this.getDefaultListModelHelper().add(genericProfile.getName());
@@ -113,7 +113,7 @@ class GenericProfiles implements DomNodeInterface implements DomDocumentMappingI
     // throws Exception
     public function toXmlNode(document : Document) : Node {
         var node : Node = document.createElement(GenericProfilesData.NAME);
-        var set : Set = this.hashMap.keySet();
+        var set : Set<Dynamic> = this.hashMap.keySet();
         final nameArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = nameArray.length;
         for (index in 0...size) {

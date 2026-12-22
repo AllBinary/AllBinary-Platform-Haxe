@@ -22,6 +22,8 @@ import org.allbinary.logic.communication.smtp.EmailInterface;
 import org.allbinary.logic.communication.smtp.event.EmailEvent;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface;
 import org.allbinary.logic.communication.smtp.queue.EmailQueueFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UserEmailEventListenerModule implements UserEmailEventListenerInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -39,7 +41,7 @@ class UserEmailEventListenerModule implements UserEmailEventListenerInterface {
 
     // throws Exception
     public function onEmailSendRequest(emailEvent : EmailEvent) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Add Email To Que For Sending: " + Std.string(emailEvent), this, "onEmailSendRequest");
         }
         var to : String = this.userInterface.getMainEmail();

@@ -40,10 +40,10 @@ class MotionRectanglesResultsFrameCacheable implements CacheableInterface {
 
     public function toString() : String {
         var stringBuffer : StringMaker = new StringMaker();
-        stringBuffer.append(Type.getClassName(Type.getClass(this)));
+        stringBuffer.append(std.Type.getClassName(std.Type.getClass(this)));
         stringBuffer.append(" Frame: ");
-        stringBuffer.append(this.getKey().toString());
-        return stringBuffer.toString();
+        stringBuffer.append(Std.string(this.getKey()));
+        return Std.string(stringBuffer);
     }
 
 }

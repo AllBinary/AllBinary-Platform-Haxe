@@ -24,6 +24,7 @@ import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway
 import org.allbinary.business.user.role.BasicUserRole;
 import org.allbinary.business.user.role.BasicUserRoleData;
 import org.allbinary.logic.java.bool.BooleanFactory;
+import org.allbinary.globals.GLOBALS2;
 
 class BasicWeblisketSession {
     private var session : HttpSession;
@@ -54,7 +55,19 @@ class BasicWeblisketSession {
         this.session.setAttribute(Std.string(PaymentGatewayData.NAME), value);
     }
 
-    public function setAuthenticated() : Void {
+    public function setAuthenticated(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            this.setAuthenticated_();
+            return null;
+        }
+        if (args.length == 1) {
+            this.setAuthenticated_boolean(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: setAuthenticated");
+    }
+
+    public function setAuthenticated_() : Void {
         this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING);
     }
 
@@ -71,7 +84,7 @@ class BasicWeblisketSession {
     }
 
     public function getWebAppPath() : String {
-        return (cast this.session.getAttribute(org.allbinary.globals.GLOBALS2.WEBAPPPATH) : String);
+        return (cast this.session.getAttribute(GLOBALS2.WEBAPPPATH) : String);
     }
 
     public function getUserName() : String {
@@ -102,7 +115,7 @@ class BasicWeblisketSession {
         return (cast this.session.getAttribute(StoreFrontData.getInstance().NAME) : String);
     }
 
-    public function setAuthenticated(value : Bool) : Void {
+    public function setAuthenticated_boolean(value : Bool) : Void {
         this.session.setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING);
     }
 

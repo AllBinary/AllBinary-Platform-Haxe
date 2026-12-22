@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.generator;
 
-//import java.io.IOException;
+import jre.io.IOException;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.generator.IdGeneratorEntity;
@@ -23,6 +23,8 @@ import org.allbinary.data.tables.generator.IdGeneratorEntityFactory;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class UniqueIdGenerator implements IdGeneratorInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
@@ -37,10 +39,10 @@ class UniqueIdGenerator implements IdGeneratorInterface {
         try {
             var vector : BasicArrayList = new BasicArrayListD();
             vector.add(this.name);
-            vector.add(Std.string(value).toString());
+            vector.add(Std.string(Std.string(value)));
             this.idGeneratorEntity.insert(vector);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "initialize", e);
             }
@@ -58,11 +60,11 @@ class UniqueIdGenerator implements IdGeneratorInterface {
     public function getNext() : String {
         try {
             var idLong : Null<haxe.Int64> = this.idGeneratorEntity.get(this.name);
-            var newValue : Null<haxe.Int64> = Std.string(haxe.Int64.ofInt(idLong) + 1);
+            var newValue : Null<haxe.Int64> = Std.string(jre.lang.JavaNumber.toInt64(idLong) + 1);
             this.idGeneratorEntity.update(this.name, newValue);
-            return idLong.toString();
+            return Std.string(idLong);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, "getNext", e);
             }

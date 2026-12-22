@@ -18,11 +18,32 @@ package org.allbinary.graphics.j2me;
 import org.allbinary.logic.communication.log.GuiLog;
 import org.allbinary.logic.communication.log.LogUtil;
 
-class GraphicsException extends haxe.Exception {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final guiLog : GuiLog = GuiLog.getInstance();
-    public function new(msg : String, obj : Any, method : String) {
-        super(msg);
+class GraphicsException extends jre.lang.JavaException {
+    public var logUtil : LogUtil;
+    private var guiLog : GuiLog;
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(GraphicsException);
+        if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : Std.isOfType(args[2], String))) {
+            final msg : String = args[0];
+            final obj : Any = args[1];
+            final method : String = args[2];
+            super(msg);
+        this.logUtil = LogUtil.getInstance();
+        this.guiLog = GuiLog.getInstance();
+            this._newGraphicsException0(msg, obj, method);
+        }
+        else if (args.length == 3) {
+            final msg : String = args[0];
+            final className : String = args[1];
+            final method : String = args[2];
+            super(msg);
+        this.logUtil = LogUtil.getInstance();
+        this.guiLog = GuiLog.getInstance();
+            this._newGraphicsException1(msg, className, method);
+        }
+    }
+
+    private function _newGraphicsException0(msg : String, obj : Any, method : String) : Void {
         try {
             this.guiLog.showDialog(msg);
             this.logUtil.put(msg, obj, method, this);
@@ -30,9 +51,7 @@ class GraphicsException extends haxe.Exception {
         }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(msg : String, className : String, method : String) {
-        super(msg);
+    private function _newGraphicsException1(msg : String, className : String, method : String) : Void {
         try {
             this.guiLog.showDialog(msg);
             this.logUtil.put(msg, className, method, this);

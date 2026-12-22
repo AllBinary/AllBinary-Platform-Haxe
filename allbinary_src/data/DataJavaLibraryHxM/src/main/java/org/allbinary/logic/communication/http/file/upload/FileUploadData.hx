@@ -16,8 +16,35 @@
 package org.allbinary.logic.communication.http.file.upload;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class FileUploadData {
-    private static final instance : FileUploadData = new FileUploadData();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new FileUploadData();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : FileUploadData;
+    private static function get_instance() : FileUploadData { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : FileUploadData
+    #else
+    private static final instance : FileUploadData = new FileUploadData()
+    #end
+    ;
     public static function getInstance() : FileUploadData {
         return FileUploadData.instance;
     }

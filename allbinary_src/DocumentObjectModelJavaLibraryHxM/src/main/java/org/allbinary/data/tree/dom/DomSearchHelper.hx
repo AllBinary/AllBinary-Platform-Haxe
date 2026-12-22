@@ -28,7 +28,7 @@ class DomSearchHelper {
         final numberOfNodes : Int = nodeList.getLength();
         for (index in 0...numberOfNodes) {
             final node : Node = nodeList.item(index);
-            if (node.getNodeName().compareTo(nodeName) == 0) {
+            if (jre.lang.JavaObject.compareTo(node.getNodeName(), nodeName) == 0) {
                 return node;
             }
         }
@@ -66,7 +66,7 @@ class DomSearchHelper {
         var numberOfNodes : Int = nodeList.getLength();
         for (index in 0...numberOfNodes) {
             var node : Node = nodeList.item(index);
-            if (node.getNodeName().compareTo(nodeName) == 0) {
+            if (jre.lang.JavaObject.compareTo(node.getNodeName(), nodeName) == 0) {
                 nodeVector.add(node);
             }
         }

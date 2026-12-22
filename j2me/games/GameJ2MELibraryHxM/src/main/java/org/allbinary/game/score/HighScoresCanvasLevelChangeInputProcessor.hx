@@ -29,14 +29,17 @@ import org.allbinary.graphics.font.UpdateMyFontProcessor;
 import org.allbinary.util.BasicArrayList;
 
 class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputProcessor implements UpdateMyFontInterface {
-    private final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfoSingleton : DisplayInfoSingleton;
     private final INSTRUCTIONS : String = "(Right = Next Track, Left = Previous Track)";
     private var myFontProcessor : MyFontProcessor;
-    private var anchor : Int = Anchor.TOP_LEFT;
-    private var fontHeight : Int = 0;
+    private var anchor : Int;
+    private var fontHeight : Int;
     public function new(highScoresCanvas : HighScoresCanvas) {
         super(highScoresCanvas);
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.anchor = Anchor.TOP_LEFT;
+        this.fontHeight = 0;
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {

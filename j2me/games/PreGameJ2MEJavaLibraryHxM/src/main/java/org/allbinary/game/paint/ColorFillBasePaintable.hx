@@ -22,10 +22,11 @@ import org.allbinary.graphics.color.ColorCompositeInterface;
 import org.allbinary.graphics.paint.Paintable;
 
 class ColorFillBasePaintable extends Paintable implements ColorCompositeInterface {
-    public var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE;
+    public var basicColor : BasicColor;
     public var colorP : Int = 0;
     public function new(basicColor : BasicColor) {
         super();
+        this.basicColor = BasicColorFactory.getInstance().WHITE;
         this.setBasicColorP(basicColor);
     }
 

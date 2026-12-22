@@ -39,7 +39,7 @@ class ColorAverage {
         stringBuffer.append("getAvgGreen(): ");
         stringBuffer.appendfloat(this.getAvgGreen());
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE);
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
     public function getAvgRed() : Float {

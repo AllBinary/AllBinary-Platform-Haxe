@@ -16,8 +16,35 @@
 package org.allbinary.graphics;
 
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ScreenCaptureFactory {
-    private static final instance : ScreenCapture = ScreenCaptureNoneFactory.getInstance();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = ScreenCaptureNoneFactory.getInstance();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ScreenCapture;
+    private static function get_instance() : ScreenCapture { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ScreenCapture
+    #else
+    private static final instance : ScreenCapture = ScreenCaptureNoneFactory.getInstance()
+    #end
+    ;
     public static function getInstance() : ScreenCapture {
         return ScreenCaptureFactory.instance;
     }

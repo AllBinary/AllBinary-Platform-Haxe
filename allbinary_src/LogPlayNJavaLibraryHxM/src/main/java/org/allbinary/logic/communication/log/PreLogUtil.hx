@@ -31,7 +31,7 @@ class PreLogUtil {
         if (className == null) {
             className = CommonStrings.getInstance().EMPTY;
         }
-        className = new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)).toString();
+        className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
         PlayN.log().debug(PreLogUtil.LOG_SUCCESS + message);
     }
@@ -42,7 +42,7 @@ class PreLogUtil {
         if (className == null) {
             className = CommonStrings.getInstance().EMPTY;
         }
-        className = new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)).toString();
+        className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
         PlayN.log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
     }
@@ -57,7 +57,7 @@ class PreLogUtil {
         PlayN.log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
     }
 
-    public static function getClassName(anyType : Any) : String;
+    public static function getClassName(anyType : Any) : String { throw new jre.lang.UnsupportedOperationException("native method getClassName");}
 
 }
 

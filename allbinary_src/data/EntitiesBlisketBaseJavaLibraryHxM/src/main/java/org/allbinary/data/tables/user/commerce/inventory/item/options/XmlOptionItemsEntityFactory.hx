@@ -17,10 +17,39 @@ package org.allbinary.data.tables.user.commerce.inventory.item.options;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class XmlOptionItemsEntityFactory {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new XmlOptionItemsEntityFactory();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : XmlOptionItemsEntityFactory = new XmlOptionItemsEntityFactory();
+    #if cpp
+    private static var jvalue_instance : XmlOptionItemsEntityFactory;
+    private static function get_instance() : XmlOptionItemsEntityFactory { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : XmlOptionItemsEntityFactory
+    #else
+    private static final instance : XmlOptionItemsEntityFactory = new XmlOptionItemsEntityFactory()
+    #end
+    ;
     public static function getInstance() : XmlOptionItemsEntityFactory {
         return XmlOptionItemsEntityFactory.instance;
     }
@@ -30,10 +59,10 @@ class XmlOptionItemsEntityFactory {
 
     public function getXmlOptionItemsEntityInstance() : XmlOptionItemsEntity {
         try {
-            return new org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntity();
+            return new XmlOptionItemsEntity();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
             }
             return null;

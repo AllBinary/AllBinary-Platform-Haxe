@@ -29,8 +29,36 @@ import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class WaypointBase implements EventListenerInterface {
-    public static var NULL_WAYPOINT_BASE : WaypointBase = new WaypointBase(NoSound.getInstance());
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_WAYPOINT_BASE = new WaypointBase(NoSound.getInstance());
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_WAYPOINT_BASE : WaypointBase;
+    private static function get_NULL_WAYPOINT_BASE() : WaypointBase { ensureJavaStaticFields(); return jvalue_NULL_WAYPOINT_BASE; }
+    private static function set_NULL_WAYPOINT_BASE(v : WaypointBase) : WaypointBase { ensureJavaStaticFields(); return jvalue_NULL_WAYPOINT_BASE = v; }
+    public static var NULL_WAYPOINT_BASE(get, set) : WaypointBase
+    #else
+    public static var NULL_WAYPOINT_BASE : WaypointBase = new WaypointBase(NoSound.getInstance())
+    #end
+    ;
     private final connectedWaypointList : BasicArrayList = new BasicArrayListD();
     private final sound : Sound;
     public var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance();

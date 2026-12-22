@@ -17,7 +17,7 @@ package org.allbinary.business.user.commerce.money.payment.types;
 
 
 class CheckType {
-    private final types : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy(["Check", "Money Order", "Cashiers Check"]);
+    private final types : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy((["Check", "Money Order", "Cashiers Check"] : Array<String>));
     public function new() {
     }
 

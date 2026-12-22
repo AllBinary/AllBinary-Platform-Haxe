@@ -15,13 +15,42 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.io;
 
-//import java.io.InputStream;
+import jre.io.InputStream;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.file.AbFile;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CloudStreamUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CloudStreamUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : CloudStreamUtil = new CloudStreamUtil();
+    #if cpp
+    private static var jvalue_instance : CloudStreamUtil;
+    private static function get_instance() : CloudStreamUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CloudStreamUtil
+    #else
+    private static final instance : CloudStreamUtil = new CloudStreamUtil()
+    #end
+    ;
     public static function getInstance() : CloudStreamUtil {
         return CloudStreamUtil.instance;
     }
@@ -31,7 +60,7 @@ class CloudStreamUtil {
         var inputStream : InputStream = AbFileInputStream.createFromAbFile(file);
         var available : Int = inputStream.available();
         if (available > 0) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Cloud File Bytes: " + available, this, "processRequest()");
             }
         }
@@ -43,14 +72,14 @@ class CloudStreamUtil {
         var inputStream : InputStream = new AbFileLocalInputStream(file);
         var available : Int = inputStream.available();
         if (available > 0) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Local File Bytes: " + available, this, "processRequest()");
             }
         } else {
             inputStream = AbFileInputStream.createFromAbFile(file);
             available = inputStream.available();
             if (available > 0) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.putF("Cloud File Bytes: " + available, this, "processRequest()");
                 }
             }
@@ -63,7 +92,7 @@ class CloudStreamUtil {
         var inputStream : InputStream = new AbFileLocalInputStream(file);
         var available : Int = inputStream.available();
         if (available > 0) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Local File Bytes: " + available, this, "processRequest()");
             }
         }

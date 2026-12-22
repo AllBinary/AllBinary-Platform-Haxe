@@ -21,9 +21,10 @@ import org.allbinary.layer.NullLayer;
 import org.allbinary.view.ViewPosition;
 
 class TileLayerPositionIntoViewPosition extends ViewPosition {
-    private var tiledLayer : Layer = NullLayer.getInstance();
+    private var tiledLayer : Layer;
     public function new() {
         super(0, 0, 0);
+        this.tiledLayer = NullLayer.getInstance();
     }
 
     public override function getX() : Int {

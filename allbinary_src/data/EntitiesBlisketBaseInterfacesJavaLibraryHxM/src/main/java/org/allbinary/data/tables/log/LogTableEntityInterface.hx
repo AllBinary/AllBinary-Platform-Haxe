@@ -20,9 +20,13 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.data.tables.BasicDataTableInterface;
 
 interface LogTableEntityInterface extends BasicDataTableInterface {
-    function deleteWhere(key : String, value : String) : Void;
+    function deleteWhere(...args : Dynamic) : Dynamic;
 
-    function insert(values : BasicArrayList) : Void;
+    function deleteWhere_String_String(key : String, value : String) : Void;
+
+    function insert(...args : Dynamic) : Dynamic;
+
+    function insert_BasicArrayList(values : BasicArrayList) : Void;
 
 }
 

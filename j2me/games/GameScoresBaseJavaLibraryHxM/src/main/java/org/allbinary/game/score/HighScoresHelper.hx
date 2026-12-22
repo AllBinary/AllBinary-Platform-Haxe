@@ -18,13 +18,13 @@ package org.allbinary.game.score;
 import org.allbinary.util.CircularIndexUtil;
 
 class HighScoresHelper extends HighScoresHelperBase {
-    private final circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0);
+    private final circularIndexUtil : CircularIndexUtil;
     public override function setHighScoresArray(highScoresArrayP : haxe.ds.Vector<HighScores>) : Void {
         super.setHighScoresArray(highScoresArrayP);
         this.circularIndexUtil.setSize(this.highScoresArrayP.length);
     }
 
-    public var lastIndex : Int = -1;
+    public var lastIndex : Int;
     public override function getNextHighScores() : HighScores {
         var highScores : HighScores = this.highScoresArrayP[this.circularIndexUtil.getIndex()];
         var index : Int = 0;
@@ -58,6 +58,8 @@ class HighScoresHelper extends HighScoresHelperBase {
 
     public function new() {
         super();
+        this.circularIndexUtil = CircularIndexUtil.createInstanceAt(0, 0);
+        this.lastIndex = -1;
     }
 }
 

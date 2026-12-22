@@ -28,10 +28,39 @@ import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface;
 import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface;
 import org.w3c.dom.Document;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class CustomizerUtil {
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new CustomizerUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
     public final logUtil : LogUtil = LogUtil.getInstance();
-    private static final instance : CustomizerUtil = new CustomizerUtil();
+    #if cpp
+    private static var jvalue_instance : CustomizerUtil;
+    private static function get_instance() : CustomizerUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : CustomizerUtil
+    #else
+    private static final instance : CustomizerUtil = new CustomizerUtil()
+    #end
+    ;
     public static function getInstance() : CustomizerUtil {
         return CustomizerUtil.instance;
     }
@@ -41,7 +70,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function getTransformInfoInterfaceToCustomize(customizerTransformInfoInterface : TransformInfoInterface, transformInfoInterface : TransformInfoInterface) : TransformInfoInterface {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), this, "getTransformInfoInterfaceToCustomize()");
         }
         var transformInfoEntityInterface : TransformInfoEntity = TransformInfoEntityBuilder.getInstance();
@@ -53,7 +82,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function getTransformInfoObjectConfigComponentNodesToCustomize(customizerTransformInfoInterface : TransformInfoInterface, transformInfoInterface : TransformInfoInterface) : BasicArrayList {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), this, "getTransformInfoObjectConfigComponentNodesToCustomize()");
         }
         var transformInfoEntityInterface : TransformInfoEntity = TransformInfoEntityBuilder.getInstance();
@@ -65,7 +94,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function getTransformInfoObjectConfigComponentNodes(transformInfoInterface : TransformInfoInterface) : BasicArrayList {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "getTransformInfoObjectConfigComponentNodes()");
         }
         var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface();
@@ -74,7 +103,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface : TransformInfoInterface) : BasicArrayList {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "getTransformInfoObjectConfigComponentNodes()");
         }
         var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface();
@@ -83,7 +112,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function insert(transformInfoInterface : TransformInfoInterface, domNodeInterface : DomNodeInterface) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "insert()");
         }
         var transformInfoEntityInterface : TransformInfoEntity = TransformInfoEntityBuilder.getInstance();
@@ -92,7 +121,7 @@ class CustomizerUtil {
         document.appendChild(domNodeInterface.toXmlNode(document));
         var documentString : String = XmlDocumentHelper.toString(document);
         var stringBuffer : StringMaker = new StringMaker();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             stringBuffer.append("Total Views For Modification: ");
             stringBuffer.appendint(allViewsToBeModified.size());
             stringBuffer.append(" New Xml/Data: ");
@@ -104,7 +133,7 @@ class CustomizerUtil {
         for (index in 0...size) {
             var transformInfo : TransformInfo = (cast allViewsToBeModified.get(index) : TransformInfo);
             var viewNameOfViewToBeModified : String = transformInfo.getName();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 stringBuffer.delete(0, stringBuffer.length());
                 stringBuffer.append(transformInfoInterface.getName());
                 stringBuffer.append(" is modifying view: ");
@@ -114,7 +143,7 @@ class CustomizerUtil {
             var httpTransformInfoInterface : TransformInfoHttpInterface = (cast transformInfoInterface : TransformInfoHttpInterface);
             var specifiedTransformInfoInterface : TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext());
             if (specifiedTransformInfoInterface == null) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append(transformInfoInterface.getName());
                     stringBuffer.append(" is unable to add data to view: ");
@@ -123,10 +152,10 @@ class CustomizerUtil {
                     this.logUtil.putF(Std.string(stringBuffer), this, "insert()");
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF(transformInfoInterface.getName() + " is adding data to view: " + viewNameOfViewToBeModified, this, "insert()");
                 }
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     stringBuffer.delete(0, stringBuffer.length());
                     stringBuffer.append(viewNameOfViewToBeModified);
                     stringBuffer.append(" is changing data in ");
@@ -142,7 +171,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function write(specifiedTransformInfoInterface : TransformInfoInterface, documentString : String) : Void {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + specifiedTransformInfoInterface.getName(), this, "write()");
         }
         var transformInfoEntityInterface : TransformInfoEntity = TransformInfoEntityBuilder.getInstance();
@@ -152,7 +181,7 @@ class CustomizerUtil {
 
     // throws Exception
     public function getViewDataForComponentsInObjectConfig(transformInfoInterface : TransformInfoInterface) : Document {
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, "getViewDataForComponentsInObjectConfig()");
         }
         var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface();
@@ -166,7 +195,7 @@ class CustomizerUtil {
             var specifiedTransformInfoInterface : TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext());
             return specifiedTransformInfoInterface.getDataDocument();
         }
-        throw new haxe.Exception("No Components Specified in ObjectConfig");
+        throw new jre.lang.JavaException("No Components Specified in ObjectConfig");
     }
 
 }

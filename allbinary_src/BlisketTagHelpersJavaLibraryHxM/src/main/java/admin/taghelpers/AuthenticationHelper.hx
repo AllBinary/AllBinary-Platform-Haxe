@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package admin.taghelpers;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.http.HttpServletRequest;
@@ -35,25 +35,47 @@ import org.allbinary.logic.java.bool.BooleanFactory;
 import org.allbinary.logic.java.bool.BooleanUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class AuthenticationHelper extends TagHelper {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public var logUtil : LogUtil;
     private var weblisketSession : WeblisketSession;
     private var authenticated : String = null;
     private var sessionUserName : String = null;
     private var role : UserRole = null;
     private var timeout : String = null;
     private var attemptsInteger : Null<Int> = null;
-    public function new(hashMap : HashMap, pageContext : PageContext) {
-        // this(hashMap, (cast pageContext.getRequest() : HttpServletRequest)) - Haxe has one constructor
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(AuthenticationHelper);
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : Std.isOfType(args[1], PageContext))) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final pageContext : PageContext = args[1];
+            {
+                final hashMap : HashMap<Dynamic, Dynamic> = hashMap;
+                final httpServletRequest : HttpServletRequest = (cast pageContext.getRequest() : HttpServletRequest);
+                super();
+            }
+        this.logUtil = LogUtil.getInstance();
+            this._newAuthenticationHelper0(hashMap, pageContext);
+        }
+        else if (args.length == 2) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final httpServletRequest : HttpServletRequest = args[1];
+            super();
+        this.logUtil = LogUtil.getInstance();
+            this._newAuthenticationHelper1(hashMap, httpServletRequest);
+        }
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap, httpServletRequest : HttpServletRequest) {
-        super();
+    private function _newAuthenticationHelper0(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
+        this._newAuthenticationHelper1(hashMap, (cast pageContext.getRequest() : HttpServletRequest));
+    }
+
+    private function _newAuthenticationHelper1(hashMap : HashMap<Dynamic, Dynamic>, httpServletRequest : HttpServletRequest) : Void {
         this.weblisketSession = new WeblisketSession(hashMap, httpServletRequest);
         this.getFormData();
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
             this.logUtil.putF(this.outputSessionInfo(), this, this.commonStrings.CONSTRUCTOR);
         }
     }
@@ -73,7 +95,7 @@ class AuthenticationHelper extends TagHelper {
             this.weblisketSession.clear();
             return TagSupport.EVAL_BODY_INCLUDE;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidateSession()", e);
             }
             return null;
@@ -87,7 +109,7 @@ class AuthenticationHelper extends TagHelper {
             var calendar : Calendar = Calendar.getInstance();
             var timeFirst : haxe.Int64 = calendar.getTimeInMillis() - sessionTimout;
             if (timeFirst > timeCreated) {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                     var stringBuffer : StringMaker = new StringMaker();
                     stringBuffer.append("Session Is Old - Timeout: ");
                     stringBuffer.appendlong(sessionTimout);
@@ -100,7 +122,7 @@ class AuthenticationHelper extends TagHelper {
                 return true;
             }
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 this.logUtil.putF("Role Is Not In Session", this, "isSessionOld()");
             }
         }
@@ -114,7 +136,7 @@ class AuthenticationHelper extends TagHelper {
             var inactivityAllowed : haxe.Int64 = this.role.getSessionInactivityTimeout();
             var calendar : Calendar = Calendar.getInstance();
             var timeFirst : haxe.Int64 = calendar.getTimeInMillis() - lastAccess;
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 var stringBuffer : StringMaker = new StringMaker();
                 stringBuffer.append("Session Is Rarely Used - Timeout: ");
                 stringBuffer.appendlong(lastAccess);
@@ -125,7 +147,7 @@ class AuthenticationHelper extends TagHelper {
                 this.logUtil.putF(Std.string(stringBuffer), this, "isRarelyUsedSession()");
             }
         } else {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 this.logUtil.putF("Role Is Not In Session", this, "isRarelyUsedSession()");
             }
         }
@@ -139,7 +161,7 @@ class AuthenticationHelper extends TagHelper {
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set valid role";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "validRole()", e);
             }
             return error;
@@ -155,7 +177,7 @@ class AuthenticationHelper extends TagHelper {
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
             var error : String = "Failed to set role invalid";
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidRole()", e);
             }
             return error;
@@ -181,11 +203,11 @@ class AuthenticationHelper extends TagHelper {
                         final size : Int = basicUserRoleArray.length;
                         for (index in 0...size) {
                             var mustBeOfRole : BasicUserRole = (cast basicUserRoleArray[index] : BasicUserRole);
-                            if (basicUserRole.equals(mustBeOfRole)) {
-                                if (basicUserRole.equals(UserRoleFactory.getInstance().CUSTOMER)) {
+                            if (jre.lang.JavaObject.equals(basicUserRole, mustBeOfRole)) {
+                                if (jre.lang.JavaObject.equals(basicUserRole, UserRoleFactory.getInstance().CUSTOMER)) {
                                     var userEntityInterface : UserEntityInterface = UserEntityFactory.getInstance();
                                     var userInterface : UserInterface = userEntityInterface.getUser(this.sessionUserName);
-                                    if (!userInterface.isSessionValid()) {
+                                    if (!jre.lang.JavaObject.booleanValue(userInterface.isSessionValid())) {
                                         return false;
                                     }
                                 }
@@ -196,13 +218,13 @@ class AuthenticationHelper extends TagHelper {
                     return false;
                 }
             } else {
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                     this.logUtil.putF("Role Is Not In Session", this, "isAuthenticationSessionValid()");
                 }
             }
             return false;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "isAuthenticatedSessionValid()", e);
             }
             return false;
@@ -210,8 +232,8 @@ class AuthenticationHelper extends TagHelper {
     }
 
     public function nextAttempt() : Void {
-        if (this.attemptsInteger != null && Std.int(this.attemptsInteger) > 0) {
-            this.weblisketSession.setAttempts(Std.int(this.attemptsInteger) + 1);
+        if (this.attemptsInteger != null && jre.lang.JavaNumber.toInt(this.attemptsInteger) > 0) {
+            this.weblisketSession.setAttempts(jre.lang.JavaNumber.toInt(this.attemptsInteger) + 1);
         } else {
             this.weblisketSession.setAttempts(1);
         }
@@ -219,7 +241,7 @@ class AuthenticationHelper extends TagHelper {
 
     public function processIfNewLogin(userName : String, password : String) : Null<Bool> {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.putF("Starting: " + userName, this, "processIfNewLogin()");
             }
             if (userName != null && Reflect.compare(userName, StringUtil.getInstance().EMPTY_STRING) != 0 && password != null && Reflect.compare(password, StringUtil.getInstance().EMPTY_STRING) != 0) {
@@ -228,7 +250,7 @@ class AuthenticationHelper extends TagHelper {
                 login = userEntityInterface.login(userName, password);
                 if (Reflect.compare(login, GLOBALS2.LOGINSUCCESS) == 0) {
                     var userInterface : UserInterface = userEntityInterface.getUser(userName);
-                    if (userInterface.isSessionValid()) {
+                    if (jre.lang.JavaObject.booleanValue(userInterface.isSessionValid())) {
                         this.weblisketSession.setAttempts(0);
                         return true;
                     }
@@ -239,7 +261,7 @@ class AuthenticationHelper extends TagHelper {
             this.nextAttempt();
             return false;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "processIfNewLogin()", e);
             }
             return false;
@@ -257,7 +279,7 @@ class AuthenticationHelper extends TagHelper {
                 return false;
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "processInvalidation()", e);
             }
             return false;
@@ -280,13 +302,13 @@ class AuthenticationHelper extends TagHelper {
                 stringBuffer.append(Std.string(this.role));
                 stringBuffer.append("<br/>\n");
                 stringBuffer.append("Time Left: ");
-                stringBuffer.appendlong(haxe.Int64.ofInt((this.role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated))));
+                stringBuffer.appendlong(jre.lang.JavaNumber.toInt64((this.role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated))));
                 stringBuffer.append("<br/>\n");
                 stringBuffer.append("Inactivity Time Allowed: ");
-                stringBuffer.appendlong(haxe.Int64.ofInt(this.role.getSessionTimeout()));
+                stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(this.role.getSessionTimeout()));
                 stringBuffer.append("<br/>\n");
                 stringBuffer.append("Inactivity Time Allowed: ");
-                stringBuffer.appendlong(haxe.Int64.ofInt(this.role.getSessionInactivityTimeout()));
+                stringBuffer.appendlong(jre.lang.JavaNumber.toInt64(this.role.getSessionInactivityTimeout()));
                 stringBuffer.append("<br/>\n");
             } else {
                 stringBuffer.append("Role Is Not Set<br/>\n");

@@ -38,26 +38,35 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.CircularIndexUtil;
 
 class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
-    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
-    private final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
-    private final displayInfo_PlayerGameNotificationHud : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(0);
+    private final gameTickTimeDelayHelper : GameTickTimeDelayHelper;
+    private final EMPTY_STRING : String;
+    private final displayInfo_PlayerGameNotificationHud : DisplayInfoSingleton;
+    private final timeDelayHelper : TimeDelayHelper;
     private final circularIndexUtil : CircularIndexUtil;
-    private final gameNotification : GameNotification = new GameNotification();
-    private final permanentGameNotification : GameNotification = new GameNotification();
+    private final gameNotification : GameNotification;
+    private final permanentGameNotification : GameNotification;
     private final setAndRemoveProcessor : Processor;
     private final nextUnremoveableProcessor : Processor;
-    private var processor : Processor = Processor.getInstance();
+    private var processor : Processor;
     private final PERMANENT_GAME_NOTIFICATION : String = "Permanent Game Notification: ";
-    private var lastString : String = StringUtil.getInstance().EMPTY_STRING;
+    private var lastString : String;
     private var string : String;
-    private var point : CustomGPoint = CustomGPoint.NULL_CUSTOM_POINT;
+    private var point : CustomGPoint;
     private var width : Int = 0;
     public function new(location : Int, direction : Int, bufferZone : Int, basicColor : BasicColor) {
         super(location, direction, bufferZone, basicColor);
+        this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
+        this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
+        this.displayInfo_PlayerGameNotificationHud = DisplayInfoSingleton.getInstance();
+        this.timeDelayHelper = new TimeDelayHelper(0);
+        this.gameNotification = new GameNotification();
+        this.permanentGameNotification = new GameNotification();
         this.setAndRemoveProcessor = new SetAndRemoveProcessor(this);
         this.nextUnremoveableProcessor = new NextUnremoveableProcessor(this);
+        this.processor = Processor.getInstance();
+        this.lastString = StringUtil.getInstance().EMPTY_STRING;
         this.string = this.EMPTY_STRING;
+        this.point = CustomGPoint.NULL_CUSTOM_POINT;
         this.circularIndexUtil = CircularIndexUtil.createInstance(0);
         final gameNotificationEventHandler : GameNotificationEventHandler = GameNotificationEventHandler.getInstance();
         gameNotificationEventHandler.removeAllListeners();
@@ -121,6 +130,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     private function setAndRemove() : Void {
         this.string = (cast this.gameNotification.stringList.removeAt(0) : String);
         this.processor = this.setAndRemoveProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
 
     // throws Exception
@@ -142,6 +152,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
         final index : Int = this.circularIndexUtil.getIndex();
         this.string = (cast this.permanentGameNotification.stringList.objectArray[index] : String);
         this.processor = this.nextUnremoveableProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
 
     // throws Exception

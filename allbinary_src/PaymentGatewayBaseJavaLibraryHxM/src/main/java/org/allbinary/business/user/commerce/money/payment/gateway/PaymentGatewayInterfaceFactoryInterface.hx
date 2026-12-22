@@ -15,11 +15,13 @@
 // Generated Code Do Not Modify
 package org.allbinary.business.user.commerce.money.payment.gateway;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 
 interface PaymentGatewayInterfaceFactoryInterface {
+    function getInstanceFor(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function getInstance(hashMap : HashMap) : PaymentGatewayInterface;
+    function getInstanceFor_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : PaymentGatewayInterface;
 
 }
 

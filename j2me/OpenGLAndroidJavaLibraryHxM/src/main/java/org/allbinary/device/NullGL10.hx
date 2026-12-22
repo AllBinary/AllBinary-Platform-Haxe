@@ -15,14 +15,41 @@
 // Generated Code Do Not Modify
 package org.allbinary.device;
 
-//import javax.microedition.khronos.opengles.GL10;
-//import java.nio.Buffer;
-//import java.nio.FloatBuffer;
-//import java.nio.IntBuffer;
+import javax.microedition.khronos.opengles.GL10;
+import jre.nio.Buffer;
+import jre.nio.FloatBuffer;
+import jre.nio.IntBuffer;
 import org.allbinary.logic.string.StringUtil;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class NullGL10 implements GL10 {
-    public static final NULL_GL10 : NullGL10 = new NullGL10();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_NULL_GL10 = new NullGL10();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_NULL_GL10 : NullGL10;
+    private static function get_NULL_GL10() : NullGL10 { ensureJavaStaticFields(); return jvalue_NULL_GL10; }
+    public static var NULL_GL10(get, never) : NullGL10
+    #else
+    public static final NULL_GL10 : NullGL10 = new NullGL10()
+    #end
+    ;
     public function glActiveTexture(texture : Int) : Void {
         return;
     }
@@ -79,7 +106,15 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glColorPointer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
+    public function glColorPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glColorPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glColorPointer");
+    }
+
+    public function glColorPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         return;
     }
 
@@ -103,11 +138,23 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glDeleteTextures(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glDeleteTextures(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glDeleteTextures_int_intArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glDeleteTextures_int_IntBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glDeleteTextures");
+    }
+
+    public function glDeleteTextures_int_intArray_int(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void {
         return;
     }
 
-    public function glDeleteTextures(n : Int, textures : IntBuffer) : Void {
+    public function glDeleteTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void {
         return;
     }
 
@@ -138,7 +185,15 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glDrawElements(mode : Int, count : Int, type : Int, indices : Buffer) : Void {
+    public function glDrawElements(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glDrawElements_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glDrawElements");
+    }
+
+    public function glDrawElements_int_int_int_Buffer(mode : Int, count : Int, type : Int, indices : Buffer) : Void {
         return;
     }
 
@@ -162,21 +217,45 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glFogfv(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glFogfv(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glFogfv_int_floatArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glFogfv_int_FloatBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glFogfv");
+    }
+
+    public function glFogfv_int_floatArray_int(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glFogfv(pname : Int, params : FloatBuffer) : Void {
+    public function glFogfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         return;
     }
 
     public function glFogx(pname : Int, param : Int) : Void {
     }
 
-    public function glFogxv(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glFogxv(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glFogxv_int_intArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glFogxv_int_IntBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glFogxv");
     }
 
-    public function glFogxv(pname : Int, params : IntBuffer) : Void {
+    public function glFogxv_int_intArray_int(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glFogxv_int_IntBuffer(pname : Int, params : IntBuffer) : Void {
     }
 
     public function glFrontFace(mode : Int) : Void {
@@ -190,11 +269,23 @@ class NullGL10 implements GL10 {
     public function glFrustumx(left : Int, right : Int, bottom : Int, top : Int, zNear : Int, zFar : Int) : Void {
     }
 
-    public function glGenTextures(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glGenTextures(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glGenTextures_int_intArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glGenTextures_int_IntBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glGenTextures");
+    }
+
+    public function glGenTextures_int_intArray_int(n : Int, textures : haxe.ds.Vector<Int>, offset : Int) : Void {
         return;
     }
 
-    public function glGenTextures(n : Int, textures : IntBuffer) : Void {
+    public function glGenTextures_int_IntBuffer(n : Int, textures : IntBuffer) : Void {
         return;
     }
 
@@ -202,11 +293,23 @@ class NullGL10 implements GL10 {
         return 0;
     }
 
-    public function glGetIntegerv(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glGetIntegerv(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glGetIntegerv_int_intArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glGetIntegerv_int_IntBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glGetIntegerv");
+    }
+
+    public function glGetIntegerv_int_intArray_int(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
         return;
     }
 
-    public function glGetIntegerv(pname : Int, params : IntBuffer) : Void {
+    public function glGetIntegerv_int_IntBuffer(pname : Int, params : IntBuffer) : Void {
         return;
     }
 
@@ -222,42 +325,90 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glLightModelfv(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glLightModelfv(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glLightModelfv_int_floatArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glLightModelfv_int_FloatBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLightModelfv");
+    }
+
+    public function glLightModelfv_int_floatArray_int(pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glLightModelfv(pname : Int, params : FloatBuffer) : Void {
+    public function glLightModelfv_int_FloatBuffer(pname : Int, params : FloatBuffer) : Void {
         return;
     }
 
     public function glLightModelx(pname : Int, param : Int) : Void {
     }
 
-    public function glLightModelxv(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glLightModelxv(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glLightModelxv_int_intArray_int(args[0], args[1], args[2]);
+            return null;
+        }
+        if (args.length == 2) {
+            this.glLightModelxv_int_IntBuffer(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLightModelxv");
     }
 
-    public function glLightModelxv(pname : Int, params : IntBuffer) : Void {
+    public function glLightModelxv_int_intArray_int(pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glLightModelxv_int_IntBuffer(pname : Int, params : IntBuffer) : Void {
     }
 
     public function glLightf(light : Int, pname : Int, param : Float) : Void {
         return;
     }
 
-    public function glLightfv(light : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glLightfv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glLightfv_int_int_floatArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glLightfv_int_int_FloatBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLightfv");
+    }
+
+    public function glLightfv_int_int_floatArray_int(light : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glLightfv(light : Int, pname : Int, params : FloatBuffer) : Void {
+    public function glLightfv_int_int_FloatBuffer(light : Int, pname : Int, params : FloatBuffer) : Void {
         return;
     }
 
     public function glLightx(light : Int, pname : Int, param : Int) : Void {
     }
 
-    public function glLightxv(light : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glLightxv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glLightxv_int_int_intArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glLightxv_int_int_IntBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLightxv");
     }
 
-    public function glLightxv(light : Int, pname : Int, params : IntBuffer) : Void {
+    public function glLightxv_int_int_intArray_int(light : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glLightxv_int_int_IntBuffer(light : Int, pname : Int, params : IntBuffer) : Void {
     }
 
     public function glLineWidth(width : Float) : Void {
@@ -271,18 +422,42 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glLoadMatrixf(m : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glLoadMatrixf(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.glLoadMatrixf_floatArray_int(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.glLoadMatrixf_FloatBuffer(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLoadMatrixf");
+    }
+
+    public function glLoadMatrixf_floatArray_int(m : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glLoadMatrixf(m : FloatBuffer) : Void {
+    public function glLoadMatrixf_FloatBuffer(m : FloatBuffer) : Void {
         return;
     }
 
-    public function glLoadMatrixx(m : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glLoadMatrixx(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.glLoadMatrixx_intArray_int(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.glLoadMatrixx_IntBuffer(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glLoadMatrixx");
     }
 
-    public function glLoadMatrixx(m : IntBuffer) : Void {
+    public function glLoadMatrixx_intArray_int(m : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glLoadMatrixx_IntBuffer(m : IntBuffer) : Void {
     }
 
     public function glLogicOp(opcode : Int) : Void {
@@ -293,39 +468,87 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glMaterialfv(face : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glMaterialfv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glMaterialfv_int_int_floatArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glMaterialfv_int_int_FloatBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glMaterialfv");
+    }
+
+    public function glMaterialfv_int_int_floatArray_int(face : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glMaterialfv(face : Int, pname : Int, params : FloatBuffer) : Void {
+    public function glMaterialfv_int_int_FloatBuffer(face : Int, pname : Int, params : FloatBuffer) : Void {
         return;
     }
 
     public function glMaterialx(face : Int, pname : Int, param : Int) : Void {
     }
 
-    public function glMaterialxv(face : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glMaterialxv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glMaterialxv_int_int_intArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glMaterialxv_int_int_IntBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glMaterialxv");
     }
 
-    public function glMaterialxv(face : Int, pname : Int, params : IntBuffer) : Void {
+    public function glMaterialxv_int_int_intArray_int(face : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glMaterialxv_int_int_IntBuffer(face : Int, pname : Int, params : IntBuffer) : Void {
     }
 
     public function glMatrixMode(mode : Int) : Void {
         return;
     }
 
-    public function glMultMatrixf(m : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glMultMatrixf(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.glMultMatrixf_floatArray_int(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.glMultMatrixf_FloatBuffer(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glMultMatrixf");
+    }
+
+    public function glMultMatrixf_floatArray_int(m : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glMultMatrixf(m : FloatBuffer) : Void {
+    public function glMultMatrixf_FloatBuffer(m : FloatBuffer) : Void {
         return;
     }
 
-    public function glMultMatrixx(m : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glMultMatrixx(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.glMultMatrixx_intArray_int(args[0], args[1]);
+            return null;
+        }
+        if (args.length == 1) {
+            this.glMultMatrixx_IntBuffer(args[0]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glMultMatrixx");
     }
 
-    public function glMultMatrixx(m : IntBuffer) : Void {
+    public function glMultMatrixx_intArray_int(m : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glMultMatrixx_IntBuffer(m : IntBuffer) : Void {
     }
 
     public function glMultiTexCoord4f(target : Int, s : Float, t : Float, r : Float, q : Float) : Void {
@@ -342,7 +565,15 @@ class NullGL10 implements GL10 {
     public function glNormal3x(nx : Int, ny : Int, nz : Int) : Void {
     }
 
-    public function glNormalPointer(type : Int, stride : Int, pointer : Buffer) : Void {
+    public function glNormalPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 3) {
+            this.glNormalPointer_int_int_Buffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glNormalPointer");
+    }
+
+    public function glNormalPointer_int_int_Buffer(type : Int, stride : Int, pointer : Buffer) : Void {
         return;
     }
 
@@ -426,7 +657,15 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glTexCoordPointer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
+    public function glTexCoordPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glTexCoordPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glTexCoordPointer");
+    }
+
+    public function glTexCoordPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         return;
     }
 
@@ -434,21 +673,45 @@ class NullGL10 implements GL10 {
         return;
     }
 
-    public function glTexEnvfv(target : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
+    public function glTexEnvfv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glTexEnvfv_int_int_floatArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glTexEnvfv_int_int_FloatBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glTexEnvfv");
+    }
+
+    public function glTexEnvfv_int_int_floatArray_int(target : Int, pname : Int, params : haxe.ds.Vector<Float>, offset : Int) : Void {
         return;
     }
 
-    public function glTexEnvfv(target : Int, pname : Int, params : FloatBuffer) : Void {
+    public function glTexEnvfv_int_int_FloatBuffer(target : Int, pname : Int, params : FloatBuffer) : Void {
         return;
     }
 
     public function glTexEnvx(target : Int, pname : Int, param : Int) : Void {
     }
 
-    public function glTexEnvxv(target : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    public function glTexEnvxv(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glTexEnvxv_int_int_intArray_int(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        if (args.length == 3) {
+            this.glTexEnvxv_int_int_IntBuffer(args[0], args[1], args[2]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glTexEnvxv");
     }
 
-    public function glTexEnvxv(target : Int, pname : Int, params : IntBuffer) : Void {
+    public function glTexEnvxv_int_int_intArray_int(target : Int, pname : Int, params : haxe.ds.Vector<Int>, offset : Int) : Void {
+    }
+
+    public function glTexEnvxv_int_int_IntBuffer(target : Int, pname : Int, params : IntBuffer) : Void {
     }
 
     public function glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, type : Int, pixels : Buffer) : Void {
@@ -473,7 +736,15 @@ class NullGL10 implements GL10 {
     public function glTranslatex(x : Int, y : Int, z : Int) : Void {
     }
 
-    public function glVertexPointer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
+    public function glVertexPointer(...args : Dynamic) : Dynamic {
+        if (args.length == 4) {
+            this.glVertexPointer_int_int_int_Buffer(args[0], args[1], args[2], args[3]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: glVertexPointer");
+    }
+
+    public function glVertexPointer_int_int_int_Buffer(size : Int, type : Int, stride : Int, pointer : Buffer) : Void {
         return;
     }
 

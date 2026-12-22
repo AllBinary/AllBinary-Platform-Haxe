@@ -27,7 +27,7 @@ class GenericValidator extends ValidatorBase {
         return null;
     }
 
-    public function toValidationInfoNode(document : org.w3c.dom.Document) : Node {
+    public function toValidationInfoNode(document : Document) : Node {
         return null;
     }
 

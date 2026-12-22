@@ -15,11 +15,38 @@
 // Generated Code Do Not Modify
 package org.allbinary.graphics.opengles.vbo;
 
-//import javax.microedition.khronos.opengles.GL10;
+import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TextureAttributePointerVBOOpenGLProcessor extends ObjectThreedOpenGLProcessor {
-    private static final instance : TextureAttributePointerVBOOpenGLProcessor = new TextureAttributePointerVBOOpenGLProcessor();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new TextureAttributePointerVBOOpenGLProcessor();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : TextureAttributePointerVBOOpenGLProcessor;
+    private static function get_instance() : TextureAttributePointerVBOOpenGLProcessor { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : TextureAttributePointerVBOOpenGLProcessor
+    #else
+    private static final instance : TextureAttributePointerVBOOpenGLProcessor = new TextureAttributePointerVBOOpenGLProcessor()
+    #end
+    ;
     public static function getInstance() : TextureAttributePointerVBOOpenGLProcessor {
         return TextureAttributePointerVBOOpenGLProcessor.instance;
     }
@@ -29,7 +56,7 @@ class TextureAttributePointerVBOOpenGLProcessor extends ObjectThreedOpenGLProces
     }
 
     public override function process(gl : GL10, anyType : Any) : Void {
-        throw new haxe.Exception();
+        throw new jre.lang.JavaException();
     }
 
 }

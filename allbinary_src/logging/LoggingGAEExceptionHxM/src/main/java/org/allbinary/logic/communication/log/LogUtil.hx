@@ -21,13 +21,40 @@ import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonStrings;
 
 //ActualPlatform
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class LogUtil {
-    private static final instance : LogUtil = new LogUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new LogUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : LogUtil;
+    private static function get_instance() : LogUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : LogUtil
+    #else
+    private static final instance : LogUtil = new LogUtil()
+    #end
+    ;
     public static function getInstance() : LogUtil {
         return LogUtil.instance;
     }
 
-    private final logger : Logger = Logger.getLogger(LogUtil.getName());
+    private final logger : Logger = Logger.getLogger(std.Type.getClassName(LogUtil));
     private final logFormatUtil : LogFormatUtil = LogFormatUtil.getInstance();
     public function new() {
     }
@@ -44,9 +71,9 @@ class LogUtil {
                 var anyType : Any = log.getObject();
                 var functionName : String = log.getFunctionName();
                 var className : String = CommonStrings.getInstance().EMPTY;
-                var clazz : Class<Dynamic> = Type.getClass(anyType);
-                if (clazz.getName() != null) {
-                    className = clazz.getName();
+                var clazz : Class<Dynamic> = std.Type.getClass(anyType);
+                if (std.Type.getClassName(clazz) != null) {
+                    className = std.Type.getClassName(clazz);
                 }
                 var message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
                 this.logger.log(Level.INFO, message);
@@ -58,9 +85,9 @@ class LogUtil {
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         try {
             var className : String = CommonStrings.getInstance().EMPTY;
-            var clazz : Class<Dynamic> = Type.getClass(anyType);
-            if (clazz.getName() != null) {
-                className = clazz.getName();
+            var clazz : Class<Dynamic> = std.Type.getClass(anyType);
+            if (std.Type.getClassName(clazz) != null) {
+                className = std.Type.getClassName(clazz);
             }
             var message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
             if (exception != null) {

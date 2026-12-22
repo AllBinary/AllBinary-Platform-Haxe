@@ -32,12 +32,13 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 
 class PopupMenuInputProcessor extends BasicMenuInputProcessor {
-    private final rectangleCollisionUtil : RectangleCollisionUtil = RectangleCollisionUtil.getInstance();
+    private final rectangleCollisionUtil : RectangleCollisionUtil;
     private final CLICK_DELAY : Int = 120;
     private final clickTimeHelper : TimeDelayHelper;
     private var rectangle : Rectangle;
     public function new(gameKeyEventList : BasicArrayList, playerInputId : Int, gameCanvas : MyCanvas, rectangle : Rectangle) {
         super(gameKeyEventList, playerInputId, gameCanvas);
+        this.rectangleCollisionUtil = RectangleCollisionUtil.getInstance();
         this.clickTimeHelper = new TimeDelayHelper(this.CLICK_DELAY);
         this.rectangle = rectangle;
     }

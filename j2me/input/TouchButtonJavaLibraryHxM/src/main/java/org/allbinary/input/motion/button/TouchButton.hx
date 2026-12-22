@@ -35,21 +35,24 @@ class TouchButton extends Paintable {
         return new TouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.RESOURCE).getInstanceFor(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.HINT).getInstanceFor(0), rawRectangle, cellPosition, xBorder, yBorder);
     }
 
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public final logUtil : LogUtil;
+    public final commonStrings : CommonStrings;
     private final touchButtonInput : TouchButtonInput;
     private final animationInterface : Animation;
     private final hintAnimationInterface : Animation;
     public final rawRectangle : Rectangle;
     public final xBorder : Int;
     public final yBorder : Int;
-    public var rectangleP : Rectangle = RectangleFactory.SINGLETON;
+    public var rectangleP : Rectangle;
     public final cellPositionP : CellPosition;
     public var animationX : Int = 0;
     public var animationY : Int = 0;
     public var hintAnimationY : Int = 0;
     public function new(touchButtonInput : TouchButtonInput, animationInterface : Animation, hintAnimationInterface : Animation, rawRectangle : Rectangle, cellPosition : CellPosition, xBorder : Int, yBorder : Int) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.commonStrings = CommonStrings.getInstance();
+        this.rectangleP = RectangleFactory.SINGLETON;
         this.touchButtonInput = touchButtonInput;
         this.animationInterface = animationInterface;
         this.hintAnimationInterface = hintAnimationInterface;

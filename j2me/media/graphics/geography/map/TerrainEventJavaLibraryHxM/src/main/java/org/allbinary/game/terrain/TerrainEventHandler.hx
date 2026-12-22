@@ -24,8 +24,36 @@ import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class TerrainEventHandler extends BasicEventHandler {
-    private static var hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().NULL_TABLE;
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_hashtable = StdUtil.getInstance().NULL_TABLE;
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_hashtable : ABHashtable<Any, Any>;
+    private static function get_hashtable() : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashtable; }
+    private static function set_hashtable(v : ABHashtable<Any, Any>) : ABHashtable<Any, Any> { ensureJavaStaticFields(); return jvalue_hashtable = v; }
+    private static var hashtable(get, set) : ABHashtable<Any, Any>
+    #else
+    private static var hashtable : ABHashtable<Any, Any> = StdUtil.getInstance().NULL_TABLE
+    #end
+    ;
     public static function init() : Void {
         TerrainEventHandler.hashtable = StdUtil.getInstance().createHashtable();
     }
@@ -39,9 +67,10 @@ class TerrainEventHandler extends BasicEventHandler {
         return (cast eventHandlerCanBeNull : TerrainEventHandler);
     }
 
-    private final list : BasicArrayList = new BasicArrayListD();
+    private final list : BasicArrayList;
     public function new() {
         super();
+        this.list = new BasicArrayListD();
     }
 
     public function addListener(terrainEventListener : TerrainEventListener) : Void {
@@ -73,7 +102,7 @@ class TerrainEventHandler extends BasicEventHandler {
             }
             }
         }
-        super.fireEvent(eventObject);
+        super.fireEvent_AllBinaryEventObject(eventObject);
     }
 
     // throws Exception

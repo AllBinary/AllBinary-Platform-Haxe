@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.data.tables.user.commerce.money.payment.gateway;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
+import jre.util.Calendar;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.context.modules.storefront.StoreFrontData;
@@ -36,37 +36,40 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.sql.AbSqlBean;
 import org.allbinary.logic.control.crypt.SuperCrypt;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private final tableName : String = "paymentgateways";
+    public final logUtil_PaymentGatewayEntity : LogUtil;
+    private final tableName_PaymentGatewayEntity : String = "paymentgateways";
     public function new() {
         super(new UserDbInitInfo());
-        this.setTableName(this.tableName);
-        if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-            this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_PaymentGatewayEntity = LogUtil.getInstance();
+        this.setTableName(this.tableName_PaymentGatewayEntity);
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
         }
     }
 
     public function add(paymentGatewayInterface : PaymentGatewayInterface) : Void {
         try {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.START, this, "add");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.START, this, "add");
             }
             var vector : BasicArrayList = new BasicArrayListD();
             vector.add(new PaymentGatewayIdGenerator().getNext());
             vector.addAllList(new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toVector());
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             vector.add(time);
             vector.add(time);
             super.insert(vector);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.END, this, "add");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.END, this, "add");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "add", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "add", e);
             }
         }
     }
@@ -74,30 +77,30 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
     public function update(paymentGatewayInterface : PaymentGatewayInterface) : Void {
         try {
             var calendar : Calendar = Calendar.getInstance();
-            var time : String = Std.string(calendar.getTimeInMillis());
+            var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
             paymentGatewayInterface.setLastModified(time);
-            var whereKeyValuePairs : HashMap = StdUtil.getInstance().createHashMap();
+            var whereKeyValuePairs : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereKeyValuePairs.put(Std.string(StoreFrontData.getInstance().NAME), paymentGatewayInterface.getStoreName());
             whereKeyValuePairs.put(Std.string(PaymentGatewayData.NAME), paymentGatewayInterface.getName());
             if (whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED) != null) {
-                throw new haxe.Exception("Don't update TimeCreated for update");
+                throw new jre.lang.JavaException("Don't update TimeCreated for update");
             }
-            var updateHashMap : HashMap = new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap();
+            var updateHashMap : HashMap<Dynamic, Dynamic> = new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap();
             super.updateWhere(whereKeyValuePairs, updateHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "update");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "update");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "update", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "update", e);
             }
         }
     }
 
     public function getPaymentGatewayInterface(storeName : String, paymentType : BasicPaymentType) : PaymentGatewayInterface {
         try {
-            var paymentGatewayHashMap : HashMap = StdUtil.getInstance().createHashMap();
-            var whereKeyAndValue : HashMap = StdUtil.getInstance().createHashMap();
+            var paymentGatewayHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
+            var whereKeyAndValue : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereKeyAndValue.put(Std.string(StoreFrontData.getInstance().NAME), storeName);
             whereKeyAndValue.put(Std.string(PaymentGatewayData.NAME), paymentType.getName());
             paymentGatewayHashMap = super.getRow(whereKeyAndValue);
@@ -125,17 +128,17 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
                 paymentGatewayHashMap.put(Std.string(PaymentGatewayData.SPECIAL7), superCrypt.decrypt(special7));
                 paymentGatewayHashMap.put(Std.string(PaymentGatewayData.SPECIAL8), superCrypt.decrypt(special8));
                 paymentGatewayHashMap.put(Std.string(PaymentGatewayData.SPECIAL9), superCrypt.decrypt(special9));
-                var paymentGatewayInterface : PaymentGatewayInterface = new PaymentGatewayInterfaceFactory().getInstance(paymentGatewayHashMap);
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF(this.commonStrings.SUCCESS, this, "getPaymentGatewayInterface()");
+                var paymentGatewayInterface : PaymentGatewayInterface = new PaymentGatewayInterfaceFactory().getInstanceFor(paymentGatewayHashMap);
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "getPaymentGatewayInterface()");
                 }
                 return paymentGatewayInterface;
             } else {
-                return new PaymentGatewayInterfaceFactory().getInstance(paymentType);
+                return new PaymentGatewayInterfaceFactory().getInstanceFor(paymentType);
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put("Command Failed for paymentType: " + paymentType.getName(), this, "getPaymentGatewayInterface", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.put("Command Failed for paymentType: " + paymentType.getName(), this, "getPaymentGatewayInterface", e);
             }
             return null;
         }
@@ -153,16 +156,16 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
                     var paymentType : BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(paymentTypeString);
                     paymentGatewayVector.add(paymentType);
                 }
-                if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                    this.logUtil.putF(this.commonStrings.SUCCESS, this, "findPaymentTypeVectorByStore()");
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "findPaymentTypeVectorByStore()");
                 }
                 return paymentGatewayVector;
             } else {
                 return new BasicArrayListD();
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "findPaymentTypeVectorByStore", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "findPaymentTypeVectorByStore", e);
             }
             return null;
         }
@@ -170,16 +173,16 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
 
     public function remove(storeName : String, paymentType : BasicPaymentType) : Void {
         try {
-            var whereHashMap : HashMap = StdUtil.getInstance().createHashMap();
+            var whereHashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
             whereHashMap.put(Std.string(StoreFrontData.getInstance().NAME), storeName);
             whereHashMap.put(Std.string(PaymentGatewayData.NAME), paymentType.getName());
             super.deleteWhere(whereHashMap);
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.putF(this.commonStrings.SUCCESS, this, "remove");
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "remove");
             }
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil.put(this.commonStrings.FAILURE, this, "remove", e);
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                this.logUtil_PaymentGatewayEntity.put(this.commonStrings.FAILURE, this, "remove", e);
             }
         }
     }
@@ -187,7 +190,7 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
     public function createTableStatement() : String {
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(this.sqlStrings.CREATE_TABLE);
-        stringBuffer.append(this.tableName);
+        stringBuffer.append(this.tableName_PaymentGatewayEntity);
         stringBuffer.append(this.sqlStrings.START);
         stringBuffer.append(Std.string(PaymentGatewayData.ID));
         stringBuffer.append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL);
@@ -265,11 +268,18 @@ class PaymentGatewayEntity extends AbSqlBean implements PaymentGatewayEntityInte
         return Std.string(stringBuffer);
     }
 
-    public function createTable() : String {
+    public override function createTable(...args : Dynamic) : Dynamic {
+        if (args.length == 0) {
+            return this.createTable_();
+        }
+        return super.createTable(...args);
+    }
+
+    public function createTable_() : String {
         return super.createTable(this.createTableStatement());
     }
 
-    public function dropTable() : String {
+    public override function dropTable() : String {
         return super.dropTable();
     }
 

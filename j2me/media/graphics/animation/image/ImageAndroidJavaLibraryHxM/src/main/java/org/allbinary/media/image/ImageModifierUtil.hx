@@ -18,7 +18,7 @@ package org.allbinary.media.image;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.graphics.color.BasicColor;
 
 class ImageModifierUtil {
@@ -28,11 +28,11 @@ class ImageModifierUtil {
 
     public final paint : Paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     public function setColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Void {
-        this.paint.setColorFilter(new PorterDuffColorFilter(Std.int(basicColor), PorterDuff.Mode.SRC_IN));
+        this.paint.setColorFilter(new PorterDuffColorFilter(jre.lang.JavaObject.intValue(basicColor), PorterDuff.Mode.SRC_IN));
     }
 
     public function changeColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Void {
-        this.paint.setColorFilter(new PorterDuffColorFilter(Std.int(basicColor), PorterDuff.Mode.SRC_IN));
+        this.paint.setColorFilter(new PorterDuffColorFilter(jre.lang.JavaObject.intValue(basicColor), PorterDuff.Mode.SRC_IN));
     }
 
     public function setAlpha(originalImage : Image, image : Image, imageIndex : Int, alphaInt : Int) : Void {

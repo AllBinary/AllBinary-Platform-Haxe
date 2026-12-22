@@ -15,8 +15,8 @@
 // Generated Code Do Not Modify
 package org.allbinary.animation.image;
 
-//import javax.microedition.lcdui.Image;
-//import javax.microedition.lcdui.NullImage;
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.NullImage;
 import org.allbinary.image.GameFeatureImageCacheFactory;
 import org.allbinary.animation.Animation;
 import org.allbinary.animation.AnimationBehaviorFactory;
@@ -26,9 +26,10 @@ import org.allbinary.media.image.ImageScaleUtil;
 import org.microemu.android.device.AndroidImageInterface;
 
 class AllBinaryScreenRelationalImageAnimationInterfaceFactory extends BaseImageAnimationFactory {
-    private var lastImage : Image = NullImage.NULL_IMAGE;
+    private var lastImage : Image;
     public function new(image : Image, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
+        this.lastImage = NullImage.NULL_IMAGE;
         if (this.lastImage != NullImage.NULL_IMAGE) {
             final androidImageInterface : AndroidImageInterface = (cast this.lastImage : AndroidImageInterface);
             androidImageInterface.getBitmap().recycle();
@@ -38,7 +39,7 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory extends BaseImageA
     }
 
     // throws Exception
-    public override function getInstance(instanceId : Int) : Animation {
+    public override function getInstanceFor(instanceId : Int) : Animation {
         return new ImageAnimation(this.lastImage, this.animationBehaviorFactory.getOrCreateInstance());
     }
 

@@ -30,15 +30,17 @@ class FullScreenPaintable extends Paintable implements UpdateMyFontInterface {
         return new FullScreenPaintable();
     }
 
-    private final displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
+    private final displayInfo : DisplayInfoSingleton;
     private var myFontProcessor : MyFontProcessor;
     private final FULLSCREEN_TEXT : String = "F11 - Toggle Fullscreen";
-    private var anchor : Int = Anchor.TOP_LEFT;
+    private var anchor : Int;
     private var Y : Int = 0;
     private var beginWidth : Int = 0;
     public function new() {
         super();
+        this.displayInfo = DisplayInfoSingleton.getInstance();
         this.myFontProcessor = new UpdateMyFontProcessor(this);
+        this.anchor = Anchor.TOP_LEFT;
     }
 
     public function updateMeasurement(graphics : Graphics) : Void {

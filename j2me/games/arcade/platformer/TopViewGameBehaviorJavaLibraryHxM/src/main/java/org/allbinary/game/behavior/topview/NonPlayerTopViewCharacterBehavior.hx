@@ -31,10 +31,10 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
 import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
 
 class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
-    private final geographicMapBehavior : MultiGeographicMapBehavior = new MultiGeographicMapBehavior();
-    private final CLIFF : BasicTerrainInfo = new BasicTerrainInfo(AngleFactory.getInstance().DOWN);
+    private final geographicMapBehavior : MultiGeographicMapBehavior;
+    private final CLIFF : BasicTerrainInfo;
     public override function terrainEvent(...args : Dynamic) : Dynamic {
-        if (args.length == 7) {
+        if (args.length == 7 && Std.isOfType(args[0], AllBinaryLayer) && Std.isOfType(args[1], Direction) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int) && (args[4] == null || jre.lang.JavaObject.isArray(args[4])) && (args[5] == null || jre.lang.JavaObject.isArray(args[5])) && Std.isOfType(args[6], GeographicMapCellPosition)) {
             this.terrainEvent_AllBinaryLayer_Direction_int_int_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
             return null;
         }
@@ -67,6 +67,8 @@ class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
 
     public function new() {
         super();
+        this.geographicMapBehavior = new MultiGeographicMapBehavior();
+        this.CLIFF = new BasicTerrainInfo(AngleFactory.getInstance().DOWN);
     }
 }
 

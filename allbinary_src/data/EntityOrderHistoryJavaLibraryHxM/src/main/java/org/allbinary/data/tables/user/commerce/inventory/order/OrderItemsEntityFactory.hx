@@ -17,6 +17,8 @@ package org.allbinary.data.tables.user.commerce.inventory.order;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class OrderItemsEntityFactory {
     public function new() {
@@ -25,10 +27,10 @@ class OrderItemsEntityFactory {
     public static function getInstance() : OrderItemsEntity {
         final logUtil : LogUtil = LogUtil.getInstance();
         try {
-            return new org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity();
+            return new OrderItemsEntity();
         } catch (e : haxe.Exception) {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                 logUtil.put(commonStrings.EXCEPTION, "OrderItemsEntityFactory", commonStrings.GET_INSTANCE, e);
             }
             return null;

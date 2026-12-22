@@ -24,13 +24,15 @@ import org.allbinary.time.GameTickTimeDelayHelperFactory;
 import org.allbinary.time.TimeDelayHelper;
 
 class ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialAnimationInterface {
-    private final timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(270);
+    private final timeDelayHelper : TimeDelayHelper;
     public function new(imageArray : haxe.ds.Vector<Image>, animationBehavior : AnimationBehavior) {
         super(imageArray, animationBehavior);
+        this.timeDelayHelper = new TimeDelayHelper(270);
+        this.loopCount = 0;
         this.reset();
     }
 
-    private var loopCount : Int = 0;
+    private var loopCount : Int;
     public function getLoopCount() : Int {
         return this.loopCount;
     }

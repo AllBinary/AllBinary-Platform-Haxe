@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.control.workflow.request;
 
-//import java.util.Calendar;
-//import java.util.HashMap;
-//import java.util.Set;
+import jre.util.Calendar;
+import jre.util.HashMap;
+import jre.util.Set;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 //import javax.servlet.jsp.PageContext;
@@ -36,31 +36,47 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
+import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 class BasicWorkFlow {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    public final commonStrings : CommonStrings = CommonStrings.getInstance();
+    public var logUtil : LogUtil = LogUtil.getInstance();
+    public var commonStrings : CommonStrings = CommonStrings.getInstance();
     private var workFlowDoc : Document;
     private var workFlowName : String;
     private var storeName : String;
-    public function new() {
+    public function new(...args : Dynamic) {
+        var jdeclared = jre.lang.JavaConstructorTypes.take(BasicWorkFlow);
+        if (args.length == 0) {
+            this._newBasicWorkFlow0();
+        }
+        else if (args.length == 2) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            final pageContext : PageContext = args[1];
+            this._newBasicWorkFlow1(hashMap, pageContext);
+        }
+        else if (args.length == 1) {
+            final hashMap : HashMap<Dynamic, Dynamic> = args[0];
+            this._newBasicWorkFlow2(hashMap);
+        }
+    }
+
+    private function _newBasicWorkFlow0() : Void {
         this.workFlowName = StringUtil.getInstance().EMPTY_STRING;
         this.workFlowDoc = DomDocumentHelper.create();
         var workFlowNode : Node = this.workFlowDoc.createElement(WorkFlowData.getInstance().WORKFLOW);
         this.workFlowDoc.appendChild(workFlowNode);
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap, pageContext : PageContext) {
+    private function _newBasicWorkFlow1(hashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
         var weblisketSession : WeblisketSession = new WeblisketSession(hashMap, pageContext);
         this.storeName = weblisketSession.getStoreName();
-        var requestHashMap : HashMap = new RequestParams(pageContext).toHashMap();
+        var requestHashMap : HashMap<Dynamic, Dynamic> = new RequestParams(pageContext).toHashMap();
         this.workFlowName = (cast requestHashMap.get(WorkFlowData.getInstance().NAME) : String);
         this.workFlowDoc = DomDocumentHelper.create((cast requestHashMap.get(WorkFlowData.getInstance().DATA) : String));
     }
 
-    // Java overloaded constructor: Haxe allows one constructor
-    public function new(hashMap : HashMap) {
+    private function _newBasicWorkFlow2(hashMap : HashMap<Dynamic, Dynamic>) : Void {
         this.workFlowName = (cast hashMap.get(WorkFlowData.getInstance().NAME) : String);
         this.storeName = (cast hashMap.get(StoreFrontData.getInstance().NAME) : String);
         this.workFlowDoc = DomDocumentHelper.create((cast hashMap.get(WorkFlowData.getInstance().DATA) : String));
@@ -85,28 +101,28 @@ class BasicWorkFlow {
         values.add(this.storeName);
         values.add(XmlDocumentHelper.toString(this.workFlowDoc));
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         values.add(time);
         values.add(time);
         return values;
     }
 
     // throws Exception
-    public function toHashMap() : HashMap {
-        var hashMap : HashMap = StdUtil.getInstance().createHashMap();
+    public function toHashMap() : HashMap<Dynamic, Dynamic> {
+        var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         hashMap.put(WorkFlowData.getInstance().NAME, this.workFlowName);
         hashMap.put(StoreFrontData.getInstance().NAME, this.storeName);
         hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(this.workFlowDoc));
         var calendar : Calendar = Calendar.getInstance();
-        var time : String = Std.string(calendar.getTimeInMillis());
+        var time : String = jre.lang.JavaString.fromAny(Std.string(calendar.getTimeInMillis()));
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time);
         return hashMap;
     }
 
     public function toXmlNode(document : Document) : Node {
         try {
-            var hashMap : HashMap = this.toHashMap();
-            var keySet : Set = hashMap.keySet();
+            var hashMap : HashMap<Dynamic, Dynamic> = this.toHashMap();
+            var keySet : Set<Dynamic> = hashMap.keySet();
             var node : Node = document.createElement(WorkFlowData.getInstance().WORKFLOW);
             final nameArray : haxe.ds.Vector<Any> = keySet.toArray();
             final size : Int = nameArray.length;
@@ -117,7 +133,7 @@ class BasicWorkFlow {
             }
             return node;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e);
             }
             return null;
@@ -128,7 +144,7 @@ class BasicWorkFlow {
         try {
             return this.workFlowDoc;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlDoc()", e);
             }
             return null;
@@ -143,7 +159,7 @@ class BasicWorkFlow {
             }
             return returnBoolean;
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e);
             }
             return false;
@@ -158,7 +174,7 @@ class BasicWorkFlow {
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {
-            if (org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e);
             }
             return "Error Getting Validation Info";

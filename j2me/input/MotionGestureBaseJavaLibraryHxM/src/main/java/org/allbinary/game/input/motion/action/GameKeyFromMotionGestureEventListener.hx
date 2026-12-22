@@ -27,8 +27,8 @@ import org.allbinary.logic.util.event.EventStrings;
 import org.allbinary.string.CommonStrings;
 
 class GameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEventListener {
-    public final logUtil : LogUtil = LogUtil.getInstance();
-    private var previousGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
+    public final logUtil : LogUtil;
+    private var previousGameKeyEvent : GameKeyEvent;
     public override function onEvent(eventObject : AllBinaryEventObject) : Void {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
@@ -54,6 +54,8 @@ class GameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEv
 
     public function new() {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.previousGameKeyEvent = GameKeyEvent.NONE;
     }
 }
 

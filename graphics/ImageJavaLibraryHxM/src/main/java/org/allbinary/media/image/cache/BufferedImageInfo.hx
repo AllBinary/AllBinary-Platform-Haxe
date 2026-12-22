@@ -62,7 +62,7 @@ class BufferedImageInfo {
         stringBuffer.appendint(this.getHeight());
         stringBuffer.append(" Type: ");
         stringBuffer.appendint(this.getType());
-        return stringBuffer.toString();
+        return Std.string(stringBuffer);
     }
 
 }

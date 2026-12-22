@@ -28,17 +28,25 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 
 class DirectionalAnalogLocationInputProcessor extends AnalogLocationInputProcessor implements GameKeyEventSourceInterface {
-    public final logUtil : LogUtil = LogUtil.getInstance();
+    public final logUtil : LogUtil;
     private final inputProcessorArray : haxe.ds.Vector<GameInputProcessor>;
-    private final gameKeyFactory : GameKeyFactory = GameKeyFactory.getInstance();
-    private var leftGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
-    private var rightGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
-    private var upGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
-    private var downGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
-    private var leftTriggerGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
-    private var rightTriggerGameKeyEvent : GameKeyEvent = GameKeyEvent.NONE;
+    private final gameKeyFactory : GameKeyFactory;
+    private var leftGameKeyEvent : GameKeyEvent;
+    private var rightGameKeyEvent : GameKeyEvent;
+    private var upGameKeyEvent : GameKeyEvent;
+    private var downGameKeyEvent : GameKeyEvent;
+    private var leftTriggerGameKeyEvent : GameKeyEvent;
+    private var rightTriggerGameKeyEvent : GameKeyEvent;
     public function new(inputProcessorArray : haxe.ds.Vector<GameInputProcessor>) {
         super();
+        this.logUtil = LogUtil.getInstance();
+        this.gameKeyFactory = GameKeyFactory.getInstance();
+        this.leftGameKeyEvent = GameKeyEvent.NONE;
+        this.rightGameKeyEvent = GameKeyEvent.NONE;
+        this.upGameKeyEvent = GameKeyEvent.NONE;
+        this.downGameKeyEvent = GameKeyEvent.NONE;
+        this.leftTriggerGameKeyEvent = GameKeyEvent.NONE;
+        this.rightTriggerGameKeyEvent = GameKeyEvent.NONE;
         this.inputProcessorArray = inputProcessorArray;
         try {
             this.leftGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(this, this.gameKeyFactory.LEFT);

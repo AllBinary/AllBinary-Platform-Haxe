@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 package org.allbinary.logic.visual.dhtml.style.css;
 
-//import java.util.HashMap;
+import jre.util.HashMap;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import org.allbinary.logic.StdUtil;
@@ -26,8 +26,18 @@ class CssElementsValidationFactory {
     public function new() {
     }
 
+    public static function getInstance(...args : Dynamic) : Dynamic {
+        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+            return CssElementsValidationFactory.getInstance_BasicArrayList(args[0]);
+        }
+        if (args.length == 1) {
+            return CssElementsValidationFactory.getInstance_HashMap(args[0]);
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: getInstance");
+    }
+
     // throws Exception
-    public static function getInstance(cssElementStyleNodeList : BasicArrayList) : BasicArrayList {
+    public static function getInstance_BasicArrayList(cssElementStyleNodeList : BasicArrayList) : BasicArrayList {
         final styles : BasicArrayList = new BasicArrayListD();
         final size : Int = cssElementStyleNodeList.size();
         var cssElementStyleNode : Node = null;
@@ -40,7 +50,7 @@ class CssElementsValidationFactory {
         return styles;
     }
 
-    public static function getInstance(hashMap : HashMap) : BasicArrayList {
+    public static function getInstance_HashMap(hashMap : HashMap<Dynamic, Dynamic>) : BasicArrayList {
         final styles : BasicArrayList = new BasicArrayListD();
         return styles;
     }

@@ -16,7 +16,7 @@
 package org.allbinary.media.image;
 
 //import java.awt.image.BufferedImage;
-//import java.io.IOException;
+import jre.io.IOException;
 
 interface ImageProcessedVisitor extends ImageProcessorInputCompositeInterface {
     // throws IOException

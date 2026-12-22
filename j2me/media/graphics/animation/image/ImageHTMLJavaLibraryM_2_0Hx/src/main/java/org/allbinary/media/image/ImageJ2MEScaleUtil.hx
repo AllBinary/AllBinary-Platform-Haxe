@@ -15,19 +15,46 @@
 // Generated Code Do Not Modify
 package org.allbinary.media.image;
 
-//import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Image;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 import playn.core.PlayN;
 import playn.html.HtmlGraphics;
 import playn.html.HtmlImage;
 
+#if cpp
+@:cppFileCode('#include <mutex>')
+#end
 class ImageJ2MEScaleUtil {
-    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil();
+    #if cpp
+    private static var jstaticStarted : Bool;
+    private static var jstaticFailure : Dynamic;
+    private static function ensureJavaStaticFields() : Void {
+        untyped __cpp__('static std::recursive_mutex gate; std::lock_guard<std::recursive_mutex> guard(gate)');
+        if (jstaticFailure != null) throw jstaticFailure;
+        if (jstaticStarted) return;
+        jstaticStarted = true;
+        try {
+            jvalue_instance = new ImageJ2MEScaleUtil();
+        } catch (error : Dynamic) {
+            jstaticFailure = error;
+            throw error;
+        }
+    }
+    #end
+
+    #if cpp
+    private static var jvalue_instance : ImageJ2MEScaleUtil;
+    private static function get_instance() : ImageJ2MEScaleUtil { ensureJavaStaticFields(); return jvalue_instance; }
+    private static var instance(get, never) : ImageJ2MEScaleUtil
+    #else
+    private static final instance : ImageJ2MEScaleUtil = new ImageJ2MEScaleUtil()
+    #end
+    ;
     public static function getInstance() : ImageJ2MEScaleUtil {
         return ImageJ2MEScaleUtil.instance;
     }
@@ -61,8 +88,8 @@ class ImageJ2MEScaleUtil {
         final scaledImage : Image = Image.createImageWH(width, height);
         final htmlImage : PlaynMutableImage = (cast scaledImage : PlaynMutableImage);
         final scaledPlayNImage : ImageImpl = (cast htmlImage.getImage() : ImageImpl);
-        final canvas : Canvas = ((cast PlayN.getInstance().graphics() : HtmlGraphics)).get((cast scaledPlayNImage : HtmlImage));
-        ((cast originalPlayNImage : ImageImpl)).draw(canvas.gc(), 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight());
+        final canvas : CoreCanvas = ((cast PlayN.getInstance().graphics() : HtmlGraphics)).get((cast scaledPlayNImage : HtmlImage));
+        canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight());
         return scaledImage;
     }
 

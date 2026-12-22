@@ -25,7 +25,7 @@ import org.allbinary.math.AngleInfo;
 
 class AllBinarySpriteRotationAnimation extends HackRotationSpriteIndexedAnimation {
     public function new(sprite : Sprite, image : Image, animationBehavior : AnimationBehavior) {
-        super(sprite, image, AngleInfo.getInstance(jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, sprite.getRawFrameCount())))), animationBehavior);
+        super(sprite, image, AngleInfo.getInstance((((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(AngleFactory.getInstance().TOTAL_ANGLE, sprite.getRawFrameCount())))) << 16) >> 16)), animationBehavior);
         this.angleInfo.adjustAngle(this.sprite.getFrame());
     }
 
