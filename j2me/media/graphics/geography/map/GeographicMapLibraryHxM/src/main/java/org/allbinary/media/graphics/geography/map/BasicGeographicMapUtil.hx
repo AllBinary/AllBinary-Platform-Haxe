@@ -112,7 +112,7 @@ class BasicGeographicMapUtil {
             var index : Int = size + startIndex;
             while (--index >= startIndex) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            tiledLayerArray[count++] = geographicMapInterface.getAllBinaryTiledLayer();
+            { var jta_N67165 = tiledLayerArray; var jti_N67165 : Int = count++; jta_N67165[jti_N67165] = geographicMapInterface.getAllBinaryTiledLayer(); };
             }
         }
         return tiledLayerArray;

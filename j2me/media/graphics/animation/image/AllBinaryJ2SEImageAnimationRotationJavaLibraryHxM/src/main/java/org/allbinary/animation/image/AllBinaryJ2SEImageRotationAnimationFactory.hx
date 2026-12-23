@@ -27,7 +27,7 @@ import org.allbinary.math.AngleInfo;
 import org.allbinary.media.image.ImageCopyUtil;
 
 class AllBinaryJ2SEImageRotationAnimationFactory extends BaseImageAnimationFactory {
-    public final angleIncrementP : Int;
+    @:jshort public final angleIncrementP : Int;
     private final resizeCanvasForRotation : Bool;
     // throws Exception
     public static function createDXY(image : Image, width : Int, height : Int, dx : Int, dy : Int, angleIncrement : Int, animationBehaviorFactory : AnimationBehaviorFactory, resizeCanvasForRotation : Bool) : AllBinaryJ2SEImageRotationAnimationFactory {

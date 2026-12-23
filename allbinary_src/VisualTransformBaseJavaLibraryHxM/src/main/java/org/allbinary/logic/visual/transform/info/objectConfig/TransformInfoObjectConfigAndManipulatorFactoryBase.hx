@@ -24,7 +24,7 @@ import org.w3c.dom.Document;
 class TransformInfoObjectConfigAndManipulatorFactoryBase implements TransformInfoObjectConfigAndManipulatorFactoryInterface {
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface) && Std.isOfType(args[2], AbPath)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface)) && (args[1] == null || Std.isOfType(args[1], TransformInfoInterface)) && (args[2] == null || Std.isOfType(args[2], AbPath))) {
             return this.getInstanceFor_AbeClientInformationInterface_TransformInfoInterface_AbPath(args[0], args[1], args[2]);
         }
         if (args.length == 2) {

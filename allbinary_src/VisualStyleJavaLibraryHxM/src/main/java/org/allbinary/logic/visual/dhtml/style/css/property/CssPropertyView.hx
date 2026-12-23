@@ -25,11 +25,11 @@ class CssPropertyView implements DomNodeInterface {
     private var cssProperty : CssProperty;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(CssPropertyView);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String)))) {
             final name : String = args[0];
             this._newCssPropertyView0(name);
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : (args[0] == null || Std.isOfType(args[0], Node)))) {
             final node : Node = args[0];
             this._newCssPropertyView1(node);
         }

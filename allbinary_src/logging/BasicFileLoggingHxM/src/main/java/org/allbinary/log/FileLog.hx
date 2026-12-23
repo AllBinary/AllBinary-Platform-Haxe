@@ -104,7 +104,7 @@ class FileLog {
             final stringMaker : StringMaker = new StringMaker();
             FileLog.logFileBak = new File(logPath, Std.string(stringMaker.append(backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(backupIndex)));
             while (FileLog.logFileBak.isFile()) {
-                FileLog.backupIndex++;
+                jre.lang.JavaField.op(FileLog.backupIndex++);
                 stringMaker.delete(0, stringMaker.length());
                 FileLog.logFileBak = new File(logPath, Std.string(stringMaker.append(backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(backupIndex)));
             }
@@ -128,10 +128,10 @@ class FileLog {
     }
 
     public static function put(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[2], String)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], String)) && (args[2] == null || Std.isOfType(args[2], String)) && !((args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], String)))) {
             return FileLog.put_String_Any_String(args[0], args[1], args[2]);
         }
-        if (args.length == 4 && Std.isOfType(args[0], String) && Std.isOfType(args[2], String) && Std.isOfType(args[3], haxe.Exception)) {
+        if (args.length == 4 && (args[0] == null || Std.isOfType(args[0], String)) && (args[2] == null || Std.isOfType(args[2], String)) && (args[3] == null || Std.isOfType(args[3], haxe.Exception))) {
             return FileLog.put_String_Any_String_Throwable(args[0], args[1], args[2], args[3]);
         }
         if (args.length == 3) {

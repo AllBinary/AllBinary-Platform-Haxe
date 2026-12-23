@@ -74,7 +74,7 @@ class Initializer {
     private static final MINPASSWORD : Int = 0;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(Initializer);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Map" : Std.isOfType(args[0], Map))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Map" : (args[0] == null || Std.isOfType(args[0], Map)))) {
             final map : Map<Dynamic, Dynamic> = args[0];
             this._newInitializer0(map);
         }

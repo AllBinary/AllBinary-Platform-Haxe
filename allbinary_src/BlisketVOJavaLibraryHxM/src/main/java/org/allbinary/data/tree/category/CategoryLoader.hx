@@ -77,7 +77,7 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
     }
 
     public function get(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], CategoryInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], CategoryInterface))) {
             return this.get_CategoryInterface(args[0]);
         }
         if (args.length == 1) {
@@ -115,7 +115,7 @@ class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInter
     }
 
     public function getAll(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], CategoryInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], CategoryInterface))) {
             return this.getAll_CategoryInterface(args[0]);
         }
         if (args.length == 1) {

@@ -184,8 +184,8 @@ class ImageCopyUtil {
                 openGLESImageProperties.scaleX = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.75;
                 openGLESImageProperties.scaleY = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.75;
                 if (originalImage.getHeight() % 2 != 0) {
-                    openGLESImageProperties.scaleX2 += 1.0 / openGLWidth;
-                    openGLESImageProperties.scaleY2 += 1.0 / openGLHeight;
+                    jre.lang.JavaField.op(openGLESImageProperties.scaleX2 += 1.0 / openGLWidth);
+                    jre.lang.JavaField.op(openGLESImageProperties.scaleY2 += 1.0 / openGLHeight);
                 }
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage);
             } else {

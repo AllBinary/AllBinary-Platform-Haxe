@@ -31,7 +31,7 @@ class CategoryHierarchy implements CategoryHierarchyInterface {
             final parentCategoryInterface : CategoryInterface = args[1];
             this._newCategoryHierarchy0(rootCategoryInterface, parentCategoryInterface);
         }
-        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "CategoryInterface" : Std.isOfType(args[0], CategoryInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "CategoryInterface" : Std.isOfType(args[1], CategoryInterface)) && Std.isOfType(args[2], Int)) {
+        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "CategoryInterface" : (args[0] == null || Std.isOfType(args[0], CategoryInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "CategoryInterface" : (args[1] == null || Std.isOfType(args[1], CategoryInterface))) && Std.isOfType(args[2], Int)) {
             final rootCategoryInterface : CategoryInterface = args[0];
             final parentCategoryInterface : CategoryInterface = args[1];
             final level : Int = args[2];
@@ -59,7 +59,7 @@ class CategoryHierarchy implements CategoryHierarchyInterface {
 
     private function _newCategoryHierarchy2(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesHashMap : HashMap<Dynamic, Dynamic>) : Void {
         var levelString : String = StringUtil.getInstance().getNonNull((cast categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL) : String));
-        this.level = jre.lang.JavaObject.intValue(Std.string(levelString));
+        this.level = jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(levelString));
         this.setRoot(rootCategoryInterface);
         this.setParent(parentCategoryInterface);
     }

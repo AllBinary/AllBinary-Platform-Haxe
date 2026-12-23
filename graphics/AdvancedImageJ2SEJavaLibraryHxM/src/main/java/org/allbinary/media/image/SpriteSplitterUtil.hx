@@ -97,9 +97,9 @@ class SpriteSplitterUtil {
                 }
                 this.logUtil.putF("Processing Rows from Cells", this, this.commonStrings.RUN);
                 final imageUnifierProperties : ImageUnifierProperties = new ImageUnifierProperties();
-                imageUnifierProperties.setRows(Std.string(1));
-                imageUnifierProperties.setColumns(Std.string(columns));
-                final imageUnifierCell : ImageUnifierCell = new ImageUnifierCell(Std.string(cellWidth - (2 * widthReduction)), Std.string(cellHeight - (2 * heightReduction)));
+                imageUnifierProperties.setRows((1));
+                imageUnifierProperties.setColumns((columns));
+                final imageUnifierCell : ImageUnifierCell = new ImageUnifierCell((cellWidth - (2 * widthReduction)), (cellHeight - (2 * heightReduction)));
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
                 for (index2 in 0...rows) {
                     y = cellHeight * index2;
@@ -136,9 +136,9 @@ class SpriteSplitterUtil {
                     }
                 }
                 final imageUnifierProperties : ImageUnifierProperties = new ImageUnifierProperties();
-                imageUnifierProperties.setRows(Std.string(1));
-                imageUnifierProperties.setColumns(Std.string(columns));
-                final imageUnifierCell : ImageUnifierCell = new ImageUnifierCell(Std.string(cellWidth - (2 * widthReduction)) + increaseWidth, Std.string(cellHeight - (2 * heightReduction) + increaseHeight));
+                imageUnifierProperties.setRows((1));
+                imageUnifierProperties.setColumns((columns));
+                final imageUnifierCell : ImageUnifierCell = new ImageUnifierCell((cellWidth - (2 * widthReduction)) + increaseWidth, (cellHeight - (2 * heightReduction) + increaseHeight));
                 imageUnifierProperties.setImageUnifierCell(imageUnifierCell);
                 this.logUtil.putF("Processing Rows from Cells for each Direction", this, this.commonStrings.RUN);
                 for (index2 in 0...rows) {

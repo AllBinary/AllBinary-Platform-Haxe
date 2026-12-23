@@ -29,7 +29,7 @@ class AllBinaryFlickerAndroidImageRotationAnimation extends ImageBaseRotationAni
     private final matrix : Matrix;
     private final halfWidth : Int;
     private final halfHeight : Int;
-    private final increment : Int;
+    @:jshort private final increment : Int;
     private final originalImage : Image;
     public function new(originalImage : Image, image : Image, angleInfo : AngleInfo, totalAngle : Int, animationBehavior : AnimationBehavior) {
         super(image, angleInfo, totalAngle, animationBehavior);

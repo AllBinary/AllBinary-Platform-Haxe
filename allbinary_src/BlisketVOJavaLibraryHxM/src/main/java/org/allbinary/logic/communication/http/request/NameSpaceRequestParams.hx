@@ -47,7 +47,7 @@ class NameSpaceRequestParams extends RequestParams {
         this.logUtil_NameSpaceRequestParams = LogUtil.getInstance();
             this._newNameSpaceRequestParams0();
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest)))) {
             final httpServletRequest : HttpServletRequest = args[0];
             super(httpServletRequest);
         this.logUtil_NameSpaceRequestParams = LogUtil.getInstance();

@@ -39,7 +39,7 @@ class TransformInfoHttpStore extends TransformInfoHttp implements TransformInfoH
         this.logUtil_TransformInfoHttpStore = LogUtil.getInstance();
             this._newTransformInfoHttpStore0(propertiesHashMap, pageContext);
         }
-        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : Std.isOfType(args[1], HashMap)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "PageContext" : Std.isOfType(args[2], PageContext))) {
+        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : (args[0] == null || Std.isOfType(args[0], HashMap))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : (args[1] == null || Std.isOfType(args[1], HashMap))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "PageContext" : (args[2] == null || Std.isOfType(args[2], PageContext)))) {
             final databaseHashMap : HashMap<Dynamic, Dynamic> = args[0];
             final propertiesHashMap : HashMap<Dynamic, Dynamic> = args[1];
             final pageContext : PageContext = args[2];

@@ -25,7 +25,7 @@ class ClassUtil {
     }
 
     public static function viewAll(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[1], String)) {
+        if (args.length == 2 && (args[1] == null || Std.isOfType(args[1], String)) && !((args[0] == null || Std.isOfType(args[0], Class)) && (args[1] == null || Std.isOfType(args[1], String)))) {
             return ClassUtil.viewAll_Any_String(args[0], args[1]);
         }
         if (args.length == 2) {

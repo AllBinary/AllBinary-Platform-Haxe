@@ -62,7 +62,7 @@ class OneRowSpriteIndexedAnimationFactory extends BaseImageAnimationFactory {
 
     public function initW(dx : Int) : Void {
         this.init(dx, 0);
-        this.animationFactoryInitializationVisitor.dx += -(this.animationFactoryInitializationVisitor.width >> 2);
+        jre.lang.JavaField.op(this.animationFactoryInitializationVisitor.dx += -(this.animationFactoryInitializationVisitor.width >> 2));
     }
 
     // throws Exception

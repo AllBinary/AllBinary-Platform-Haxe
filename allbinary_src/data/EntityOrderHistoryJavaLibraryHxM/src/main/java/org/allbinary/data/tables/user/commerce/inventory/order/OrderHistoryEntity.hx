@@ -68,11 +68,11 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     }
 
     public override function insert(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Order)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], Order))) {
             this.insert_String_Order(args[0], args[1]);
             return null;
         }
-        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicArrayList))) {
             this.insert_BasicArrayList(args[0]);
             return null;
         }

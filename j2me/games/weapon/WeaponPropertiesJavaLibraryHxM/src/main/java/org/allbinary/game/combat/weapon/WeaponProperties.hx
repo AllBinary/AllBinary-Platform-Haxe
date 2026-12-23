@@ -55,7 +55,7 @@ class WeaponProperties extends SimpleWeaponProperties {
     private var speed : BasicDecimal;
     private static var messageSent : Bool = false;
     private final MAX : haxe.Int64 = haxe.Int64.ofInt(10240);
-    private final ZERO : Int = 0;
+    @:jshort private final ZERO : Int = 0;
     public function new(reloadTime : haxe.Int64, targetingTime : haxe.Int64, speed : haxe.Int64, damage : Int, dissipation : Int) {
         super();
         this.speed = BasicDecimal.ZERO_BIGDECIMAL;
@@ -113,11 +113,11 @@ class WeaponProperties extends SimpleWeaponProperties {
         var index : Int = 0;
         final stringArray : haxe.ds.Vector<String> = haxe.ds.Vector.fromArrayCopy([for (index in 0...3) null]);
         final stringBuffer : StringMaker = new StringMaker();
-        stringArray[index++] = Std.string(stringBuffer.append(WeaponProperties.DAMAGE).appendint(jre.lang.JavaNumber.toInt(this.getDamage())));
+        { var jta_N67578 = stringArray; var jti_N67578 : Int = index++; jta_N67578[jti_N67578] = Std.string(stringBuffer.append(WeaponProperties.DAMAGE).appendint(jre.lang.JavaNumber.toInt(this.getDamage()))); };
         stringBuffer.delete(0, stringBuffer.length());
-        stringArray[index++] = Std.string(stringBuffer.append(WeaponProperties.RANGE).appendint(jre.lang.JavaNumber.toInt(this.getRange())));
+        { var jta_N67720 = stringArray; var jti_N67720 : Int = index++; jta_N67720[jti_N67720] = Std.string(stringBuffer.append(WeaponProperties.RANGE).appendint(jre.lang.JavaNumber.toInt(this.getRange()))); };
         stringBuffer.delete(0, stringBuffer.length());
-        stringArray[index++] = Std.string(stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime()));
+        { var jta_N67866 = stringArray; var jti_N67866 : Int = index++; jta_N67866[jti_N67866] = Std.string(stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime())); };
         return stringArray;
     }
 

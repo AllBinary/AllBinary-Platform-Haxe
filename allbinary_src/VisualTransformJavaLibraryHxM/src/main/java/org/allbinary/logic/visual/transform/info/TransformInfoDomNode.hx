@@ -32,7 +32,7 @@ class TransformInfoDomNode {
     private var mappedName : String;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoDomNode);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : (args[0] == null || Std.isOfType(args[0], Node)))) {
             final node : Node = args[0];
             this._newTransformInfoDomNode0(node);
         }
@@ -40,7 +40,7 @@ class TransformInfoDomNode {
             final transformInfoInterface : TransformInfoInterface = args[0];
             this._newTransformInfoDomNode1(transformInfoInterface);
         }
-        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : (args[1] == null || Std.isOfType(args[1], String)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final mappedName : String = args[1];
             this._newTransformInfoDomNode2(transformInfoInterface, mappedName);

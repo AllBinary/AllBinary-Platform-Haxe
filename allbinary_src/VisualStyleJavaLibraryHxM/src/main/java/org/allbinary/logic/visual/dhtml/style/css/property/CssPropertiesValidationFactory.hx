@@ -28,7 +28,7 @@ class CssPropertiesValidationFactory {
     }
 
     public static function getInstance(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], NodeList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], NodeList))) {
             return CssPropertiesValidationFactory.getInstance_NodeList(args[0]);
         }
         if (args.length == 1) {

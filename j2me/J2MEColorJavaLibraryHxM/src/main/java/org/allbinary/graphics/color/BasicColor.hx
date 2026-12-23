@@ -28,10 +28,10 @@ class BasicColor {
     private final greenComponent : Float;
     private final blueComponent : Float;
     private final alphaComponent : Float;
-    public final red : Int;
-    public final green : Int;
-    public final blue : Int;
-    public final alpha : Int;
+    @:jshort public final red : Int;
+    @:jshort public final green : Int;
+    @:jshort public final blue : Int;
+    @:jshort public final alpha : Int;
     public function new(alphaValue : Int, value : Int, name : String) {
         this.name = name;
         var tempValue : Int = 0;

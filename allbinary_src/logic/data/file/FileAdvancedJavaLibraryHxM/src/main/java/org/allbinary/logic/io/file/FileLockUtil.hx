@@ -96,10 +96,10 @@ class FileLockUtil {
     }
 
     public function getLock(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbFile))) {
             return this.getLock_AbFile(args[0]);
         }
-        if (args.length == 1 && Std.isOfType(args[0], AbFileOutputStream)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbFileOutputStream))) {
             return this.getLock_AbFileOutputStream(args[0]);
         }
         if (args.length == 1) {

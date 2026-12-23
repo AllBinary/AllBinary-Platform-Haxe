@@ -28,7 +28,7 @@ class ContextConfigurationView implements DomNodeInterface {
     private var contextConfigurationInterface : ContextConfigurationInterface;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(ContextConfigurationView);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : (args[0] == null || Std.isOfType(args[0], Node)))) {
             final node : Node = args[0];
             this._newContextConfigurationView0(node);
         }

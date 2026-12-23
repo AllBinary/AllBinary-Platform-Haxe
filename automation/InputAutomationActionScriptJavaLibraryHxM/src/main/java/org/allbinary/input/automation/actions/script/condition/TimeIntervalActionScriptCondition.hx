@@ -54,7 +54,7 @@ class TimeIntervalActionScriptCondition extends BasicProfileActionScriptConditio
                 var childNode : Node = nodeList.item(index);
                 if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), TimeIntervalActionScriptConditionData.TIME) == 0) {
                     var interval : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setTimeDelayHelper(new TimeDelayHelper(Std.string(interval)));
+                    this.setTimeDelayHelper(new TimeDelayHelper(jre.lang.Integer.valueOf(interval)));
                 } else {
                     throw new jre.lang.JavaException("Time Interval Action Script Condition Unknown Node");
                 }

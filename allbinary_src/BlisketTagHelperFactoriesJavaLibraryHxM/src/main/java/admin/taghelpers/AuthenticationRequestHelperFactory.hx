@@ -31,10 +31,10 @@ class AuthenticationRequestHelperFactory extends TagHelperFactory {
     }
 
     public override function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], HashMap) && Std.isOfType(args[1], PageContext)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], HashMap)) && (args[1] == null || Std.isOfType(args[1], PageContext))) {
             return this.getInstanceFor_HashMap_PageContext(args[0], args[1]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], HashMap) && Std.isOfType(args[1], HttpServletRequest)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], HashMap)) && (args[1] == null || Std.isOfType(args[1], HttpServletRequest))) {
             return this.getInstanceFor_HashMap_HttpServletRequest(args[0], args[1]);
         }
         return super.getInstanceFor(...args);

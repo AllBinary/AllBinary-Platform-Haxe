@@ -58,7 +58,7 @@ class SpecialAnimation extends IndexedAnimation implements SpecialAnimationInter
 
     public override function nextFrame() : Void {
         final indexedAnimationBehavior : IndexedAnimationBehavior = ((cast this.animationBehaviorP : IndexedAnimationBehavior));
-        indexedAnimationBehavior.loopIndex++;
+        jre.lang.JavaField.op(indexedAnimationBehavior.loopIndex++);
     }
 
     public function setLastFrame() : Void {

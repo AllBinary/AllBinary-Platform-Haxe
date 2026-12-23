@@ -23,7 +23,7 @@ class GraphicsException extends jre.lang.JavaException {
     private var guiLog : GuiLog;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(GraphicsException);
-        if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : Std.isOfType(args[2], String))) {
+        if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : (args[2] == null || Std.isOfType(args[2], String))) && !((jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : (args[1] == null || Std.isOfType(args[1], String))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : (args[2] == null || Std.isOfType(args[2], String))))) {
             final msg : String = args[0];
             final obj : Any = args[1];
             final method : String = args[2];

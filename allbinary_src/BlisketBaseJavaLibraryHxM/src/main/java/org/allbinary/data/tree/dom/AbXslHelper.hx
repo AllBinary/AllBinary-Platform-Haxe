@@ -55,10 +55,10 @@ class AbXslHelper {
     }
 
     public function translate(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AbFile)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             return this.translate_AbFile_AbFile(args[0], args[1]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], AbPath) && Std.isOfType(args[1], AbPath)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AbPath)) && (args[1] == null || Std.isOfType(args[1], AbPath))) {
             return this.translate_AbPath_AbPath(args[0], args[1]);
         }
         if (args.length == 2) {

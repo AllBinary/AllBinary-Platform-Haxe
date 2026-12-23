@@ -37,7 +37,7 @@ class TransformInfoHttp extends TransformInfo implements TransformInfoHttpInterf
     private var abContext : AbContext;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoHttp);
-        if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : Std.isOfType(args[1], PageContext)) && Std.isOfType(args[2], Bool)) {
+        if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : (args[0] == null || Std.isOfType(args[0], HashMap))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : (args[1] == null || Std.isOfType(args[1], PageContext))) && Std.isOfType(args[2], Bool)) {
             final propertiesHashMap : HashMap<Dynamic, Dynamic> = args[0];
             final pageContext : PageContext = args[1];
             final crud : Bool = args[2];
@@ -45,7 +45,7 @@ class TransformInfoHttp extends TransformInfo implements TransformInfoHttpInterf
         this.logUtil_TransformInfoHttp = LogUtil.getInstance();
             this._newTransformInfoHttp0(propertiesHashMap, pageContext, crud);
         }
-        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : Std.isOfType(args[1], HashMap)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "PageContext" : Std.isOfType(args[2], PageContext))) {
+        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : (args[1] == null || Std.isOfType(args[1], HashMap))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "PageContext" : (args[2] == null || Std.isOfType(args[2], PageContext)))) {
             final request : HttpServletRequest = args[0];
             final propertiesHashMap : HashMap<Dynamic, Dynamic> = args[1];
             final pageContext : PageContext = args[2];

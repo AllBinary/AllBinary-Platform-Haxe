@@ -24,10 +24,10 @@ class IncludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor {
     }
 
     public override function visit(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbFile)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbFile))) {
             return this.visit_AbFile(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], String)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AbFile)) && (args[1] == null || Std.isOfType(args[1], String))) {
             return this.visit_AbFile_String(args[0], args[1]);
         }
         return super.visit(...args);

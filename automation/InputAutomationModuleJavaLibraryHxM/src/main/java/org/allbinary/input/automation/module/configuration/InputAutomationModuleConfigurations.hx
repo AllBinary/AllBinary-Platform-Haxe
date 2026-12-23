@@ -33,7 +33,7 @@ class InputAutomationModuleConfigurations {
     private var hashMap : HashMap<Dynamic, Dynamic> = null;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(InputAutomationModuleConfigurations);
-        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : Std.isOfType(args[0], AbeClientInformationInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "File" : Std.isOfType(args[1], File))) {
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "File" : (args[1] == null || Std.isOfType(args[1], File)))) {
             final abeClientInformation : AbeClientInformationInterface = args[0];
             final file : File = args[1];
             this._newInputAutomationModuleConfigurations0(abeClientInformation, file);

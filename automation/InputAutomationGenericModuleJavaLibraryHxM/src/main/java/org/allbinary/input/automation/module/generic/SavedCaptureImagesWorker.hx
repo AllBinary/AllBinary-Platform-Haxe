@@ -81,7 +81,7 @@ class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorke
                 var file : File = new File(filePath);
                 if (file.isFile()) {
                     var bufferedImage : BufferedImage = ImageIO.read(file);
-                    SavedCaptureImagesWorker.index++;
+                    jre.lang.JavaField.op(SavedCaptureImagesWorker.index++);
                     CapturedBufferedImagesCacheSingleton.getInstance().add(new BufferedImageFrameCacheable(bufferedImage, frame));
                     var capturedImageEvent : CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);
                     this.fireEvent(capturedImageEvent);

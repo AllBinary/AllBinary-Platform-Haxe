@@ -44,7 +44,7 @@ class OpenGLGLUUtils {
     }
 
     public function texImage2D(...args : Dynamic) : Dynamic {
-        if (args.length == 8 && Std.isOfType(args[0], GL10) && Std.isOfType(args[1], String) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int) && Std.isOfType(args[4], Bool) && Std.isOfType(args[5], OpenGLESImage) && Std.isOfType(args[6], Int) && Std.isOfType(args[7], Bool)) {
+        if (args.length == 8 && (args[0] == null || Std.isOfType(args[0], GL10)) && (args[1] == null || Std.isOfType(args[1], String)) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int) && Std.isOfType(args[4], Bool) && (args[5] == null || Std.isOfType(args[5], OpenGLESImage)) && Std.isOfType(args[6], Int) && Std.isOfType(args[7], Bool)) {
             this.texImage2D_GL10_String_int_int_boolean_OpenGLESImage_int_boolean(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
             return null;
         }

@@ -31,7 +31,7 @@ class GraphicsAnalysisUtil {
         {
             var index : Int = jre.lang.JavaNumber.toInt(max_x);
             while (index > jre.lang.JavaNumber.toInt(min_x)) {
-            var colorInteger : Null<Int> = Std.string(bufferedImage.getRGB(index, jre.lang.JavaNumber.toInt(y)));
+            var colorInteger : Null<Int> = jre.lang.Integer.valueOf(bufferedImage.getRGB(index, jre.lang.JavaNumber.toInt(y)));
             var automaticCacheInterface : AutomaticCacheInterface = ColorCacheFactory.getInstance();
             var colorCacheable : ColorCacheable = (cast automaticCacheInterface.get(colorInteger) : ColorCacheable);
             var color : Color = colorCacheable.getColor();

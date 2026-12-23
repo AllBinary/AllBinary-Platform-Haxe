@@ -57,7 +57,7 @@ class OrderHistory extends Order implements OrderHistoryInterface {
             super(basketInterface);
             this._newOrderHistory0(basketInterface);
         }
-        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "BasketInterface" : Std.isOfType(args[0], BasketInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "OrderHistory" : Std.isOfType(args[1], OrderHistory))) {
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "BasketInterface" : (args[0] == null || Std.isOfType(args[0], BasketInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "OrderHistory" : (args[1] == null || Std.isOfType(args[1], OrderHistory)))) {
             final basketInterface : BasketInterface = args[0];
             final orderHistory : OrderHistory = args[1];
             super(orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod());

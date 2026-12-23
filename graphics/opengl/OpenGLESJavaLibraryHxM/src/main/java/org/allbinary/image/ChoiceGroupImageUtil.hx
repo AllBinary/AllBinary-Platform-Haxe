@@ -70,7 +70,7 @@ class ChoiceGroupImageUtil {
     }
 
     public function update(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], GL)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], GL))) {
             this.update_GL(args[0]);
             return null;
         }

@@ -26,7 +26,7 @@ class TimeLastModifiedView implements DomNodeInterface {
     private var timeLastModified : TimeLastModified = null;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(TimeLastModifiedView);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeLastModified" : Std.isOfType(args[0], TimeLastModified))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeLastModified" : (args[0] == null || Std.isOfType(args[0], TimeLastModified)))) {
             final timeLastModified : TimeLastModified = args[0];
             this._newTimeLastModifiedView0(timeLastModified);
         }

@@ -46,7 +46,7 @@ class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase 
         if (pathFindingNodeCostInfo == null) {
             pathFindingNodeCostInfo = new PathFindingNodeCostInfo(costFromStart, costToEnd);
             pathFindingNodeCostInfo.setCalculatedTotalCost();
-            this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo;
+            { var jta_N66298 = this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()]; var jti_N66298 : Int = goingToGeographicMapCellPosition.getId(); jta_N66298[jti_N66298] = pathFindingNodeCostInfo; };
         } else {
             pathFindingNodeCostInfo.setCostFromStart(costFromStart);
             pathFindingNodeCostInfo.setCostToEnd(costToEnd);

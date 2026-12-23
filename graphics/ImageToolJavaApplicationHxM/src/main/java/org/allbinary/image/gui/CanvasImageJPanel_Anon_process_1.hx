@@ -54,10 +54,10 @@ import org.allbinary.string.CommonStrings;
         try {
             final canvasTrimUtil : CanvasTrimUtil = CanvasTrimUtil.getInstance();
             final canvasExpandUtil : CanvasExpandUtil = CanvasExpandUtil.getInstance();
-            final leftReduction : Int = Std.string(jouter.widthReductionTextField1.getText());
-            final topReduction : Int = Std.string(jouter.heightReductionTextField1.getText());
-            final widthReduction : Int = Std.string(jouter.widthReductionTextField.getText());
-            final heightReduction : Int = Std.string(jouter.heightReductionTextField.getText());
+            final leftReduction : Int = jre.lang.Integer.valueOf(jouter.widthReductionTextField1.getText());
+            final topReduction : Int = jre.lang.Integer.valueOf(jouter.heightReductionTextField1.getText());
+            final widthReduction : Int = jre.lang.Integer.valueOf(jouter.widthReductionTextField.getText());
+            final heightReduction : Int = jre.lang.Integer.valueOf(jouter.heightReductionTextField.getText());
             if (leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0) {
                 canvasTrimUtil.process(jouter.getImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, jouter);
             } else {

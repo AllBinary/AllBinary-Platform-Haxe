@@ -78,8 +78,8 @@ class AllBinarySpriteRotationAnimationFactory extends BaseImageAnimationFactory 
 
     private function initWH(dx : Int, dy : Int) : Void {
         this.init(dx, dy);
-        this.animationFactoryInitializationVisitor.dx += jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(-this.animationFactoryInitializationVisitor.width, 5));
-        this.animationFactoryInitializationVisitor.dy += jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(-this.animationFactoryInitializationVisitor.height, 5));
+        jre.lang.JavaField.op(this.animationFactoryInitializationVisitor.dx += jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(-this.animationFactoryInitializationVisitor.width, 5)));
+        jre.lang.JavaField.op(this.animationFactoryInitializationVisitor.dy += jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide(-this.animationFactoryInitializationVisitor.height, 5)));
     }
 
     // throws Exception

@@ -57,12 +57,12 @@ class DownloadableItemView implements DomNodeInterface {
         var hourDelta : Int = calendar.get(Calendar.HOUR);
         var minuteDelta : Int = calendar.get(Calendar.MINUTE);
         var secondDelta : Int = calendar.get(Calendar.SECOND);
-        hashMap.put(DownloadItemData.VALID_TIME_YEARS, Std.string(yearDelta - year));
-        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, Std.string(monthDelta - month));
-        hashMap.put(DownloadItemData.VALID_TIME_DAYS, Std.string(dayDelta - day));
-        hashMap.put(DownloadItemData.VALID_TIME_HOURS, Std.string(hourDelta - hour));
-        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, Std.string(minuteDelta - minute));
-        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, Std.string(secondDelta - second));
+        hashMap.put(DownloadItemData.VALID_TIME_YEARS, (yearDelta - year));
+        hashMap.put(DownloadItemData.VALID_TIME_MONTHS, (monthDelta - month));
+        hashMap.put(DownloadItemData.VALID_TIME_DAYS, (dayDelta - day));
+        hashMap.put(DownloadItemData.VALID_TIME_HOURS, (hourDelta - hour));
+        hashMap.put(DownloadItemData.VALID_TIME_MINUTES, (minuteDelta - minute));
+        hashMap.put(DownloadItemData.VALID_TIME_SECONDS, (secondDelta - second));
         var keySet : Set<Dynamic> = hashMap.keySet();
         var node : Node = document.createElement(DownloadItemData.NAME);
         var stringUtil : StringUtil = StringUtil.getInstance();

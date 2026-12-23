@@ -56,11 +56,11 @@ class CategoryEntity extends AbSqlBean implements CategoryEntityInterface {
     }
 
     public override function insert(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Category)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Category))) {
             this.insert_Category(args[0]);
             return null;
         }
-        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicArrayList))) {
             this.insert_BasicArrayList(args[0]);
             return null;
         }

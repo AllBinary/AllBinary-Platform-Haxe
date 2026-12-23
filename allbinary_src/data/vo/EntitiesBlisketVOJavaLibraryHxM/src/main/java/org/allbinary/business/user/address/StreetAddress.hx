@@ -47,15 +47,15 @@ class StreetAddress {
         if (args.length == 0) {
             this._newStreetAddress0();
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : (args[0] == null || Std.isOfType(args[0], Node)))) {
             final node : Node = args[0];
             this._newStreetAddress1(node);
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "StreetAddress" : Std.isOfType(args[0], StreetAddress))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "StreetAddress" : (args[0] == null || Std.isOfType(args[0], StreetAddress)))) {
             final streetAddress : StreetAddress = args[0];
             this._newStreetAddress2(streetAddress);
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest)))) {
             final request : HttpServletRequest = args[0];
             this._newStreetAddress3(request);
         }

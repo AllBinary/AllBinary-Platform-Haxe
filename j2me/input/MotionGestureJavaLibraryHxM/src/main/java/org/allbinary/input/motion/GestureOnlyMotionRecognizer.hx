@@ -53,7 +53,7 @@ class GestureOnlyMotionRecognizer extends MotionRecognizer {
     ;
     public function new() {
         super();
-        this.id = GestureOnlyMotionRecognizer.index++;
+        this.id = jre.lang.JavaField.op(GestureOnlyMotionRecognizer.index++);
         this.motionGestureRecognizer = new MotionGestureRecognizer(this.id);
     }
 

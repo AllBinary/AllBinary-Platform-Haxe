@@ -936,7 +936,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
         var hashtable : ABHashtable<Any, Any> = this.getLoadStateHashtable();
         if (hashtable != null && hashtable.size() > 0) {
             final levelAsString : String = (cast hashtable.get((cast GameInfo.LEVEL_NAME : Any)) : String);
-            final level : Int = jre.lang.JavaObject.intValue(Std.string(levelAsString));
+            final level : Int = jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(levelAsString));
             final gameInfo : GameInfo = this.gameLayerManager.getGameInfo();
             gameInfo.setCurrentLevel(level);
         }

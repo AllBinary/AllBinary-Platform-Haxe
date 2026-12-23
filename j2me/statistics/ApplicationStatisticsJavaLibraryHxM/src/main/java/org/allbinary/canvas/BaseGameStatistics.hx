@@ -72,9 +72,9 @@ class BaseGameStatistics {
     public final NOT : String = "Not enough Time to Calculate";
     private final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
     private final STRING_ARRAY : haxe.ds.Vector<String>;
-    private final SPACE_CHAR : Int = " ".code;
-    private final PLUS_CHAR : Int = "+".code;
-    private final X_CHAR : Int = "X".code;
+    @:jchar private final SPACE_CHAR : Int = " ".code;
+    @:jchar private final PLUS_CHAR : Int = "+".code;
+    @:jchar private final X_CHAR : Int = "X".code;
     private final CHAR_ARRAY : haxe.ds.Vector<haxe.ds.Vector<Int>> = haxe.ds.Vector.fromArrayCopy([haxe.ds.Vector.fromArrayCopy((["F".code, "r".code, "a".code, "m".code, "e".code, "s".code, "/".code, "1".code, "0".code, " ".code, "S".code, "e".code, "c".code, ":".code] : Array<Int>)), haxe.ds.Vector.fromArrayCopy((["X".code, "X".code] : Array<Int>)), haxe.ds.Vector.fromArrayCopy((["P".code, "a".code, "i".code, "n".code, "t".code, "s".code, "/".code, "1".code, "0".code, " ".code, "S".code, "e".code, "c".code, ":".code] : Array<Int>)), haxe.ds.Vector.fromArrayCopy((["X".code, "X".code] : Array<Int>))]);
     private final primitiveLongSingleton : PrimitiveLongSingleton = PrimitiveLongSingleton.getInstance();
     public function to2DCharArray() : haxe.ds.Vector<haxe.ds.Vector<Int>> {

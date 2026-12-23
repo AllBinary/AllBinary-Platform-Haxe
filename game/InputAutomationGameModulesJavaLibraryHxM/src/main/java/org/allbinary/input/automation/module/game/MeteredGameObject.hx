@@ -38,7 +38,7 @@ class MeteredGameObject implements MeteredGameObjectInterface {
         this.setSize(maxX - minX);
         for (index in 0...bufferedImage.length) {
             var nominator : Float = GraphicsAnalysisUtil.getNominator(bufferedImage[index], this.getMinX(), this.getMaxX(), this.getY());
-            this.getRatios()[index] = nominator / this.getSize();
+            { var jta_N66297 = this.getRatios(); var jti_N66297 : Int = index; jta_N66297[jti_N66297] = nominator / this.getSize(); };
         }
         if (jre.lang.JavaObject.doubleValue(this.getRatios()[bufferedImage.length - 1]) > 0.93) {
             this.setGood(true);

@@ -53,7 +53,7 @@ class AbPathData {
     }
 
     public final EXTENSION_SEP : String = CommonSeps.getInstance().PERIOD;
-    public final SEPARATORCHAR : Int = "/".code;
+    @:jchar public final SEPARATORCHAR : Int = "/".code;
     public final SEPARATOR : String = CommonSeps.getInstance().FORWARD_SLASH;
     public function new() {
     }

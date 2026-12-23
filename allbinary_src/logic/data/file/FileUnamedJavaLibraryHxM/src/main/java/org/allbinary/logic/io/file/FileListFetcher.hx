@@ -61,7 +61,7 @@ class FileListFetcher {
         if (args.length == 1) {
             return this.getFiles_String(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
             return this.getFiles_String_StringArray(args[0], args[1]);
         }
         if (args.length == 2) {
@@ -130,7 +130,7 @@ class FileListFetcher {
     }
 
     public function getTrackedFiles(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || jre.lang.JavaObject.isArray(args[1]))) {
             return this.getTrackedFiles_String_StringArray(args[0], args[1]);
         }
         if (args.length == 2) {

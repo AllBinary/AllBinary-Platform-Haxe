@@ -59,13 +59,13 @@ class SubDirectory {
     }
 
     public function search(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], FileFilter)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             return this.search_FileFilter_AbFile(args[0], args[1]);
         }
         if (args.length == 1) {
             return this.search_AbFile(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             return this.search_String_AbFile(args[0], args[1]);
         }
         if (args.length == 2) {

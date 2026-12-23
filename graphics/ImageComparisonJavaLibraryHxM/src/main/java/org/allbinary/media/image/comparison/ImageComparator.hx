@@ -38,21 +38,21 @@ class ImageComparator {
             final rgb1 : Int = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY());
             final rgb2 : Int = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY());
             final automaticCacheInterface : AutomaticCacheInterface = ColorCacheFactory.getInstance();
-            final colorInteger : Null<Int> = Std.string(rgb1);
+            final colorInteger : Null<Int> = (rgb1);
             final colorCacheable : ColorCacheable = (cast automaticCacheInterface.get(colorInteger) : ColorCacheable);
             final color : Color = colorCacheable.getColor();
-            final colorInteger2 : Null<Int> = Std.string(rgb2);
+            final colorInteger2 : Null<Int> = (rgb2);
             final colorCacheable2 : ColorCacheable = (cast automaticCacheInterface.get(colorInteger) : ColorCacheable);
             final color2 : Color = colorCacheable.getColor();
             if (this.imageComparatorConstraintsInterface.isColorAllowed(0, point, color) || this.imageComparatorConstraintsInterface.isColorAllowed(1, point, color2)) {
                 if (jre.lang.JavaMath.iabs(rgb1 - rgb2) <= imageComparisonInfo.getTolerance()) {
-                    imageComparisonInfo.pixelsThatMatch++;
+                    jre.lang.JavaField.op(imageComparisonInfo.pixelsThatMatch++);
                 } else {
                     imageComparisonInfo.add(PixelDeltaFactory.getInstance(point.getX(), point.getY(), rgb1, rgb2));
                 }
             }
         } else {
-            imageComparisonInfo.pixelsIgnored++;
+            jre.lang.JavaField.op(imageComparisonInfo.pixelsIgnored++);
         }
     }
 

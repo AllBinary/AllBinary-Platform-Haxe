@@ -59,7 +59,7 @@ class ContextConfigurationInterfaceFactory {
     }
 
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Document)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Document))) {
             return this.getInstanceFor_Document(args[0]);
         }
         if (args.length == 1) {

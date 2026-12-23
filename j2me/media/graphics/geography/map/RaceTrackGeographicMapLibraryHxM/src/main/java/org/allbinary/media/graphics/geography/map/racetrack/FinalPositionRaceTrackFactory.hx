@@ -24,7 +24,7 @@ class FinalPositionRaceTrackFactory {
 
     // synchronized
     public static function getInstance() : Int {
-        return FinalPositionRaceTrackFactory.index++;
+        return jre.lang.JavaField.op(FinalPositionRaceTrackFactory.index++);
     }
 
     // synchronized

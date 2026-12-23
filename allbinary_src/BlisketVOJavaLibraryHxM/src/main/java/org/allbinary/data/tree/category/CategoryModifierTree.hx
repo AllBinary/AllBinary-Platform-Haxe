@@ -65,7 +65,7 @@ class CategoryModifierTree extends CategoryPrivateTree implements CategoryModifi
     }
 
     public override function delete(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], CategoryInterface) && Std.isOfType(args[1], CategoryInterface)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], CategoryInterface)) && (args[1] == null || Std.isOfType(args[1], CategoryInterface))) {
             this.delete_CategoryInterface_CategoryInterface(args[0], args[1]);
             return null;
         }

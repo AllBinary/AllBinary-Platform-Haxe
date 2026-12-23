@@ -50,7 +50,7 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
             final name : String = args[1];
             this._newGenericProfileActions0(genericProfileActionsJPanel, name);
         }
-        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "GenericProfileActionsJPanel" : Std.isOfType(args[0], GenericProfileActionsJPanel)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : Std.isOfType(args[2], String))) {
+        else if (args.length == 3 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "GenericProfileActionsJPanel" : (args[0] == null || Std.isOfType(args[0], GenericProfileActionsJPanel))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : (args[1] == null || Std.isOfType(args[1], AbPath))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "String" : (args[2] == null || Std.isOfType(args[2], String)))) {
             final genericProfileActionsJPanel : GenericProfileActionsJPanel = args[0];
             final abPath : AbPath = args[1];
             final name : String = args[2];

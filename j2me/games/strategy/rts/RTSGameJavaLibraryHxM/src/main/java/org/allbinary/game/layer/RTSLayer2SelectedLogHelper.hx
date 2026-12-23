@@ -87,7 +87,7 @@ class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
     }
 
     public override function buildingLeft(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], PathFindingLayerInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], PathFindingLayerInterface))) {
             this.buildingLeft_PathFindingLayerInterface(args[0]);
             return null;
         }
@@ -99,7 +99,7 @@ class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
     }
 
     public override function buildingRight(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], PathFindingLayerInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], PathFindingLayerInterface))) {
             this.buildingRight_PathFindingLayerInterface(args[0]);
             return null;
         }

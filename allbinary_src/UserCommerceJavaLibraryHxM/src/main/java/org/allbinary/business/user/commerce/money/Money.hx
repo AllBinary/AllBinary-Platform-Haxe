@@ -26,14 +26,14 @@ class Money {
     private var DEFAULT_CURRENCY : String = "USD";
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(Money);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Money" : Std.isOfType(args[0], Money))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Money" : (args[0] == null || Std.isOfType(args[0], Money)))) {
             final money : Money = args[0];
             this._newMoney0(money);
         }
         else if (args.length == 0) {
             this._newMoney1();
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String)))) {
             final usDollarStr : String = args[0];
             this._newMoney2(usDollarStr);
         }
@@ -70,7 +70,7 @@ class Money {
     }
 
     public function add(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Money)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Money))) {
             this.add_Money(args[0]);
             return null;
         }
@@ -94,7 +94,7 @@ class Money {
     }
 
     public function multiply(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Float)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Float))) {
             this.multiply_Float(args[0]);
             return null;
         }

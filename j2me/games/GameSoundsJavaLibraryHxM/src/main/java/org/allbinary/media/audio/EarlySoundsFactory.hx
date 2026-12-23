@@ -49,8 +49,8 @@ class EarlySoundsFactory extends BaseSoundsFactory {
     public override function getSoundInterfaceArray() : haxe.ds.Vector<Sound> {
         var soundInterfaceArray : haxe.ds.Vector<Sound> = haxe.ds.Vector.fromArrayCopy([for (index in 0...2) null]);
         var index : Int = 0;
-        soundInterfaceArray[index++] = SelectSound.getInstance();
-        soundInterfaceArray[index++] = ErrorSound.getInstance();
+        { var jta_N65734 = soundInterfaceArray; var jti_N65734 : Int = index++; jta_N65734[jti_N65734] = SelectSound.getInstance(); };
+        { var jta_N65784 = soundInterfaceArray; var jti_N65784 : Int = index++; jta_N65784[jti_N65784] = ErrorSound.getInstance(); };
         return soundInterfaceArray;
     }
 

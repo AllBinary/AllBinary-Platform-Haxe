@@ -20,7 +20,7 @@ class AllMotionRecognizer {
     private final id : Int;
     private static var index : Int = 0;
     public function new() {
-        this.id = AllMotionRecognizer.index++;
+        this.id = jre.lang.JavaField.op(AllMotionRecognizer.index++);
     }
 
     // throws Exception

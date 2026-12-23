@@ -70,7 +70,7 @@ class ImageCache extends ImageCacheBase {
     }
 
     public override function get(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], String)) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
             return this.get_String_int_int(args[0], args[1], args[2]);
         }
         if (args.length == 1) {
@@ -139,7 +139,7 @@ class ImageCache extends ImageCacheBase {
     }
 
     public override function createImage(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[1], InputStream)) {
+        if (args.length == 2 && (args[1] == null || Std.isOfType(args[1], InputStream))) {
             return this.createImage_Any_InputStream(args[0], args[1]);
         }
         return super.createImage(...args);

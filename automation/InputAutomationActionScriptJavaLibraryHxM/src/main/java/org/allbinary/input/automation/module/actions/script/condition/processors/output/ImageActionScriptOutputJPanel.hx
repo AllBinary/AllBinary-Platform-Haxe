@@ -59,7 +59,7 @@ import jre.awt.Dimension;
         final size : Int = vector.size();
         for (index in 0...size) {
             var imageType : InputImageType = (cast vector.get(index) : InputImageType);
-            selectedArray[index++] = imageType.getIndex();
+            { var jta_N66705 = selectedArray; var jti_N66705 : Int = index++; jta_N66705[jti_N66705] = imageType.getIndex(); };
         }
         this.itemTypesJList.setSelectedIndices(selectedArray);
         if (this.capturedImageActionScriptOutputInterface.isSaved()) {

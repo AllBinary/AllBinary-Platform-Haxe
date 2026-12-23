@@ -96,7 +96,7 @@ class AbFileItem implements FileItem {
     }
 
     public function write(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], File)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], File))) {
             this.write_File(args[0]);
             return null;
         }

@@ -60,14 +60,14 @@ class MouseActionScriptInput extends BasicProfileActionScriptInput implements Mo
                 var childNode : Node = nodeList.item(index);
                 if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), MouseActionScriptInputData.BUTTONS) == 0) {
                     var buttons : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setButtonClicks(jre.lang.JavaObject.intValue(Std.string(buttons)));
+                    this.setButtonClicks(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(buttons)));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), MouseActionScriptInputData.MOVE) == 0) {
                     var mouseXNode : Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode.getChildNodes());
                     var mouseXString : String = DomNodeHelper.getTextNodeValue(mouseXNode);
-                    var mouseXInteger : Null<Int> = Std.string(mouseXString);
+                    var mouseXInteger : Null<Int> = jre.lang.Integer.valueOf(mouseXString);
                     var mouseYNode : Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode.getChildNodes());
                     var mouseYString : String = DomNodeHelper.getTextNodeValue(mouseYNode);
-                    var mouseYInteger : Null<Int> = Std.string(mouseYString);
+                    var mouseYInteger : Null<Int> = jre.lang.Integer.valueOf(mouseYString);
                     var newPoint : Point = new Point(jre.lang.JavaNumber.toInt(mouseXInteger), jre.lang.JavaNumber.toInt(mouseYInteger));
                     this.setPoint(newPoint);
                 } else {

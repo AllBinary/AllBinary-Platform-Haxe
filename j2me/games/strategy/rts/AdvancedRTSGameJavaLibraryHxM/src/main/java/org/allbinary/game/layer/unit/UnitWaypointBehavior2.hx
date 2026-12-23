@@ -191,7 +191,7 @@ import org.allbinary.time.TimeDelayHelper;
     }
 
     public override function setTarget(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], AdvancedRTSGameLayer) && Std.isOfType(args[1], Int)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AdvancedRTSGameLayer)) && Std.isOfType(args[1], Int)) {
             this.setTarget_AdvancedRTSGameLayer_int(args[0], args[1]);
             return null;
         }

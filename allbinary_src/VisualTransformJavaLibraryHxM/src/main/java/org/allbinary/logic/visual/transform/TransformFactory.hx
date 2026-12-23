@@ -70,7 +70,7 @@ class TransformFactory {
 
     public final commonStrings : CommonStrings = CommonStrings.getInstance();
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], String) && Std.isOfType(args[2], TransformInfoInterface)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], TransformInfoInterface))) {
             return this.getInstanceFor_AbeClientInformationInterface_String_TransformInfoInterface(args[0], args[1], args[2]);
         }
         if (args.length == 3) {

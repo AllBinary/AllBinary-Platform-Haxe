@@ -125,7 +125,7 @@ class StoreFront implements StoreFrontInterface {
         this.lastModified = this.stringUtil.EMPTY_STRING;
             this._newStoreFront0();
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest)))) {
             final request : HttpServletRequest = args[0];
         this.name = this.stringUtil.EMPTY_STRING;
         this.basketName = this.stringUtil.EMPTY_STRING;

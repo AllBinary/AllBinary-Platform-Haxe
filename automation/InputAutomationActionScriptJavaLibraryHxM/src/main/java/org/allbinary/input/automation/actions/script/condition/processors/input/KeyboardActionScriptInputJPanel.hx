@@ -110,7 +110,7 @@ import jre.awt.Dimension;
     private function update() : Void {
         this.updateInputType();
         this.updateKeys();
-        this.keyActionScriptInputInterface.setTime(jre.lang.JavaObject.intValue(Std.string(this.timeJTextField.getText())));
+        this.keyActionScriptInputInterface.setTime(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.timeJTextField.getText())));
         this.keyActionScriptInputInterface.log();
     }
 

@@ -79,7 +79,7 @@ class ImageAnalysis {
         var blueTotal : haxe.Int64 = 0;
         for (indexY in 0...bufferedImage.getHeight()) {
             for (indexX in 0...bufferedImage.getWidth()) {
-                var keyInteger : Null<Int> = Std.string(bufferedImage.getRGB(indexX, indexY));
+                var keyInteger : Null<Int> = jre.lang.Integer.valueOf(bufferedImage.getRGB(indexX, indexY));
                 var colorCacheable : ColorCacheable = (cast ColorCacheFactory.getInstance().get(keyInteger) : ColorCacheable);
                 var color : Color = colorCacheable.getColor();
                 ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface, color);

@@ -53,9 +53,9 @@ class Life implements LifeInterface {
     public static final NO_LIFE : Life = Life.createLife()
     #end
     ;
-    private var lives : Int;
-    private var startLives : Int;
-    private var maxlives : Int;
+    @:jshort private var lives : Int;
+    @:jshort private var startLives : Int;
+    @:jshort private var maxlives : Int;
     public function new(lives : Int, maxlives : Int) {
         this.maxlives = maxlives;
         if (lives > this.maxlives) {

@@ -28,7 +28,7 @@ class VisitorFileFilter implements FileFilter {
     }
 
     public function accept(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], File)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], File))) {
             return this.accept_File(args[0]);
         }
         if (args.length == 1) {

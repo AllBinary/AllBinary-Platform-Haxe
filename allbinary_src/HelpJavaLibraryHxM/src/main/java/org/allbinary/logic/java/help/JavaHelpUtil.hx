@@ -70,7 +70,7 @@ class JavaHelpUtil {
     }
 
     public function getHelpSet(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], String)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], String))) {
             return this.getHelpSet_String(args[0]);
         }
         if (args.length == 1) {

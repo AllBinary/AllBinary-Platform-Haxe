@@ -27,7 +27,7 @@ class FtpConfigurationView implements DomNodeInterface {
     private var ftpConfigurationInterface : FtpConfigurationInterface = null;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(FtpConfigurationView);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : Std.isOfType(args[0], Node))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "Node" : (args[0] == null || Std.isOfType(args[0], Node)))) {
             final node : Node = args[0];
             this._newFtpConfigurationView0(node);
         }

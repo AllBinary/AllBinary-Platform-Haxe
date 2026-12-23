@@ -352,7 +352,7 @@ import jre.awt.event.WindowEvent;
     }
 
     public function onAdd(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], InputAutomationRobotChangeEvent)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], InputAutomationRobotChangeEvent))) {
             this.onAdd_InputAutomationRobotChangeEvent(args[0]);
             return null;
         }
@@ -373,7 +373,7 @@ import jre.awt.event.WindowEvent;
     }
 
     public function onRemove(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], InputAutomationRobotChangeEvent)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], InputAutomationRobotChangeEvent))) {
             this.onRemove_InputAutomationRobotChangeEvent(args[0]);
             return null;
         }

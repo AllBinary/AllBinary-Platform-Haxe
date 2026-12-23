@@ -93,7 +93,7 @@ class AllBinaryMediaManager {
 
     // throws Exception
     public static function createPlayer(resource : String) : Player {
-        AllBinaryMediaManager.mostUsedTotal++;
+        jre.lang.JavaField.op(AllBinaryMediaManager.mostUsedTotal++);
         final logUtil : LogUtil = LogUtil.getInstance();
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             try {

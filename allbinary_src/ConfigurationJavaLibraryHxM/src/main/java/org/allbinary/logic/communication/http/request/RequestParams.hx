@@ -38,7 +38,7 @@ class RequestParams {
         if (args.length == 0) {
             this._newRequestParams0();
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest)))) {
             final request : HttpServletRequest = args[0];
             this._newRequestParams1(request);
         }

@@ -20,7 +20,7 @@ package org.allbinary.math;
 //import jsinterop.annotations.JsConstructor;
 
 class Angle {
-    private var value : Int;
+    @:jshort private var value : Int;
     public function new(angle : Int) {
         this.value = angle;
     }

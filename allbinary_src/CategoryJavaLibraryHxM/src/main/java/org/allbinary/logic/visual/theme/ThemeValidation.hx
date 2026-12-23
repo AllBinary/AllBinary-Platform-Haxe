@@ -68,7 +68,7 @@ class ThemeValidation implements ThemeInterface implements ValidationInterface i
             final categoryThemePath : String = args[2];
             this._newThemeValidation0(transformInfoInterface, cssStyleValidation, categoryThemePath);
         }
-        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : Std.isOfType(args[1], HashMap))) {
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "HashMap" : (args[1] == null || Std.isOfType(args[1], HashMap)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final hashMap : HashMap<Dynamic, Dynamic> = args[1];
             this._newThemeValidation1(transformInfoInterface, hashMap);

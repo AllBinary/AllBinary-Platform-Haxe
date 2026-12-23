@@ -48,7 +48,7 @@ class InterfaceUtil {
     }
 
     public static function isImplemented(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], Class)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], Class))) {
             return InterfaceUtil.isImplemented_Class_Any(args[0], args[1]);
         }
         if (args.length == 2) {

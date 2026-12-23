@@ -42,7 +42,7 @@ class StoreThemeCategory extends Category implements StoreThemeCategoryInterface
             super(categoryPropertiesFactoryInterface, level);
             this._newStoreThemeCategory0(transformInfoInterface, categoryPropertiesFactoryInterface, level);
         }
-        else if (args.length == 4 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "CategoryInterface" : Std.isOfType(args[1], CategoryInterface)) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "CategoryInterface" : Std.isOfType(args[2], CategoryInterface)) && (jdeclared != null && jdeclared[3] != null ? jdeclared[3] == "CategoryPropertiesFactoryInterface" : Std.isOfType(args[3], CategoryPropertiesFactoryInterface))) {
+        else if (args.length == 4 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "CategoryInterface" : (args[1] == null || Std.isOfType(args[1], CategoryInterface))) && (jdeclared != null && jdeclared[2] != null ? jdeclared[2] == "CategoryInterface" : (args[2] == null || Std.isOfType(args[2], CategoryInterface))) && (jdeclared != null && jdeclared[3] != null ? jdeclared[3] == "CategoryPropertiesFactoryInterface" : (args[3] == null || Std.isOfType(args[3], CategoryPropertiesFactoryInterface)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final rootCategoryInterface : CategoryInterface = args[1];
             final parentCategoryInterface : CategoryInterface = args[2];

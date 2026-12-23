@@ -33,8 +33,8 @@ class Basket implements BasketInterface implements Serializable {
     public function addItem(id : String, num : String) : Void {
         if (this.items.containsKey(id)) {
             var oldNumStr : String = (cast this.items.get(id) : String);
-            var oldNumInt : Null<Int> = Std.string(oldNumStr);
-            var numInt : Null<Int> = Std.string(num);
+            var oldNumInt : Null<Int> = jre.lang.Integer.valueOf(oldNumStr);
+            var numInt : Null<Int> = jre.lang.Integer.valueOf(num);
             var newNumInt : Null<Int> = jre.lang.JavaNumber.toInt(oldNumInt) + jre.lang.JavaNumber.toInt(numInt);
             this.items.put(id, Std.string(newNumInt));
         } else {
@@ -47,7 +47,7 @@ class Basket implements BasketInterface implements Serializable {
     }
 
     public function adjustItem(id : String, num : String) : Void {
-        if (jre.lang.JavaObject.intValue(Std.string(num)) > 0) {
+        if (jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(num)) > 0) {
             this.items.put(id, num);
         } else {
             this.items.remove(id);
@@ -88,7 +88,7 @@ class Basket implements BasketInterface implements Serializable {
 
     public function getNumberOf(product : String) : Null<Int> {
         var numStr : String = (cast this.items.get(product) : String);
-        return Std.string(numStr);
+        return jre.lang.Integer.valueOf(numStr);
     }
 
     // throws MoneyException

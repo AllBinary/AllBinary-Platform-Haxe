@@ -25,7 +25,7 @@ import org.allbinary.math.AngleFactory;
 import org.allbinary.math.AngleInfo;
 
 class AllBinaryHTMLImageRotationAnimationFactory extends BaseImageAnimationFactory {
-    public final angleIncrement : Int;
+    @:jshort public final angleIncrement : Int;
     // throws Exception
     public static function createFactoryADXY(image : Image, width : Int, height : Int, dx : Int, dy : Int, angleIncrement : Int, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryHTMLImageRotationAnimationFactory {
         final htmlImageRotationAnimationFactory : AllBinaryHTMLImageRotationAnimationFactory = new AllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory);

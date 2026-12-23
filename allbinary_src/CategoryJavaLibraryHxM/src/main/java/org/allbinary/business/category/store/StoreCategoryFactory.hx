@@ -46,7 +46,7 @@ class StoreCategoryFactory extends CategoryAbstractFactory implements CategoryFa
         if (args.length == 0) {
             return this.getRootInstance_();
         }
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             return this.getRootInstance_AbPath(args[0]);
         }
         return super.getRootInstance(...args);

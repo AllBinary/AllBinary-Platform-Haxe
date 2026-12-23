@@ -23,7 +23,7 @@ class RectangleCollisionUtil {
     }
 
     public static function isCollision(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], Rectangle) && Std.isOfType(args[1], GPoint)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], Rectangle)) && (args[1] == null || Std.isOfType(args[1], GPoint))) {
             return RectangleCollisionUtil.isCollision_Rectangle_GPoint(args[0], args[1]);
         }
         if (args.length == 2) {

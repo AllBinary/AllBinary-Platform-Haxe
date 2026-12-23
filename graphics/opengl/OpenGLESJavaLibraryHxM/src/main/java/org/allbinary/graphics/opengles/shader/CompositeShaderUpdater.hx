@@ -75,7 +75,7 @@ class CompositeShaderUpdater extends ShaderUpdater {
     }
 
     public override function onSurfaceCreated(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], GL10) && Std.isOfType(args[1], EGLConfig) && Std.isOfType(args[2], Int)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], GL10)) && (args[1] == null || Std.isOfType(args[1], EGLConfig)) && Std.isOfType(args[2], Int)) {
             this.onSurfaceCreated_GL10_EGLConfig_int(args[0], args[1], args[2]);
             return null;
         }

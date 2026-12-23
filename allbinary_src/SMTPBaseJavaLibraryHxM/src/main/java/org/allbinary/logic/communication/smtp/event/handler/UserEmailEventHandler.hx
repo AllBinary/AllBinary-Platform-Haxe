@@ -40,7 +40,7 @@ class UserEmailEventHandler {
     }
 
     public function addListener(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicArrayList))) {
             this.addListener_BasicArrayList(args[0]);
             return null;
         }

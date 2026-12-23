@@ -50,7 +50,7 @@ class FilePathData {
         return FilePathData.instance;
     }
 
-    public final SEPARATORCHAR : Int = "\\".code;
+    @:jchar public final SEPARATORCHAR : Int = "\\".code;
     public var PATH_START : String = "\\\\";
     public function new() {
     }

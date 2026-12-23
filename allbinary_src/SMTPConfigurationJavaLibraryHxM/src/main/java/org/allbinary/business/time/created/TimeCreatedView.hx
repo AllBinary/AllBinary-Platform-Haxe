@@ -26,7 +26,7 @@ class TimeCreatedView implements DomNodeInterface {
     private var timeCreated : TimeCreated = null;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(TimeCreatedView);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeCreated" : Std.isOfType(args[0], TimeCreated))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TimeCreated" : (args[0] == null || Std.isOfType(args[0], TimeCreated)))) {
             final timeCreated : TimeCreated = args[0];
             this._newTimeCreatedView0(timeCreated);
         }

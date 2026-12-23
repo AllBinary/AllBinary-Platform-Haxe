@@ -74,8 +74,8 @@ import jre.awt.event.WindowEvent;
 
     private function jButton1ActionPerformed(evt : ActionEvent) : Void {
         try {
-            this.hashMap.put(Std.string(0), Std.string(this.angleIncrementJTextField.getText()));
-            this.hashMap.put(Std.string(1), Std.string(this.totalRotationJTextField.getText()));
+            this.hashMap.put((0), jre.lang.Integer.valueOf(this.angleIncrementJTextField.getText()));
+            this.hashMap.put((1), jre.lang.Integer.valueOf(this.totalRotationJTextField.getText()));
             ((cast this.getParent() : HashMapJDialogListenerInterface)).onHashMap(this.hashMap);
             this.setVisible(false);
         } catch (e : haxe.Exception) {

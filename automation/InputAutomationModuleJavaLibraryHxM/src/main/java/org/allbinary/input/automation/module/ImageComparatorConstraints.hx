@@ -44,7 +44,7 @@ class ImageComparatorConstraints implements ImageComparatorConstraintsInterface 
     }
 
     public function isCollisionWithAvoidRectangles(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Rectangle)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Rectangle))) {
             return this.isCollisionWithAvoidRectangles_Rectangle(args[0]);
         }
         if (args.length == 1) {

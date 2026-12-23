@@ -54,16 +54,16 @@ class CategoryAbstractFactory implements CategoryFactoryInterface {
     }
 
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], String)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], String))) {
             return this.getInstanceFor_String(args[0]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], CategoryInterface) && Std.isOfType(args[1], CategoryInterface) && Std.isOfType(args[2], String)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], CategoryInterface)) && (args[1] == null || Std.isOfType(args[1], CategoryInterface)) && (args[2] == null || Std.isOfType(args[2], String))) {
             return this.getInstanceFor_CategoryInterface_CategoryInterface_String(args[0], args[1], args[2]);
         }
         if (args.length == 1) {
             return this.getInstanceFor_Node(args[0]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], CategoryInterface) && Std.isOfType(args[1], CategoryInterface) && Std.isOfType(args[2], Node)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], CategoryInterface)) && (args[1] == null || Std.isOfType(args[1], CategoryInterface)) && (args[2] == null || Std.isOfType(args[2], Node))) {
             return this.getInstanceFor_CategoryInterface_CategoryInterface_Node(args[0], args[1], args[2]);
         }
         if (args.length == 3) {

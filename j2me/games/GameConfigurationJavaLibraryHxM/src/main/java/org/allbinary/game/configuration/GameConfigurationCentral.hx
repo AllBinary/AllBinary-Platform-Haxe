@@ -112,7 +112,7 @@ class GameConfigurationCentral {
                 final hashtable : ABHashtable<Any, Any> = keyValuePersistance.get(0);
                 final anyType : Any = (cast this.SCALE.getName() : Any);
                 final value : String = (cast hashtable.get(anyType) : String);
-                this.SCALE.setValue(smallIntegerSingletonFactory.getAt(jre.lang.JavaObject.intValue(Std.string(value))));
+                this.SCALE.setValue(smallIntegerSingletonFactory.getAt(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(value))));
             } else {
                 this.logUtil.putF("No Game Configuration To Load", this, commonStrings.LOAD);
             }

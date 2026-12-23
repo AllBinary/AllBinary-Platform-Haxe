@@ -74,7 +74,7 @@ class HttpFileUploadUtil {
     }
 
     public static function log(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], FileItemStream)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], FileItemStream))) {
             HttpFileUploadUtil.log_FileItemStream(args[0]);
             return null;
         }

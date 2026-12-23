@@ -24,7 +24,7 @@ import org.allbinary.math.AngleFactory;
 import org.allbinary.math.AngleInfo;
 
 class ImageRotationAnimationFactory extends BaseImageAnimationFactory {
-    public final angleIncrement : Int;
+    @:jshort public final angleIncrement : Int;
     public function new(image : Image, width : Int, height : Int, dx : Int, dy : Int, angleIncrement : Int, animationBehaviorFactory : AnimationBehaviorFactory) {
         super(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
         this.angleIncrement = angleIncrement;

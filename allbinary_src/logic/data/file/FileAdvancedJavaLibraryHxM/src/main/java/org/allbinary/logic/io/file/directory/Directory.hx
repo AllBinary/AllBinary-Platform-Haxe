@@ -61,7 +61,7 @@ class Directory {
     }
 
     public function create(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             return this.create_AbPath(args[0]);
         }
         if (args.length == 1) {
@@ -75,7 +75,7 @@ class Directory {
     }
 
     public function remove(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             this.remove_AbPath(args[0]);
             return null;
         }
@@ -122,22 +122,22 @@ class Directory {
     }
 
     public function search(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], FileFilter)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             return this.search_FileFilter_AbFile(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], FileFilter) && Std.isOfType(args[1], AbFile) && Std.isOfType(args[2], Bool)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], FileFilter)) && (args[1] == null || Std.isOfType(args[1], AbFile)) && Std.isOfType(args[2], Bool)) {
             return this.search_FileFilter_AbFile_boolean(args[0], args[1], args[2]);
         }
         if (args.length == 1) {
             return this.search_AbFile(args[0]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], Bool)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AbFile)) && Std.isOfType(args[1], Bool)) {
             return this.search_AbFile_boolean(args[0], args[1]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             return this.search_String_AbFile(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], String) && Std.isOfType(args[1], AbFile) && Std.isOfType(args[2], Bool)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], AbFile)) && Std.isOfType(args[2], Bool)) {
             return this.search_String_AbFile_boolean(args[0], args[1], args[2]);
         }
         if (args.length == 2) {

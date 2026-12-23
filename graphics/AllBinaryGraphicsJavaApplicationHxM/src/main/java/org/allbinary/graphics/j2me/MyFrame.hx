@@ -425,8 +425,8 @@ import jre.awt.event.WindowEvent;
 
     // throws Exception
     public function onHashMap(hashMap : HashMap<Dynamic, Dynamic>) : Void {
-        var angleIncrementInteger : Null<Int> = (cast hashMap.get(Std.string(0)) : Null<Int>);
-        var totalRotationInteger : Null<Int> = (cast hashMap.get(Std.string(1)) : Null<Int>);
+        var angleIncrementInteger : Null<Int> = (cast hashMap.get((0)) : Null<Int>);
+        var totalRotationInteger : Null<Int> = (cast hashMap.get((1)) : Null<Int>);
         this.getSelectedWorkArea().autoRotate(jre.lang.JavaNumber.toInt(angleIncrementInteger), jre.lang.JavaNumber.toInt(totalRotationInteger));
     }
 

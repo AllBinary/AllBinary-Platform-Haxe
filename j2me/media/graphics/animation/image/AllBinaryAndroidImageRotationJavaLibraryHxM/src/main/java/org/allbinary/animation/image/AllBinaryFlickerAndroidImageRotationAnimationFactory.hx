@@ -28,7 +28,7 @@ import org.allbinary.media.ScaleProperties;
 
 class AllBinaryFlickerAndroidImageRotationAnimationFactory implements AnimationInterfaceFactoryInterface {
     private var image : Image = NullImage.NULL_IMAGE;
-    private final angleIncrement : Int;
+    @:jshort private final angleIncrement : Int;
     public final animationBehaviorFactory : AnimationBehaviorFactory;
     public function new(image : Image, width : Int, height : Int, angleIncrement : Int, animationBehaviorFactory : AnimationBehaviorFactory) {
         this.setImage(image);

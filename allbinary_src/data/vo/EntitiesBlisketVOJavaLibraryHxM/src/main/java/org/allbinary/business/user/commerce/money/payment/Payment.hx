@@ -47,7 +47,7 @@ class Payment implements PaymentInterface implements DomNodeInterface {
     private var isDefaultField : Bool = false;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(Payment);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : (args[0] == null || Std.isOfType(args[0], HashMap)))) {
             final payment : HashMap<Dynamic, Dynamic> = args[0];
             this._newPayment0(payment);
         }

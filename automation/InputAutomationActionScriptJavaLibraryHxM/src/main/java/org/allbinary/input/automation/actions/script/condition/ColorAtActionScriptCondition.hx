@@ -69,28 +69,28 @@ class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition imp
                 var childNode : Node = nodeList.item(index);
                 if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_X) == 0) {
                     var locationX : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.point.x = Std.string(locationX);
+                    this.point.x = jre.lang.Integer.valueOf(locationX);
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.LOCATION_Y) == 0) {
                     var locationY : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.point.y = Std.string(locationY);
+                    this.point.y = jre.lang.Integer.valueOf(locationY);
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_RED) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMinRed(Std.string(string));
+                    this.getColorRangeInterface().setMinRed(jre.lang.Integer.valueOf(string));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_RED) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMaxRed(Std.string(string));
+                    this.getColorRangeInterface().setMaxRed(jre.lang.Integer.valueOf(string));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_GREEN) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMinGreen(Std.string(string));
+                    this.getColorRangeInterface().setMinGreen(jre.lang.Integer.valueOf(string));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_GREEN) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMaxGreen(Std.string(string));
+                    this.getColorRangeInterface().setMaxGreen(jre.lang.Integer.valueOf(string));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MIN_BLUE) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMinBlue(Std.string(string));
+                    this.getColorRangeInterface().setMinBlue(jre.lang.Integer.valueOf(string));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), ColorAtActionScriptConditionData.MAX_BLUE) == 0) {
                     var string : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.getColorRangeInterface().setMaxBlue(Std.string(string));
+                    this.getColorRangeInterface().setMaxBlue(jre.lang.Integer.valueOf(string));
                 }
             }
         } else {
@@ -150,10 +150,10 @@ class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition imp
 
     // throws Exception
     public function shouldProcess_long(frame : haxe.Int64) : Bool {
-        var capturedBufferedImageCacheable : BufferedImageFrameCacheable = (cast ((cast CapturedBufferedImagesCacheSingleton.getInstance() : AutomaticCacheInterface)).get(Std.string(frame)) : BufferedImageFrameCacheable);
+        var capturedBufferedImageCacheable : BufferedImageFrameCacheable = (cast ((cast CapturedBufferedImagesCacheSingleton.getInstance() : AutomaticCacheInterface)).get((frame)) : BufferedImageFrameCacheable);
         var bufferedImage : BufferedImage = capturedBufferedImageCacheable.getBufferedImage();
         var automaticCacheInterface : AutomaticCacheInterface = ColorCacheFactory.getInstance();
-        var colorInteger : Null<Int> = Std.string(bufferedImage.getRGB(this.getPoint().x, this.getPoint().y));
+        var colorInteger : Null<Int> = jre.lang.Integer.valueOf(bufferedImage.getRGB(this.getPoint().x, this.getPoint().y));
         var colorCacheable : ColorCacheable = (cast automaticCacheInterface.get(colorInteger) : ColorCacheable);
         var color : Color = colorCacheable.getColor();
         if (this.colorRangeInterface.isInRange(color)) {

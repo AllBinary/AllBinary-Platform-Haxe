@@ -60,7 +60,7 @@ class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWork
                 timeHelper.setStartTimeTNT();
                 var bufferedImage : BufferedImage = this.screenScavangerRobot.getScreenAsBufferedImages()[0];
                 var frame : Null<haxe.Int64> = index;
-                ScreenCaptureImagesWorker.index++;
+                jre.lang.JavaField.op(ScreenCaptureImagesWorker.index++);
                 CapturedBufferedImagesCacheSingleton.getInstance().add(new BufferedImageFrameCacheable(bufferedImage, frame));
                 var capturedImageEvent : CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);
                 fireEvent(capturedImageEvent);

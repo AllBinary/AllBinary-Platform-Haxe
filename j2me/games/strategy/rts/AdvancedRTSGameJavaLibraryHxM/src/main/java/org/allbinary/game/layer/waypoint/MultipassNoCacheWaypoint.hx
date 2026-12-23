@@ -78,8 +78,8 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
         final customMapGenerator : CustomMapGenerator = (cast raceTrackGeographicMap.getCustomMapGenerator() : CustomMapGenerator);
         customMapGenerator.copyMapIntoCustomMap();
         final customMapArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = customMapGenerator.getCustomMapArray();
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
+        { var jta_N67470 = customMapArray[startGeographicMapCellPosition.getRow()]; var jti_N67470 : Int = startGeographicMapCellPosition.getColumn(); jta_N67470[jti_N67470] = raceTrackGeographicMapCellTypeFactory.getStartType(); };
+        { var jta_N67547 = customMapArray[endGeographicMapCellPosition.getRow()]; var jti_N67547 : Int = endGeographicMapCellPosition.getColumn(); jta_N67547[jti_N67547] = raceTrackGeographicMapCellTypeFactory.getEndType(); };
         final pathFindingInfo : PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
         return pathFindingInfo;
     }

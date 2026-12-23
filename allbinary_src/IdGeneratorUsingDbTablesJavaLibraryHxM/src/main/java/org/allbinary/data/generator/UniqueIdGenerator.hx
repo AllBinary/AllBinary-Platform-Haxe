@@ -39,7 +39,7 @@ class UniqueIdGenerator implements IdGeneratorInterface {
         try {
             var vector : BasicArrayList = new BasicArrayListD();
             vector.add(this.name);
-            vector.add(Std.string(Std.string(value)));
+            vector.add(Std.string(jre.lang.Long.valueOf(value)));
             this.idGeneratorEntity.insert(vector);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
@@ -60,7 +60,7 @@ class UniqueIdGenerator implements IdGeneratorInterface {
     public function getNext() : String {
         try {
             var idLong : Null<haxe.Int64> = this.idGeneratorEntity.get(this.name);
-            var newValue : Null<haxe.Int64> = Std.string(jre.lang.JavaNumber.toInt64(idLong) + 1);
+            var newValue : Null<haxe.Int64> = jre.lang.Long.valueOf(jre.lang.JavaNumber.toInt64(idLong) + 1);
             this.idGeneratorEntity.update(this.name, newValue);
             return Std.string(idLong);
         } catch (e : haxe.Exception) {

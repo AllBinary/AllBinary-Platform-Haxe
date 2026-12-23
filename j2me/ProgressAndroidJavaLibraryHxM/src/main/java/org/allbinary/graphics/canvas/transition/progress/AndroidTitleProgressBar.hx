@@ -40,7 +40,7 @@ import org.allbinary.string.CommonStrings;
     }
 
     public override function init(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], ProgressActivityInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], ProgressActivityInterface))) {
             this.init_ProgressActivityInterface(args[0]);
             return null;
         }

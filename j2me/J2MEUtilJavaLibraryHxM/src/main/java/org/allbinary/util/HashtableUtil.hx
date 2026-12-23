@@ -71,7 +71,7 @@ class HashtableUtil {
         var index : Int = 0;
         final enumeration : Enumeration<Dynamic> = hashtable.keys();
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
-            objectArray[index++] = this.enumerationUtil.nextElement(enumeration);
+            { var jta_N66369 = objectArray; var jti_N66369 : Int = index++; jta_N66369[jti_N66369] = this.enumerationUtil.nextElement(enumeration); };
         }
         return objectArray;
     }

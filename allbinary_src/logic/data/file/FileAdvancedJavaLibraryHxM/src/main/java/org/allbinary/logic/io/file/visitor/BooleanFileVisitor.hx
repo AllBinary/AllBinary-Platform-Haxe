@@ -30,7 +30,7 @@ class BooleanFileVisitor implements VisitorInterface {
     }
 
     public function visit(...args : Dynamic) : Dynamic {
-        if (args.length == 1) {
+        if (args.length == 1 && !((args[0] == null || Std.isOfType(args[0], AbFile)))) {
             return this.visit_Any(args[0]);
         }
         if (args.length == 1) {

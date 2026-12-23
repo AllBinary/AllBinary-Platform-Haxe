@@ -210,7 +210,7 @@ import jre.awt.event.KeyEvent;
             this.select_int(args[0]);
             return null;
         }
-        if (args.length == 1 && Std.isOfType(args[0], MutableTreeNode)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], MutableTreeNode))) {
             this.select_MutableTreeNode(args[0]);
             return null;
         }
@@ -251,7 +251,7 @@ import jre.awt.event.KeyEvent;
     }
 
     public function duplicate(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], MutableTreeNode)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], MutableTreeNode))) {
             this.duplicate_MutableTreeNode(args[0]);
             return null;
         }

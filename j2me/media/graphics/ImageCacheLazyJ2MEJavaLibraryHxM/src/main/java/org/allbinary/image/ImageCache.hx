@@ -302,7 +302,7 @@ import org.allbinary.logic.ABSystemWrapper;
     }
 
     public override function init(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], Image) && Std.isOfType(args[1], Image)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], Image)) && (args[1] == null || Std.isOfType(args[1], Image))) {
             this.init_Image_Image(args[0], args[1]);
             return null;
         }

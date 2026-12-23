@@ -59,10 +59,10 @@ class AngleFactory {
         return AngleFactory.instance;
     }
 
-    public final TOTAL_ANGLE : Int = 360;
-    public final QUARTER_TOTAL_ANGLE : Int = 90;
+    @:jshort public final TOTAL_ANGLE : Int = 360;
+    @:jshort public final QUARTER_TOTAL_ANGLE : Int = 90;
     private final angleArray : haxe.ds.Vector<Angle>;
-    private final NEGATIVE_ONE : Int = -1;
+    @:jshort private final NEGATIVE_ONE : Int = -1;
     public final NOT_ANGLE : NamedAngle;
     public final DOWN : NamedAngle;
     public final UP : NamedAngle;

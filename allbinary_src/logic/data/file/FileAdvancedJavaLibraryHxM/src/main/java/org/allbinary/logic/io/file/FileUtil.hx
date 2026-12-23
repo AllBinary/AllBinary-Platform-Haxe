@@ -82,11 +82,11 @@ class FileUtil {
     }
 
     public function write(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[1], AbFile)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], InputStream)) && (args[1] == null || Std.isOfType(args[1], AbFile))) {
             this.write_InputStream_AbFile(args[0], args[1]);
             return null;
         }
-        if (args.length == 2 && Std.isOfType(args[0], InputStream) && Std.isOfType(args[1], AbDataOutputStream)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], InputStream)) && (args[1] == null || Std.isOfType(args[1], AbDataOutputStream))) {
             this.write_InputStream_AbDataOutputStream(args[0], args[1]);
             return null;
         }
@@ -142,7 +142,7 @@ class FileUtil {
     }
 
     public function copy(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], AbFileInputStream) && Std.isOfType(args[1], AbDataOutputStream)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], AbFileInputStream)) && (args[1] == null || Std.isOfType(args[1], AbDataOutputStream))) {
             this.copy_AbFileInputStream_AbDataOutputStream(args[0], args[1]);
             return null;
         }
@@ -186,7 +186,7 @@ class FileUtil {
     }
 
     public function copyToCloud(...args : Dynamic) : Dynamic {
-        if (args.length == 4 && Std.isOfType(args[0], AbFile) && Std.isOfType(args[1], AbPath) && Std.isOfType(args[2], AbPath) && Std.isOfType(args[3], String)) {
+        if (args.length == 4 && (args[0] == null || Std.isOfType(args[0], AbFile)) && (args[1] == null || Std.isOfType(args[1], AbPath)) && (args[2] == null || Std.isOfType(args[2], AbPath)) && (args[3] == null || Std.isOfType(args[3], String))) {
             this.copyToCloud_AbFile_AbPath_AbPath_String(args[0], args[1], args[2], args[3]);
             return null;
         }

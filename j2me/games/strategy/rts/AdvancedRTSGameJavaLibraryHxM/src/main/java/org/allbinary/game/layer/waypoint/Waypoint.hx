@@ -96,7 +96,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
         var pathsList : BasicArrayList = this.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()];
         if (pathsList == this.basicArrayListUtil.getImmutableInstance()) {
             pathsList = this.createPaths(geographicMapCellPosition);
-            this.paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()] = pathsList;
+            { var jta_N67937 = this.paths[geographicMapCellPosition.getColumn()]; var jti_N67937 : Int = geographicMapCellPosition.getRow(); jta_N67937[jti_N67937] = pathsList; };
         }
         return pathsList;
     }
@@ -141,8 +141,8 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
         final customMapGenerator : CustomMapGenerator = (cast raceTrackGeographicMap.getCustomMapGenerator() : CustomMapGenerator);
         customMapGenerator.copyMapIntoCustomMap();
         final customMapArray : haxe.ds.Vector<haxe.ds.Vector<Int>> = customMapGenerator.getCustomMapArray();
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
+        { var jta_N69152 = customMapArray[startGeographicMapCellPosition.getRow()]; var jti_N69152 : Int = startGeographicMapCellPosition.getColumn(); jta_N69152[jti_N69152] = raceTrackGeographicMapCellTypeFactory.getStartType(); };
+        { var jta_N69229 = customMapArray[endGeographicMapCellPosition.getRow()]; var jti_N69229 : Int = endGeographicMapCellPosition.getColumn(); jta_N69229[jti_N69229] = raceTrackGeographicMapCellTypeFactory.getEndType(); };
         final pathFindingInfo : PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
         final list : BasicArrayList = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
         if (list.size() < 1) {

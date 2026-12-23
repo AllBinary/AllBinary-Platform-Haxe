@@ -97,7 +97,7 @@ class LoadGameForm extends CommandForm {
     public function getSelectedText() : Int {
         if (this.areChoices) {
             final choiceGroup : ChoiceGroup = (cast this.get(0) : ChoiceGroup);
-            final value : Int = jre.lang.JavaObject.intValue(Std.string(choiceGroup.getString(choiceGroup.getSelectedIndex())));
+            final value : Int = jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(choiceGroup.getString(choiceGroup.getSelectedIndex())));
             return value;
         } else {
             return -1;

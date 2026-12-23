@@ -47,7 +47,7 @@ class RootCategoryPropertiesAbstract implements RootCategoryPropertiesInterface 
     }
 
     public function setRootFilePath(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             this.setRootFilePath_AbPath(args[0]);
             return null;
         }

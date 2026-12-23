@@ -60,7 +60,7 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
         final timeNode : Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes());
         if (timeNode != null) {
             final delayString : String = DomNodeHelper.getTextNodeValue(timeNode);
-            this.setTime(jre.lang.JavaObject.intValue(Std.string(delayString)));
+            this.setTime(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(delayString)));
         } else {
             this.setTime(0);
         }

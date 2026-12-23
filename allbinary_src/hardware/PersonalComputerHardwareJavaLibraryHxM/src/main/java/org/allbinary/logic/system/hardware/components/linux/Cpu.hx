@@ -181,7 +181,7 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
     }
 
     public function compareTo(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], CpuInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], CpuInterface))) {
             return this.compareTo_CpuInterface(args[0]);
         }
         if (args.length == 1) {

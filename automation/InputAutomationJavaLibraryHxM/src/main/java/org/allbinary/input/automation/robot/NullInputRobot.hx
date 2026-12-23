@@ -54,11 +54,11 @@ class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
     }
 
     public override function mouseMove(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], Int)) && (args[1] == null || Std.isOfType(args[1], Int))) {
             this.mouseMove_Integer_Integer(args[0], args[1]);
             return null;
         }
-        if (args.length == 1 && Std.isOfType(args[0], Point)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Point))) {
             this.mouseMove_Point(args[0]);
             return null;
         }
@@ -117,11 +117,11 @@ class NullInputRobot extends AbstractInputRobot implements InputRobotInterface {
     }
 
     public override function mouseMoveToTarget(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Rectangle)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Rectangle))) {
             this.mouseMoveToTarget_Rectangle(args[0]);
             return null;
         }
-        if (args.length == 3 && Std.isOfType(args[0], Rectangle) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], Int)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], Rectangle)) && (args[1] == null || Std.isOfType(args[1], Int)) && (args[2] == null || Std.isOfType(args[2], Int))) {
             this.mouseMoveToTarget_Rectangle_Integer_Integer(args[0], args[1], args[2]);
             return null;
         }

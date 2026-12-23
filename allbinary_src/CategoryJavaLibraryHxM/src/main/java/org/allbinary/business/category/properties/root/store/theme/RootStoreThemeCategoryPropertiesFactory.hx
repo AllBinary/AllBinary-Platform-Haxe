@@ -35,12 +35,12 @@ class RootStoreThemeCategoryPropertiesFactory implements CategoryPropertiesFacto
             final transformInfoInterface : TransformInfoInterface = args[0];
             this._newRootStoreThemeCategoryPropertiesFactory0(transformInfoInterface);
         }
-        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : Std.isOfType(args[1], AbPath))) {
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "AbPath" : (args[1] == null || Std.isOfType(args[1], AbPath)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final abPath : AbPath = args[1];
             this._newRootStoreThemeCategoryPropertiesFactory1(transformInfoInterface, abPath);
         }
-        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Node" : Std.isOfType(args[1], Node))) {
+        else if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Node" : (args[1] == null || Std.isOfType(args[1], Node)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final node : Node = args[1];
             this._newRootStoreThemeCategoryPropertiesFactory2(transformInfoInterface, node);

@@ -39,7 +39,7 @@ class MetasValidation extends Validation implements DomNodeInterface {
     private var metaValidationVector : BasicArrayList;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(MetasValidation);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String)))) {
             final storeName : String = args[0];
             super();
         this.logUtil = LogUtil.getInstance();

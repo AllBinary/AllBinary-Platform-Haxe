@@ -33,7 +33,7 @@ class MultipartRequestParams extends RequestParams {
     private var special : Bool;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(MultipartRequestParams);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : Std.isOfType(args[0], HttpServletRequest))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HttpServletRequest" : (args[0] == null || Std.isOfType(args[0], HttpServletRequest)))) {
             final request : HttpServletRequest = args[0];
             super();
         this.logUtil_MultipartRequestParams = LogUtil.getInstance();

@@ -24,13 +24,13 @@ import org.w3c.dom.Node;
 class TransformInfoDomNodeView extends TransformInfoDomNode implements DomNodeInterface {
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(TransformInfoDomNodeView);
-        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : (args[1] == null || Std.isOfType(args[1], String)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             final mapping : String = args[1];
             super(transformInfoInterface, mapping);
             this._newTransformInfoDomNodeView0(transformInfoInterface, mapping);
         }
-        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : Std.isOfType(args[0], TransformInfoInterface))) {
+        else if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "TransformInfoInterface" : (args[0] == null || Std.isOfType(args[0], TransformInfoInterface)))) {
             final transformInfoInterface : TransformInfoInterface = args[0];
             super(transformInfoInterface);
             this._newTransformInfoDomNodeView1(transformInfoInterface);

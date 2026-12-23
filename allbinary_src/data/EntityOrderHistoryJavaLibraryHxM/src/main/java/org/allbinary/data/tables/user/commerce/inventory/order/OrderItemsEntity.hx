@@ -58,11 +58,11 @@ class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
     }
 
     public override function insert(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], OrderInterface)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], OrderInterface))) {
             this.insert_String_OrderInterface(args[0], args[1]);
             return null;
         }
-        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicArrayList))) {
             this.insert_BasicArrayList(args[0]);
             return null;
         }

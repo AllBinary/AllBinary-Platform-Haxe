@@ -31,7 +31,7 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation extends ImageBaseRotationA
     private final matrix : Matrix;
     private final halfWidth : Int;
     private final halfHeight : Int;
-    private final increment : Int;
+    @:jshort private final increment : Int;
     private final originalImage : Image;
     private final twoImages : haxe.ds.Vector<Image>;
     private var imageToShow : Image;

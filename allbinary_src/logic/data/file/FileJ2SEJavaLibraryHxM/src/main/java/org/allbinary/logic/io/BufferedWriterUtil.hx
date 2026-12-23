@@ -63,7 +63,7 @@ class BufferedWriterUtil {
     private final commonLabels : CommonLabels = CommonLabels.getInstance();
     private final REMOVING_OLD : String = "Remove old for overwriting: ";
     public function overwrite(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], String)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], String))) {
             this.overwrite_String_String(args[0], args[1]);
             return null;
         }

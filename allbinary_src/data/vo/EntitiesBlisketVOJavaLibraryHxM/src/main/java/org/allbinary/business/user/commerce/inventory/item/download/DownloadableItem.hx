@@ -43,7 +43,7 @@ class DownloadableItem {
     private var retries : String;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(DownloadableItem);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String)))) {
             final id : String = args[0];
             this._newDownloadableItem0(id);
         }
@@ -65,8 +65,8 @@ class DownloadableItem {
         this.changes = EMPTY_STRING;
         this.licenseFile = EMPTY_STRING;
         this.file = EMPTY_STRING;
-        this.size = Std.string(0);
-        this.validTime = Std.string(0);
+        this.size = jre.lang.Long.valueOf(0);
+        this.validTime = jre.lang.Long.valueOf(0);
         this.retries = EMPTY_STRING;
     }
 
@@ -83,13 +83,13 @@ class DownloadableItem {
         this.file = (cast hashMap.get(DownloadItemData.FILE) : String);
         var value : String = (cast hashMap.get(DownloadItemData.SIZE) : String);
         if (!StringValidationUtil.getInstance().isEmpty(value)) {
-            this.size = Std.string(value);
+            this.size = jre.lang.Long.valueOf(value);
         } else {
             this.size = 0;
         }
         var validTime : String = (cast hashMap.get(DownloadItemData.VALID_TIME) : String);
         if (!StringValidationUtil.getInstance().isEmpty(validTime)) {
-            this.validTime = Std.string(validTime);
+            this.validTime = jre.lang.Long.valueOf(validTime);
         } else {
             var totalYears : String = (cast hashMap.get(DownloadItemData.VALID_TIME_YEARS) : String);
             var totalMonths : String = (cast hashMap.get(DownloadItemData.VALID_TIME_MONTHS) : String);

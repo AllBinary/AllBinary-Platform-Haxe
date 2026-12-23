@@ -45,10 +45,10 @@ class OpenGLBitmapFactory extends PlatformBitmapBaseFactory {
 
     public final ARGB_8888 : OpenGLBitmapConfig;
     public override function createBitmap(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && Std.isOfType(args[2], OpenGLBitmapConfig)) {
+        if (args.length == 3 && Std.isOfType(args[0], Int) && Std.isOfType(args[1], Int) && (args[2] == null || Std.isOfType(args[2], OpenGLBitmapConfig))) {
             return this.createBitmap_int_int_OpenGLBitmapConfig(args[0], args[1], args[2]);
         }
-        if (args.length == 1 && Std.isOfType(args[0], Image)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Image))) {
             return this.createBitmap_Image(args[0]);
         }
         return super.createBitmap(...args);

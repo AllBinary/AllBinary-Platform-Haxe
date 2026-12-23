@@ -67,10 +67,10 @@ class AbPathUtilOld {
     }
 
     public function getExtension(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbFilePath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbFilePath))) {
             return this.getExtension_AbFilePath(args[0]);
         }
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             return this.getExtension_AbPath(args[0]);
         }
         if (args.length == 1) {
@@ -103,10 +103,10 @@ class AbPathUtilOld {
     }
 
     public function getWithoutExtension(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], AbFilePath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbFilePath))) {
             return this.getWithoutExtension_AbFilePath(args[0]);
         }
-        if (args.length == 1 && Std.isOfType(args[0], AbPath)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], AbPath))) {
             return this.getWithoutExtension_AbPath(args[0]);
         }
         if (args.length == 1) {

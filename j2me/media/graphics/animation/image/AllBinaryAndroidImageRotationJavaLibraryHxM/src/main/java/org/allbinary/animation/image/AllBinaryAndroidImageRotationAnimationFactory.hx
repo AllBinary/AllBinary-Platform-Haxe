@@ -65,7 +65,7 @@ class AllBinaryAndroidImageRotationAnimationFactory extends BaseImageAnimationFa
         this.animationFactoryInitializationVisitor.originalDy = dy;
     }
 
-    private final angleIncrement : Int;
+    @:jshort private final angleIncrement : Int;
     private final resizeCanvasForRotation : Bool;
     public function new(image : Image, width : Int, height : Int, angleIncrement : Int, animationBehaviorFactory : AnimationBehaviorFactory, resizeCanvasForRotation : Bool) {
         super(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);

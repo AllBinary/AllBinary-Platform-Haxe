@@ -35,7 +35,7 @@ class Replace {
     private var hashMap : HashMap<Dynamic, Dynamic>;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(Replace);
-        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : Std.isOfType(args[0], String)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : Std.isOfType(args[1], String))) {
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "String" : (args[0] == null || Std.isOfType(args[0], String))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "String" : (args[1] == null || Std.isOfType(args[1], String)))) {
             final key : String = args[0];
             final value : String = args[1];
             this._newReplace0(key, value);

@@ -24,7 +24,7 @@ import org.allbinary.string.CommonSeps;
 
 class AngleInfo {
     private final angleIncrementInfo : AngleIncrementInfo;
-    private var angle : Int = 0;
+    @:jshort private var angle : Int = 0;
     public static function getInstance(angleIncrement : Int) : AngleInfo {
         return new AngleInfo(AngleIncrementInfoFactory.getInstance().getAt(angleIncrement));
     }

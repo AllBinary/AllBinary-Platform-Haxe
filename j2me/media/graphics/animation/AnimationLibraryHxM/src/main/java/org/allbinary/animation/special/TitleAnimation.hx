@@ -68,7 +68,7 @@ class TitleAnimation extends SpecialAnimation {
             this.lastFrameStartTime = currentTime;
         }
         if (this.animationInterfaceArray[0].getFrame() == 0) {
-            indexedAnimationBehavior.loopIndex++;
+            jre.lang.JavaField.op(indexedAnimationBehavior.loopIndex++);
         }
     }
 

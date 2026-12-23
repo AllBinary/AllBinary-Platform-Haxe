@@ -243,7 +243,7 @@ class BasicItem implements ItemInterface {
     public function setDownloads(value : String) : Void {
         this.downloads = value;
         if (!StringValidationUtil.getInstance().isEmpty(this.downloads)) {
-            var downloadInteger : Null<Int> = Std.string(this.downloads);
+            var downloadInteger : Null<Int> = jre.lang.Integer.valueOf(this.downloads);
             if (jre.lang.JavaNumber.toInt(downloadInteger) != 0) {
                 this.setDownloadable(true);
             }

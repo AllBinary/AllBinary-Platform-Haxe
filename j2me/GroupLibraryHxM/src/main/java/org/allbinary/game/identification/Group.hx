@@ -20,7 +20,7 @@ import org.allbinary.logic.string.StringUtil;
 
 class Group implements GroupInterface {
     private var name : String = StringUtil.getInstance().EMPTY_STRING;
-    private final teamId : Int;
+    @:jshort private final teamId : Int;
     private var string : String = StringUtil.getInstance().EMPTY_STRING;
     public function new(teamName : String, teamId : Int) {
         this.teamId = teamId;

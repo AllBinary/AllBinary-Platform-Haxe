@@ -92,16 +92,16 @@ class StoreThemeCategoryFactory implements CategoryFactoryInterface {
     }
 
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], Int)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && Std.isOfType(args[1], Int)) {
             return this.getInstanceFor_String_int(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], CategoryInterface) && Std.isOfType(args[1], CategoryInterface) && Std.isOfType(args[2], String)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], CategoryInterface)) && (args[1] == null || Std.isOfType(args[1], CategoryInterface)) && (args[2] == null || Std.isOfType(args[2], String))) {
             return this.getInstanceFor_CategoryInterface_CategoryInterface_String(args[0], args[1], args[2]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], Node) && Std.isOfType(args[1], Int)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], Node)) && Std.isOfType(args[1], Int)) {
             return this.getInstanceFor_Node_int(args[0], args[1]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], CategoryInterface) && Std.isOfType(args[1], CategoryInterface) && Std.isOfType(args[2], Node)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], CategoryInterface)) && (args[1] == null || Std.isOfType(args[1], CategoryInterface)) && (args[2] == null || Std.isOfType(args[2], Node))) {
             return this.getInstanceFor_CategoryInterface_CategoryInterface_Node(args[0], args[1], args[2]);
         }
         if (args.length == 2) {

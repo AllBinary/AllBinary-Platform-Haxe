@@ -85,7 +85,7 @@ class UserEmailEventNameData {
     // synchronized
     private function initNextId() : Void {
         this.eventNameId = UserEmailEventNameData.nextId;
-        UserEmailEventNameData.nextId++;
+        jre.lang.JavaField.op(UserEmailEventNameData.nextId++);
     }
 
     #if cpp

@@ -60,7 +60,7 @@ class AllMotionRecognizer extends MotionRecognizer {
         super();
         this.logUtil = LogUtil.getInstance();
         this.touchButtonProcessing = false;
-        this.id = AllMotionRecognizer.index++;
+        this.id = jre.lang.JavaField.op(AllMotionRecognizer.index++);
         this.motionGestureRecognizer = new MotionGestureRecognizer(this.id);
         this.touchButtonRecognizer = new TouchButtonRecognizer();
     }

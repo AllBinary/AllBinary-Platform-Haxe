@@ -49,7 +49,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     }
 
     public override function update(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], BasicArrayList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicArrayList))) {
             this.update_BasicArrayList(args[0]);
             return null;
         }

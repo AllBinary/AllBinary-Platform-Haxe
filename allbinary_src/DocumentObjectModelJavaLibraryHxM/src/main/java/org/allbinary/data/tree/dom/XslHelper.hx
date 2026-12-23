@@ -20,8 +20,8 @@ import jre.io.File;
 import jre.io.OutputStream;
 import jre.io.StringBufferInputStream;
 //import java.util.Objects;
-//import java.util.concurrent.Callable;
-//import java.util.function.Supplier;
+import jre.util.concurrent.Callable;
+import jre.util.jfunction.Supplier;
 //import javax.xml.transform.Source;
 //import javax.xml.transform.Templates;
 //import javax.xml.transform.Transformer;
@@ -48,11 +48,11 @@ import org.w3c.dom.Document;
         jstaticStarted = true;
         try {
             jvalue_GAE = named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl");
-            jvalue_JAXP = new XslHelper_Processor("JAXP", /* Otherwise - expression - MethodReferenceExpr */);
+            jvalue_JAXP = new XslHelper_Processor("JAXP", jre.lang.JavaLambda.refType(Supplier, TransformerFactory, "newInstance"));
             jvalue_JDK_XSLTC = named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl");
             jvalue_SAXON = named("SAXON", "net.sf.saxon.TransformerFactoryImpl");
             jvalue_XALAN = named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl");
-            jvalue_QUIXSLT = new XslHelper_Processor("QUIXSLT", /* Otherwise - expression - MethodReferenceExpr */);
+            jvalue_QUIXSLT = new XslHelper_Processor("QUIXSLT", jre.lang.JavaLambda.refType(Supplier, XslHelper_Processor, "newQuiXsltFactory"));
             jvalue_instance = new XslHelper();
         } catch (error : Dynamic) {
             jstaticFailure = error;
@@ -90,13 +90,13 @@ import org.w3c.dom.Document;
     }
 
     public function translate(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], StreamSource) && Std.isOfType(args[1], StreamSource) && Std.isOfType(args[2], StreamResult)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], StreamSource)) && (args[1] == null || Std.isOfType(args[1], StreamSource)) && (args[2] == null || Std.isOfType(args[2], StreamResult))) {
             return this.translate_StreamSource_StreamSource_StreamResult(args[0], args[1], args[2]);
         }
         if (args.length == 4) {
             return this.translate_URIResolver_StreamSource_StreamSource_StreamResult(args[0], args[1], args[2], args[3]);
         }
-        if (args.length == 2 && Std.isOfType(args[0], StreamSource) && Std.isOfType(args[1], Document)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], StreamSource)) && (args[1] == null || Std.isOfType(args[1], Document))) {
             return this.translate_StreamSource_Document(args[0], args[1]);
         }
         if (args.length == 2) {

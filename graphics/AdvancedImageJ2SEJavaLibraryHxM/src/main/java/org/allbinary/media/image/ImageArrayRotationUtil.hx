@@ -60,11 +60,11 @@ class ImageArrayRotationUtil {
     public function process(imageProcessorInput : ImageProcessorInput, input : String, visitor : ImageProcessedVisitor) : Void {
         var totalAngle : Null<Int> = null;
         if (input == this.commonStrings.UP) {
-            totalAngle = Std.string(-90);
+            totalAngle = (-90);
         } else if (input == this.commonStrings.DOWN) {
-            totalAngle = Std.string(90);
+            totalAngle = (90);
         } else {
-            totalAngle = Std.string(input);
+            totalAngle = jre.lang.Integer.valueOf(input);
         }
         var generatedBufferedImage : BufferedImage = null;
         final bufferedImageArray : haxe.ds.Vector<BufferedImage> = imageProcessorInput.getBufferedImageArray();

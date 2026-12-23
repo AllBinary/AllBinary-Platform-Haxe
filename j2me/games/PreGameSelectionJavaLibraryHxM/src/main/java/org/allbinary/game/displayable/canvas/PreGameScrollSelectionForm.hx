@@ -28,7 +28,7 @@ class PreGameScrollSelectionForm extends ScrollCurrentSelectionForm {
     }
 
     public override function init(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], Rectangle)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], Rectangle))) {
             this.init_Rectangle(args[0]);
             return null;
         }

@@ -50,7 +50,7 @@ class FilePathData {
         return FilePathData.instance;
     }
 
-    public final SEPARATORCHAR : Int = File.separatorChar;
+    @:jchar public final SEPARATORCHAR : Int = File.separatorChar;
     public var PATH_START : String = File.separator;
     public function new() {
         if (File.separatorChar == "\\".code) {

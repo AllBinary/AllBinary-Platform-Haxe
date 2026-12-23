@@ -185,7 +185,7 @@ class CanvasJPanel extends JPanel implements MouseListener implements MouseMotio
     private function initMyComponents() : Void {
         this.frameLabel = new CanvasTreeLabel("FrameLabel" + Std.string(CanvasJPanel.frame));
         this.canvasTreeNode = new DefaultMutableTreeNode(this.frameLabel);
-        CanvasJPanel.frame++;
+        jre.lang.JavaField.op(CanvasJPanel.frame++);
         this.workAreaJTreeJPanel.add(this.getTreeNode());
         this.graphicItemHashMap = StdUtil.getInstance().createHashMap();
         this.grid.grid = PointFactory.getInstance().createXY(0, 0);

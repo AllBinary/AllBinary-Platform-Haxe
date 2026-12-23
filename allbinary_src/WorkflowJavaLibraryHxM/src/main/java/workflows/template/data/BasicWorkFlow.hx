@@ -65,10 +65,10 @@ class BasicWorkFlow implements WorkFlowInterface {
         }
         if (jre.lang.JavaObject.booleanValue(this.validationDomNodeInterface.isValid())) {
             this.pageContext.getOut().print(this.validationDomNodeInterface.view());
-            return Std.string(TagSupport.EVAL_BODY_INCLUDE);
+            return jre.lang.Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE);
         } else {
             this.pageContext.getOut().print(this.validationDomNodeInterface.validationInfo());
-            return Std.string(TagSupport.SKIP_BODY);
+            return jre.lang.Integer.valueOf(TagSupport.SKIP_BODY);
         }
     }
 

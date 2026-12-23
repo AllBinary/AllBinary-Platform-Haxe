@@ -105,7 +105,7 @@ class LinesGraphicItem implements GraphicItemInterface {
     // throws Exception
     public function init() : Void {
         this.treeNode = new DefaultMutableTreeNode(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item);
-        LinesGraphicItem.item++;
+        jre.lang.JavaField.op(LinesGraphicItem.item++);
         this.points.init();
         this.pointTreeNodeVector = new BasicArrayListD();
         this.fulcrumPoint = PointFactory.getInstance().createXY(0, 0);
@@ -156,7 +156,7 @@ class LinesGraphicItem implements GraphicItemInterface {
     }
 
     public function addPoint(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], NodeList)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], NodeList))) {
             this.addPoint_NodeList(args[0]);
             return null;
         }

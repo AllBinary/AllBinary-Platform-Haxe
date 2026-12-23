@@ -35,7 +35,7 @@ class StoreFrontInventoryStatistics implements StoreFrontInventoryStatisticsInte
         final size : Int = itemVector.size();
         for (index in 0...size) {
             var itemInterface : ItemInterface = (cast itemVector.get(index) : ItemInterface);
-            var numberInStock : Int = jre.lang.JavaObject.intValue(Std.string(itemInterface.getNumber()));
+            var numberInStock : Int = jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(itemInterface.getNumber()));
             this.totalNumberOfItems = this.totalNumberOfItems + haxe.Int64.ofInt(numberInStock);
             var itemPriceMoney : Money = itemInterface.getPrice();
             itemPriceMoney.multiply(numberInStock);

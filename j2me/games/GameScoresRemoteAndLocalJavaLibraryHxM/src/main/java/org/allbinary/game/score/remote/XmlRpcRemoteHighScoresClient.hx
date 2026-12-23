@@ -40,7 +40,7 @@ class XmlRpcRemoteHighScoresClient extends XmlRpcAbeClient {
     }
 
     public override function get(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[1], CryptInterface)) {
+        if (args.length == 2 && (args[1] == null || Std.isOfType(args[1], CryptInterface))) {
             return this.get_Any_CryptInterface(args[0], args[1]);
         }
         return super.get(...args);

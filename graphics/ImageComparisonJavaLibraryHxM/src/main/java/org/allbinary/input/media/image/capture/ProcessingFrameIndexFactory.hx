@@ -23,7 +23,7 @@ class ProcessingFrameIndexFactory {
 
     // synchronized
     public static function next() : haxe.Int64 {
-        return ProcessingFrameIndexFactory.currentFrame++;
+        return jre.lang.JavaField.op(ProcessingFrameIndexFactory.currentFrame++);
     }
 
 }

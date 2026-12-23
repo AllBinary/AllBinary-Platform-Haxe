@@ -34,7 +34,7 @@ class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
     private final geographicMapBehavior : MultiGeographicMapBehavior;
     private final CLIFF : BasicTerrainInfo;
     public override function terrainEvent(...args : Dynamic) : Dynamic {
-        if (args.length == 7 && Std.isOfType(args[0], AllBinaryLayer) && Std.isOfType(args[1], Direction) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int) && (args[4] == null || jre.lang.JavaObject.isArray(args[4])) && (args[5] == null || jre.lang.JavaObject.isArray(args[5])) && Std.isOfType(args[6], GeographicMapCellPosition)) {
+        if (args.length == 7 && (args[0] == null || Std.isOfType(args[0], AllBinaryLayer)) && (args[1] == null || Std.isOfType(args[1], Direction)) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], Int) && (args[4] == null || jre.lang.JavaObject.isArray(args[4])) && (args[5] == null || jre.lang.JavaObject.isArray(args[5])) && (args[6] == null || Std.isOfType(args[6], GeographicMapCellPosition))) {
             this.terrainEvent_AllBinaryLayer_Direction_int_int_BasicGeographicMapArray_GeographicMapCellTypeArray_GeographicMapCellPosition(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
             return null;
         }

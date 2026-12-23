@@ -67,16 +67,16 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
                 var childNode : Node = nodeList.item(index);
                 if (jre.lang.JavaString.startsWith(childNode.getNodeName(), KeyboardActionScriptInputData.KEY)) {
                     var keyString : String = DomNodeHelper.getTextNodeValue(childNode);
-                    vector.add(Std.string(keyString));
+                    vector.add(jre.lang.Integer.valueOf(keyString));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0) {
                     var time : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setDelayBetweenKeys(jre.lang.JavaObject.intValue(Std.string(time)));
+                    this.setDelayBetweenKeys(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(time)));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.PRESS) == 0) {
                     var value : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setPress(Std.string(value));
+                    this.setPress(jre.lang.Boolean.valueOf(value));
                 } else if (jre.lang.JavaObject.compareTo(childNode.getNodeName(), KeyboardActionScriptInputData.RELEASE) == 0) {
                     var value : String = DomNodeHelper.getTextNodeValue(childNode);
-                    this.setRelease(Std.string(value));
+                    this.setRelease(jre.lang.Boolean.valueOf(value));
                 } else {
                     throw new jre.lang.JavaException("Action Script Input Unknown Node");
                 }
@@ -186,7 +186,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
                     if (endIndex != -1) {
                         var nextCharString : String = text.substring(index + 2, endIndex);
                         this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
-                        vector.add(Std.string(nextCharString.substring(index, nextCharString.length)));
+                        vector.add(jre.lang.Integer.valueOf(nextCharString.substring(index, nextCharString.length)));
                         index = index + nextCharString.length + 3;
                         continue;
                     }

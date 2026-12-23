@@ -65,7 +65,7 @@ class TransformGeneratorUtil {
     }
 
     public function generate(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], TransformInfoInterface) && Std.isOfType(args[2], TransformInfoInterface)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface)) && (args[1] == null || Std.isOfType(args[1], TransformInfoInterface)) && (args[2] == null || Std.isOfType(args[2], TransformInfoInterface))) {
             this.generate_AbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface(args[0], args[1], args[2]);
             return null;
         }

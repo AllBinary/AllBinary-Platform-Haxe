@@ -45,7 +45,7 @@ class AuthenticationRequestHelper extends TagHelper {
     private var request : HttpServletRequest;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(AuthenticationRequestHelper);
-        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : Std.isOfType(args[1], PageContext))) {
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : (args[0] == null || Std.isOfType(args[0], HashMap))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "PageContext" : (args[1] == null || Std.isOfType(args[1], PageContext)))) {
             final hashMap : HashMap<Dynamic, Dynamic> = args[0];
             final pageContext : PageContext = args[1];
             super();

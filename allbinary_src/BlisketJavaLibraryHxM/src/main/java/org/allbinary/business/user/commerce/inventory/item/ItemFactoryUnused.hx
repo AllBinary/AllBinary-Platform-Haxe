@@ -26,7 +26,7 @@ class ItemFactoryUnused {
     }
 
     public static function getInstance(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], HashMap)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], HashMap))) {
             return ItemFactoryUnused.getInstance_HashMap(args[0]);
         }
         if (args.length == 1) {

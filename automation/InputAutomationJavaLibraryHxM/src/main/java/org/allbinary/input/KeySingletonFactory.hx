@@ -64,7 +64,7 @@ class KeySingletonFactory {
     }
 
     public static function getInstance(index : Int) : Null<Int> {
-        return Std.string(index);
+        return (index);
     }
 
     public static function getArray() : haxe.ds.Vector<Null<Int>> {

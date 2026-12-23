@@ -18,7 +18,7 @@ package org.allbinary.game.combat.weapon;
 
 class SimpleWeaponProperties {
     private var damage : Int = 0;
-    private var dissipation : Int = 0;
+    @:jshort private var dissipation : Int = 0;
     private var range : Int = 0;
     public function set(simpleWeaponProperties : SimpleWeaponProperties) : Void {
         this.setDamage(simpleWeaponProperties.getDamage());

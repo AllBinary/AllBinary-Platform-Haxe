@@ -59,12 +59,12 @@ import jre.awt.Dimension;
 
     private function update() : Void {
         var colorRangeInterface : ColorRangeInterface = this.colorAtActionScriptConditionInterface.getColorRangeInterface();
-        colorRangeInterface.setMinRed(jre.lang.JavaObject.intValue(Std.string(this.getMinRedJTextField().getText())));
-        colorRangeInterface.setMaxRed(jre.lang.JavaObject.intValue(Std.string(this.getMaxRedJTextField().getText())));
-        colorRangeInterface.setMinGreen(jre.lang.JavaObject.intValue(Std.string(this.getMinGreenJTextField().getText())));
-        colorRangeInterface.setMaxGreen(jre.lang.JavaObject.intValue(Std.string(this.getMaxGreenJTextField().getText())));
-        colorRangeInterface.setMinBlue(jre.lang.JavaObject.intValue(Std.string(this.getMinBlueJTextField().getText())));
-        colorRangeInterface.setMaxBlue(jre.lang.JavaObject.intValue(Std.string(this.getMaxBlueJTextField().getText())));
+        colorRangeInterface.setMinRed(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMinRedJTextField().getText())));
+        colorRangeInterface.setMaxRed(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMaxRedJTextField().getText())));
+        colorRangeInterface.setMinGreen(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMinGreenJTextField().getText())));
+        colorRangeInterface.setMaxGreen(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMaxGreenJTextField().getText())));
+        colorRangeInterface.setMinBlue(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMinBlueJTextField().getText())));
+        colorRangeInterface.setMaxBlue(jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(this.getMaxBlueJTextField().getText())));
         var xString : String = this.getColorAtXJTextField().getText();
         if (!StringValidationUtil.getInstance().isEmpty(xString) && StringValidationUtil.getInstance().isNumber(xString)) {
             this.colorAtActionScriptConditionInterface.getPoint().x = jre.lang.Integer.parseInt(xString);

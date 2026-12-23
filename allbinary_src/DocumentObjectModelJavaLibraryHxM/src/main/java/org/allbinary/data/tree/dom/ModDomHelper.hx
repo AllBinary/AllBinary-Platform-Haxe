@@ -53,13 +53,13 @@ class ModDomHelper {
     }
 
     public static function createNameValueNodes(...args : Dynamic) : Dynamic {
-        if (args.length == 4 && Std.isOfType(args[0], Document) && Std.isOfType(args[1], String) && Std.isOfType(args[2], String) && Std.isOfType(args[3], String)) {
+        if (args.length == 4 && (args[0] == null || Std.isOfType(args[0], Document)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], String)) && (args[3] == null || Std.isOfType(args[3], String))) {
             return ModDomHelper.createNameValueNodes_Document_String_String_String(args[0], args[1], args[2], args[3]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], Document) && Std.isOfType(args[1], String) && Std.isOfType(args[2], String)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], Document)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], String))) {
             return ModDomHelper.createNameValueNodes_Document_String_String(args[0], args[1], args[2]);
         }
-        if (args.length == 3 && Std.isOfType(args[0], Document) && Std.isOfType(args[1], String) && Std.isOfType(args[2], HashMap)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], Document)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], HashMap))) {
             return ModDomHelper.createNameValueNodes_Document_String_HashMap(args[0], args[1], args[2]);
         }
         if (args.length == 3) {
@@ -86,7 +86,7 @@ class ModDomHelper {
     }
 
     public static function createNameValueIndexNodes(...args : Dynamic) : Dynamic {
-        if (args.length == 4 && Std.isOfType(args[0], Document) && Std.isOfType(args[1], String) && Std.isOfType(args[2], Int) && Std.isOfType(args[3], String)) {
+        if (args.length == 4 && (args[0] == null || Std.isOfType(args[0], Document)) && (args[1] == null || Std.isOfType(args[1], String)) && Std.isOfType(args[2], Int) && (args[3] == null || Std.isOfType(args[3], String))) {
             return ModDomHelper.createNameValueIndexNodes_Document_String_int_String(args[0], args[1], args[2], args[3]);
         }
         if (args.length == 4) {
@@ -158,7 +158,7 @@ class ModDomHelper {
     }
 
     public static function createNodeWithValueNodes(...args : Dynamic) : Dynamic {
-        if (args.length == 3 && Std.isOfType(args[0], Document) && Std.isOfType(args[1], String) && Std.isOfType(args[2], HashMap)) {
+        if (args.length == 3 && (args[0] == null || Std.isOfType(args[0], Document)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], HashMap))) {
             return ModDomHelper.createNodeWithValueNodes_Document_String_HashMap(args[0], args[1], args[2]);
         }
         if (args.length == 3) {

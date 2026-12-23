@@ -26,8 +26,8 @@ class RotationAnimationFactory implements AnimationInterfaceFactoryInterface imp
         return new RotationAnimationFactory(totalAngle, (((jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.divide(totalAngle, GameConfigurationCentral.getInstance().getGameControlFidelity())))) << 16) >> 16));
     }
 
-    private var totalAngle : Int;
-    private var angleIncrement : Int;
+    @:jshort private var totalAngle : Int;
+    @:jshort private var angleIncrement : Int;
     public function new(totalAngle : Int, angleIncrement : Int) {
         this.totalAngle = totalAngle;
         this.angleIncrement = angleIncrement;

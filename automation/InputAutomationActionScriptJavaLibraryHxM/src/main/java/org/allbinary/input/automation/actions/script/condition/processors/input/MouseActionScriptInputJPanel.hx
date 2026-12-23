@@ -91,7 +91,7 @@ import jre.awt.Dimension;
     // throws Exception
     private function update() : Void {
         this.updateInputType();
-        this.mouseActionScriptInputInterface.setTime(Std.string(this.mouseDelayJTextField.getText()));
+        this.mouseActionScriptInputInterface.setTime(jre.lang.Integer.valueOf(this.mouseDelayJTextField.getText()));
         this.logUtil.putF("Button State: " + this.mouseActionScriptInputInterface.getButtonClicks(), this, "update");
         if (this.button1JCheckBox.isSelected()) {
             if ((this.mouseActionScriptInputInterface.getButtonClicks() & InputEvent.BUTTON1_MASK) == 0) {

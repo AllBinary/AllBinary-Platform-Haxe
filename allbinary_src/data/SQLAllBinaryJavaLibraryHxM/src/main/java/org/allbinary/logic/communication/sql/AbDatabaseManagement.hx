@@ -37,7 +37,7 @@ class AbDatabaseManagement extends AbSqlBean {
     public var ADD_TABLES_RESULTS_LABEL : String = "Add Table Results: ";
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(AbDatabaseManagement);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "DatabaseConnectionInfoInterface" : Std.isOfType(args[0], DatabaseConnectionInfoInterface))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "DatabaseConnectionInfoInterface" : (args[0] == null || Std.isOfType(args[0], DatabaseConnectionInfoInterface))) && !((jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "DbConnectionInfo" : (args[0] == null || Std.isOfType(args[0], DbConnectionInfo))))) {
             final databaseConnectionInfoInterface : DatabaseConnectionInfoInterface = args[0];
             super((cast databaseConnectionInfoInterface : DbConnectionInfo));
         this.logUtil_AbDatabaseManagement = LogUtil.getInstance();

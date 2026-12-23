@@ -48,7 +48,7 @@ class TouchButtonAndroidResources extends Init {
             RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_128_by_128;
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_128_by_128;
             if (OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan()) {
-                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, Std.string(androidResources.raw.ouya_o));
+                resourceUtil.addResource(RESOURCE_STRING_ARRAY[2].HINT, jre.lang.Integer.valueOf(androidResources.raw.ouya_o));
             }
         } else {
             RESOURCE_ARRAY[0] = androidResources.raw.touch_button_64_by_64;
@@ -62,7 +62,7 @@ class TouchButtonAndroidResources extends Init {
             RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64;
         }
         for (index in 0...RESOURCE_ARRAY.length) {
-            resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, Std.string(RESOURCE_ARRAY[index]));
+            resourceUtil.addResource(RESOURCE_STRING_ARRAY[index].RESOURCE, (RESOURCE_ARRAY[index]));
         }
     }
 

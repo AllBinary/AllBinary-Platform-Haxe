@@ -79,7 +79,7 @@ class ImagePersistanceUtil {
     }
 
     public function saveWithImageIO(...args : Dynamic) : Dynamic {
-        if (args.length == 2 && Std.isOfType(args[0], String) && Std.isOfType(args[1], BufferedImage)) {
+        if (args.length == 2 && (args[0] == null || Std.isOfType(args[0], String)) && (args[1] == null || Std.isOfType(args[1], BufferedImage))) {
             this.saveWithImageIO_String_BufferedImage(args[0], args[1]);
             return null;
         }

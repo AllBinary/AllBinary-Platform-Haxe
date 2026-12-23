@@ -40,7 +40,7 @@ class DomDocumentHelper {
         if (args.length == 0) {
             return DomDocumentHelper.create_();
         }
-        if (args.length == 1 && Std.isOfType(args[0], InputStream)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], InputStream))) {
             return DomDocumentHelper.create_InputStream(args[0]);
         }
         if (args.length == 1) {

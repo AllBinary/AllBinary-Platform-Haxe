@@ -154,7 +154,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     private final layerDistanceUtil_UnitLayer : LayerDistanceUtil;
     private final angleFactory : AngleFactory;
     private final cellPositionFactory : CellPositionFactory;
-    private final maxResourceLoad : Int;
+    @:jshort private final maxResourceLoad : Int;
     private final vehicleProperties : VehicleProperties;
     public var accelerationBasicDecimal : BasicDecimal;
     public var decelerationBasicDecimal : BasicDecimal;

@@ -59,7 +59,7 @@ class WorkWaypoint extends Waypoint {
     }
 
     public override function visit(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], UnitLayer)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], UnitLayer))) {
             this.visit_UnitLayer(args[0]);
             return null;
         }

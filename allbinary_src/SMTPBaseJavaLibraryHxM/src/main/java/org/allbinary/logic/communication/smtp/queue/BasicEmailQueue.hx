@@ -67,7 +67,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
     }
 
     public override function offer(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], EmailInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], EmailInterface))) {
             return this.offer_EmailInterface(args[0]);
         }
         return super.offer(...args);
@@ -82,7 +82,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
     }
 
     public override function remove(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], EmailInterface)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], EmailInterface))) {
             this.remove_EmailInterface(args[0]);
             return null;
         }

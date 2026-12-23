@@ -20,8 +20,8 @@ import jre.io.File;
 import jre.io.OutputStream;
 import jre.io.StringBufferInputStream;
 //import java.util.Objects;
-//import java.util.concurrent.Callable;
-//import java.util.function.Supplier;
+import jre.util.concurrent.Callable;
+import jre.util.jfunction.Supplier;
 //import javax.xml.transform.Source;
 //import javax.xml.transform.Templates;
 //import javax.xml.transform.Transformer;
@@ -47,11 +47,11 @@ import org.w3c.dom.Document;
         jstaticStarted = true;
         try {
             jvalue_GAE = named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl");
-            jvalue_JAXP = new XslHelper_Processor("JAXP", /* Otherwise - expression - MethodReferenceExpr */);
+            jvalue_JAXP = new XslHelper_Processor("JAXP", jre.lang.JavaLambda.refType(Supplier, TransformerFactory, "newInstance"));
             jvalue_JDK_XSLTC = named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl");
             jvalue_SAXON = named("SAXON", "net.sf.saxon.TransformerFactoryImpl");
             jvalue_XALAN = named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl");
-            jvalue_QUIXSLT = new XslHelper_Processor("QUIXSLT", /* Otherwise - expression - MethodReferenceExpr */);
+            jvalue_QUIXSLT = new XslHelper_Processor("QUIXSLT", jre.lang.JavaLambda.refType(Supplier, XslHelper_Processor, "newQuiXsltFactory"));
         } catch (error : Dynamic) {
             jstaticFailure = error;
             throw error;
@@ -73,7 +73,7 @@ import org.w3c.dom.Document;
     private static function get_JAXP() : XslHelper_Processor { ensureJavaStaticFields(); return jvalue_JAXP; }
     public static var JAXP(get, never) : XslHelper_Processor
     #else
-    public static final JAXP : XslHelper_Processor = new XslHelper_Processor("JAXP", /* Otherwise - expression - MethodReferenceExpr */)
+    public static final JAXP : XslHelper_Processor = new XslHelper_Processor("JAXP", jre.lang.JavaLambda.refType(Supplier, TransformerFactory, "newInstance"))
     #end
     ;
     #if cpp
@@ -105,7 +105,7 @@ import org.w3c.dom.Document;
     private static function get_QUIXSLT() : XslHelper_Processor { ensureJavaStaticFields(); return jvalue_QUIXSLT; }
     public static var QUIXSLT(get, never) : XslHelper_Processor
     #else
-    public static final QUIXSLT : XslHelper_Processor = new XslHelper_Processor("QUIXSLT", /* Otherwise - expression - MethodReferenceExpr */)
+    public static final QUIXSLT : XslHelper_Processor = new XslHelper_Processor("QUIXSLT", jre.lang.JavaLambda.refType(Supplier, XslHelper_Processor, "newQuiXsltFactory"))
     #end
     ;
     private final name : String;
@@ -116,7 +116,7 @@ import org.w3c.dom.Document;
     }
 
     private static function named(name : String, factoryClass : String) : XslHelper_Processor {
-        return new XslHelper_Processor(name, /* Otherwise - expression - LambdaExpr */);
+        return new XslHelper_Processor(name, jre.lang.JavaLambda.of(Supplier, function() return loadFactory(factoryClass)));
     }
 
     private static function loadFactory(factoryClass : String) : TransformerFactory {

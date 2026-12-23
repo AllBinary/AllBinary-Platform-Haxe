@@ -45,7 +45,7 @@ class InitializerDatabase {
     private var initDb : DynamicInitDb = null;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(InitializerDatabase);
-        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : Std.isOfType(args[0], AbeClientInformationInterface)) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Map" : Std.isOfType(args[1], Map))) {
+        if (args.length == 2 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "AbeClientInformationInterface" : (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface))) && (jdeclared != null && jdeclared[1] != null ? jdeclared[1] == "Map" : (args[1] == null || Std.isOfType(args[1], Map)))) {
             final abeClientInformation : AbeClientInformationInterface = args[0];
             final map : Map<Dynamic, Dynamic> = args[1];
             this._newInitializerDatabase0(abeClientInformation, map);

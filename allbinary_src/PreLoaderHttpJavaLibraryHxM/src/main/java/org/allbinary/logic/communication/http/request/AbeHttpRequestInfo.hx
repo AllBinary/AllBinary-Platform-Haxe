@@ -37,7 +37,7 @@ class AbeHttpRequestInfo {
     private var requestedFilePath : String;
     public function new(...args : Dynamic) {
         var jdeclared = jre.lang.JavaConstructorTypes.take(AbeHttpRequestInfo);
-        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : Std.isOfType(args[0], HashMap))) {
+        if (args.length == 1 && (jdeclared != null && jdeclared[0] != null ? jdeclared[0] == "HashMap" : (args[0] == null || Std.isOfType(args[0], HashMap)))) {
             final hashMap : HashMap<Dynamic, Dynamic> = args[0];
             this._newAbeHttpRequestInfo0(hashMap);
         }

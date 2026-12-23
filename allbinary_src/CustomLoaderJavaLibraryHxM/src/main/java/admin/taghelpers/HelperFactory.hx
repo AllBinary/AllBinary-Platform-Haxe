@@ -32,7 +32,7 @@ class HelperFactory {
     }
 
     public static function getInstance(...args : Dynamic) : Dynamic {
-        if (args.length == 5 && Std.isOfType(args[0], AbeClientInformationInterface) && Std.isOfType(args[1], String) && Std.isOfType(args[2], String) && Std.isOfType(args[3], HashMap) && Std.isOfType(args[4], HttpServletRequest)) {
+        if (args.length == 5 && (args[0] == null || Std.isOfType(args[0], AbeClientInformationInterface)) && (args[1] == null || Std.isOfType(args[1], String)) && (args[2] == null || Std.isOfType(args[2], String)) && (args[3] == null || Std.isOfType(args[3], HashMap)) && (args[4] == null || Std.isOfType(args[4], HttpServletRequest))) {
             return HelperFactory.getInstance_AbeClientInformationInterface_String_String_HashMap_HttpServletRequest(args[0], args[1], args[2], args[3], args[4]);
         }
         if (args.length == 5) {

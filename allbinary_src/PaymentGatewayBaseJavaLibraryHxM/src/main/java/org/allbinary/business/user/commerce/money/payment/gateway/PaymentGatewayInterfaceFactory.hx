@@ -32,10 +32,10 @@ class PaymentGatewayInterfaceFactory implements PaymentGatewayInterfaceFactoryIn
     }
 
     public function getInstanceFor(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && Std.isOfType(args[0], HttpServletRequest)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], HttpServletRequest))) {
             return this.getInstanceFor_HttpServletRequest(args[0]);
         }
-        if (args.length == 1 && Std.isOfType(args[0], BasicPaymentType)) {
+        if (args.length == 1 && (args[0] == null || Std.isOfType(args[0], BasicPaymentType))) {
             return this.getInstanceFor_BasicPaymentType(args[0]);
         }
         if (args.length == 1) {

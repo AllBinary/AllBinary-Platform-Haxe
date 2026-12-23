@@ -34,7 +34,7 @@ class MotionEventFactory implements AllBinaryEventObjectFactoryInterface {
 
     public function getInstanceFor() : AllBinaryEventObject {
         final inputFactory : InputFactory = InputFactory.getInstance();
-        final input : Input = inputFactory.getInstanceById(MotionEventFactory.index++);
+        final input : Input = inputFactory.getInstanceById(jre.lang.JavaField.op(MotionEventFactory.index++));
         if (input == inputFactory.NO_INPUT) {
             return new MotionGestureEvent(this.source, this.id, (cast TouchMotionGestureFactory.getInstance().NO_MOTION : MotionGestureInput));
         } else {

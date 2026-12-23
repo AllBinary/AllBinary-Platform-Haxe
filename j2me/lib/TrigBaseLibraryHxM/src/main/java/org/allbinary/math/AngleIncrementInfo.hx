@@ -23,7 +23,7 @@ import org.allbinary.logic.string.StringMaker;
 //import jsinterop.annotations.JsConstructor;
 
 class AngleIncrementInfo {
-    private final angleIncrement : Int;
+    @:jshort private final angleIncrement : Int;
     public final DOWN_FRAME : Null<Int>;
     public final UP_FRAME : Null<Int>;
     public final LEFT_FRAME : Null<Int>;

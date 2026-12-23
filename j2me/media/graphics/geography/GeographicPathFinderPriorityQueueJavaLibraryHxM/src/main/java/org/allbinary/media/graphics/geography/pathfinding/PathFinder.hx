@@ -71,7 +71,7 @@ class PathFinder extends GeographicPathFinderBase {
     // throws Exception
     public override function searchTotalPathN(startPathFindingNodeList : BasicArrayList, endPathFindingNodeList : BasicArrayList, totalPaths : Int, multipassState : MultipassState) : BasicArrayList {
         if (multipassState.step == 0) {
-            multipassState.step++;
+            jre.lang.JavaField.op(multipassState.step++);
         } else if (multipassState.step == 1) {
             this.searchStart((cast startPathFindingNodeList.get(0) : PathFindingNode), (cast endPathFindingNodeList.get(0) : PathFindingNode), multipassState);
         } else if (multipassState.step == 2) {
@@ -185,7 +185,7 @@ class PathFinder extends GeographicPathFinderBase {
         }
         final startNode : PathFindingNodeCost = this.costArray[start.getColumn()][start.getRow()];
         this.openPriorityQueue.add(startNode);
-        multipassState.step++;
+        jre.lang.JavaField.op(multipassState.step++);
     }
 
     // throws Exception

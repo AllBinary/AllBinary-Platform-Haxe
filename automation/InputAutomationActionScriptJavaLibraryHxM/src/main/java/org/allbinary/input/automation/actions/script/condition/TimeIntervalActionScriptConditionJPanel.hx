@@ -48,7 +48,7 @@ import jre.awt.Dimension;
     }
 
     private function update() : Void {
-        this.timeIntervalActionScriptConditionInterface.getTimeDelayHelper().delay = Std.string(this.getTimeIntervalJTextField().getText());
+        this.timeIntervalActionScriptConditionInterface.getTimeDelayHelper().delay = jre.lang.Integer.valueOf(this.getTimeIntervalJTextField().getText());
         this.timeIntervalActionScriptConditionInterface.log();
     }
 
