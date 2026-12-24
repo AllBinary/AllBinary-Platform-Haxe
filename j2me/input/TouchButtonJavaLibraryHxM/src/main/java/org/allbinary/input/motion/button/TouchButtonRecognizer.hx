@@ -44,7 +44,7 @@ class TouchButtonRecognizer {
     private function processRelease(touchButtonInput : TouchButtonInput, deviceId : Int) : Void {
         this.releaseHelper.release(touchButtonInput, deviceId);
         final gameKeyEvent : GameKeyEvent = touchButtonInput.getGameKeyEvent();
-        this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
+        this.upGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
         this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
         this.currentlyPressedTouchButtonSingleton.remove(touchButtonInput);
     }
@@ -102,7 +102,7 @@ class TouchButtonRecognizer {
                     this.lastPressedTouchButtonInput = touchButtonInput;
                     this.currentlyPressedTouchButtonSingleton.add(touchButtonInput);
                     gameKeyEvent = touchButtonInput.getGameKeyEvent();
-                    this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
+                    this.downGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                     this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
                 }
                 return true;

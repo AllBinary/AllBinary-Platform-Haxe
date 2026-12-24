@@ -134,18 +134,18 @@ class SVGAsJSONSimpleLoader {
 
     // throws Exception
     private function addLine(pointVector : BasicArrayList, line : JSONObject) : Void {
-        this.addPoint(pointVector, this.readInt(line, KEY_X1), this.readInt(line, KEY_Y1));
-        this.addPoint(pointVector, this.readInt(line, KEY_X2), this.readInt(line, KEY_Y2));
+        this.addPoint(pointVector, this.readInt_JSONObject_String(line, KEY_X1), this.readInt_JSONObject_String(line, KEY_Y1));
+        this.addPoint(pointVector, this.readInt_JSONObject_String(line, KEY_X2), this.readInt_JSONObject_String(line, KEY_Y2));
         this.addSeparator(pointVector);
     }
 
     // throws Exception
     private function addCircle(pointVector : BasicArrayList, circle : JSONObject) : Void {
-        final cx : Int = this.readInt(circle, KEY_CX);
-        final cy : Int = this.readInt(circle, KEY_CY);
-        final radius : Int = this.readInt(circle, KEY_R);
+        final cx : Int = this.readInt_JSONObject_String(circle, KEY_CX);
+        final cy : Int = this.readInt_JSONObject_String(circle, KEY_CY);
+        final radius : Int = this.readInt_JSONObject_String(circle, KEY_R);
         for (index in 0...CIRCLE_SEGMENTS + 1) {
-            final angle : Float = jre.lang.JavaNumber.divide((jre.lang.JavaNumber.toFloat(Math.PI) *2.0 * index), CIRCLE_SEGMENTS);
+            final angle : Float = (jre.lang.JavaNumber.toFloat(Math.PI) *2.0 * index) / CIRCLE_SEGMENTS;
             final x : Int = jre.lang.JavaNumber.toInt(Math.round(cx + (Math.cos(angle) * radius)));
             final y : Int = jre.lang.JavaNumber.toInt(Math.round(cy + (Math.sin(angle) * radius)));
             this.addPoint(pointVector, x, y);
@@ -155,8 +155,8 @@ class SVGAsJSONSimpleLoader {
 
     // throws Exception
     private function addRectangle(pointVector : BasicArrayList, rectangle : JSONObject) : Void {
-        final x : Int = this.readInt(rectangle, KEY_X, 0);
-        final y : Int = this.readInt(rectangle, KEY_Y, 0);
+        final x : Int = this.readInt_JSONObject_String_int(rectangle, KEY_X, 0);
+        final y : Int = this.readInt_JSONObject_String_int(rectangle, KEY_Y, 0);
         final width : Int = this.readInt(rectangle, graphicsStrings.WIDTH);
         final height : Int = this.readInt(rectangle, graphicsStrings.HEIGHT);
         this.addPoint(pointVector, x, y);

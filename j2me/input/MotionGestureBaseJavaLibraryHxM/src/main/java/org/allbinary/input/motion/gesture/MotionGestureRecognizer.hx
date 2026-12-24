@@ -69,7 +69,7 @@ class MotionGestureRecognizer {
         final event : MotionGestureEvent = this.motionEventCircularPool.getInstanceFor(TouchMotionGestureFactory.getInstance().PRESSED);
         event.setPreviousPoint(this.previous);
         event.setCurrentPoint(current);
-        this.motionGesturesHandler.fireEvent(event);
+        this.motionGesturesHandler.fireEvent_AllBinaryEventObject(event);
         return true;
     }
 
@@ -78,7 +78,7 @@ class MotionGestureRecognizer {
         final event : MotionGestureEvent = this.motionEventCircularPool.getInstanceFor(TouchMotionGestureFactory.getInstance().RELEASED);
         event.setPreviousPoint(this.previous);
         event.setCurrentPoint(current);
-        this.motionGesturesHandler.fireEvent(event);
+        this.motionGesturesHandler.fireEvent_AllBinaryEventObject(event);
         return true;
     }
 
@@ -141,7 +141,7 @@ class MotionGestureRecognizer {
         final event : MotionGestureEvent = this.motionEventCircularPool.getInstanceFor(newMotionGesture);
         event.setPreviousPoint(this.previous);
         event.setCurrentPoint(current);
-        this.motionGesturesHandler.fireEvent(event);
+        this.motionGesturesHandler.fireEvent_AllBinaryEventObject(event);
         return;
     }
 
@@ -150,7 +150,7 @@ class MotionGestureRecognizer {
         final event : MotionGestureEvent = this.motionEventCircularPool.getInstanceFor(TouchMotionGestureFactory.getInstance().NO_MOTION);
         event.setPreviousPoint(this.previous);
         event.setCurrentPoint(current);
-        this.movedMotionGesturesHandler.fireEvent(event);
+        this.movedMotionGesturesHandler.fireEvent_AllBinaryEventObject(event);
         return true;
     }
 
@@ -166,7 +166,7 @@ class MotionGestureRecognizer {
         final event : MotionGestureEvent = this.motionEventCircularPool.getInstanceFor(newMotionGesture);
         event.setPreviousPoint(this.previous);
         event.setCurrentPoint(current);
-        this.scrolledMotionGesturesHandler.fireEvent(event);
+        this.scrolledMotionGesturesHandler.fireEvent_AllBinaryEventObject(event);
         return true;
     }
 

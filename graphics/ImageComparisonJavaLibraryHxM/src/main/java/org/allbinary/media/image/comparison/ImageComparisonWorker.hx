@@ -83,7 +83,7 @@ class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWo
                     final frame : Null<haxe.Int64> = capturedImageWorkerResultsEvent[1].getFrame();
                     final imageComparisonResultFrameCacheable : ImageComparisonResultFrameCacheable = new ImageComparisonResultFrameCacheable(imageComparisonResult, frame);
                     ImageComparisonResultCacheSingleton.getInstance().add(imageComparisonResultFrameCacheable);
-                    this.fireEvent(new ImageComparisonResultsEvent(this, imageComparisonResult));
+                    this.fireEvent_AllBinaryEventObject(new ImageComparisonResultsEvent(this, imageComparisonResult));
                     this.logUtil_ImageComparisonWorker.putF(Std.string(new StringMaker().append("Image Comparison Result: ").append(Std.string(imageComparisonResult)).append(" for frame: ").appendlong(frame)), this, this.commonStrings_ImageComparisonWorker.RUN);
                 } else {
                     this.logUtil_ImageComparisonWorker.putF("An Image Was Not Valid: Image Worker Event Processing terminated", this, this.commonStrings_ImageComparisonWorker.RUN);

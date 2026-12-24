@@ -107,7 +107,7 @@ class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectConfig {
         final transformInfoHttpStoreInterface : TransformInfoHttp = (cast this.getTransformInfoInterface() : TransformInfoHttp);
         final objectConfigDocumentString : String = XmlDocumentHelper.toString(objectConfigDocument);
         final replaceHashMap : HashMap<Dynamic, Dynamic> = this.createReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString);
-        return this.generate(objectConfigDocumentString, replaceHashMap);
+        return this.generate_String_HashMap(objectConfigDocumentString, replaceHashMap);
     }
 
     // throws Exception

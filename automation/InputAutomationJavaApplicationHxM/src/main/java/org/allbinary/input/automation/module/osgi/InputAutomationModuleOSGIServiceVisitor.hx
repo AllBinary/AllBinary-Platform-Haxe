@@ -41,7 +41,7 @@ class InputAutomationModuleOSGIServiceVisitor implements OSGIServiceVisitorInter
     }
 
     public function visit_Any(anyType : Any) : Any {
-        return this.visit((cast anyType : OSGIServiceInterface));
+        return this.visit_OSGIServiceInterface((cast anyType : OSGIServiceInterface));
     }
 
     public function visit_OSGIServiceInterface(osgiServiceInterface : OSGIServiceInterface) : Null<Bool> {

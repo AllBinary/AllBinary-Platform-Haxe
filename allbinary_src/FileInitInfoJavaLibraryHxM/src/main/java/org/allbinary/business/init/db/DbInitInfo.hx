@@ -68,7 +68,7 @@ class DbInitInfo extends DbConnectionInfo {
     // throws Exception
     public function write() : Void {
         final PATH : AbPath = new AbPath(URLGLOBALS.getWebappPath() + this.PACKAGE, StringUtil.getInstance().EMPTY_STRING);
-        this.directory.create(PATH);
+        this.directory.create_AbPath(PATH);
         final FILEABPATH : AbPath = new AbPath(URLGLOBALS.getWebappPath() + this.PACKAGE, this.initFileName);
         try {
             final newFile : AbFile = AbFile.createAbFileFromAbPath(FILEABPATH);

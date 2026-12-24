@@ -291,7 +291,7 @@ import org.allbinary.logic.ABSystemWrapper;
                 final key : String = image.getName();
                 final image2 : Image = this.creatImage(key);
                 if (image2.isReady()) {
-                    this.init(image, image2);
+                    this.init_Image_Image(image, image2);
                     return true;
                 } else {
                     image.setImage(image2.getImage());
@@ -332,7 +332,7 @@ import org.allbinary.logic.ABSystemWrapper;
                 this.tsUtil.gc();
                 this.volume = 0;
             }
-            image = this.createImage(caller, width, height);
+            image = this.createImage_String_int_int(caller, width, height);
             if (this.nextIndex > this.widths.length - 1) {
                 if (foundIndex == -1) {
                     foundIndex = this.nextIndex;

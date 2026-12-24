@@ -127,7 +127,7 @@ class RootStoreCategoryProperties implements RootCategoryPropertiesInterface imp
         final postPath : String = storeFrontInterface.getCurrentHostNamePath() + storeFrontInterface.getCategoryPath();
         final httpServletRequest : HttpServletRequest = (cast transformInfoHttpStoreInterface.getPageContext().getRequest() : HttpServletRequest);
         this.webAppAbPath = new AbPath(httpServletRequest.getContextPath() + postPath, StringUtil.getInstance().EMPTY_STRING);
-        this.setRootFilePath(new AbPath(URLGLOBALS.getMainPath() + postPath, StringUtil.getInstance().EMPTY_STRING));
+        this.setRootFilePath_AbPath(new AbPath(URLGLOBALS.getMainPath() + postPath, StringUtil.getInstance().EMPTY_STRING));
     }
 
     public function isRealRoot() : Bool {

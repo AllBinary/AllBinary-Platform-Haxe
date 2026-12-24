@@ -92,7 +92,7 @@ class ImageCache extends ImageCacheBase {
                 this.tsUtil.gc();
                 this.volume = 0;
             }
-            image = this.createImage(caller, width, height);
+            image = this.createImage_String_int_int(caller, width, height);
             if (foundIndex == -1) {
                 foundIndex = this.nextIndex;
                 this.widths[this.nextIndex] = width;

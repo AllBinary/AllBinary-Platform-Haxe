@@ -98,7 +98,7 @@ class GLUtil {
     }
 
     public function rotateUVs(uvs : haxe.ds.Vector<Float>, angleDegrees : Float, pivotU : Float, pivotV : Float) : Void {
-        final angleRad : Float = ((angleDegrees) * Math.PI / 180);
+        final angleRad : Float = ((jre.lang.JavaNumber.f2d(angleDegrees)) * Math.PI / 180);
         final cosA : Float = Math.cos(angleRad);
         final sinA : Float = Math.sin(angleRad);
         {

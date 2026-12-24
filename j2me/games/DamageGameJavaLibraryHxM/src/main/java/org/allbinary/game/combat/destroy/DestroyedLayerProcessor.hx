@@ -82,7 +82,7 @@ class DestroyedLayerProcessor extends BasicLayerProcessor {
                 layerInterface = (cast layerInterfaceCanBeNull : AllBinaryLayer);
                 allBinaryLayerManager.remove(layerInterface);
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface);
-                destroyedEventHandler.fireEvent(destroyedEvent);
+                destroyedEventHandler.fireEvent_AllBinaryEventObject(destroyedEvent);
                 layerInterface.release();
             } else {
                 final commonStrings : CommonStrings = CommonStrings.getInstance();

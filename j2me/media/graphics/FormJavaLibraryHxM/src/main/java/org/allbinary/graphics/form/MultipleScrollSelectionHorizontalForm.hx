@@ -20,7 +20,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
     // throws Exception
     public static function createForm(title : String, items : haxe.ds.Vector<ABCustomItem>, rectangle : Rectangle, formType : FormType, border : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) : ScrollSelectionForm {
         final scrollSelectionForm : ScrollSelectionForm = new MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor);
-        scrollSelectionForm.init(rectangle, formType);
+        scrollSelectionForm.init_Rectangle_FormType(rectangle, formType);
         return scrollSelectionForm;
     }
 

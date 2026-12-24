@@ -354,7 +354,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     public function updateMenuFromEvent(displayChangeEvent : DisplayChangeEvent) : Void {
         final formType : FormType = FormTypeFactory.getInstance().getFormType();
         final rectangle : Rectangle = this.formUtil.createFormRectangle();
-        this.menuForm.init(rectangle, formType);
+        this.menuForm.init_Rectangle_FormType(rectangle, formType);
         if (this.currentTouchInputFactory != NoButtonsTouchInputFactory.getInstance()) {
             this.touchButtonFactory.toggle(this.isPaused(), this.currentTouchInputFactory.getList());
         }
@@ -439,7 +439,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
         }
         final formType : FormType = FormTypeFactory.getInstance().getFormType();
         final rectangle : Rectangle = this.formUtil.createFormRectangle();
-        scrollSelectionForm.init(rectangle, formType);
+        scrollSelectionForm.init_Rectangle_FormType(rectangle, formType);
     }
 
     // synchronized

@@ -31,8 +31,8 @@ class BasicWeightShippingModule implements ShippingInterface {
         var basket : BasketInterface = order.getBasket();
         var money : Money = new Money();
         money.add(basket.getTotalWeight());
-        money.multiply(1);
-        money.add("3.50");
+        money.multiply_int(1);
+        money.add_String("3.50");
         return money;
     }
 

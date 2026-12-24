@@ -33,7 +33,7 @@ class DirectoryBooleanFileVisitor implements VisitorInterface {
     }
 
     public function visit_Any(anyType : Any) : Any {
-        return (cast this.visit((cast anyType : AbFile)) : Any);
+        return (cast this.visit_AbFile((cast anyType : AbFile)) : Any);
     }
 
     public function visit_AbFile(file : AbFile) : Null<Bool> {

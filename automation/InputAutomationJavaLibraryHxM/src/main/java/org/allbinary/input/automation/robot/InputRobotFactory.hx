@@ -148,7 +148,7 @@ class InputRobotFactory {
         final inputRobotArray : haxe.ds.Vector<Any> = set.toArray();
         final size : Int = inputRobotArray.length;
         for (index in 0...size) {
-            inputRobotInterface = this.get((cast inputRobotArray[index] : String));
+            inputRobotInterface = this.get_String((cast inputRobotArray[index] : String));
             if (InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface)) {
                 this.logUtil.putF("Unloading Library: " + inputRobotInterface.getName(), this, "unloadLibraries");
                 var securedNativeLibraryInterface : SecuredNativeLibraryInterface = (cast inputRobotInterface : SecuredNativeLibraryInterface);

@@ -60,7 +60,7 @@ class GameCanvasInputProcessor extends InputProcessor {
             final gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this.allBinaryGameCanvas, keyCode);
             if (gameKey != this.NONE) {
                 final gameKeyEvent : GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this.allBinaryGameCanvas, gameKey);
-                this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
+                this.downGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                 this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
             } else {
                 this.logUtil.putF(Std.string(new StringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT);
@@ -83,7 +83,7 @@ class GameCanvasInputProcessor extends InputProcessor {
             if (gameKey != this.NONE) {
                 final gameKeyEventSourceInterface : GameKeyEventSourceInterface = (cast canvas : GameKeyEventSourceInterface);
                 final gameKeyEvent : GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
-                this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
+                this.upGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
             } else {
                 this.logUtil.putF(Std.string(new StringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT);

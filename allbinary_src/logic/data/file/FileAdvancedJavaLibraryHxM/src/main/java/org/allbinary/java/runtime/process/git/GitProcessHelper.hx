@@ -81,7 +81,7 @@ class GitProcessHelper {
 
     // throws IOException, InterruptedException
     public function trackedFiles_String_String(rootAsString : String, pathspec : String) : List<String> {
-        return this.trackedFiles(rootAsString, pathspec, ".java");
+        return this.trackedFiles_String_String_String(rootAsString, pathspec, ".java");
     }
 
     // throws IOException, InterruptedException

@@ -79,7 +79,7 @@ class UserNameOrderHistoryView extends HttpStoreComponentView implements Validat
         try {
             var node : Node = document.createElement(OrderData.ORDERS);
             var orderHistoryEntity : OrderHistoryEntity = new OrderHistoryEntity();
-            var orderReviewVector : BasicArrayList = orderHistoryEntity.getOrders(this.userName);
+            var orderReviewVector : BasicArrayList = orderHistoryEntity.getOrders_String(this.userName);
             var size : Int = orderReviewVector.size();
             for (index in 0...size) {
                 var orderHistory : OrderHistory = (cast orderReviewVector.get(index) : OrderHistory);

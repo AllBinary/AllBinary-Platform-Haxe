@@ -50,11 +50,11 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
     }
 
     private function _newCpu0(filePath : String) : Void {
-        this.init(filePath);
+        this.init_String(filePath);
     }
 
     private function _newCpu1() : Void {
-        this.init(this.CPUFILE);
+        this.init_String(this.CPUFILE);
     }
 
     private function init(...args : Dynamic) : Dynamic {
@@ -73,7 +73,7 @@ class Cpu implements CpuInterface implements HardwareComponentInterface {
     private function init_String(filePath : String) : Void {
         var lineNumberReader : LineNumberReader = null;
         try {
-            this.init(lineNumberReader, filePath);
+            this.init_LineNumberReader_String(lineNumberReader, filePath);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS)) {
                 this.logUtil.put(Std.string(new StringMaker().append("Cpu Data: ").append(Std.string(this))), this, this.commonStrings.CONSTRUCTOR, e);

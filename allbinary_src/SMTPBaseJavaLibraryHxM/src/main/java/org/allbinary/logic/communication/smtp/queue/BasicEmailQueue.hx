@@ -76,7 +76,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
     // throws Exception
     // synchronized
     public function offer_EmailInterface(emailInterface : EmailInterface) : Bool {
-        this.offer((cast emailInterface : Any));
+        this.offer_Any((cast emailInterface : Any));
         this.post(emailInterface);
         return true;
     }
@@ -94,7 +94,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
 
     // synchronized
     private function remove_EmailInterface(emailInterface : EmailInterface) : Void {
-        this.remove((cast emailInterface : Any));
+        this.remove_Any((cast emailInterface : Any));
     }
 
     // synchronized
@@ -106,7 +106,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
     // synchronized
     private function post(emailInterface : EmailInterface) : Void {
         if (this.send(emailInterface)) {
-            this.remove(emailInterface);
+            this.remove_EmailInterface(emailInterface);
             this.processAllUnsent();
         }
     }
@@ -118,7 +118,7 @@ class BasicEmailQueue extends BasicQueue implements EmailQueueInterface {
         for (index in 0...size) {
             var emailInterface : EmailInterface = (cast queueVector.get(index) : EmailInterface);
             if (this.send(emailInterface)) {
-                this.remove(emailInterface);
+                this.remove_EmailInterface(emailInterface);
                 this.processAllUnsent();
             }
         }

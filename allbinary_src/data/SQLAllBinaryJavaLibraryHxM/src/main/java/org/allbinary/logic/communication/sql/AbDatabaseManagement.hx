@@ -102,10 +102,10 @@ class AbDatabaseManagement extends AbSqlBean {
 
     public function addDbUser_String_String_String(db : String, userName : String, password : String) : Bool {
         try {
-            this.addDbUser(this.AT_LOCALHOST, db, userName, password);
+            this.addDbUser_String_String_String_String(this.AT_LOCALHOST, db, userName, password);
             var hostName : String = this.getHostName();
             if (hostName != null) {
-                this.addDbUser(hostName, db, userName, password);
+                this.addDbUser_String_String_String_String(hostName, db, userName, password);
             }
             return true;
         } catch (e : haxe.Exception) {

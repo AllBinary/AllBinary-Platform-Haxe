@@ -38,7 +38,7 @@ class StoreFrontInventoryStatistics implements StoreFrontInventoryStatisticsInte
             var numberInStock : Int = jre.lang.JavaObject.intValue(jre.lang.Integer.valueOf(itemInterface.getNumber()));
             this.totalNumberOfItems = this.totalNumberOfItems + haxe.Int64.ofInt(numberInStock);
             var itemPriceMoney : Money = itemInterface.getPrice();
-            itemPriceMoney.multiply(numberInStock);
+            itemPriceMoney.multiply_int(numberInStock);
             this.totalInventorySaleValueMoney.add(Std.string(itemPriceMoney));
         }
     }

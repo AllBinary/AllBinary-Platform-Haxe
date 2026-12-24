@@ -70,7 +70,7 @@ class VirtualKeyboardEventHandler extends BasicEventHandler {
     public function open() : Void {
         try {
             Sys.sleep(haxe.Int64.toInt(120) / 1000);
-            this.fireEvent(this.SHOW_EVENT);
+            this.fireEvent_AllBinaryEventObject(this.SHOW_EVENT);
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "open", e);
         }
@@ -80,7 +80,7 @@ class VirtualKeyboardEventHandler extends BasicEventHandler {
     public function close() : Void {
         try {
             Sys.sleep(haxe.Int64.toInt(120) / 1000);
-            this.fireEvent(this.HIDE_EVENT);
+            this.fireEvent_AllBinaryEventObject(this.HIDE_EVENT);
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e);
         }

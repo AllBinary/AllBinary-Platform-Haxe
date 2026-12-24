@@ -119,7 +119,7 @@ import org.allbinary.thread.MusicThreadPool;
 
     private function getVolume() : Float {
         final masterGainFloatControl : FloatControl = (cast clip.getControl(FloatControl.Type.MASTER_GAIN) : FloatControl);
-        return jre.lang.JavaNumber.toFloat(Math.pow(10.0, jre.lang.JavaNumber.toFloat(masterGainFloatControl.getValue()) /20.0));
+        return Math.pow(10.0, jre.lang.JavaNumber.toFloat(masterGainFloatControl.getValue()) /20.0);
     }
 
     private function setVolumeF(volume : Float) : Void {
@@ -127,7 +127,7 @@ import org.allbinary.thread.MusicThreadPool;
             throw new IllegalArgumentException("Volume: " + jre.lang.JavaString.fstr(volume));
         }
         final masterGainFloatControl : FloatControl = (cast this.clip.getControl(FloatControl.Type.MASTER_GAIN) : FloatControl);
-        masterGainFloatControl.setValue(20.0 * jre.lang.JavaNumber.toFloat((Math.log(volume) / 2.302585092994046)));
+        masterGainFloatControl.setValue(20.0 * (Math.log(volume) / 2.302585092994046));
     }
 
     public override function getDuration() : haxe.Int64 {

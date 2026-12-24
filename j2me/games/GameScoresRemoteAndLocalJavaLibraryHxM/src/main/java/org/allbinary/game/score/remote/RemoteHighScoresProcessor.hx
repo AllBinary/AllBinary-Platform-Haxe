@@ -48,7 +48,7 @@ class RemoteHighScoresProcessor implements RemoteHighScoresProcessorInterface {
         hashtable.put(displayInfoSingleton.ORIENTATION, BooleanFactory.getInstance().toStringb(displayInfoSingleton.isPortrait()));
         hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, Std.string(GameConfigurationCentral.getInstance()));
         if (XmlRpcAbeClient.isOnline) {
-            var resultHashtable : ABHashtable<Any, Any> = (cast new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process").get(hashtable, this.noCrypt) : ABHashtable<Any, Any>);
+            var resultHashtable : ABHashtable<Any, Any> = (cast new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process").get_Any_CryptInterface(hashtable, this.noCrypt) : ABHashtable<Any, Any>);
             remoteHighScores.update(resultHashtable);
         }
     }

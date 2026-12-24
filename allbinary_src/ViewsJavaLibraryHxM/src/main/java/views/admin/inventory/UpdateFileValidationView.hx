@@ -96,7 +96,7 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
                 var size : haxe.Int64 = fileItem.getSize();
                 var fileName : String = fileItem.getName();
                 HttpFileUploadUtil.log(fileItem);
-                if (this.isValid(fileName, size) == false) {
+                if (this.isValid_String_long(fileName, size) == false) {
                     return false;
                 }
             }
@@ -156,7 +156,7 @@ class UpdateFileValidationView extends InventoryItemView implements ValidationCo
             var size : haxe.Int64 = fileItem.getSize();
             var fileName : String = fileItem.getName();
             var fileItemFieldName : String = fileItem.getFieldName();
-            this.validationInfo(stringBuffer, fileName, fileItemFieldName, size);
+            this.validationInfo_StringMaker_String_String_long(stringBuffer, fileName, fileItemFieldName, size);
         }
         return Std.string(stringBuffer);
     }

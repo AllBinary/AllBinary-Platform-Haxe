@@ -52,7 +52,7 @@ import org.junit.jupiter.api.Test;
         for (jforeachN67088 in jre.lang.JavaIterable.of(haxe.ds.Vector.fromArrayCopy(([0, 6, 12, 18, 23] : Array<Int>)))) {
             var h : Int = jforeachN67088;
             var millis : haxe.Int64 = TimeTypeTest.millisForHourLocal(h);
-            Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" + h);
+            Assertions.assertEquals(h, util.getHourOfDay_long(millis), "Hour mismatch for h=" + h);
         }
     }
 
@@ -61,12 +61,12 @@ import org.junit.jupiter.api.Test;
         for (jforeachN67364 in jre.lang.JavaIterable.of(haxe.ds.Vector.fromArrayCopy(([0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23] : Array<Int>)))) {
             var h : Int = jforeachN67364;
             var millis : haxe.Int64 = TimeTypeTest.millisForHourLocal(h);
-            Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" + h);
+            Assertions.assertTrue(util.isNight_long(millis), "Expected night for hour=" + h);
         }
         for (jforeachN67580 in jre.lang.JavaIterable.of(haxe.ds.Vector.fromArrayCopy(([6, 7, 12, 18] : Array<Int>)))) {
             var h : Int = jforeachN67580;
             var millis : haxe.Int64 = TimeTypeTest.millisForHourLocal(h);
-            Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" + h);
+            Assertions.assertFalse(util.isNight_long(millis), "Expected day for hour=" + h);
         }
     }
 
@@ -74,8 +74,8 @@ import org.junit.jupiter.api.Test;
         var util : TimeTypeUtil = new TimeTypeUtil();
         var nightMillis : haxe.Int64 = TimeTypeTest.millisForHourLocal(0);
         var dayMillis : haxe.Int64 = TimeTypeTest.millisForHourLocal(12);
-        Assertions.assertEquals(util.NIGHT, util.getNightOrDay(nightMillis));
-        Assertions.assertEquals(util.DAY, util.getNightOrDay(dayMillis));
+        Assertions.assertEquals(util.NIGHT, util.getNightOrDay_long(nightMillis));
+        Assertions.assertEquals(util.DAY, util.getNightOrDay_long(dayMillis));
     }
 
     public function boundaries_day_for_long_based_api() : Void {
@@ -83,8 +83,8 @@ import org.junit.jupiter.api.Test;
         for (jforeachN68152 in jre.lang.JavaIterable.of(haxe.ds.Vector.fromArrayCopy(([6, 18] : Array<Int>)))) {
             var h : Int = jforeachN68152;
             var millis : haxe.Int64 = TimeTypeTest.millisForHourLocal(h);
-            Assertions.assertFalse(util.isNight(millis));
-            Assertions.assertEquals(util.DAY, util.getNightOrDay(millis));
+            Assertions.assertFalse(util.isNight_long(millis));
+            Assertions.assertEquals(util.DAY, util.getNightOrDay_long(millis));
         }
     }
 

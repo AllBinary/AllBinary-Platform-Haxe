@@ -84,7 +84,7 @@ class InputAutomationConfigurationFactory {
                 var inputAutomationModuleConfiguration : InputAutomationModuleConfiguration = null;
                 for (index in 0...size) {
                     inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.get(index);
-                    inputAutomationModuleConfiguration.init(abeClientInformation);
+                    inputAutomationModuleConfiguration.init_AbeClientInformationInterface(abeClientInformation);
                 }
             }
             logUtil.putF("LoadedConfiguration", INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT);

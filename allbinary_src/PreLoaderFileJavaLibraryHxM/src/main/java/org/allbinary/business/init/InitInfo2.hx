@@ -53,11 +53,11 @@ class InitInfo2 {
 
     private final directory : Directory = Directory.getInstance();
     public function isTestHtmlPathValid(value : AbPath) : Bool {
-        return this.directory.create(value);
+        return this.directory.create_AbPath(value);
     }
 
     public function isMainPathValid(value : AbPath) : Bool {
-        return this.directory.create(value);
+        return this.directory.create_AbPath(value);
     }
 
     public function new() {

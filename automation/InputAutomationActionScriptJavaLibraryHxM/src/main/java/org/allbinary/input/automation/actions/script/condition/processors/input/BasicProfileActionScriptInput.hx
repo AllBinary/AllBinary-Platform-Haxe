@@ -73,7 +73,7 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
         final hashtable : ABHashtable<Any, Any> = (cast inputRobotFactory.get() : ABHashtable<Any, Any>);
         final set : Set<Dynamic> = hashtable.keySet();
         final iterator : Iterator<Dynamic> = set.iterator();
-        this.setInputRobotInterface(inputRobotFactory.get((cast iterator.next() : String)));
+        this.setInputRobotInterface(inputRobotFactory.get_String((cast iterator.next() : String)));
         this.setTime(0);
     }
 

@@ -73,7 +73,7 @@ class InputAutomationModuleConfiguration {
     private function _newInputAutomationModuleConfiguration2(abeClientInformation : AbeClientInformationInterface, name : String, className : String) : Void {
         this.setName(name);
         this.setClassName(className);
-        this.init(abeClientInformation);
+        this.init_AbeClientInformationInterface(abeClientInformation);
     }
 
     private function _newInputAutomationModuleConfiguration3(inputAutomationModuleInterface : InputAutomationModuleFactoryInterface) : Void {
@@ -100,7 +100,7 @@ class InputAutomationModuleConfiguration {
             var classNameNode : Node = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList);
             if (classNameNode != null) {
                 this.setClassName(DomNodeHelper.getTextNodeValue(classNameNode));
-                this.init(abeClientInformation);
+                this.init_AbeClientInformationInterface(abeClientInformation);
             } else {
                 this.logUtil.putF("Class Node Null", this, this.commonStrings.INIT);
             }

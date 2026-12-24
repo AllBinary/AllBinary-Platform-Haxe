@@ -43,7 +43,7 @@ class BooleanFileVisitor implements VisitorInterface {
     }
 
     public function visit_Any(anyType : Any) : Any {
-        return (cast this.visit((cast anyType : AbFile)) : Any);
+        return (cast this.visit_AbFile((cast anyType : AbFile)) : Any);
     }
 
     public function visit_AbFile(file : AbFile) : Null<Bool> {
@@ -52,7 +52,7 @@ class BooleanFileVisitor implements VisitorInterface {
         var nextFileFilterString : String = null;
         for (index in 0...size) {
             nextFileFilterString = (cast list.get(index) : String);
-            if (jre.lang.JavaObject.booleanValue(this.visit(file, nextFileFilterString))) {
+            if (jre.lang.JavaObject.booleanValue(this.visit_AbFile_String(file, nextFileFilterString))) {
                 return true;
             }
         }

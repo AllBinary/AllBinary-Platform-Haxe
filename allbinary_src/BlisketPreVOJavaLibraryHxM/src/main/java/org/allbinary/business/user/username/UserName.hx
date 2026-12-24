@@ -90,7 +90,7 @@ class UserName {
 
     public function isValid_() : Null<Bool> {
         try {
-            return this.isValid(this.userName);
+            return this.isValid_String(this.userName);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put("Failed to validate form", this, "isUserNameValid()", e);

@@ -208,7 +208,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         }
         this.logUtil.putF(Std.string(stringBuffer), this, "setSelectedRTSLayer");
         this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
-        this.selectRTSLayerVisitorInterface.visit(selectedLayer);
+        this.selectRTSLayerVisitorInterface.visit_Any(selectedLayer);
         this.deselectAll();
         if (this.selectedRTSLayersList.size() > 0) {
             this.getPreSelectedRTSLayersList().clear();

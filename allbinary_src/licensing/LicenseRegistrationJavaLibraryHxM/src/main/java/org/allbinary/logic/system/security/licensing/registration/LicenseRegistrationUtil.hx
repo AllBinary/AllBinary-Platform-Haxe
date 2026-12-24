@@ -37,7 +37,7 @@ class LicenseRegistrationUtil {
             final hashtable : ABHashtable<Any, Any> = abeClientInformation.toHashtable();
             hashtable.put(RegistrationConfiguration.getInstance().NAME, registrationId);
             hashtable.put("message", SpecialMessageUtil.getInstance().get());
-            new XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get(hashtable);
+            new XmlRpcRemoteLicenseRegistrationClient(abeClientInformation).get_Any(hashtable);
         } catch (e : haxe.Exception) {
             PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e);
         }

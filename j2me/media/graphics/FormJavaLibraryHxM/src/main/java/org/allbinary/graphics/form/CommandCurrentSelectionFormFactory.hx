@@ -26,7 +26,7 @@ class CommandCurrentSelectionFormFactory {
     public static function getInstance(title : String, items : haxe.ds.Vector<ABCustomItem>, rectangle : Rectangle, formType : FormType, border : Int, moveForSmallScreen : Bool, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) : ScrollSelectionForm {
         if (Features.getInstance().isFeature(TouchFeatureFactory.getInstance().TOUCH_ENABLED)) {
             final scrollSelectionForm : ScrollSelectionForm = new CommandCurrentSelectionForm(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
-            scrollSelectionForm.init(rectangle, formType);
+            scrollSelectionForm.init_Rectangle_FormType(rectangle, formType);
             return scrollSelectionForm;
         } else {
             return ScrollSelectionFormNoneFactory.getInstance();

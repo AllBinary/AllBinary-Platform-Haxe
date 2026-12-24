@@ -466,7 +466,7 @@ class PaymentGateway implements PaymentGatewayInterface {
 
     // throws Exception
     public function toHashMap_() : HashMap<Dynamic, Dynamic> {
-        return this.toHashMap(true);
+        return this.toHashMap_boolean(true);
     }
 
     // throws Exception
@@ -537,7 +537,7 @@ class PaymentGateway implements PaymentGatewayInterface {
     }
 
     public function toVector_() : BasicArrayList {
-        return this.toVector(true);
+        return this.toVector_boolean(true);
     }
 
     public function toVector_boolean(isEncrypted : Bool) : BasicArrayList {

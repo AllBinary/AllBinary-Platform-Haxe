@@ -83,7 +83,7 @@ class JavaHelpUtil {
         try {
             var helpSetURI : URI = new File(filePath).toURI();
             var helpSetURL : URL = helpSetURI.toURL();
-            return this.getHelpSet(helpSetURL);
+            return this.getHelpSet_URL(helpSetURL);
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, getInstance(), "set", e);
             return null;
@@ -114,7 +114,7 @@ class JavaHelpUtil {
     public static function main(args : haxe.ds.Vector<String>) : Void {
         try {
             var javaHelpUtil : JavaHelpUtil = JavaHelpUtil.getInstance();
-            javaHelpUtil.show(javaHelpUtil.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
+            javaHelpUtil.show(javaHelpUtil.getHelpSet_String("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
         } catch (e : haxe.Exception) {
         }
     }

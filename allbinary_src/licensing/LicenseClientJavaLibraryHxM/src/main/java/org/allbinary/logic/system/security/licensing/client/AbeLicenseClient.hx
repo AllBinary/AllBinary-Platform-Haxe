@@ -38,7 +38,7 @@ class AbeLicenseClient {
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.GET);
             final xmlRpcAbeLicenseClient : XmlRpcAbeClient = new XmlRpcAbeLicenseRetrievalClient(abeClientInformation);
-            final abeLicenseInterface : AbeLicenseInterface = (cast xmlRpcAbeLicenseClient.get(null) : AbeLicenseInterface);
+            final abeLicenseInterface : AbeLicenseInterface = (cast xmlRpcAbeLicenseClient.get_Any(null) : AbeLicenseInterface);
             final licenseId : String = abeLicenseInterface.getLicenseId();
             final servers : BasicArrayList = abeLicenseInterface.getServers();
             var isNewLicenseId : Bool = false;

@@ -100,11 +100,11 @@ class UploadMediaSingleton {
     }
 
     public function isReaderMedia(mediaFileType : String, aMediaType : String) : Bool {
-        return this.isMedia(mediaFileType, aMediaType, this.readerFileTypesHashMap);
+        return this.isMedia_String_String_HashMap(mediaFileType, aMediaType, this.readerFileTypesHashMap);
     }
 
     public function isWriterMedia(mediaFileType : String, aMediaType : String) : Bool {
-        return this.isMedia(mediaFileType, aMediaType, this.writerFileTypesHashMap);
+        return this.isMedia_String_String_HashMap(mediaFileType, aMediaType, this.writerFileTypesHashMap);
     }
 
     private function isMedia_String_String_HashMap(mediaFileType : String, aMediaType : String, hashMap : HashMap<Dynamic, Dynamic>) : Bool {

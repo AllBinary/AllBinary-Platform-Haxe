@@ -117,7 +117,7 @@ class XmlDocumentHelper {
             currentIndent = this.indent;
             currentIgnoreDeclaration = this.ignoreDeclaration;
         }
-        return this.createTransformer(currentIndent, currentIgnoreDeclaration);
+        return this.createTransformer_int_boolean(currentIndent, currentIgnoreDeclaration);
     }
 
     // throws Exception

@@ -142,7 +142,7 @@ class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition imp
     }
 
     public override function shouldProcess(...args : Dynamic) : Dynamic {
-        if (args.length == 1 && haxe.Int64.isInt64(args[0])) {
+        if (args.length == 1 && jre.lang.JavaNumber.isLong(args[0])) {
             return this.shouldProcess_long(args[0]);
         }
         return super.shouldProcess(...args);

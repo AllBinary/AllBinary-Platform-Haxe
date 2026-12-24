@@ -82,7 +82,7 @@ class OpenGLImageCache extends ImageCache {
         }
         width = textureSize;
         height = textureSize;
-        final image2 : Image = this.imageCache.get(caller, width, height);
+        final image2 : Image = this.imageCache.get_String_int_int(caller, width, height);
         final image : Image = this.preResourceImageUtil.encapsulate(image2);
         {
         #if (cpp && allbinary_swt)

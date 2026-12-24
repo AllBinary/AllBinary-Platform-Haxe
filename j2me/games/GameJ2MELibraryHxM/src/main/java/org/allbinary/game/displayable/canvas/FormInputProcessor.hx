@@ -73,7 +73,7 @@ class FormInputProcessor extends InputProcessor {
                 final gameKey : GameKey = GameKeyFactory.getInstance().KEY_NUM0;
                 final gameKeyEventSourceInterface : GameKeyEventSourceInterface = (cast canvas : GameKeyEventSourceInterface);
                 final gameKeyEvent : GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
-                this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
+                this.upGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
             }
         } catch (e : haxe.Exception) {

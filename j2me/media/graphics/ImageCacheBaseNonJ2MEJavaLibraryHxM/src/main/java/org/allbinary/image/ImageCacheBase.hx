@@ -132,7 +132,7 @@ class ImageCacheBase {
 
     // throws Exception
     public function createImageFromInputStream(key : Any, inputStream : InputStream) : Image {
-        return this.imageFactory.createImageFromInputStream(key, inputStream);
+        return this.imageFactory.createImageFromInputStream_Any_InputStream(key, inputStream);
     }
 
     public function toString() : String {

@@ -71,35 +71,35 @@ class InitDbCrypted extends AbDatabaseManagement {
             var CUSTOMERDB : String = this.userDbInitInfo.getName();
             var CUSTOMERDBUSER : String = this.userDbInitInfo.getUserName();
             var CUSTOMERDBPASSWORD : String = this.userDbInitInfo.getPassword();
-            if (!this.addDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)) {
+            if (!this.addDbUser_String_String_String(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)) {
                 this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + CUSTOMERDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var INVENTORYDB : String = this.inventoryDbInitInfo.getName();
             var INVENTORYDBUSER : String = this.inventoryDbInitInfo.getUserName();
             var INVENTORYDBPASSWORD : String = this.inventoryDbInitInfo.getPassword();
-            if (!this.addDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)) {
+            if (!this.addDbUser_String_String_String(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)) {
                 this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + INVENTORYDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var HISTORYDB : String = this.historyDbInitInfo.getName();
             var HISTORYDBUSER : String = this.historyDbInitInfo.getUserName();
             var HISTORYDBPASSWORD : String = this.historyDbInitInfo.getPassword();
-            if (!this.addDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)) {
+            if (!this.addDbUser_String_String_String(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)) {
                 this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + HISTORYDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var STATICPAGESDB : String = this.staticpagesDbInitInfo.getName();
             var STATICPAGESDBUSER : String = this.staticpagesDbInitInfo.getUserName();
             var STATICPAGESDBPASSWORD : String = this.staticpagesDbInitInfo.getPassword();
-            if (!this.addDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)) {
+            if (!this.addDbUser_String_String_String(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)) {
                 this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + STATICPAGESDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }
             var LOGDB : String = this.logDbInitInfo.getName();
             var LOGDBUSER : String = this.logDbInitInfo.getUserName();
             var LOGDBPASSWORD : String = this.logDbInitInfo.getPassword();
-            if (!this.addDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD)) {
+            if (!this.addDbUser_String_String_String(LOGDB, LOGDBUSER, LOGDBPASSWORD)) {
                 this.logUtil_InitDbCrypted.putF(this.UNABLE_TO_CREATE_USER + LOGDBUSER, this, this.METHOD_ADD_USERS);
                 return false;
             }

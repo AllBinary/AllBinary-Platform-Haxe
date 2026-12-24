@@ -48,7 +48,7 @@ class CategoryModifierTree extends CategoryPrivateTree implements CategoryModifi
             if (jre.lang.JavaObject.booleanValue(parentCategoryInterface.isValid())) {
                 parentCategoryInterface.addChild(newChildCategoryInterface);
                 var directoryToBeCreatedAbPath : AbPath = new AbPath(Std.string(newChildCategoryInterface.getRootFilePath()) + Std.string(newChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING);
-                this.directory.create(directoryToBeCreatedAbPath);
+                this.directory.create_AbPath(directoryToBeCreatedAbPath);
                 if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     this.logUtil_CategoryModifierTree.putF("Saving", this, "insert()");
                 }
@@ -81,7 +81,7 @@ class CategoryModifierTree extends CategoryPrivateTree implements CategoryModifi
                 this.delete(existingChildCategoryInterface);
                 parentCategoryInterface.removeChild(existingChildCategoryInterface);
                 this.save(parentCategoryInterface);
-                this.directory.remove(directoryToBeDeletedAbPath);
+                this.directory.remove_AbPath(directoryToBeDeletedAbPath);
             } else {
                 throw new jre.lang.JavaException("Will Not Add Null Category");
             }

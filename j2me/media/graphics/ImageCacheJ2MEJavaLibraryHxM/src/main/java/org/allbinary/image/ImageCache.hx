@@ -91,7 +91,7 @@ class ImageCache extends ImageCacheBase {
                 this.tsUtil.gc();
                 this.volume = 0;
             }
-            image = this.createImage(caller, width, height);
+            image = this.createImage_String_int_int(caller, width, height);
             final widths : haxe.ds.Vector<Int> = this.widths;
             if (this.nextIndex > widths.length - 1) {
                 if (foundIndex == -1) {

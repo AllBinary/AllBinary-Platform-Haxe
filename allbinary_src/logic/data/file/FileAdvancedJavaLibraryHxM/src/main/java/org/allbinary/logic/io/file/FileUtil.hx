@@ -104,7 +104,7 @@ class FileUtil {
     // throws Exception
     public function write_InputStream_AbFile(inputStream : InputStream, file : AbFile) : Void {
         var dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(file);
-        this.write(inputStream, dataOutputStream);
+        this.write_InputStream_AbDataOutputStream(inputStream, dataOutputStream);
     }
 
     // throws Exception
@@ -176,7 +176,7 @@ class FileUtil {
         var endIndex : Int = file.getPath().indexOf(file.getName());
         var fixedPathString : String = realPath.toFileSystemString() + file.getPath().substring(beginIndex, endIndex);
         var fixedPath : AbPath = new AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING);
-        this.directory.create(fixedPath);
+        this.directory.create_AbPath(fixedPath);
         final string : String = fixedPath.toFileSystemString();
         if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
             this.logUtil.putF(string, this, "fixPath");
@@ -207,7 +207,7 @@ class FileUtil {
 
     // throws Exception
     public function copyToCloud_AbFile_AbPath_AbPath_String(file : AbFile, path : AbPath, realPath : AbPath, cloud : String) : Void {
-        this.copyToCloud(file, path, realPath, cloud, false, false);
+        this.copyToCloud_AbFile_AbPath_AbPath_String_boolean_boolean(file, path, realPath, cloud, false, false);
     }
 
     // throws Exception
@@ -230,7 +230,7 @@ class FileUtil {
             }
             var dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile);
             var fileInputStream : AbFileInputStream = new AbFileLocalInputStream(file);
-            this.copy(fileInputStream, dataOutputStream);
+            this.copy_AbFileInputStream_AbDataOutputStream(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
@@ -245,7 +245,7 @@ class FileUtil {
 
     // throws Exception
     public function copyToCloud_AbFile_AbFile(file : AbFile, outFile : AbFile) : Void {
-        this.copyToCloud(file, outFile, false, false);
+        this.copyToCloud_AbFile_AbFile_boolean_boolean(file, outFile, false, false);
     }
 
     // throws Exception
@@ -267,7 +267,7 @@ class FileUtil {
             }
             var dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(outFile);
             var fileInputStream : AbFileInputStream = new AbFileLocalInputStream(file);
-            this.copy(fileInputStream, dataOutputStream);
+            this.copy_AbFileInputStream_AbDataOutputStream(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
@@ -340,7 +340,7 @@ class FileUtil {
 
     // throws Exception
     private function copyFile_AbFile_AbFile(fromFile : AbFile, toFile : AbFile) : Void {
-        this.copyFile(fromFile, toFile, false, false);
+        this.copyFile_AbFile_AbFile_boolean_boolean(fromFile, toFile, false, false);
     }
 
     // throws Exception
@@ -361,7 +361,7 @@ class FileUtil {
             }
             var dataOutputStream : AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile);
             var fileInputStream : AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile);
-            this.copy(fileInputStream, dataOutputStream);
+            this.copy_AbFileInputStream_AbDataOutputStream(fileInputStream, dataOutputStream);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                 var stringBuffer : StringMaker = new StringMaker();
@@ -427,7 +427,7 @@ class FileUtil {
                 }
                 var newPath : String = toDirectoryAbPath.toFileSystemString() + path.substring(beginIndex);
                 var toFile : AbFile = AbFile.createAbFileFromAbPath(new AbPath(newPath, StringUtil.getInstance().EMPTY_STRING));
-                this.copyFile(nextFile, toFile, overwriteNewer, overwriteAll);
+                this.copyFile_AbFile_AbFile_boolean_boolean(nextFile, toFile, overwriteNewer, overwriteAll);
             }
         }
     }
@@ -445,7 +445,7 @@ class FileUtil {
             }
             final newDirectory : String = FileUtil.getNewDirectory(fromFile);
             final newDirectoryAbPath : AbPath = new AbPath(to.getPath() + AbPathData.getInstance().SEPARATOR + newDirectory, StringUtil.getInstance().EMPTY_STRING);
-            if (!this.directory.create(newDirectoryAbPath)) {
+            if (!this.directory.create_AbPath(newDirectoryAbPath)) {
                 throw new jre.lang.JavaException("Failed to create directory: " + newDirectoryAbPath);
             }
             final fileArray : haxe.ds.Vector<AbFile> = FileWrapperUtil.wrapFiles(fromFile.listFiles());
@@ -508,7 +508,7 @@ class FileUtil {
             if (fromLocationFile.isFile()) {
                 if (toLocationFile.isDirectory()) {
                     var file : AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName());
-                    this.copyFile(fromLocationFile, file);
+                    this.copyFile_AbFile_AbFile(fromLocationFile, file);
                     if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Copied file=");
@@ -520,7 +520,7 @@ class FileUtil {
                         this.logUtil.putF(Std.string(stringBuffer), getInstance(), COPY);
                     }
                 } else {
-                    this.copyFile(fromLocationFile, toLocationFile);
+                    this.copyFile_AbFile_AbFile(fromLocationFile, toLocationFile);
                     if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker();
                         stringBuffer.append("Copied file with new name ");
@@ -541,7 +541,7 @@ class FileUtil {
                         var file : AbFile = fileArray[index];
                         if (file.isFile()) {
                             var aFile : AbFile = AbFile.createAbFileWithChild(toLocationFile, file.getName());
-                            this.copyFile(file, aFile);
+                            this.copyFile_AbFile_AbFile(file, aFile);
                         } else if (file.isDirectory()) {
                             this.copyDirectory(file, toLocationFile);
                         } else {

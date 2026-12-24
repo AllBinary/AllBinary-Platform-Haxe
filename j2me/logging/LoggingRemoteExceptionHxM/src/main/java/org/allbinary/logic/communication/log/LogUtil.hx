@@ -110,7 +110,7 @@ class LogUtil {
                     this.stringBuffer.append(CommonSeps.getInstance().SPACE);
                     this.stringBuffer.append(SpecialMessageUtil.getInstance().get());
                     hashtable.put(this.MESSAGE, Std.string(this.stringBuffer));
-                    new XmlRpcRemoteLogClient(this.abeClientInformation).get(hashtable);
+                    new XmlRpcRemoteLogClient(this.abeClientInformation).get_Any(hashtable);
                 } catch (e : haxe.Exception) {
                     trace("Exception");
                     trace(e.details());

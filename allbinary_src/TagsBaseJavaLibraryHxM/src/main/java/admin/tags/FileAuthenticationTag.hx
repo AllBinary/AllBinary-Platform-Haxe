@@ -233,7 +233,7 @@ class FileAuthenticationTag extends CustomTagSupport {
     // throws LicensingException
     private function invalidRole() : String {
         try {
-            this.weblisketSession.setAuthenticated(false);
+            this.weblisketSession.setAuthenticated_boolean(false);
             var stringBuffer : StringMaker = new StringMaker();
             stringBuffer.append("Sorry your username and password is invalid on this page.");
             stringBuffer.append("Trying New login<p>");

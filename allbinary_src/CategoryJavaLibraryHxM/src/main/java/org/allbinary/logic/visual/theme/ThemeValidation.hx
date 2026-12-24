@@ -120,7 +120,7 @@ class ThemeValidation implements ThemeInterface implements ValidationInterface i
         var previewImageNameValueNode : Node = DomSearchHelper.getNode(DomData.VALUE, previewImageNameNode.getChildNodes());
         this.themePreviewImageName = DomNodeHelper.getTextNodeValue(previewImageNameValueNode);
         this.webAppAbPath = storeThemeCategoryInterface.getWebAppPath();
-        this.init(storeThemeCategoryInterface);
+        this.init_StoreThemeCategoryInterface(storeThemeCategoryInterface);
     }
 
     private function init(...args : Dynamic) : Dynamic {
@@ -140,7 +140,7 @@ class ThemeValidation implements ThemeInterface implements ValidationInterface i
         var categoryFactoryInterface : CategoryFactoryInterface = new StoreThemeCategoryFactory(this.getTransformInfoInterface());
         var categoryLoaderInterface : CategoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface);
         var rootStoreThemeCategoryInterface : StoreThemeCategoryInterface = (cast categoryFactoryInterface.getRootInstance() : StoreThemeCategoryInterface);
-        this.init(rootStoreThemeCategoryInterface);
+        this.init_StoreThemeCategoryInterface(rootStoreThemeCategoryInterface);
     }
 
     // throws Exception

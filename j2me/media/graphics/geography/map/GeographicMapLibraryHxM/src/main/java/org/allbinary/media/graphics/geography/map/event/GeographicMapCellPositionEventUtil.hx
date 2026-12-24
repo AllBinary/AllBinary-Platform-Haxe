@@ -28,7 +28,7 @@ class GeographicMapCellPositionEventUtil {
     // throws Exception
     public function update(geographicMapCellPositionTracking : GeographicMapCellPositionTracking) : Void {
         this.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition());
-        this.geographicMapCellPositionEventHandler.fireEvent(this.geographicMapCellPositionEvent);
+        this.geographicMapCellPositionEventHandler.fireEvent_AllBinaryEventObject(this.geographicMapCellPositionEvent);
     }
 
     // throws Exception

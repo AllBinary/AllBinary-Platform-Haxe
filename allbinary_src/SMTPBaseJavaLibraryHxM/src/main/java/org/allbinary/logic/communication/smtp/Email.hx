@@ -80,12 +80,12 @@ class Email implements EmailInterface {
 
     private function _newEmail0(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String) : Void {
         this.isDebug = false;
-        this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
+        this.init_String_String_String_String_String_String_String(from, to, subject, server, textBody, htmlAttachment, contentBase);
     }
 
     private function _newEmail1(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String, isDebug : Bool) : Void {
         this.isDebug = isDebug;
-        this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
+        this.init_String_String_String_String_String_String_String(from, to, subject, server, textBody, htmlAttachment, contentBase);
     }
 
     public function init(...args : Dynamic) : Dynamic {

@@ -24,7 +24,7 @@ class DirectoryFileVisitor implements VisitorInterface implements FileFilter {
     }
 
     public function accept(arg0 : File) : Bool {
-        return jre.lang.JavaObject.booleanValue(((cast this.visit((cast arg0 : Any)) : Null<Bool>)));
+        return jre.lang.JavaObject.booleanValue(((cast this.visit_Any((cast arg0 : Any)) : Null<Bool>)));
     }
 
     public function visit(...args : Dynamic) : Dynamic {

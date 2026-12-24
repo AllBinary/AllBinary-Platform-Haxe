@@ -99,7 +99,7 @@ class GuiLog {
 
     // synchronized
     public function put_String_Any_String(specialMessage : String, anyType : Any, functionName : String) : String {
-        return this.put(specialMessage, anyType, functionName, null);
+        return this.put_String_Any_String_Exception(specialMessage, anyType, functionName, null);
     }
 
     // synchronized
@@ -117,7 +117,7 @@ class GuiLog {
 
     // synchronized
     public function put_String_String_String(specialMessage : String, className : String, functionName : String) : String {
-        return this.put(specialMessage, className, functionName, null);
+        return this.put_String_String_String_Exception(specialMessage, className, functionName, null);
     }
 
     // synchronized

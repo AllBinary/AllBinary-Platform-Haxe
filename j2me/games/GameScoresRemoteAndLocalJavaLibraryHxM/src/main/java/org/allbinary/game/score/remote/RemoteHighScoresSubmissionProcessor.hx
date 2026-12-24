@@ -51,7 +51,7 @@ class RemoteHighScoresSubmissionProcessor implements RemoteHighScoresSubmissionP
             hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, Std.string(GameConfigurationCentral.getInstance()));
             hashtable.put(RemoteHighScoresData.getInstance().SCORE, Std.string(highScore.getScore()));
             if (XmlRpcAbeClient.isOnline) {
-                final resultHashtable : ABHashtable<Any, Any> = (cast new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, this.noCrypt) : ABHashtable<Any, Any>);
+                final resultHashtable : ABHashtable<Any, Any> = (cast new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get_Any_CryptInterface(hashtable, this.noCrypt) : ABHashtable<Any, Any>);
                 remoteHighScores.update(resultHashtable);
             }
         } catch (e : haxe.Exception) {

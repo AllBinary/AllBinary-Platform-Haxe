@@ -58,8 +58,8 @@ class OrderProcessorUtil {
         var orderItems : OrderItemsEntity = new OrderItemsEntity();
         var orderHistory : OrderHistoryEntity = new OrderHistoryEntity();
         order.setId(new OrderIdGenerator().getNext());
-        orderItems.insert(userName, order);
-        orderHistory.insert(userName, order);
+        orderItems.insert_String_OrderInterface(userName, order);
+        orderHistory.insert_String_Order(userName, order);
         return this.ORDER_PROCESSED;
     }
 

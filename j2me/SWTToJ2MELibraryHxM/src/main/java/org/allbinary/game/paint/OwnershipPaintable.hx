@@ -70,7 +70,7 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
 
     public override function paint(graphics : Graphics) : Void {
         this.myFontProcessor.process(graphics);
-        graphics.setColor(this.color);
+        graphics.setColor_int(this.color);
         final halfWidth : Int = this.displayInfo.getLastHalfWidth();
         final height : Int = this.displayInfo.getLastHeight();
         graphics.drawString(this.COPYRIGHT, halfWidth - this.beginWidth, height - this.COPYRIGHT_Y, this.anchor);

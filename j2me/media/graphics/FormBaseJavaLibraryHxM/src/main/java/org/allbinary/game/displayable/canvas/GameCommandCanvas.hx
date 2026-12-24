@@ -231,7 +231,7 @@ class GameCommandCanvas extends MyCanvas implements MenuListener implements Disp
             final gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this, keyCode);
             if (gameKey != this.gameKeyFactory.NONE) {
                 final gameKeyEvent : GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey);
-                this.downGameKeyEventHandler.fireEvent(gameKeyEvent);
+                this.downGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                 this.downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
             } else {
                 this.logUtil.putF(Std.string(new StringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT);
@@ -246,7 +246,7 @@ class GameCommandCanvas extends MyCanvas implements MenuListener implements Disp
             final gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this, keyCode);
             if (gameKey != this.gameKeyFactory.NONE) {
                 final gameKeyEvent : GameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(this, gameKey);
-                this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
+                this.upGameKeyEventHandler.fireEvent_AllBinaryEventObject(gameKeyEvent);
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);
             } else {
                 this.logUtil.putF(Std.string(new StringMaker().append(this.gameInputStrings.NO_KEY).appendint(keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT);

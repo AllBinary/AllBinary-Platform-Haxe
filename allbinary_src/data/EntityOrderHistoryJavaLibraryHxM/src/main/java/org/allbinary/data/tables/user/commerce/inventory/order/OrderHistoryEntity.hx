@@ -413,7 +413,7 @@ class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterfac
     // throws Exception
     public function update(whereHashMap : HashMap<Dynamic, Dynamic>, orderHashMap : HashMap<Dynamic, Dynamic>) : Void {
         try {
-            updateWhere(whereHashMap, orderHashMap);
+            updateWhere_HashMap_HashMap(whereHashMap, orderHashMap);
         } catch (e : haxe.Exception) {
             throw e;
         }

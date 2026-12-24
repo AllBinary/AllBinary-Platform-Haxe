@@ -36,7 +36,7 @@ class LogoImageFileUtil {
         if (this.fileName == null) {
             throw new jre.lang.JavaException("Image File Name Was Null");
         }
-        if (!this.directory.create(this.imageFileAbPath)) {
+        if (!this.directory.create_AbPath(this.imageFileAbPath)) {
             throw new jre.lang.JavaException("Unable to save file to non creatable directory");
         }
         final originalImageFile : AbFile = AbFile.createAbFile(Std.string(this.imageFileAbPath) + this.fileName);

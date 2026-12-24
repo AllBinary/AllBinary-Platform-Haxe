@@ -170,10 +170,10 @@ import org.allbinary.time.TimeDelayHelper;
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed);
         if (this.isWaypointListEmptyOrOnlyTargets() && this.isInSensorRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processSetTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-            this.setTarget(layerInterface, anotherTargetDistance);
+            this.setTarget_AdvancedRTSGameLayer_int(layerInterface, anotherTargetDistance);
         } else if (this.isCloseRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTargetCloser(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-            this.setTarget(layerInterface, anotherTargetDistance);
+            this.setTarget_AdvancedRTSGameLayer_int(layerInterface, anotherTargetDistance);
         }
     }
 

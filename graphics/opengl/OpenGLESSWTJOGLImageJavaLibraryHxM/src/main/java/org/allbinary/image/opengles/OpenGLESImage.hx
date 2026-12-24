@@ -84,7 +84,7 @@ class OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface {
         this.imageProcessor = OpenGLESImageProcessor.getInstance();
         this.openGLESImageTranslate = OpenGLESImageTranslate.getInstance();
         this.openGLESImageProperties = new OpenGLESImageProperties();
-        this.openGLBitmap = bitmapFactory.createBitmap(image);
+        this.openGLBitmap = bitmapFactory.createBitmap_Image(image);
         this.textureFactory = textureFactory;
         OpenGLImageCacheFactory.getInstance().init(this);
         this.platformImage = OpenGLESPostLoadPlatformImage.getInstance();

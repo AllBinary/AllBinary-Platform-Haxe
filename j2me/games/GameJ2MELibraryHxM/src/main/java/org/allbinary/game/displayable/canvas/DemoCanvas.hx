@@ -215,7 +215,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface i
             if (scrollSelectionForm != null) {
                 final formType : FormType = FormTypeFactory.getInstance().getFormType();
                 final rectangle : Rectangle = this.formUtil.createFormRectangle();
-                scrollSelectionForm.init(rectangle, formType);
+                scrollSelectionForm.init_Rectangle_FormType(rectangle, formType);
             }
             this.overlayPaintable.init();
         } catch (e : haxe.Exception) {
@@ -292,7 +292,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface i
         this.setMenuForm(scrollSelectionForm);
         final formType2 : FormType = FormTypeFactory.getInstance().getFormType();
         final rectangle2 : Rectangle = this.formUtil.createFormRectangle();
-        scrollSelectionForm.init(rectangle2, formType2);
+        scrollSelectionForm.init_Rectangle_FormType(rectangle2, formType2);
         if (this.getMenuForm() != ScrollSelectionFormNoneFactory.getInstance()) {
             this.setMenuInputProcessor(new CommandFormInputProcessor(new BasicArrayListD(), -1, this, this.getMenuForm()));
         }

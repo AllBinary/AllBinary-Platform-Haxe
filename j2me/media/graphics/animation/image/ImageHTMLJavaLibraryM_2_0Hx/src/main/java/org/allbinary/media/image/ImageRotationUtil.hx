@@ -90,7 +90,7 @@ class ImageRotationUtil {
 
     public function rotateImageCanvasSurface(originalImage : Image, image : Image, canvasSurface : CoreCanvas, totalAngle : Int) : Image {
         if (image.isMutable()) {
-            canvasSurface.rotate(jre.lang.JavaNumber.toFloat(((totalAngle) * Math.PI / 180)));
+            canvasSurface.rotate(((totalAngle) * Math.PI / 180));
             return image;
         } else {
             return null;

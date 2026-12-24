@@ -74,7 +74,7 @@ class ImageRotationUtil {
             final canvasImage : CanvasImage = (cast htmlImage.getImage() : CanvasImage);
             final canvasSurface : CanvasSurface = htmlImage.getCanvasSurface(canvasImage);
             canvasSurface.translate(jre.lang.JavaNumber.divide(originalPlayNImage.width(), 2), jre.lang.JavaNumber.divide(originalPlayNImage.height(), 2));
-            canvasSurface.rotate(jre.lang.JavaNumber.toFloat(((rotationInDegrees) * Math.PI / 180)));
+            canvasSurface.rotate(((rotationInDegrees) * Math.PI / 180));
             canvasSurface.drawImage(originalPlayNImage, jre.lang.JavaNumber.divide(-originalPlayNImage.width(), 2), jre.lang.JavaNumber.divide(-originalPlayNImage.height(), 2));
             return image;
         } else {

@@ -791,13 +791,13 @@ class StoreFront implements StoreFrontInterface {
     // throws Exception
     private function createDirectories() : Bool {
         var storeAbPath : AbPath = new AbPath(URLGLOBALS.getWebappPath() + this.getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING);
-        if (!this.directory.create(storeAbPath)) {
+        if (!this.directory.create_AbPath(storeAbPath)) {
             return false;
         }
-        if (!this.directory.create(new AbPath(storeAbPath + this.getCategoryPath(), StringUtil.getInstance().EMPTY_STRING))) {
+        if (!this.directory.create_AbPath(new AbPath(storeAbPath + this.getCategoryPath(), StringUtil.getInstance().EMPTY_STRING))) {
             return false;
         }
-        if (!this.directory.create(new AbPath(storeAbPath + this.getStaticPath(), StringUtil.getInstance().EMPTY_STRING))) {
+        if (!this.directory.create_AbPath(new AbPath(storeAbPath + this.getStaticPath(), StringUtil.getInstance().EMPTY_STRING))) {
             return false;
         }
         return true;
@@ -829,7 +829,7 @@ class StoreFront implements StoreFrontInterface {
             stringBuffer.append(AbPathData.getInstance().SEPARATOR);
             final toDirectoryAbPath : AbPath = new AbPath(Std.string(stringBuffer), StringUtil.getInstance().EMPTY_STRING);
             if (current == 0) {
-                if (!this.directory.create(toDirectoryAbPath)) {
+                if (!this.directory.create_AbPath(toDirectoryAbPath)) {
                     throw new jre.lang.JavaException("Unable to create store view directory: " + Std.string(toDirectoryAbPath));
                 }
             }

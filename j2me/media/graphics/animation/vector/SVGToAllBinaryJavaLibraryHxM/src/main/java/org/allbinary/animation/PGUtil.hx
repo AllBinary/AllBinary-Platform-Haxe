@@ -39,7 +39,7 @@ class PGUtil {
         final fixedPoint : FixedPoint = FixedPoint.getInstance();
         var steps : Int = 10;
         for (i in 1...steps + 1) {
-            var t : Int = fixedPoint.div(fixedPoint.toFixed(i), fixedPoint.toFixed(steps));
+            var t : Int = fixedPoint.div(fixedPoint.toFixed_double(i), fixedPoint.toFixed_float(steps));
             var mt : Int = fixedPoint.ONE - t;
             var mt3 : Int = fixedPoint.mul(fixedPoint.mul(mt, mt), mt);
             var mt2t3 : Int = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t);

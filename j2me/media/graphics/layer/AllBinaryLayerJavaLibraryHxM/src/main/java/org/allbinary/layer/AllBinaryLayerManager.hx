@@ -65,7 +65,7 @@ class AllBinaryLayerManager extends LayerManager {
     // throws Exception
     private function appendProcessors(layerInterface : AllBinaryLayer) : Void {
         this.createLayerManagerEvent.setLayerInterface(layerInterface);
-        this.layerManagerEventHandler.fireEvent(this.createLayerManagerEvent);
+        this.layerManagerEventHandler.fireEvent_AllBinaryEventObject(this.createLayerManagerEvent);
         var layerProcessorInterface : LayerProcessor = null;
         {
             var index : Int = this.basicLayerProcessorArray.length;

@@ -120,7 +120,7 @@ class TransformInfoHttp extends TransformInfo implements TransformInfoHttpInterf
         }
         var transformInfoData : TransformInfoData = TransformInfoData.getInstance();
         this.setName((cast hashMap.get(transformInfoData.NAME) : String));
-        this.setStoreName((cast hashMap.get(StoreFrontData.getInstance().NAME) : String));
+        this.setStoreName_String((cast hashMap.get(StoreFrontData.getInstance().NAME) : String));
         this.setObjectFile((cast hashMap.get(transformInfoData.OBJECTFILENAME) : String));
         this.setObject((cast hashMap.get(transformInfoData.OBJECT) : String));
         var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();

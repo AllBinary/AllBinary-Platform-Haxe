@@ -63,7 +63,7 @@ class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWork
                 jre.lang.JavaField.op(ScreenCaptureImagesWorker.index++);
                 CapturedBufferedImagesCacheSingleton.getInstance().add(new BufferedImageFrameCacheable(bufferedImage, frame));
                 var capturedImageEvent : CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);
-                fireEvent(capturedImageEvent);
+                fireEvent_AllBinaryEventObject(capturedImageEvent);
                 this.logUtil_ScreenCaptureImagesWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_ScreenCaptureImagesWorker.RUN);
                 this.setRunning(false);
             }

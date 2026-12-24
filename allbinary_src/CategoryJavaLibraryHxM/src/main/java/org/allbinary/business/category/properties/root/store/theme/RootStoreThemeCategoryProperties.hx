@@ -83,7 +83,7 @@ class RootStoreThemeCategoryProperties extends RootStoreCategoryProperties {
         var abPath : AbPath = new AbPath(Std.string(stringBuffer), StringUtil.getInstance().EMPTY_STRING);
         var httpServletRequest : HttpServletRequest = (cast transformInfoHttpStoreInterface.getPageContext().getRequest() : HttpServletRequest);
         this.webAppAbPath = new AbPath(httpServletRequest.getContextPath() + Std.string(abPath), StringUtil.getInstance().EMPTY_STRING);
-        this.setRootFilePath(new AbPath(URLGLOBALS.getMainPath() + Std.string(abPath), StringUtil.getInstance().EMPTY_STRING));
+        this.setRootFilePath_AbPath(new AbPath(URLGLOBALS.getMainPath() + Std.string(abPath), StringUtil.getInstance().EMPTY_STRING));
     }
 
 }

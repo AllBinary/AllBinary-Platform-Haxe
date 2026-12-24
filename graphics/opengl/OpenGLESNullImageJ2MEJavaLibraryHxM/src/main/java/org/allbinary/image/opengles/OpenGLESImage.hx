@@ -70,7 +70,7 @@ class OpenGLESImage implements OpenGLSurfaceChangedInterface {
     public final openGLBitmap : PlatformBitmapBase;
     public final openGLESImageProperties : OpenGLESImageProperties = new OpenGLESImageProperties();
     public function new(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) {
-        this.openGLBitmap = bitmapFactory.createBitmap(image);
+        this.openGLBitmap = bitmapFactory.createBitmap_Image(image);
         this.textureFactory = textureFactory;
     }
 

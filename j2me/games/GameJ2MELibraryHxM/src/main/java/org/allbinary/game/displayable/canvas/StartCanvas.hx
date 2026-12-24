@@ -189,7 +189,7 @@ class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface 
             if (scrollSelectionForm != null) {
                 var formType : FormType = FormTypeFactory.getInstance().getFormType();
                 var rectangle : Rectangle = this.formUtil.createFormRectangle();
-                scrollSelectionForm.init(rectangle, formType);
+                scrollSelectionForm.init_Rectangle_FormType(rectangle, formType);
             }
             this.overlayPaintable.init();
         } catch (e : haxe.Exception) {

@@ -90,12 +90,12 @@ class TimeTypeUtil {
     }
 
     public function isNight_long(timeInMillis : haxe.Int64) : Bool {
-        final hoursOfDay : Int = this.getHourOfDay(timeInMillis);
+        final hoursOfDay : Int = this.getHourOfDay_long(timeInMillis);
         return hoursOfDay < 6 || hoursOfDay > 18;
     }
 
     public function getNightOrDay_long(timeInMillis : haxe.Int64) : String {
-        return (this.isNight(timeInMillis) ? this.NIGHT : this.DAY);
+        return (this.isNight_long(timeInMillis) ? this.NIGHT : this.DAY);
     }
 
     public function new() {

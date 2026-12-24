@@ -48,7 +48,7 @@ class CommandTextItemArrayFactory {
         for (index in 0...size) {
             command = (cast vectorUtil.elementAt(vector, index) : Command);
             if (command.getPriority() < priorityLimit) {
-                var aBoolean : Null<Bool> = (cast this.visitorInterface.visit(command) : Null<Bool>);
+                var aBoolean : Null<Bool> = (cast this.visitorInterface.visit_Any(command) : Null<Bool>);
                 if (aBoolean) {
                     textItem = new CommandTextItem(command, ImageItem.LAYOUT_DEFAULT, StringUtil.getInstance().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     this.list.add(textItem);

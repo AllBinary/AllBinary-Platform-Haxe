@@ -80,7 +80,7 @@ class InventoryUploadMediaUtil {
             this.logUtil.putF("Saving Original Image: " + originalImageFile, this, "saveFiles()");
         }
         originalImageFile.createNewFile();
-        fileUtil.write(new ByteArrayInputStream(byteArray), originalImageFile);
+        fileUtil.write_InputStream_AbFile(new ByteArrayInputStream(byteArray), originalImageFile);
         var uploadMedia : UploadMediaSingleton = UploadMediaSingleton.getInstance();
         var isMediaSupported : Bool = uploadMedia.isWriterSupported(mediaData.getName()) || uploadMedia.isReaderSupported(mediaData.getName());
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
@@ -134,13 +134,13 @@ class InventoryUploadMediaUtil {
                 } else {
                     var smallImageFile : AbFile = AbFile.createAbFile(this.itemInterface.getSmallImage());
                     smallImageFile.createNewFile();
-                    fileUtil.write(new ByteArrayInputStream(byteArray), smallImageFile);
+                    fileUtil.write_InputStream_AbFile(new ByteArrayInputStream(byteArray), smallImageFile);
                     var mediumImageFile : AbFile = AbFile.createAbFile(this.itemInterface.getMediumImage());
                     smallImageFile.createNewFile();
-                    fileUtil.write(new ByteArrayInputStream(byteArray), mediumImageFile);
+                    fileUtil.write_InputStream_AbFile(new ByteArrayInputStream(byteArray), mediumImageFile);
                     var largeImageFile : AbFile = AbFile.createAbFile(this.itemInterface.getSmallImage());
                     largeImageFile.createNewFile();
-                    fileUtil.write(new ByteArrayInputStream(byteArray), largeImageFile);
+                    fileUtil.write_InputStream_AbFile(new ByteArrayInputStream(byteArray), largeImageFile);
                 }
             }
         }

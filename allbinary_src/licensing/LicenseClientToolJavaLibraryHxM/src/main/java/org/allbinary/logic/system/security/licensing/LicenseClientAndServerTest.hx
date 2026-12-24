@@ -64,7 +64,7 @@ class LicenseClientAndServerTest {
                     LicenseInitInfoUtil.getInstance().write(licenseInitInfo);
                     var abeClientInformation : AbeClientInformationInterface = AbeClientInformationInterfaceFactory.getInstance();
                     var xmlRpcAbeLicenseClient : XmlRpcAbeLicenseRetrievalClient = new XmlRpcAbeLicenseRetrievalClient(abeClientInformation);
-                    var abeLicenseInterface : AbeLicenseInterface = (cast xmlRpcAbeLicenseClient.get(null) : AbeLicenseInterface);
+                    var abeLicenseInterface : AbeLicenseInterface = (cast xmlRpcAbeLicenseClient.get_Any(null) : AbeLicenseInterface);
                     if (abeLicenseInterface != null) {
                         stringBuffer.append(PROCESSING);
                         stringBuffer.append(Std.string(abeLicenseInterface));

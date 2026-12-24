@@ -81,7 +81,7 @@ class TextNotificationUtil {
     // throws Exception
     public function fire(message : String) : Void {
         var gameNotificationEvent : GameNotificationEvent = new GameNotificationEvent(this, message, this.TWO, BasicColorFactory.getInstance().RED, this.FALSE);
-        this.gameNotificationEventHandler.fireEvent(gameNotificationEvent);
+        this.gameNotificationEventHandler.fireEvent_AllBinaryEventObject(gameNotificationEvent);
     }
 
     public function new() {

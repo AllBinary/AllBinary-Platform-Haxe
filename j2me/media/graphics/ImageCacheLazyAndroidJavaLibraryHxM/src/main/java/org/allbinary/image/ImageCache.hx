@@ -89,7 +89,7 @@ class ImageCache extends ImageCacheBase {
                 this.tsUtil.gc();
                 this.volume = 0;
             }
-            image = this.createImage(caller, width, height);
+            image = this.createImage_String_int_int(caller, width, height);
             if (foundIndex == -1) {
                 foundIndex = this.nextIndex;
                 this.widths[this.nextIndex] = width;
@@ -110,7 +110,7 @@ class ImageCache extends ImageCacheBase {
             final inputStream : InputStream = null;
             try {
                 this.logUtil_ImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET);
-                image = this.createImage(key, inputStream);
+                image = this.createImage_Any_InputStream(key, inputStream);
             } catch (e : haxe.Exception) {
                 this.logUtil_ImageCache.put("Exception: Trying Again After GC", this, this.commonStrings.GET, e);
                 this.logUtil_ImageCache.putF(Std.string(new StringMaker().append("InputStream: ").append(Std.string(inputStream))), this, this.commonStrings.GET);
@@ -118,7 +118,7 @@ class ImageCache extends ImageCacheBase {
                 this.tsUtil.gc();
                 this.logUtil_ImageCache.putF(Memory.getInfo(), this, this.commonStrings.GET);
                 Sys.sleep(haxe.Int64.toInt(100) / 1000);
-                image = this.createImage(key, inputStream);
+                image = this.createImage_Any_InputStream(key, inputStream);
             }
             this.hashtable.put(resourceId, image);
         }

@@ -142,7 +142,7 @@ class ProductListing implements ProductListingInterface {
             stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP);
             stringBuffer.append(InputOutputTypeData.getInstance().DEFAULT);
             var file : String = Std.string(stringBuffer);
-            if (!this.directory.create(staticPath)) {
+            if (!this.directory.create_AbPath(staticPath)) {
                 throw new jre.lang.JavaException("Could Not Create Directory: " + staticPath);
             }
             this.savePage(file, productListingPages[index]);

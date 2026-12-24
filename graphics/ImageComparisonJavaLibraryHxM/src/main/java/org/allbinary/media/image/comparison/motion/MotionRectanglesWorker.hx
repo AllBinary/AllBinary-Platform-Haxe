@@ -78,7 +78,7 @@ class MotionRectanglesWorker extends BasicEventHandler implements ImageCompariso
             final constrainedMotionRectangles : ConstrainedMotionRectangles = new ConstrainedMotionRectangles(this.motionRectangleConstraintsInterface, consolidatedMotionRectangles);
             constrainedMotionRectangles.applyMotionRectangleConstraints(consolidatedMotionRectangles);
             ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(new MotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo.getFrameTwo()));
-            this.fireEvent(new MotionRectanglesResultsEvent(this, imageComparisonInfo.getFrameTwo(), (cast constrainedMotionRectangles : MotionRectangles)));
+            this.fireEvent_AllBinaryEventObject(new MotionRectanglesResultsEvent(this, imageComparisonInfo.getFrameTwo(), (cast constrainedMotionRectangles : MotionRectangles)));
             this.imageComparisonInfoVector.remove(imageComparisonResultsEvent);
             this.index++;
             this.logUtil_MotionRectanglesWorker.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings_MotionRectanglesWorker.RUN);

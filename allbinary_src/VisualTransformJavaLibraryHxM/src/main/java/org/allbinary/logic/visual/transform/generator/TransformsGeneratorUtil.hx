@@ -79,7 +79,7 @@ class TransformsGeneratorUtil {
             this.logUtil.putF("Started Group: " + group, this, "generateComponentsFromObjectConfig(2)");
         }
         var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface();
-        var result : String = this.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group);
+        var result : String = this.generateComponentsFromObjectConfig_AbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group);
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("End Group: " + group, this, "generateComponentsFromObjectConfig(2)");
         }

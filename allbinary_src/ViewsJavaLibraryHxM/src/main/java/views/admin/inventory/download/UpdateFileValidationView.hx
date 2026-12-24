@@ -107,7 +107,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
                 HttpFileUploadUtil.log(fileItem);
-                if (this.isValid(fileName, size) == false) {
+                if (this.isValid_String_long(fileName, size) == false) {
                     return false;
                 } else {
                     this.processFile(fileItem);
@@ -122,7 +122,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
                 HttpFileUploadUtil.log(fileItem);
-                if (this.isValid(fileName, size) == false) {
+                if (this.isValid_String_long(fileName, size) == false) {
                 } else {
                     this.processFile(fileItem);
                 }
@@ -135,7 +135,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
                 HttpFileUploadUtil.log(fileItem);
-                if (this.isValid(fileName, size) == false) {
+                if (this.isValid_String_long(fileName, size) == false) {
                 } else {
                     this.processFile(fileItem);
                     this.unzip(fileItem);
@@ -229,7 +229,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileItem : FileItem = (cast downloadableFileObject : FileItem);
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
-                this.validationInfo(stringBuffer, fileName, size);
+                this.validationInfo_StringMaker_String_long(stringBuffer, fileName, size);
             } else {
                 stringBuffer.append("Download File Missing");
                 stringBuffer.append("<br/>");
@@ -239,7 +239,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileItem : FileItem = (cast licenseFileObject : FileItem);
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
-                this.validationInfo(stringBuffer, fileName, size);
+                this.validationInfo_StringMaker_String_long(stringBuffer, fileName, size);
             } else {
             }
             var extraFilesObject : Any = this.getRequestHashMap().get(DownloadItemData.EXTRA_FILES);
@@ -247,7 +247,7 @@ class UpdateFileValidationView extends DownloadableInventoryItemView implements 
                 var fileItem : FileItem = (cast extraFilesObject : FileItem);
                 var fileName : String = fileItem.getName();
                 var size : haxe.Int64 = fileItem.getSize();
-                this.validationInfo(stringBuffer, fileName, size);
+                this.validationInfo_StringMaker_String_long(stringBuffer, fileName, size);
             } else {
             }
             if (this.downloadableItem != null) {

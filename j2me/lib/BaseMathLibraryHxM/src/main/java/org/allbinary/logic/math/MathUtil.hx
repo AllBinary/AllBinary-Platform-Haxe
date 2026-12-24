@@ -61,7 +61,7 @@ class MathUtil {
     private final ACCURACY : Int = 100;
     public function sqrtd(x : Int) : Float {
         if (x == 0) {
-            return 0.0;
+            return jre.lang.JavaNumber.f2d(0.0);
         }
         if (x < 0) {
             return -1.0;

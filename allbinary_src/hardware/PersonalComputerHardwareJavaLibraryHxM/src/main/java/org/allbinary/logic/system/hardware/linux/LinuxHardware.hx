@@ -75,11 +75,11 @@ class LinuxHardware implements HardwareInterface {
     }
 
     private function _newLinuxHardware0(path : String) : Void {
-        this.init(path);
+        this.init_String(path);
     }
 
     private function _newLinuxHardware1() : Void {
-        this.init(PCIFILE);
+        this.init_String(PCIFILE);
         if (this.componentInterfaceVector.size() < this.MINHARDWARE) {
             throw new jre.lang.JavaException("Not Enough Data For A Valid License On Linux");
         }
@@ -109,7 +109,7 @@ class LinuxHardware implements HardwareInterface {
     private function init_String(filePath : String) : Void {
         var lineNumberReader : LineNumberReader = null;
         try {
-            this.init(lineNumberReader, filePath);
+            this.init_LineNumberReader_String(lineNumberReader, filePath);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OS)) {
                 this.logUtil.put("Hardware Data: " + Std.string(this), this, this.commonStrings.CONSTRUCTOR, e);

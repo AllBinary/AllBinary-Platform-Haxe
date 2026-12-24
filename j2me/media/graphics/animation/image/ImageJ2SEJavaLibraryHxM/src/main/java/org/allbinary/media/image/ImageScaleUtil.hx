@@ -75,7 +75,7 @@ class ImageScaleUtil {
         if (cached) {
             image = imageCache.get(std.Type.getClassName(std.Type.getClass(this)), jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
         } else {
-            image = imageCache.get("createImage", jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
+            image = imageCache.get_String_int_int("createImage", jre.lang.JavaMath.d2i((width * scaleX)), jre.lang.JavaMath.d2i((height * scaleY)));
         }
         this.scale(originalImage, image, scaleX, scaleY, true);
         return image;

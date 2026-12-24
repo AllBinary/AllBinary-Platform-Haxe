@@ -72,7 +72,7 @@ class TransformInfoHttpStore extends TransformInfoHttp implements TransformInfoH
             stringBuffer.append(Std.string(propertiesHashMap));
             this.logUtil_TransformInfoHttpStore.putF(Std.string(stringBuffer), this, "Constructor(HashMap, HashMap , PageContext)");
         }
-        this.setStoreName((cast databaseHashMap.get(StoreFrontData.getInstance().NAME) : String));
+        this.setStoreName_String((cast databaseHashMap.get(StoreFrontData.getInstance().NAME) : String));
     }
 
     private function _newTransformInfoHttpStore2(storeFrontInterface : StoreFrontInterface, propertiesHashMap : HashMap<Dynamic, Dynamic>, pageContext : PageContext) : Void {
