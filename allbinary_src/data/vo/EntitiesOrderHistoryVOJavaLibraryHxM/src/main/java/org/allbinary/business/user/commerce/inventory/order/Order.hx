@@ -88,7 +88,7 @@ class Order implements OrderInterface implements Serializable {
     public function getIdValidationInfo() : String {
         final EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
         if (this.getId() == null || jre.lang.JavaObject.compareTo(this.getId(), EMPTY_STRING) == 0 || jre.lang.JavaString.length(this.getId()) > OrderHistoryData.MAXIDLEN || !StringValidationUtil.getInstance().isNumber(this.getId())) {
-            return "Please enter a valid order Id < " + OrderHistoryData.MAXIDLEN + " digits in length.<br>";
+            return "Please enter a valid order Id < " + jre.lang.JavaField.text(OrderHistoryData.MAXIDLEN) + " digits in length.<br>";
         }
         return EMPTY_STRING;
     }

@@ -69,7 +69,7 @@ class LogUtil {
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
         if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
-            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(LogUtil.LOG_SUCCESS);
@@ -77,7 +77,7 @@ class LogUtil {
     }
 
     public function putFS(specialMessage : String, className : String, functionName : String) : Void {
-        className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
+        className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().COLON).append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(anyType)))));
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(LogUtil.LOG_SUCCESS);
         trace(message);
@@ -87,7 +87,7 @@ class LogUtil {
     public function put(specialMessage : String, anyType : Any, functionName : String, exception : Any) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
         if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
-            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);
         trace(LogUtil.LOG_SUCCESS);

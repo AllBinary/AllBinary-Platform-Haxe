@@ -180,7 +180,7 @@ class AbSqlTableUtil {
         final tableName : String = abSqlTable.getTableName();
         try {
             var count : Int = 0;
-            var sqlStatement : String = this.sqlStrings.SELECT_ALL_FROM + tableName;
+            var sqlStatement : String = jre.lang.JavaField.text(this.sqlStrings.SELECT_ALL_FROM) + tableName;
             var path : String = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().BACKUP_PATH;
             if (!Directory.create(new AbPath(path))) {
                 if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {

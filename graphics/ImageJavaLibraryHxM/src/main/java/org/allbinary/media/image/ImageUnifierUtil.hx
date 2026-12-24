@@ -70,7 +70,7 @@ class ImageUnifierUtil {
     public function getImage(bufferedImageArray : haxe.ds.Vector<BufferedImage>, imageUnifierProperties : ImageUnifierProperties) : BufferedImage {
         var newBufferedImage : BufferedImage = this.imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight());
         final commonLabels : CommonLabels = CommonLabels.getInstance();
-        this.logUtil.putF("Setting Image - " + commonLabels.WIDTH_LABEL + newBufferedImage.getWidth() + commonLabels.HEIGHT_LABEL + newBufferedImage.getHeight(), this, "getImage");
+        this.logUtil.putF("Setting Image - " + jre.lang.JavaField.text(commonLabels.WIDTH_LABEL) + newBufferedImage.getWidth() + jre.lang.JavaField.text(commonLabels.HEIGHT_LABEL) + newBufferedImage.getHeight(), this, "getImage");
         var g : Graphics2D = newBufferedImage.createGraphics();
         var columnIndex : Int = 0;
         var rowIndex : Int = 0;

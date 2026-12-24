@@ -79,10 +79,10 @@ class NoTemplateTransformInfoObjectConfig extends TransformInfoObjectConfig {
         var viewName : String = this.getTransformInfoInterface().getName();
         var hashMap : HashMap<Dynamic, Dynamic> = StdUtil.getInstance().createHashMap();
         final VARKEY : String = TransformInfoObjectConfigData.getInstance().VARKEY;
-        hashMap.put(VARKEY + StoreFrontData.getInstance().NAME, storeName);
-        hashMap.put(VARKEY + TransformInfoData.getInstance().OWNER, viewName);
+        hashMap.put(VARKEY + jre.lang.JavaField.text(StoreFrontData.getInstance().NAME), storeName);
+        hashMap.put(VARKEY + jre.lang.JavaField.text(TransformInfoData.getInstance().OWNER), viewName);
         var pageName : String = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(this.getTransformInfoInterface().getName(), this.getTransformInfoInterface().getStoreName());
-        hashMap.put(VARKEY + TransformInfoData.getInstance().PARTIAL, pageName);
+        hashMap.put(VARKEY + jre.lang.JavaField.text(TransformInfoData.getInstance().PARTIAL), pageName);
         var replace : Replace = new Replace(hashMap);
         var newObjectConfigDocument : Document = DomDocumentHelper.create(replace.all(docString));
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {

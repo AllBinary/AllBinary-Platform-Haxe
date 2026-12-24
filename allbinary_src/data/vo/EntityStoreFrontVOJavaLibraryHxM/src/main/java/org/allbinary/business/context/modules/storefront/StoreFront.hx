@@ -90,7 +90,7 @@ class StoreFront implements StoreFrontInterface {
     private var MINCHAR : Int = 0;
     private var MINSTORENAMELENGTH : Int = 1;
     private var MAXCHAR : Int = 255;
-    private static final RESOURCES : String = " Resources" + AbPathData.getInstance().SEPARATOR;
+    private static final RESOURCES : String = " Resources" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
     private var EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING;
     private var ONE_EMPTY_STRING_ARRAY : haxe.ds.Vector<String> = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY;
     public function new(...args : Dynamic) {
@@ -269,7 +269,7 @@ class StoreFront implements StoreFrontInterface {
         this.testHostName = (cast storeHashMap.get(storeFrontData.TESTHOSTNAME) : String);
         this.testHostNamePath = this.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap);
         this.imagePath = this.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap);
-        this.staticPath = this.createPath(" Products" + AbPathData.getInstance().SEPARATOR, storeFrontData.STATICPATH, storeHashMap);
+        this.staticPath = this.createPath(" Products" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap);
         this.categoryPath = this.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap);
         this.inventoryControl = (cast storeHashMap.get(storeFrontData.INVENTORYCONTROL) : String);
         this.subStores = (cast storeHashMap.get(storeFrontData.SUBSTORES) : String);

@@ -105,7 +105,7 @@ class InputAutomationModuleConfiguration {
                 this.logUtil.putF("Class Node Null", this, this.commonStrings.INIT);
             }
         } else {
-            this.logUtil.putF(InputAutomationData.NAME + " Node Has No Children", this, "Contructor");
+            this.logUtil.putF(jre.lang.JavaField.text(InputAutomationData.NAME) + " Node Has No Children", this, "Contructor");
         }
     }
 

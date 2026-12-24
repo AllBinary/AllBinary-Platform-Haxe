@@ -116,7 +116,7 @@ class AbDatabaseManagement extends AbSqlBean {
 
     public function addDb(db : String) : Null<Bool> {
         try {
-            var sqlStatement : String = this.sqlStrings.CREATE_DATABASE + db;
+            var sqlStatement : String = jre.lang.JavaField.text(this.sqlStrings.CREATE_DATABASE) + db;
             this.sqlCommandLog.append(sqlStatement);
             this.sqlCommandLog.append(this.commonSeps.NEW_LINE);
             super.executeSQLStatement(sqlStatement);

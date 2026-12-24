@@ -36,7 +36,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 class GenericProfileActions implements DomNodeInterface implements DomDocumentMappingInterface {
-    public static final DEFAULT_PROFILE_ACTIONS_PATH : String = GenericProfiles.DEFAULT_PROFILES_PATH + "actions/";
+    public static final DEFAULT_PROFILE_ACTIONS_PATH : String = jre.lang.JavaField.text(GenericProfiles.DEFAULT_PROFILES_PATH) + "actions/";
     public var logUtil : LogUtil = LogUtil.getInstance();
     private var commonFileStrings : CommonDataFileStrings = CommonDataFileStrings.getInstance();
     private var name : String = null;
@@ -91,13 +91,13 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
 
     // throws Exception
     public function save() : Void {
-        var idFile : FileOutputStream = new FileOutputStream(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH + getName() + this.commonFileStrings._XML);
+        var idFile : FileOutputStream = new FileOutputStream(jre.lang.JavaField.text(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) + getName() + jre.lang.JavaField.text(this.commonFileStrings._XML));
         var idOutData : DataOutputStream = new DataOutputStream(idFile);
         idOutData.writeBytes(XmlDocumentHelper.toString(this.toXmlDoc()));
     }
 
     public function getFile(name : String) : File {
-        var fileName : String = DEFAULT_PROFILE_ACTIONS_PATH + name + this.commonFileStrings._XML;
+        var fileName : String = DEFAULT_PROFILE_ACTIONS_PATH + name + jre.lang.JavaField.text(this.commonFileStrings._XML);
         return new File(fileName);
     }
 
@@ -127,7 +127,7 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
             if (nodeList != null) {
                 this.initActions(nodeList);
             } else {
-                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Name Node Node Children");
+                throw new jre.lang.JavaException(jre.lang.JavaField.text(GenericProfileActionData.NAME) + " Name Node Node Children");
             }
         }
         this.logUtil.putF("Loaded: " + this.getHashMap().size() + " Configuration Profile Action(s)", this, "Contructor");
@@ -143,7 +143,7 @@ class GenericProfileActions implements DomNodeInterface implements DomDocumentMa
                 this.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction);
                 this.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName());
             } else {
-                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Node Null");
+                throw new jre.lang.JavaException(jre.lang.JavaField.text(GenericProfileActionData.NAME) + " Node Null");
             }
         }
     }

@@ -114,7 +114,7 @@ class StaticPagesRequestHelper extends AbContext implements TagHelperInterface {
         try {
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.storeName);
             var fromAbPath : AbPath = new AbPath(storeFrontInterface.getTestHtmlPath() + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING);
-            var toAbPath : AbPath = new AbPath(URLGLOBALS.getWebappPath() + storeFrontInterface.getName() + AbPathData.getInstance().SEPARATOR + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING);
+            var toAbPath : AbPath = new AbPath(URLGLOBALS.getWebappPath() + storeFrontInterface.getName() + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR) + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING);
             FileUtil.getInstance().copy(fromAbPath, toAbPath);
             var success : String = "Made Public";
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {

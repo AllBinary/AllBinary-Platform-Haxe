@@ -46,7 +46,7 @@ import playn.core.CoreImage;
 
     public override function onSuccess(resource : Any) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
-        logUtil.putF(jouter.resourceCallbackStrings.DONE + image.getName(), this, jouter.resourceCallbackStrings.HANDLE_IMAGE);
+        logUtil.putF(jre.lang.JavaField.text(jouter.resourceCallbackStrings.DONE) + image.getName(), this, jouter.resourceCallbackStrings.HANDLE_IMAGE);
         jouter.copy(imageArray, index, image, image3);
     }
 

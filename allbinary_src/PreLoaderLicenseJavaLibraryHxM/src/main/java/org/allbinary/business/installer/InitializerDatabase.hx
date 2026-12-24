@@ -151,10 +151,10 @@ class InitializerDatabase {
         }
         var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
         if (!stringValidationUtil.isValidRequired(this.adminDbUserName, InitializerDatabase.MIN, InitializerDatabase.MAX)) {
-            stringBuffer.append("Admin username should be < " + InitializerDatabase.MAX + " and > " + InitializerDatabase.MIN + " characters in length.<br />");
+            stringBuffer.append("Admin username should be < " + jre.lang.JavaField.text(InitializerDatabase.MAX) + " and > " + jre.lang.JavaField.text(InitializerDatabase.MIN) + " characters in length.<br />");
         }
         if (!stringValidationUtil.isValidNotRequired(this.adminDbPassword, InitializerDatabase.MINPASSWORD, InitializerDatabase.MAX)) {
-            stringBuffer.append("Admin password should be < " + InitializerDatabase.MAX + " and > " + InitializerDatabase.MINPASSWORD + " characters in length.<br />");
+            stringBuffer.append("Admin password should be < " + jre.lang.JavaField.text(InitializerDatabase.MAX) + " and > " + jre.lang.JavaField.text(InitializerDatabase.MINPASSWORD) + " characters in length.<br />");
         }
         if (!isJdbcDriversValid) {
             stringBuffer.append(InitializerData.getInstance().getJdbcDriverSolutionInfo());

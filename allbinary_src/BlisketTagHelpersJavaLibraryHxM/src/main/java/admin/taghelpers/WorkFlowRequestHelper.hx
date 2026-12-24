@@ -44,14 +44,14 @@ class WorkFlowRequestHelper extends ModifyTable {
         try {
             final stringUtil : StringUtil = StringUtil.getInstance();
             WorkFlowEntityFactory.getInstance().create2().delete(this.workFlowInterface.getName(), stringUtil.EMPTY_STRING);
-            var success : String = "Successfully Removed the workflow with " + WorkFlowData.getInstance().NAME + "= " + this.workFlowInterface.getName() + " from ";
+            var success : String = "Successfully Removed the workflow with " + jre.lang.JavaField.text(WorkFlowData.getInstance().NAME) + "= " + this.workFlowInterface.getName() + " from ";
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()");
             }
             return success;
         } catch (e : haxe.Exception) {
             try {
-                var error : String = "Failed to remove workflow with " + WorkFlowData.getInstance().NAME + "= " + this.workFlowInterface.getName() + " from ";
+                var error : String = "Failed to remove workflow with " + jre.lang.JavaField.text(WorkFlowData.getInstance().NAME) + "= " + this.workFlowInterface.getName() + " from ";
                 if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
                 }

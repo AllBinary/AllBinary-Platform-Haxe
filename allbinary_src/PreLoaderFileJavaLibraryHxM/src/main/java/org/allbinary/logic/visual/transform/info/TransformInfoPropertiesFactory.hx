@@ -71,7 +71,7 @@ class TransformInfoPropertiesFactory {
         final attrNode : Attr = (cast attributes.getNamedItem(transformInfoData.NAME) : Attr);
         final name : String = attrNode.getValue();
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil.putF(CommonLabels.getInstance().NEXT + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()");
+            this.logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().NEXT) + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()");
         }
         final labelNode : Node = DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList);
         var label : String = DomNodeHelper.getTextNodesValue(labelNode);

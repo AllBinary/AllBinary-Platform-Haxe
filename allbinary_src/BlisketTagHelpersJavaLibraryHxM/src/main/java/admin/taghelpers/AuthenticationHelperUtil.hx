@@ -66,7 +66,7 @@ class AuthenticationHelperUtil {
     // throws Exception
     public function isAuthorized(authenticationHelper : AuthenticationHelper, filePath : String) : Bool {
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
-            this.logUtil.putF(CommonLabels.getInstance().START + filePath, this, "isAuthorized()");
+            this.logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + filePath, this, "isAuthorized()");
         }
         var endIndex : Int = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath);
         var fullPath : AbPath = new AbPath(URLGLOBALS.getWebappPath() + filePath.substring(0, endIndex), StringUtil.getInstance().EMPTY_STRING);

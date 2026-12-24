@@ -34,7 +34,7 @@ class PreLogUtil {
         }
         className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
-        PlayN.getInstance().log().debug(PreLogUtil.LOG_SUCCESS + message);
+        PlayN.getInstance().log().debug(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message);
     }
 
     private static final LOG_SUCCESS : String = "org.allbinary: ";
@@ -45,17 +45,17 @@ class PreLogUtil {
         }
         className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        PlayN.getInstance().log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
+        PlayN.getInstance().log().error(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message, (cast exception : haxe.Exception));
     }
 
     public static function putS(specialMessage : String, className : String, functionName : String) : Void {
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
-        PlayN.getInstance().log().debug(PreLogUtil.LOG_SUCCESS + message);
+        PlayN.getInstance().log().debug(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message);
     }
 
     public static function putSE(specialMessage : String, className : String, functionName : String, exception : Any) : Void {
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        PlayN.getInstance().log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
+        PlayN.getInstance().log().error(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message, (cast exception : haxe.Exception));
     }
 
     public static function getClassName(anyType : Any) : String { throw new jre.lang.UnsupportedOperationException("native method getClassName");}

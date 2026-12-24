@@ -45,7 +45,7 @@ class AbstractInputRobot {
 
     public function mouseMove_Point(point : Point) : Void {
         this.mouseMove(point.x, point.y);
-        this.logUtil.putF("Moved Mouse To: x: " + point.x + " y: " + point.y, this, "moveMouse");
+        this.logUtil.putF("Moved Mouse To: x: " + jre.lang.JavaField.text(point.x) + " y: " + jre.lang.JavaField.text(point.y), this, "moveMouse");
     }
 
     public function mouseMoveToTarget(...args : Dynamic) : Dynamic {
@@ -64,7 +64,7 @@ class AbstractInputRobot {
     public function mouseMoveToTarget_Rectangle_Integer_Integer(rectangle : Rectangle, x : Null<Int>, y : Null<Int>) : Void {
         var point : Point = PointHelper.getCenterPoint(rectangle);
         this.mouseMove(point.x + x, point.y + y);
-        this.logUtil.putF("Moved Mouse To: x: " + point.x + " y: " + point.y + " in the middle of: " + rectangle, this, "moveMouseToTarget");
+        this.logUtil.putF("Moved Mouse To: x: " + jre.lang.JavaField.text(point.x) + " y: " + jre.lang.JavaField.text(point.y) + " in the middle of: " + rectangle, this, "moveMouseToTarget");
     }
 
     // throws Exception

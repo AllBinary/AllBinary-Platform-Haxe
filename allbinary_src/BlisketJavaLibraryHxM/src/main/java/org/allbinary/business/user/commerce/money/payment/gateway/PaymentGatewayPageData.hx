@@ -23,8 +23,8 @@ class PaymentGatewayPageData {
     private static final NAME : String = StringUtil.getInstance().EMPTY_STRING;
     public static final FORWARDMAKEPAYMENT : String = "MakePayment.jsp";
     public final MAKEPAYMENT : String;
-    public static final PAYMENTOPTIONS : String = "PaymentOptions" + PaymentGatewayPageData.EXTENSION;
-    public static final STARTCHECKOUT : String = "StartCheckout" + PaymentGatewayPageData.EXTENSION;
+    public static final PAYMENTOPTIONS : String = "PaymentOptions" + jre.lang.JavaField.text(PaymentGatewayPageData.EXTENSION);
+    public static final STARTCHECKOUT : String = "StartCheckout" + jre.lang.JavaField.text(PaymentGatewayPageData.EXTENSION);
     public final CHECKOUT : String;
     public final SHIPPING : String;
     public final SHIPPINGADDRESS : String;
@@ -34,7 +34,7 @@ class PaymentGatewayPageData {
     public final AUTHORIZE : String;
     public final FINISH : String;
     public function new(location : String, paymentMethod : String) {
-        final paymentMethodString : String = PaymentGatewayPageData.NAME + paymentMethod;
+        final paymentMethodString : String = jre.lang.JavaField.text(PaymentGatewayPageData.NAME) + paymentMethod;
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append(location);
         stringBuffer.append("MakePayment");

@@ -154,7 +154,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
     }
 
     public function setText(text : String) : Void {
-        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().START + text, this, "setText");
+        this.logUtil_KeyboardActionScriptInput.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + text, this, "setText");
         var integerArray : haxe.ds.Vector<Null<Int>> = this.integerArrayValue(text);
         this.setKeyArray(integerArray);
     }
@@ -175,7 +175,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
     }
 
     private function integerArrayValue(text : String) : haxe.ds.Vector<Null<Int>> {
-        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().START + text, this, "integerArrayValue");
+        this.logUtil_KeyboardActionScriptInput.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + text, this, "integerArrayValue");
         var vector : BasicArrayList = new BasicArrayListD();
         var index : Int = 0;
         while (index < text.length) {
@@ -185,7 +185,7 @@ class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements
                     var endIndex : Int = text.indexOf(String.fromCharCode(";".code), index + 1);
                     if (endIndex != -1) {
                         var nextCharString : String = text.substring(index + 2, endIndex);
-                        this.logUtil_KeyboardActionScriptInput.putF(CommonLabels.getInstance().NEXT + " Char String: " + nextCharString, this, "integerArrayValue");
+                        this.logUtil_KeyboardActionScriptInput.putF(jre.lang.JavaField.text(CommonLabels.getInstance().NEXT) + " Char String: " + nextCharString, this, "integerArrayValue");
                         vector.add(jre.lang.Integer.valueOf(nextCharString.substring(index, nextCharString.length)));
                         index = index + nextCharString.length + 3;
                         continue;

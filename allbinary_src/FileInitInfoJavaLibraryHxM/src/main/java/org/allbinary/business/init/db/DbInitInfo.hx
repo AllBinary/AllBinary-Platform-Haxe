@@ -60,7 +60,7 @@ class DbInitInfo extends DbConnectionInfo {
     public override function getUrl() : String {
         var url : String = super.getUrl();
         if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {
-            PreLogUtil.put(this.httpData.URL_LABEL + url, this, GET_URL);
+            PreLogUtil.put(jre.lang.JavaField.text(this.httpData.URL_LABEL) + url, this, GET_URL);
         }
         return url;
     }

@@ -59,7 +59,7 @@ class FileLog {
     private static final logLength : haxe.Int64 = 33000000;
     private static final logPath : String = "g:\\log\\";
     private static final extension : String = "dat";
-    private static final fileName : String = "log." + FileLog.extension;
+    private static final fileName : String = "log." + jre.lang.JavaField.text(FileLog.extension);
     private static final backupFileName : String = FileLog.fileName.concat(".bak");
     private static final ORG_ALLBINARY : String = "org.allbinary: ";
     private static var firstTime : Bool = true;
@@ -177,7 +177,7 @@ class FileLog {
             FileLog.fileOut.write(message, 0, message.length);
             FileLog.fileOut.newLine();
             FileLog.fileOut.flush();
-            return FileLog.ORG_ALLBINARY + message;
+            return jre.lang.JavaField.text(FileLog.ORG_ALLBINARY) + message;
         } catch (e : haxe.Exception) {
             return "Error: " + e;
         }
@@ -213,7 +213,7 @@ class FileLog {
             FileLog.fileOut.write(message, 0, message.length);
             FileLog.fileOut.newLine();
             FileLog.fileOut.flush();
-            return FileLog.ORG_ALLBINARY + message;
+            return jre.lang.JavaField.text(FileLog.ORG_ALLBINARY) + message;
         } catch (e : haxe.Exception) {
             return "Error: " + e;
         }

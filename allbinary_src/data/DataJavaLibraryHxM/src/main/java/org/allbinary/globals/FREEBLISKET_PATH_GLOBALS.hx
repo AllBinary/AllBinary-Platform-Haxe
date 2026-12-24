@@ -53,19 +53,19 @@ class FREEBLISKET_PATH_GLOBALS {
 
     public final INSTALLPATH : String;
     public final XSLPATH : String;
-    public final TEMPLATEPATH : String = "template" + AbPathData.getInstance().SEPARATOR;
+    public final TEMPLATEPATH : String = "template" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
     public final STYLEPATH : String;
     public final THEMEPATH : String;
-    public final DBINITPATH : String = PATH_GLOBALS.getInstance().INIT_PATH + "db" + AbPathData.getInstance().SEPARATOR;
-    public final LINEDATAPATH : String = PATH_GLOBALS.getInstance().INIT_PATH + "lineData" + AbPathData.getInstance().SEPARATOR;
+    public final DBINITPATH : String = jre.lang.JavaField.text(PATH_GLOBALS.getInstance().INIT_PATH) + "db" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
+    public final LINEDATAPATH : String = jre.lang.JavaField.text(PATH_GLOBALS.getInstance().INIT_PATH) + "lineData" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
     public final CONFIGURATIONPATH : String;
     public final USERCONFIGURATIONPATH : String;
     public final CONTEXTCONFIGURATIONPATH : String;
     public final LICENSEERRORPAGE : String = "LicensingError.jsp";
     public final ERRORPAGE : String = "Error.jsp";
     public function new() {
-        this.STYLEPATH = this.TEMPLATEPATH + "style" + AbPathData.getInstance().SEPARATOR;
-        this.THEMEPATH = this.STYLEPATH + "theme" + AbPathData.getInstance().SEPARATOR;
+        this.STYLEPATH = this.TEMPLATEPATH + "style" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
+        this.THEMEPATH = this.STYLEPATH + "theme" + jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR);
         var stringBuffer : StringMaker = new StringMaker();
         stringBuffer.append("install");
         stringBuffer.append(AbPathData.getInstance().SEPARATOR);

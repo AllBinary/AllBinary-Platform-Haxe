@@ -30,7 +30,7 @@ class RootCategoryPropertiesAbstract implements RootCategoryPropertiesInterface 
     private final category : String = CategoryData.getInstance().ROOTCATEGORY;
     private final fileName : String;
     public function new() {
-        this.fileName = this.category + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION;
+        this.fileName = this.category + jre.lang.JavaField.text(AbPathData.getInstance().EXTENSION_SEP) + jre.lang.JavaField.text(CategoryData.getInstance().UNCRYPTED_EXTENSION);
     }
 
     public function getKey() : Any {

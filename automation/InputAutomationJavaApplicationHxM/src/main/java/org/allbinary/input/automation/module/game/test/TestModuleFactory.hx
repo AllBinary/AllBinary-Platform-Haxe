@@ -22,7 +22,7 @@ import org.allbinary.input.automation.module.configuration.BlankModuleConfigurat
 import org.allbinary.thread.RunnableInterface;
 
 class TestModuleFactory extends AbstractInputAutomationFactory {
-    private static var NAME : String = "Test New Game" + InputAutomationModuleData.MODULE_NAME_END;
+    private static var NAME : String = "Test New Game" + jre.lang.JavaField.text(InputAutomationModuleData.MODULE_NAME_END);
     private var blankModuleConfigurationJPanel : BlankModuleConfigurationJPanel = null;
     public function new() {
         super(NAME, new BlankModuleConfigurationJPanel());

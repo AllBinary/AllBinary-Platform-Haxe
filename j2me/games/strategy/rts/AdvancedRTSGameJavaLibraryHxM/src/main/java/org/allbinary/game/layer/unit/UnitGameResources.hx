@@ -37,7 +37,7 @@ class UnitGameResources extends BasicGameResources {
     private static final ICON : String = "_icon";
     private static final BUILD : String = "_build";
     private static final DESTROY : String = "_destroy";
-    private static final ICON_BUILD : String = "_icon" + UnitGameResources.BUILD;
+    private static final ICON_BUILD : String = "_icon" + jre.lang.JavaField.text(UnitGameResources.BUILD);
     private final ICON_SIZE : String = "_64_by_64.png";
     // throws Exception
     public override function append(ROOT : String, sizeString : String) : Void {

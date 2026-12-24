@@ -74,8 +74,8 @@ import jre.awt.event.WindowEvent;
     private final SAVEEXTENSION : String = ".gxml";
     private final JAVAEXTENSION : String = ".javax";
     private static final PATH : String = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
-    private static final SAVE_PATH : String = MyFrame.PATH + "/save";
-    private static final TEMPLATE_EXPORT_PATH : String = MyFrame.PATH + "/templates/export";
+    private static final SAVE_PATH : String = jre.lang.JavaField.text(MyFrame.PATH) + "/save";
+    private static final TEMPLATE_EXPORT_PATH : String = jre.lang.JavaField.text(MyFrame.PATH) + "/templates/export";
     private var fileJDialog : FileJDialog;
     private var rotateJDialog : RotateJDialog;
     public function new() {
@@ -377,7 +377,7 @@ import jre.awt.event.WindowEvent;
 
     private function newGraphics() : Void {
         try {
-            var newName : String = "graphic" + MyFrame.numberOfWorkAreas;
+            var newName : String = "graphic" + jre.lang.JavaField.text(MyFrame.numberOfWorkAreas);
             var dim : Dimension = this.getSize();
             var newDialog : NewWorkAreaJDialog = new NewWorkAreaJDialog(this, false, dim, newName);
         } catch (e : haxe.Exception) {
@@ -404,7 +404,7 @@ import jre.awt.event.WindowEvent;
             var file : File = new File(MyFrame.SAVE_PATH + "/" + workAreaJPanel.getName() + this.JAVAEXTENSION);
             var document : Document = workAreaJPanel.toDocument();
             this.logUtil.putF("Export: " + DomHelper.getInstance().toString(document), this, "exportJMenuItem1ActionPerformed");
-            this.xslHelper.export(file, MyFrame.TEMPLATE_EXPORT_PATH + "/" + this.JAVA_TEMPLATE, document);
+            this.xslHelper.export(file, jre.lang.JavaField.text(MyFrame.TEMPLATE_EXPORT_PATH) + "/" + this.JAVA_TEMPLATE, document);
         } catch (e : haxe.Exception) {
             if (LOGGING.contains(LOGGING.MENUEVENT)) {
                 this.guiLog.put(this.commonStrings.EXCEPTION, this, "export", e);

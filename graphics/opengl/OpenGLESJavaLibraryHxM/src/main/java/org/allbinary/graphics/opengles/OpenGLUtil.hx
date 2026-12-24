@@ -82,7 +82,7 @@ class OpenGLUtil {
         try {
             if (!this.created) {
                 this.created = true;
-                PreLogUtil.put(CommonLabels.getInstance().START_LABEL + Std.string(OpenGLCapabilities.getInstance()), this, this.renderStrings.ON_SURFACE_CREATED);
+                PreLogUtil.put(jre.lang.JavaField.text(CommonLabels.getInstance().START_LABEL) + Std.string(OpenGLCapabilities.getInstance()), this, this.renderStrings.ON_SURFACE_CREATED);
             }
         } catch (e : haxe.Exception) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e);

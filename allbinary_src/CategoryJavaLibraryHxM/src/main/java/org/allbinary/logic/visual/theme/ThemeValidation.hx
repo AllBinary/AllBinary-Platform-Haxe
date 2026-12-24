@@ -173,7 +173,7 @@ class ThemeValidation implements ThemeInterface implements ValidationInterface i
     // throws Exception
     public function getCssStyleValidation() : CssStyleValidation {
         if (this.styleValidationInterface == null) {
-            var cssStyleFileAbPath : AbPath = new AbPath(Std.string(this.fileAbPath), this.themeName + AbPathData.getInstance().EXTENSION_SEP + CategoryData.getInstance().UNCRYPTED_EXTENSION);
+            var cssStyleFileAbPath : AbPath = new AbPath(Std.string(this.fileAbPath), this.themeName + jre.lang.JavaField.text(AbPathData.getInstance().EXTENSION_SEP) + jre.lang.JavaField.text(CategoryData.getInstance().UNCRYPTED_EXTENSION));
             var cryptFileReader : CryptFileReader = new CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION);
             var document : Document = DomDocumentHelper.create(cryptFileReader.get(cssStyleFileAbPath));
             this.styleValidationInterface = new CssStyleValidation(document);

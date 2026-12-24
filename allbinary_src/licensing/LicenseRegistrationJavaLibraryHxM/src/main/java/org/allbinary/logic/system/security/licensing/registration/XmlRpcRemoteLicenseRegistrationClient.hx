@@ -55,7 +55,7 @@ class XmlRpcRemoteLicenseRegistrationClient extends XmlRpcAbeClient {
             stringBuffer.appendint(jre.lang.JavaNumber.toInt(this.getServer()));
             stringBuffer.append(SEP);
             stringBuffer.append(server);
-            this.logUtil_XmlRpcRemoteLicenseRegistrationClient.putF(CommonLabels.getInstance().START_LABEL + Std.string(stringBuffer), this, this.commonStrings.GET);
+            this.logUtil_XmlRpcRemoteLicenseRegistrationClient.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START_LABEL) + Std.string(stringBuffer), this, this.commonStrings.GET);
             var param : BasicArrayList = new BasicArrayListD();
             var serverUrl : String = getClientInfo().getLicenseServer(this.getServer());
             var index : Int = serverUrl.lastIndexOf("/");

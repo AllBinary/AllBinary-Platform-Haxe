@@ -36,7 +36,7 @@ class LicenseClientAndServerTest {
             this.vector.add(options[index]);
         }
         if (options.length < 2) {
-            var file : File = new File(PrintLicenseInitInfo.PATH + "testlicenseservers.txt");
+            var file : File = new File(jre.lang.JavaField.text(PrintLicenseInitInfo.PATH) + "testlicenseservers.txt");
             var reader : FileReader = new FileReader(file);
             var lineNumberReader : LineNumberReader = new LineNumberReader(reader);
             while (lineNumberReader.ready()) {

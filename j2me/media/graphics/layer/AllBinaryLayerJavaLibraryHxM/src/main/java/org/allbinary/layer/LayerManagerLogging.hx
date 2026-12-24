@@ -106,7 +106,7 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
         this.stringBuilder.delete(0, this.stringBuilder.length());
         final size : Int = layerManager.getSize();
         final commonSeps : CommonSeps = CommonSeps.getInstance();
-        this.stringBuilder.append(StringTools.hex(TsUtil.getInstance().hashCode(layerManager))).append(commonSeps.COLON_SEP);
+        this.stringBuilder.append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(layerManager))).append(commonSeps.COLON_SEP);
         this.stringBuilder.appendint(size).append(commonSeps.COLON_SEP);
         var allBinaryLayer : AllBinaryLayer = null;
         for (index in 0...size) {

@@ -70,7 +70,7 @@ class AbeClassLoader extends ClassLoader {
         super(parent);
         this.logUtil = LogUtil.getInstance();
         this.abCryptUtil = AbCryptUtil.getInstance();
-        this.ENCRYPTED_EXTENSION = AbPathData.getInstance().EXTENSION_SEP + "abc";
+        this.ENCRYPTED_EXTENSION = jre.lang.JavaField.text(AbPathData.getInstance().EXTENSION_SEP) + "abc";
         this.key = key;
         AbeClassLoader.PATH = URLGLOBALS.getWebappPath() + "WEB-INF/classes/";
     }
@@ -143,7 +143,7 @@ class AbeClassLoader extends ClassLoader {
         var in_ : FileInputStream = null;
         var cname : String = StringUtil.getInstance().EMPTY_STRING;
         try {
-            cname = AbeClassLoader.PATH + StringTools.replace(name, jre.lang.JavaString.text(".".code), jre.lang.JavaString.text(AbPathData.getInstance().SEPARATORCHAR)) + this.ENCRYPTED_EXTENSION;
+            cname = jre.lang.JavaField.text(AbeClassLoader.PATH) + StringTools.replace(name, jre.lang.JavaString.text(".".code), jre.lang.JavaString.text(AbPathData.getInstance().SEPARATORCHAR)) + this.ENCRYPTED_EXTENSION;
             in_ = new FileInputStream(cname);
             final decrypted : haxe.ds.Vector<Int> = this.abCryptUtil.decrypt(in_, this.key);
             return decrypted;

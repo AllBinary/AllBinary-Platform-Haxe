@@ -78,7 +78,7 @@ class ProductListing implements ProductListingInterface {
         var size : Int = subStoreVector.size();
         for (index in 0...size) {
             var subStore : String = (cast subStoreVector.get(index) : String);
-            var substoreKeywords : BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, AbPathData.getInstance().SEPARATOR + subStore, basicItemData.CATEGORY);
+            var substoreKeywords : BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, jre.lang.JavaField.text(AbPathData.getInstance().SEPARATOR) + subStore, basicItemData.CATEGORY);
             keywords.addAllList(substoreKeywords);
         }
         var uniqueTokens : UniqueTokens = new UniqueTokens();

@@ -120,7 +120,7 @@ class LogoValidation extends Validation implements DomNodeInterface {
                 }
                 if (this.logoFileItem.getSize() > fileData.MAXIMAGEFILESIZE || this.logoFileItem.getSize() < fileData.MINIMAGEFILESIZE) {
                     if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
-                        this.logUtil.putF("Image File Is Not The Right Size. " + fileData.MINIMAGEFILESIZE + "< > " + fileData.MAXIMAGEFILESIZE, this, this.commonStrings.IS_VALID);
+                        this.logUtil.putF("Image File Is Not The Right Size. " + jre.lang.JavaField.text(fileData.MINIMAGEFILESIZE) + "< > " + jre.lang.JavaField.text(fileData.MAXIMAGEFILESIZE), this, this.commonStrings.IS_VALID);
                     }
                     return false;
                 }

@@ -81,7 +81,7 @@ class AndroidMediaPlayerWrapper extends BasicPlayer {
                 this.mediaPlayer.setLooping(false);
             }
         } catch (e : haxe.Exception) {
-            this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + resource, this, this.commonStrings.CONSTRUCTOR, e);
+            this.logUtil.put(jre.lang.JavaField.text(this.commonStrings.EXCEPTION_LABEL) + resource, this, this.commonStrings.CONSTRUCTOR, e);
             throw e;
         }
     }

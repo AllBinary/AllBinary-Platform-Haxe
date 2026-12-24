@@ -20,7 +20,7 @@ import org.allbinary.logic.io.path.AbPathData;
 class LogData {
     public final MAX : haxe.Int64 = 5000000;
     public final extension : String = "log";
-    public final backupFileExt : String = AbPathData.getInstance().EXTENSION_SEP + "bak" + AbPathData.getInstance().EXTENSION_SEP + "txt";
+    public final backupFileExt : String = jre.lang.JavaField.text(AbPathData.getInstance().EXTENSION_SEP) + "bak" + jre.lang.JavaField.text(AbPathData.getInstance().EXTENSION_SEP) + "txt";
     public final ALLBINARY : String = "allbinary";
     public final NAME : String = "LOG_NAME";
     public final DESCRIPTION : String = "LOG_DESCRIPTION";

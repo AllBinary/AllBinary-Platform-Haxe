@@ -25,7 +25,7 @@ import org.allbinary.input.automation.module.generic.constraints.NoMotionRectang
 import org.allbinary.thread.RunnableInterface;
 
 class GenericModuleFactory extends AbstractInputAutomationFactory {
-    private static var NAME : String = "Generic" + InputAutomationModuleData.MODULE_NAME_END;
+    private static var NAME : String = "Generic" + jre.lang.JavaField.text(InputAutomationModuleData.MODULE_NAME_END);
     public function new() {
         super(NAME, new GenericModuleConfigurationJPanel());
     }

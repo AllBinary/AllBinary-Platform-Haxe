@@ -93,7 +93,7 @@ class TimeIntervalActionScriptCondition extends BasicProfileActionScriptConditio
     }
 
     public function log() : Void {
-        this.logUtil_TimeIntervalActionScriptCondition.putF("Time Interval: " + this.timeHelper.delay, this, "log");
+        this.logUtil_TimeIntervalActionScriptCondition.putF("Time Interval: " + jre.lang.JavaField.text(this.timeHelper.delay), this, "log");
     }
 
     public function getTimeDelayHelper() : TimeDelayHelper {

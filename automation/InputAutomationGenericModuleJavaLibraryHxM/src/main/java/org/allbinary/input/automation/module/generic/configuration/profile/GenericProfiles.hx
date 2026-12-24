@@ -37,8 +37,8 @@ import org.w3c.dom.NodeList;
 class GenericProfiles implements DomNodeInterface implements DomDocumentMappingInterface {
     public final logUtil : LogUtil = LogUtil.getInstance();
     public static final DEFAULT_PROFILES_PATH : String = "./modules/configs/profiles/";
-    public static final DEFAULT_PROFILE_ACTIONS_PATH : String = GenericProfiles.DEFAULT_PROFILES_PATH + "actions/";
-    public static final DEFAULT_FILE : String = GenericProfiles.DEFAULT_PROFILES_PATH + "profiles.xml";
+    public static final DEFAULT_PROFILE_ACTIONS_PATH : String = jre.lang.JavaField.text(GenericProfiles.DEFAULT_PROFILES_PATH) + "actions/";
+    public static final DEFAULT_FILE : String = jre.lang.JavaField.text(GenericProfiles.DEFAULT_PROFILES_PATH) + "profiles.xml";
     private var hashMap : HashMap<Dynamic, Dynamic>;
     private var profilesDefaultListModelHelper : DefaultListModelHelper;
     private final fileName : String;
@@ -58,7 +58,7 @@ class GenericProfiles implements DomNodeInterface implements DomDocumentMappingI
             if (nodeList != null) {
                 this.initProfiles(nodeList.item(0));
             } else {
-                throw new jre.lang.JavaException(GenericProfileActionData.NAME + " Name Node Node Children");
+                throw new jre.lang.JavaException(jre.lang.JavaField.text(GenericProfileActionData.NAME) + " Name Node Node Children");
             }
             this.logUtil.putF("Loaded: " + this.hashMap.size() + " Configuration Profile Actions", this, "Contructor");
         } else {

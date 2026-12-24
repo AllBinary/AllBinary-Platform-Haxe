@@ -49,7 +49,7 @@ import playn.html.HTMLPlaynUtil;
     public function onSuccess(resource : Any) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
         final resourceCallbackStrings : ResourceCallbackStrings = this.imageModifierUtil.resourceCallbackStrings;
-        logUtil.putF(resourceCallbackStrings.DONE + this.image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE);
+        logUtil.putF(jre.lang.JavaField.text(resourceCallbackStrings.DONE) + this.image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE);
         this.imageModifierUtil.copy(this.imageArray, this.index, this.image, this.image3);
     }
 

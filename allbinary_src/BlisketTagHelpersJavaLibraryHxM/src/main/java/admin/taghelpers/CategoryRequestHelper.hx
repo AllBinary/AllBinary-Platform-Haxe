@@ -163,7 +163,7 @@ class CategoryRequestHelper extends ModifyTable {
 
     public override function delete() : String {
         try {
-            var success : String = "Successfully Removed " + CategoryData.getInstance().NAME + "=" + this.childCategoryInterface.getPath();
+            var success : String = "Successfully Removed " + jre.lang.JavaField.text(CategoryData.getInstance().NAME) + "=" + this.childCategoryInterface.getPath();
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Deleting", this, "delete()");
             }

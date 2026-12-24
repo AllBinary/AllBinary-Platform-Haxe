@@ -40,13 +40,13 @@ class SearchParams {
         this.setEndPage(page);
         this.setSortBy(request.getParameter(SearchData.SORTBY));
         var index : Int = 0;
-        var columnName : String = request.getParameter(SearchData.COLUMNNAME + "[0]");
-        var columnValue : String = request.getParameter(SearchData.COLUMNVALUE + "[0]");
+        var columnName : String = request.getParameter(jre.lang.JavaField.text(SearchData.COLUMNNAME) + "[0]");
+        var columnValue : String = request.getParameter(jre.lang.JavaField.text(SearchData.COLUMNVALUE) + "[0]");
         while (columnName != null) {
             this.add(columnName, columnValue);
             index++;
-            columnName = request.getParameter(SearchData.COLUMNNAME + "[" + index + "]");
-            columnValue = request.getParameter(SearchData.COLUMNVALUE + "[" + index + "]");
+            columnName = request.getParameter(jre.lang.JavaField.text(SearchData.COLUMNNAME) + "[" + index + "]");
+            columnValue = request.getParameter(jre.lang.JavaField.text(SearchData.COLUMNVALUE) + "[" + index + "]");
         }
     }
 

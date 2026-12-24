@@ -86,11 +86,11 @@ class AbSqlBasic {
 
     public function create(databaseName : String) : String {
         try {
-            this.executeSQLStatement(this.sqlStrings.CREATE_DATABASE + databaseName);
+            this.executeSQLStatement(jre.lang.JavaField.text(this.sqlStrings.CREATE_DATABASE) + databaseName);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF(this.DATABASE_CREATED_LABEL + databaseName, this, this.METHOD_CREATE);
             }
-            return databaseName + this.sqlStrings.CREATE_RETURN;
+            return databaseName + jre.lang.JavaField.text(this.sqlStrings.CREATE_RETURN);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 this.logUtil.put(this.DATABASE_CREATION_FAILED_LABEL + databaseName, this, this.METHOD_CREATE, e);

@@ -168,14 +168,14 @@ class AbPathUtilOld {
 
     public function adjustStart(path : String) : String {
         if (!this.isValidStart(path)) {
-            path = this.abPathData.SEPARATOR + path;
+            path = jre.lang.JavaField.text(this.abPathData.SEPARATOR) + path;
         }
         return path;
     }
 
     public function adjustEnd(path : String) : String {
         if (!this.isValidEnd(path)) {
-            path = path + this.abPathData.SEPARATOR;
+            path = path + jre.lang.JavaField.text(this.abPathData.SEPARATOR);
         }
         return path;
     }

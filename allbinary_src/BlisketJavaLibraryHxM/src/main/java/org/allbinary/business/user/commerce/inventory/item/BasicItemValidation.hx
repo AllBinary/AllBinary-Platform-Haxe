@@ -118,20 +118,20 @@ class BasicItemValidation extends Validation {
         try {
             var stringBuffer : StringMaker = new StringMaker();
             if (this.itemInterface.getId() == null || jre.lang.JavaString.length(this.itemInterface.getId()) < 1 || jre.lang.JavaString.length(this.itemInterface.getId()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Id is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Id is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance();
             if (this.itemInterface.getId() != null && !stringValidationUtil.isNumber(this.itemInterface.getId())) {
                 stringBuffer.append("Id is invalid. Must be > 0.<br />");
             }
             if (this.itemInterface.getNumber() == null || jre.lang.JavaString.length(this.itemInterface.getNumber()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNumber()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Number of items is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Number of items is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getNumber() != null && !stringValidationUtil.isNumber(this.itemInterface.getNumber())) {
                 stringBuffer.append("Number of items value is not a valid number.<br />");
             }
             if (this.itemInterface.getInBaskets() == null || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) < 1 || jre.lang.JavaString.length(this.itemInterface.getInBaskets()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Number in baskets is invalid. Must be < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Number in baskets is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getInBaskets() != null && !stringValidationUtil.isNumber(this.itemInterface.getInBaskets())) {
                 stringBuffer.append("In Baskets value is not a valid number.<br />");
@@ -143,46 +143,46 @@ class BasicItemValidation extends Validation {
                 stringBuffer.append("Weight value is not a valid number.<br />");
             }
             if (this.itemInterface.getEnabled() == null || jre.lang.JavaString.length(this.itemInterface.getEnabled()) < 1 || jre.lang.JavaString.length(this.itemInterface.getEnabled()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("For Sale value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("For Sale value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getNewOrUsed() == null || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) < 1 || jre.lang.JavaString.length(this.itemInterface.getNewOrUsed()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("New Or Used value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("New Or Used value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getSummary() == null || jre.lang.JavaString.length(this.itemInterface.getSummary()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSummary()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("Summary value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("Summary value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getDescription() == null || jre.lang.JavaString.length(this.itemInterface.getDescription()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDescription()) > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Description value is invalid. Must be < " + AbSqlData.MAXBLOB + " and > 0 characters long.<br />");
+                stringBuffer.append("Description value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getKeywords() == null || jre.lang.JavaString.length(this.itemInterface.getKeywords()) < 1 || jre.lang.JavaString.length(this.itemInterface.getKeywords()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("Keywords value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("Keywords value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getCategory() == null || jre.lang.JavaString.length(this.itemInterface.getCategory()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCategory()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("Category value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("Category value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getType() == null || jre.lang.JavaString.length(this.itemInterface.getType()) < 1 || jre.lang.JavaString.length(this.itemInterface.getType()) > AbSqlData.MAXSTRING) {
-                stringBuffer.append("Type value is invalid. Must be < " + AbSqlData.MAXSTRING + " and > 0 characters long.<br />");
+                stringBuffer.append("Type value is invalid. Must be < " + jre.lang.JavaField.text(AbSqlData.MAXSTRING) + " and > 0 characters long.<br />");
             }
             if (this.itemInterface.getPrice() == null || !this.itemInterface.getPrice().isValid()) {
                 stringBuffer.append("Price value is invalid. Must be < " + this.MAXPRICE + " and > 0 in length.<br />");
             }
             if (this.itemInterface.getCustoms() == null || jre.lang.JavaString.length(this.itemInterface.getCustoms()) < 1 || jre.lang.JavaString.length(this.itemInterface.getCustoms()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Custom items value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Custom items value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getDownloads() == null || jre.lang.JavaString.length(this.itemInterface.getDownloads()) < 1 || jre.lang.JavaString.length(this.itemInterface.getDownloads()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Downloadable item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Downloadable item value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getGroups() == null || jre.lang.JavaString.length(this.itemInterface.getGroups()) < 1 || jre.lang.JavaString.length(this.itemInterface.getGroups()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Group item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Group item value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getOptions() == null || jre.lang.JavaString.length(this.itemInterface.getOptions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getOptions()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Option item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Option item value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getPermissions() == null || jre.lang.JavaString.length(this.itemInterface.getPermissions()) < 1 || jre.lang.JavaString.length(this.itemInterface.getPermissions()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Permission item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Permission item value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             if (this.itemInterface.getSpecials() == null || jre.lang.JavaString.length(this.itemInterface.getSpecials()) < 1 || jre.lang.JavaString.length(this.itemInterface.getSpecials()) > AbSqlData.MAXNUM) {
-                stringBuffer.append("Special item value is invalid. Must be number < " + AbSqlData.MAXNUM + " and > 0 digits.<br />");
+                stringBuffer.append("Special item value is invalid. Must be number < " + jre.lang.JavaField.text(AbSqlData.MAXNUM) + " and > 0 digits.<br />");
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {

@@ -57,7 +57,7 @@ import org.jdesktop.layout.LayoutStyle;
                 } else if (jouter.renameJRadioButton.isSelected()) {
                     var filePath : String = file.getAbsolutePath();
                     var extensionIndex : Int = filePath.indexOf(jre.lang.JavaString.text(jouter.imageStrings.PNG_EXTENSION));
-                    filePath = filePath.substring(0, extensionIndex) + "_mirror" + jouter.imageStrings.PNG_EXTENSION;
+                    filePath = filePath.substring(0, extensionIndex) + "_mirror" + jre.lang.JavaField.text(jouter.imageStrings.PNG_EXTENSION);
                     logUtil.putF("Renamed File: " + filePath, this, jouter.commonStrings.RUN);
                     file = new File(filePath);
                 }

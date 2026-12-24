@@ -55,7 +55,7 @@ class XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient {
             stringBuffer.appendint(jre.lang.JavaNumber.toInt(this.getServer()));
             stringBuffer.append(SEP);
             stringBuffer.append(server);
-            this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(CommonLabels.getInstance().START_LABEL + Std.string(stringBuffer), this, this.commonStrings.GET);
+            this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START_LABEL) + Std.string(stringBuffer), this, this.commonStrings.GET);
             final param : BasicArrayList = new BasicArrayListD();
             final xmlRpcClient : XmlRpcClient = new XmlRpcClient(server);
             this.setClient(xmlRpcClient);
@@ -71,7 +71,7 @@ class XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient {
                 return this.tryAnother(anyType);
             }
             final abeLicenseInterface : AbeLicenseInterface = new AbeClientLicense(resultHashtable);
-            this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(this.commonStrings.END + Std.string(stringBuffer), this, this.commonStrings.GET);
+            this.logUtil_XmlRpcAbeLicenseRetrievalClient.putF(jre.lang.JavaField.text(this.commonStrings.END) + Std.string(stringBuffer), this, this.commonStrings.GET);
             org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient.isOnline = true;
             return abeLicenseInterface;
         } catch (e : IOException) {

@@ -99,7 +99,7 @@ class InitSql {
     }
 
     public function dropTable() : Bool {
-        var sqlStatement : String = this.sqlStrings.DROP_TABLE + this.tableName;
+        var sqlStatement : String = jre.lang.JavaField.text(this.sqlStrings.DROP_TABLE) + this.tableName;
         try {
             this.executeSQLStatement(sqlStatement);
             return true;
@@ -134,7 +134,7 @@ class InitSql {
             }
             var sqlStatement : String = Std.string(stringBuffer);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                PreLogUtil.put(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW);
+                PreLogUtil.put(jre.lang.JavaField.text(this.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW);
             }
             var rset : ResultSet = this.executeSQLStatement(sqlStatement);
             var resultSetMetaData : ResultSetMetaData = rset.getMetaData();

@@ -33,7 +33,7 @@ class PreLogUtil {
         }
         className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
-        PlayN.log().debug(PreLogUtil.LOG_SUCCESS + message);
+        PlayN.log().debug(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message);
     }
 
     private static final LOG_SUCCESS : String = "org.allbinary: ";
@@ -44,17 +44,17 @@ class PreLogUtil {
         }
         className = Std.string(new StringMaker().append(className).append(CommonSeps.getInstance().FORWARD_SLASH).append(StringUtil.getInstance().toString(anyType)));
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        PlayN.log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
+        PlayN.log().error(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message, (cast exception : haxe.Exception));
     }
 
     public static function putS(specialMessage : String, className : String, functionName : String) : Void {
         final message : String = LogFormatUtil.getInstance().getS(className, functionName, specialMessage);
-        PlayN.log().debug(PreLogUtil.LOG_SUCCESS + message);
+        PlayN.log().debug(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message);
     }
 
     public static function putSE(specialMessage : String, className : String, functionName : String, exception : Any) : Void {
         final message : String = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception);
-        PlayN.log().error(PreLogUtil.LOG_SUCCESS + message, (cast exception : haxe.Exception));
+        PlayN.log().error(jre.lang.JavaField.text(PreLogUtil.LOG_SUCCESS) + message, (cast exception : haxe.Exception));
     }
 
     public static function getClassName(anyType : Any) : String { throw new jre.lang.UnsupportedOperationException("native method getClassName");}

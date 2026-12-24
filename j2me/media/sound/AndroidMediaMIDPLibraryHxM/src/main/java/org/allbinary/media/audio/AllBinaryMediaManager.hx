@@ -99,7 +99,7 @@ class AllBinaryMediaManager {
             try {
                 return new AndroidMediaPlayerWrapper(resource);
             } catch (e : haxe.Exception) {
-                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + CommonLabels.getInstance().TOTAL_LABEL + AllBinaryMediaManager.mostUsedTotal, AllBinaryMediaManager.THIS, "createPlayer", e);
+                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + jre.lang.JavaField.text(CommonLabels.getInstance().TOTAL_LABEL) + jre.lang.JavaField.text(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e);
                 return NoPlayer.NO_PLAYER;
             }
         } else {

@@ -54,7 +54,7 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
     }
 
     private function _newBasicProfileActionScriptInput0(label : String, node : Node) : Void {
-        this.logUtil_BasicProfileActionScriptInput.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_BasicProfileActionScriptInput.putF(jre.lang.JavaField.text(this.commonStrings.START) + label, this, this.commonStrings.CONSTRUCTOR);
         final actionNode : Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes());
         final inputTypeString : String = DomNodeHelper.getTextNodeValue(actionNode);
         final timeNode : Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes());
@@ -68,7 +68,7 @@ class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor im
     }
 
     private function _newBasicProfileActionScriptInput1(label : String) : Void {
-        this.logUtil_BasicProfileActionScriptInput.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil_BasicProfileActionScriptInput.putF(jre.lang.JavaField.text(this.commonStrings.START) + label, this, this.commonStrings.CONSTRUCTOR);
         final inputRobotFactory : InputRobotFactory = InputRobotFactory.getInstance();
         final hashtable : ABHashtable<Any, Any> = (cast inputRobotFactory.get() : ABHashtable<Any, Any>);
         final set : Set<Dynamic> = hashtable.keySet();

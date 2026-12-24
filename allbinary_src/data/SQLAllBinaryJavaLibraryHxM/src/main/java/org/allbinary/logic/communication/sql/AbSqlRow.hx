@@ -304,7 +304,7 @@ class AbSqlRow extends AbSqlColumn {
             }
             final sqlStatement : String = Std.string(stringBuffer);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROW);
+                this.logUtil_AbSqlRow.putF(jre.lang.JavaField.text(this.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, this, this.METHOD_GET_ROW);
             }
             final rset : ResultSet = this.executeSQLStatement(sqlStatement);
             final resultSetMetaData : ResultSetMetaData = rset.getMetaData();
@@ -474,7 +474,7 @@ class AbSqlRow extends AbSqlColumn {
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             final sqlStatement : String = Std.string(stringBuffer);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
+                this.logUtil_AbSqlRow.putF(jre.lang.JavaField.text(this.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
             }
             final rset : ResultSet = this.executeSQLStatement(sqlStatement);
             final resultSetMetaData : ResultSetMetaData = rset.getMetaData();
@@ -524,7 +524,7 @@ class AbSqlRow extends AbSqlColumn {
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE);
             final sqlStatement : String = Std.string(stringBuffer);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
-                this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
+                this.logUtil_AbSqlRow.putF(jre.lang.JavaField.text(this.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
             }
             final rset : ResultSet = this.executeSQLStatement(sqlStatement);
             final resultSetMetaData : ResultSetMetaData = rset.getMetaData();

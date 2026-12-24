@@ -63,7 +63,7 @@ class ImageAnalysis {
     // throws Exception
     public function process(bufferedImageArray : haxe.ds.Vector<BufferedImage>, colorRangeInterface : ColorRangeInterface) : haxe.ds.Vector<ImageAnalysisResults> {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(CommonLabels.getInstance().START + Std.string(colorRangeInterface), this, commonStrings.PROCESS);
+        this.logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + Std.string(colorRangeInterface), this, commonStrings.PROCESS);
         var imageAnalysisResultsArray : haxe.ds.Vector<ImageAnalysisResults> = haxe.ds.Vector.fromArrayCopy([for (index in 0...bufferedImageArray.length) null]);
         for (index in 0...bufferedImageArray.length) {
             imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface);

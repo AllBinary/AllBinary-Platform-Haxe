@@ -63,7 +63,7 @@ class UnitWaypointStrings {
     public final ALL_VISITED : String = "All Visited";
     public final ALREADY_THERE_SHORT : String = "Again?";
     public final ALREADY_THERE : String = "Already There";
-    public final NEXT_PATH_NODE : String = CommonLabels.getInstance().NEXT + " Path Node";
+    public final NEXT_PATH_NODE : String = jre.lang.JavaField.text(CommonLabels.getInstance().NEXT) + " Path Node";
     public final _ALL_VISITED_SHORT : String = " Arrived";
     public final _ALREADY_THERE_SHORT : String = " Again?";
     public final VISITED_MOST_OF_THE_PATH : String = " visited most of the path";

@@ -29,7 +29,7 @@ class KeyboardInputAutomationProcessor {
     public static function process(keyActionScriptInputInterface : KeyboardActionScriptInputInterface) : Void {
         final logUtil : LogUtil = LogUtil.getInstance();
         final commonStrings : CommonStrings = CommonStrings.getInstance();
-        logUtil.putF(CommonLabels.getInstance().START + Std.string(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS);
+        logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + Std.string(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS);
         var inputRobotInterface : InputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface();
         var integer : haxe.ds.Vector<Null<Int>> = keyActionScriptInputInterface.getKeyArray();
         if (keyActionScriptInputInterface.getDelayBetweenKeys() == 0) {

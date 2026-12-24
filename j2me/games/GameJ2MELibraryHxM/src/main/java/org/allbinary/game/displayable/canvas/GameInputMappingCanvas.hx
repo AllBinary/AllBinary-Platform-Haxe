@@ -138,7 +138,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     private final inputFactory : InputFactory;
     private function addGameKey(keyCode : Int, repeated : Bool) : Void {
         try {
-            this.logUtil.putF(Std.string(new StringMaker().append("Raw Device Key Code: ").append(StringTools.hex(keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT);
+            this.logUtil.putF(Std.string(new StringMaker().append("Raw Device Key Code: ").append(jre.lang.Integer.toHexString(keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT);
             var gameKey : GameKey = this.inputToGameKeyMapping.getInstanceForCanvas(this, keyCode);
             var input : Input = this.inputFactory.getInstanceById(keyCode);
             this.processInputMapping(gameKey, input);

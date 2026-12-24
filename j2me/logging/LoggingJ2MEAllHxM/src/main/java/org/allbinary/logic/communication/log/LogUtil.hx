@@ -69,7 +69,7 @@ class LogUtil {
     public function putF(specialMessage : String, anyType : Any, functionName : String) : Void {
         var className : String = CommonStrings.getInstance().EMPTY;
         if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
-            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(anyType)))));
+            className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(anyType)))));
         }
         final message : String = this.logFormatUtil.getS(className, functionName, specialMessage);
         trace(this.LOG_SUCCESS);
@@ -87,7 +87,7 @@ class LogUtil {
         var className : String = CommonStrings.getInstance().EMPTY;
         if (std.Type.getClassName(std.Type.getClass(anyType)) != null) {
             final hashCodeValue : Int = TsUtil.getInstance().hashCode(anyType);
-            final hexString : String = StringTools.hex(hashCodeValue);
+            final hexString : String = jre.lang.Integer.toHexString(hashCodeValue);
             className = jre.lang.JavaString.fromAny(Std.string(new StringMaker().append(std.Type.getClassName(std.Type.getClass(anyType))).append(CommonSeps.getInstance().COLON).append(hexString)));
         }
         final message : String = this.logFormatUtil.get(className, functionName, specialMessage, exception);

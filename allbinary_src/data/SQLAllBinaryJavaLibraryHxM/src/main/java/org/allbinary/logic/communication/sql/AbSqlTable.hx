@@ -54,7 +54,7 @@ class AbSqlTable extends AbSqlBasic {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlTable.putF(this.TABLE_CREATION_SUCCESS + this.tableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE);
             }
-            return this.tableName + this.sqlStrings.CREATE_RETURN;
+            return this.tableName + jre.lang.JavaField.text(this.sqlStrings.CREATE_RETURN);
         } catch (e : haxe.Exception) {
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 this.logUtil_AbSqlTable.put("Table Creation Failed: " + this.tableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE, e);
@@ -65,7 +65,7 @@ class AbSqlTable extends AbSqlBasic {
 
     // synchronized
     public function dropTable() : String {
-        var sqlStatement : String = this.sqlStrings.DROP_TABLE + this.tableName;
+        var sqlStatement : String = jre.lang.JavaField.text(this.sqlStrings.DROP_TABLE) + this.tableName;
         try {
             this.executeSQLStatement(sqlStatement);
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {

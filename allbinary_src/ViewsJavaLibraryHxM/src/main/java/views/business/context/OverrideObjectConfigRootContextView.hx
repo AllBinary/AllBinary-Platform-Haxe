@@ -55,9 +55,9 @@ class OverrideObjectConfigRootContextView extends HttpStoreComponentView {
             stringBuffer.append(CommonSeps.getInstance().SPACE);
             var nameStart : String = Std.string(stringBuffer);
             if (this.getTransformInfoInterface().getName().indexOf(GeneratorTransformInfoData.NAME) > 0) {
-                rootTransformInfoInterface.setName(nameStart + GeneratorTransformInfoData.NAME);
+                rootTransformInfoInterface.setName(nameStart + jre.lang.JavaField.text(GeneratorTransformInfoData.NAME));
             } else if (this.getTransformInfoInterface().getName().indexOf(RootTransformInfoData.NAME) > 0) {
-                rootTransformInfoInterface.setName(nameStart + RootTransformInfoData.NAME);
+                rootTransformInfoInterface.setName(nameStart + jre.lang.JavaField.text(RootTransformInfoData.NAME));
             } else {
                 throw new jre.lang.JavaException("Override Currently Not Supported");
             }

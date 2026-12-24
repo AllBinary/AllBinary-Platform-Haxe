@@ -115,7 +115,7 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
             baseJarPath = baseJarPath.substring(jre.lang.JavaString.length(InputAutomationNewBundleRunnable.FILE));
         }
         var jarFileFilter : FileFilter = BasicFileFilterUtil.getInstance(".jar");
-        var path : String = baseJarPath + InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
+        var path : String = baseJarPath + jre.lang.JavaField.text(InputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH);
         this.logUtil.putF("Path: " + path, this, "getJarModuleFileBasicArrayList");
         var file : File = new File(path);
         this.logUtil.putF("File: " + file.getAbsolutePath() + " isDirectory: " + file.isDirectory(), this, "getJarModuleFileBasicArrayList");
@@ -140,7 +140,7 @@ class InputAutomationNewBundleRunnable implements RunnableInterface {
 
     // throws Exception
     private function isInstalled(symbolicName : String) : Bool {
-        this.logUtil.putF(CommonLabels.getInstance().START + symbolicName, this, "isInstalled");
+        this.logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + symbolicName, this, "isInstalled");
         final list : BasicArrayList = this.getInstalledJarSymbolicNameBasicArrayList();
         final size : Int = list.size();
         var nextSymbolicName : String = null;

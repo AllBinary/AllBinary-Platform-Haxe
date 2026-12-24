@@ -82,7 +82,7 @@ class SetLicenseInitInfo {
             var licenseInitInfo : LicenseInitInfo = this.getLicenseInitInfo();
             trace("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php");
             licenseInitInfo.clearServers();
-            var file : File = new File(PrintLicenseInitInfo.PATH + "licenseservers.txt");
+            var file : File = new File(jre.lang.JavaField.text(PrintLicenseInitInfo.PATH) + "licenseservers.txt");
             var reader : FileReader = new FileReader(file);
             var lineNumberReader : LineNumberReader = new LineNumberReader(reader);
             while (lineNumberReader.ready()) {

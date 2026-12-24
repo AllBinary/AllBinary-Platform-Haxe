@@ -109,7 +109,7 @@ class ImagesRatioUtil {
             point.y = jre.lang.JavaNumber.divide((newHeight - bufferedImage.getHeight()), 2);
         }
         final commonLabels : CommonLabels = CommonLabels.getInstance();
-        this.logUtil.putF(commonLabels.WIDTH_LABEL + bufferedImage.getWidth() + " newWidth: " + newWidth + commonLabels.HEIGHT_LABEL + bufferedImage.getHeight() + " newHeight: " + newHeight + " needed ratio: " + jre.lang.JavaString.dstr((newWidth / newHeight)), this, "fudge");
+        this.logUtil.putF(commonLabels.WIDTH_LABEL + bufferedImage.getWidth() + " newWidth: " + newWidth + jre.lang.JavaField.text(commonLabels.HEIGHT_LABEL) + bufferedImage.getHeight() + " newHeight: " + newHeight + " needed ratio: " + jre.lang.JavaString.dstr((newWidth / newHeight)), this, "fudge");
         var newBufferedImage : BufferedImage = this.imageUtil.create(newWidth, newHeight);
         var g : Graphics2D = newBufferedImage.createGraphics();
         if (point.x > 0) {

@@ -30,7 +30,7 @@ import org.allbinary.util.BasicArrayListUtil;
     private final playerListener : PlayerListener;
     private final PLAY : String = "Play ";
     private final SONG : String = " for: ";
-    private final NEXT_SONG : String = CommonLabels.getInstance().NEXT + " Song: ";
+    private final NEXT_SONG : String = jre.lang.JavaField.text(CommonLabels.getInstance().NEXT) + " Song: ";
     private final STOPPING : String = "Stopping Current Song: ";
     private final ENDING : String = "Ending Current Song: ";
     private final WAITING_FOR_MEDIA_TO_END : String = "Waiting for media to end";
@@ -124,7 +124,7 @@ import org.allbinary.util.BasicArrayListUtil;
             if (this.currentSongSound != NoSound.getInstance()) {
                 resource = this.currentSongSound.getResource();
             }
-            PreLogUtil.putOE(this.commonStrings.EXCEPTION_LABEL + resource, this, this.commonStrings.PROCESS, e);
+            PreLogUtil.putOE(jre.lang.JavaField.text(this.commonStrings.EXCEPTION_LABEL) + resource, this, this.commonStrings.PROCESS, e);
         }
     }
 
@@ -154,7 +154,7 @@ import org.allbinary.util.BasicArrayListUtil;
             if (currentSongSound != NoSound.getInstance()) {
                 resource = currentSongSound.getResource();
             }
-            PreLogUtil.putOE(this.commonStrings.EXCEPTION_LABEL + resource, this, this.commonStrings.END, e);
+            PreLogUtil.putOE(jre.lang.JavaField.text(this.commonStrings.EXCEPTION_LABEL) + resource, this, this.commonStrings.END, e);
         }
     }
 

@@ -55,11 +55,11 @@ class MouseStrings {
     public final MOUSE_CLICKED : String = "mouseClicked";
     public final MOUSE_DRAGGED : String = "mouseDragged";
     public final MOUSE_MOVED : String = "mouseMoved";
-    public final MOUSE_PRESSED_LABEL : String = "MousePressed" + CommonSeps.getInstance().COLON_SEP;
-    public final MOUSE_RELEASED_LABEL : String = "MouseReleased" + CommonSeps.getInstance().COLON_SEP;
-    public final MOUSE_CLICKED_LABEL : String = "MouseClicked" + CommonSeps.getInstance().COLON_SEP;
-    public final MOUSE_DRAGGED_LABEL : String = "MouseDragged" + CommonSeps.getInstance().COLON_SEP;
-    public final MOUSE_MOVED_LABEL : String = "MouseMoved" + CommonSeps.getInstance().COLON_SEP;
+    public final MOUSE_PRESSED_LABEL : String = "MousePressed" + jre.lang.JavaField.text(CommonSeps.getInstance().COLON_SEP);
+    public final MOUSE_RELEASED_LABEL : String = "MouseReleased" + jre.lang.JavaField.text(CommonSeps.getInstance().COLON_SEP);
+    public final MOUSE_CLICKED_LABEL : String = "MouseClicked" + jre.lang.JavaField.text(CommonSeps.getInstance().COLON_SEP);
+    public final MOUSE_DRAGGED_LABEL : String = "MouseDragged" + jre.lang.JavaField.text(CommonSeps.getInstance().COLON_SEP);
+    public final MOUSE_MOVED_LABEL : String = "MouseMoved" + jre.lang.JavaField.text(CommonSeps.getInstance().COLON_SEP);
     public function new() {
     }
 }

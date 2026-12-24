@@ -121,19 +121,19 @@ class QuoteRequest {
                 stringBuffer.append("Please enter a User Name with more than 4 characters.<br>");
             }
             if (this.projectInfo == null || this.projectInfo.length < 0 || this.projectInfo.length > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Please enter Project Info with less than " + AbSqlData.MAXBLOB + " characters.<br>");
+                stringBuffer.append("Please enter Project Info with less than " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " characters.<br>");
             }
             if (this.userComments == null || this.userComments.length < 0 || this.userComments.length > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Please enter User Comments with less than " + AbSqlData.MAXBLOB + " characters.<br>");
+                stringBuffer.append("Please enter User Comments with less than " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " characters.<br>");
             }
             if (this.budget == null || this.budget.length < 0 || this.budget.length > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Please enter Budget with less than " + AbSqlData.MAXBLOB + " characters.<br>");
+                stringBuffer.append("Please enter Budget with less than " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " characters.<br>");
             }
             if (this.timeFrame == null || this.timeFrame.length < 0 || this.timeFrame.length > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Please enter time frame with less than " + AbSqlData.MAXBLOB + " characters.<br>");
+                stringBuffer.append("Please enter time frame with less than " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " characters.<br>");
             }
             if (this.comments == null || this.comments.length < 0 || this.comments.length > AbSqlData.MAXBLOB) {
-                stringBuffer.append("Please enter comments with less than " + AbSqlData.MAXBLOB + " characters.<br>");
+                stringBuffer.append("Please enter comments with less than " + jre.lang.JavaField.text(AbSqlData.MAXBLOB) + " characters.<br>");
             }
             return Std.string(stringBuffer);
         } catch (e : haxe.Exception) {

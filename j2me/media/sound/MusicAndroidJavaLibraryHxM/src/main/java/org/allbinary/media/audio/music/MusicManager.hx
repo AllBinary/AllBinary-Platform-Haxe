@@ -107,7 +107,7 @@ class MusicManager {
             if (this.currentSongSound != null) {
                 resource = this.currentSongSound.getResource();
             }
-            PreLogUtil.putOE(this.commonStrings.EXCEPTION_LABEL + resource, this, this.commonStrings.PROCESS, e);
+            PreLogUtil.putOE(jre.lang.JavaField.text(this.commonStrings.EXCEPTION_LABEL) + resource, this, this.commonStrings.PROCESS, e);
         }
     }
 

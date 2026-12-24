@@ -23,7 +23,7 @@ import org.allbinary.util.ABHashtable;
 
 class MobileClientInformation extends AbeClientInformation {
     public static final DESC : String = "Mobile";
-    public static final ANDROID_DESC : String = "Android" + MobileClientInformation.DESC;
+    public static final ANDROID_DESC : String = "Android" + jre.lang.JavaField.text(MobileClientInformation.DESC);
     public function new(name : String, version : String, specialName : String, shortName : String) {
         super(name, version, Std.string(new StringMaker().append(specialName).append(CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get())), shortName);
         final string : String = this.getSpecialName();

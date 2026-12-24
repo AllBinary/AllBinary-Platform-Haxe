@@ -70,7 +70,7 @@ class AllBinaryLayer extends Layer implements LayerInterface {
         this.viewPositionEvent = new ViewPositionEvent(this);
         this.viewPosition = ViewPositionBase.NULL_VIEW_POSITION;
         var localName : String = null;
-        localName = Std.string(new StringMaker().append(name).append(CommonSeps.getInstance().COLON).append(StringTools.hex(TsUtil.getInstance().hashCode(this))));
+        localName = Std.string(new StringMaker().append(name).append(CommonSeps.getInstance().COLON).append(jre.lang.Integer.toHexString(TsUtil.getInstance().hashCode(this))));
         this.name = localName;
         final point : GPoint = rectangle.getPoint();
         this.setPosition(point.getX(), point.getY(), point.getZ());

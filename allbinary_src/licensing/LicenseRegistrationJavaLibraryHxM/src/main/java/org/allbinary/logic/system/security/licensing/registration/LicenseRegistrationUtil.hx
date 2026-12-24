@@ -30,7 +30,7 @@ class LicenseRegistrationUtil {
     public static function process(abeClientInformation : AbeClientInformationInterface, registrationId : String) : Void {
         try {
             final commonStrings : CommonStrings = CommonStrings.getInstance();
-            PreLogUtil.put(CommonLabels.getInstance().START_LABEL + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS);
+            PreLogUtil.put(jre.lang.JavaField.text(CommonLabels.getInstance().START_LABEL) + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS);
             final registrationConfiguration : RegistrationConfiguration = RegistrationConfiguration.getInstance();
             registrationConfiguration.setRegistrationCode(registrationId);
             registrationConfiguration.write();

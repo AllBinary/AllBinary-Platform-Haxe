@@ -45,7 +45,7 @@ class AddFileValidationView extends InventoryItemView implements ValidationCompo
     public final logUtil_AddFileValidationView : LogUtil;
     public final basicItemData_AddFileValidationView : BasicItemData;
     private static final ADDPRODUCT : String = "Add Product";
-    private static final NEXTSTEP : String = CommonLabels.getInstance().NEXT + " Step";
+    private static final NEXTSTEP : String = jre.lang.JavaField.text(CommonLabels.getInstance().NEXT) + " Step";
     public function new(transformInfoInterface : TransformInfoInterface) {
         super(transformInfoInterface);
         this.logUtil_AddFileValidationView = LogUtil.getInstance();

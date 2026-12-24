@@ -74,14 +74,14 @@ class TransformTemplateCustomizerUtil {
     public function new() {
         final commonStrings : CommonStrings = CommonStrings.getInstance();
         final SPACE : String = CommonSeps.getInstance().SPACE;
-        this.CUSTOMIZER_NAME = SPACE + CustomizerTransformInfoData.NAME;
-        this.BODY_VIEWNAMEKEY = SPACE + BodyData.getInstance().VIEWNAMEKEY;
-        this.TITLE_VIEWNAMEKEY = SPACE + TitleData.getInstance().VIEWNAMEKEY;
-        this.GLOBALS_NEW = GLOBALS2.NEW + SPACE;
-        this.GLOBALS_INSERT = commonStrings.INSERT + SPACE;
-        this.GLOBALS_DELETE = commonStrings.DELETE + SPACE;
-        this.GLOBALS_EDIT = GLOBALS2.EDIT + SPACE;
-        this.GLOBALS_UPDATE = commonStrings.UPDATE + SPACE;
+        this.CUSTOMIZER_NAME = SPACE + jre.lang.JavaField.text(CustomizerTransformInfoData.NAME);
+        this.BODY_VIEWNAMEKEY = SPACE + jre.lang.JavaField.text(BodyData.getInstance().VIEWNAMEKEY);
+        this.TITLE_VIEWNAMEKEY = SPACE + jre.lang.JavaField.text(TitleData.getInstance().VIEWNAMEKEY);
+        this.GLOBALS_NEW = jre.lang.JavaField.text(GLOBALS2.NEW) + SPACE;
+        this.GLOBALS_INSERT = jre.lang.JavaField.text(commonStrings.INSERT) + SPACE;
+        this.GLOBALS_DELETE = jre.lang.JavaField.text(commonStrings.DELETE) + SPACE;
+        this.GLOBALS_EDIT = jre.lang.JavaField.text(GLOBALS2.EDIT) + SPACE;
+        this.GLOBALS_UPDATE = jre.lang.JavaField.text(commonStrings.UPDATE) + SPACE;
     }
 
     public function getPageNameHack(viewName : String, storeName : String) : String {

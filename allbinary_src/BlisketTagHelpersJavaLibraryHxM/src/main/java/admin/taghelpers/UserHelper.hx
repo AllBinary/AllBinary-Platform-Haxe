@@ -71,7 +71,7 @@ class UserHelper extends Table {
             }
             return success;
         } catch (e : haxe.Exception) {
-            var error : String = "Failed to remove user with " + UserData.USERNAME + " from User table";
+            var error : String = "Failed to remove user with " + jre.lang.JavaField.text(UserData.USERNAME) + " from User table";
             if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e);
             }
