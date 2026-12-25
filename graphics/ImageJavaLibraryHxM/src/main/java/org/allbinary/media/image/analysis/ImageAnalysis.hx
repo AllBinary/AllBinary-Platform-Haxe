@@ -66,7 +66,7 @@ class ImageAnalysis {
         this.logUtil.putF(jre.lang.JavaField.text(CommonLabels.getInstance().START) + Std.string(colorRangeInterface), this, commonStrings.PROCESS);
         var imageAnalysisResultsArray : haxe.ds.Vector<ImageAnalysisResults> = haxe.ds.Vector.fromArrayCopy([for (index in 0...bufferedImageArray.length) null]);
         for (index in 0...bufferedImageArray.length) {
-            imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface);
+            imageAnalysisResultsArray[index] = ImageAnalysis.processStatic(bufferedImageArray[index], colorRangeInterface);
         }
         return imageAnalysisResultsArray;
     }

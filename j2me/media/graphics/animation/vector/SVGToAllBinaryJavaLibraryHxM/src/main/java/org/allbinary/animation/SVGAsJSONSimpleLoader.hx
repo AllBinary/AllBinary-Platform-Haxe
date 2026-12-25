@@ -146,8 +146,8 @@ class SVGAsJSONSimpleLoader {
         final radius : Int = this.readInt_JSONObject_String(circle, KEY_R);
         for (index in 0...CIRCLE_SEGMENTS + 1) {
             final angle : Float = (jre.lang.JavaNumber.toFloat(Math.PI) *2.0 * index) / CIRCLE_SEGMENTS;
-            final x : Int = jre.lang.JavaNumber.toInt(Math.round(cx + (Math.cos(angle) * radius)));
-            final y : Int = jre.lang.JavaNumber.toInt(Math.round(cy + (Math.sin(angle) * radius)));
+            final x : Int = (jre.lang.JavaMath.roundD(cx + (Math.cos(angle) * radius))).low;
+            final y : Int = (jre.lang.JavaMath.roundD(cy + (Math.sin(angle) * radius))).low;
             this.addPoint(pointVector, x, y);
         }
         this.addSeparator(pointVector);
@@ -208,10 +208,10 @@ class SVGAsJSONSimpleLoader {
 
     private function toInt(value : Any, key : String) : Int {
         if (jre.lang.JavaObject.isNumber(value)) {
-            return jre.lang.JavaNumber.toInt(Math.round(jre.lang.JavaObject.doubleValue(((cast value : Dynamic)))));
+            return jre.lang.JavaNumber.toInt(jre.lang.JavaMath.roundF(jre.lang.JavaObject.doubleValue(((cast value : Dynamic)))));
         }
         if (Std.isOfType(value, String)) {
-            return jre.lang.JavaNumber.toInt(Math.round(Std.parseFloat((cast value : String))));
+            return jre.lang.JavaNumber.toInt(jre.lang.JavaMath.roundF(Std.parseFloat((cast value : String))));
         }
         throw new IllegalArgumentException(ERROR_INVALID_NUMBER_PREFIX + key);
     }

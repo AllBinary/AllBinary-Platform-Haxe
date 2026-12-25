@@ -61,7 +61,7 @@ class ColorDeltaFactory {
 
     // throws Exception
     public static function getInstance(rgb1 : Int, rgb2 : Int) : ColorDelta {
-        var colorDelta : ColorDelta = (cast ColorDeltaFactory.cacheInterface.get(ColorDelta.getKey(rgb1, rgb2)) : ColorDelta);
+        var colorDelta : ColorDelta = (cast ColorDeltaFactory.cacheInterface.get(ColorDelta.getKeyStatic(rgb1, rgb2)) : ColorDelta);
         if (colorDelta == null) {
             colorDelta = new ColorDelta(rgb1, rgb2);
         }

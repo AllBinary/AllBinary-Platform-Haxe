@@ -29,7 +29,7 @@ class PixelDelta implements CacheableInterface {
     public function new(point : GPoint, colorDelta : ColorDelta) {
         this.setPoint(point);
         this.setColorDelta(colorDelta);
-        this.key = PixelDelta.getKey(this.getPoint(), this.getColorDelta());
+        this.key = PixelDelta.getKeyStatic(this.getPoint(), this.getColorDelta());
     }
 
     public function getKey() : Any {

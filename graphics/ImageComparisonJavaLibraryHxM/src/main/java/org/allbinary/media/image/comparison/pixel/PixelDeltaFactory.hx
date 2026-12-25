@@ -67,7 +67,7 @@ class PixelDeltaFactory {
     public static function getInstance(x : Int, y : Int, rgb1 : Int, rgb2 : Int) : PixelDelta {
         var point : GPoint = PointFactory.getInstance().createXY(x, y);
         var colorDelta : ColorDelta = ColorDeltaFactory.getInstance(rgb1, rgb2);
-        var pixelDelta : PixelDelta = (cast PixelDeltaFactory.cacheInterface.get(PixelDelta.getKey(point, colorDelta)) : PixelDelta);
+        var pixelDelta : PixelDelta = (cast PixelDeltaFactory.cacheInterface.get(PixelDelta.getKeyStatic(point, colorDelta)) : PixelDelta);
         if (pixelDelta == null) {
             pixelDelta = new PixelDelta(point, colorDelta);
         }

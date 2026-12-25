@@ -50,7 +50,7 @@ class J2SEMath {
     }
 
     public function round(value : Float) : Int {
-        return Math.round(value);
+        return jre.lang.JavaMath.roundF(value);
     }
 
     public function abs(value : Float) : Float {

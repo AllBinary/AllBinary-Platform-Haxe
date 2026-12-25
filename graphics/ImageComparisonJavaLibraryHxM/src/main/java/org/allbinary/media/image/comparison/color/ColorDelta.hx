@@ -27,7 +27,7 @@ class ColorDelta implements CacheableInterface {
     public function new(rgb1 : Int, rgb2 : Int) {
         this.setRgb1(rgb1);
         this.setRgb2(rgb2);
-        this.key = ColorDelta.getKey(rgb1, rgb2);
+        this.key = ColorDelta.getKeyStatic(rgb1, rgb2);
     }
 
     public function getKey() : Any {

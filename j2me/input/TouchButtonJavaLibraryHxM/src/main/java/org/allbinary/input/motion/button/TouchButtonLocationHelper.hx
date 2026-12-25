@@ -28,8 +28,8 @@ class TouchButtonLocationHelper {
     public function new() {
         var buttonSize : Int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE;
         var displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-        this.totalColumns = Math.round(jre.lang.JavaNumber.toFloat(displayInfo.getLastWidth()) / buttonSize);
-        this.totalRows = Math.round(jre.lang.JavaNumber.toFloat(displayInfo.getLastHeight()) / buttonSize);
+        this.totalColumns = jre.lang.JavaMath.roundF(jre.lang.JavaNumber.toFloat(displayInfo.getLastWidth()) / buttonSize);
+        this.totalRows = jre.lang.JavaMath.roundF(jre.lang.JavaNumber.toFloat(displayInfo.getLastHeight()) / buttonSize);
         this.columnsRemainder = displayInfo.getLastWidth() % buttonSize;
         this.columnsRemainderHalf = (this.columnsRemainder >> 1);
         this.rowsRemainder = displayInfo.getLastHeight() % buttonSize;

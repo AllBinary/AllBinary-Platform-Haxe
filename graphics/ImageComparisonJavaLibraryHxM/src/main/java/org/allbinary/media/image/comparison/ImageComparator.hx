@@ -33,7 +33,7 @@ class ImageComparator {
 
     // throws Exception
     private function process(imageComparisonInfo : ImageComparisonResult, point : GPoint) : Void {
-        final isCollsionWithAvoidRectangles : Bool = this.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles_GPoint(point);
+        final isCollsionWithAvoidRectangles : Bool = this.imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point);
         if (!isCollsionWithAvoidRectangles) {
             final rgb1 : Int = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY());
             final rgb2 : Int = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY());
