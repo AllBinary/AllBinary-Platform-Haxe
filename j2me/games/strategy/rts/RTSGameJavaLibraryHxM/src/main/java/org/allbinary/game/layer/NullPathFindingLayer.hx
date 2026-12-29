@@ -94,8 +94,16 @@ class NullPathFindingLayer implements PathFindingLayerInterface {
         throw new jre.lang.JavaException();
     }
 
+    public function init(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.init_GeographicMapCellHistory_BasicArrayList(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: init");
+    }
+
     // throws Exception
-    public function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
+    public function init_GeographicMapCellHistory_BasicArrayList(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
         throw new jre.lang.JavaException();
     }
 

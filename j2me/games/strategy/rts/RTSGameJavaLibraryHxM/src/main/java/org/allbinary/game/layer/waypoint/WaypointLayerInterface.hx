@@ -24,8 +24,10 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.util.BasicArrayList;
 
 interface WaypointLayerInterface {
+    function init(...args : Dynamic) : Dynamic;
+
     // throws Exception
-    function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void;
+    function init_GeographicMapCellHistory_BasicArrayList(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void;
 
     function getMoveOutOfBuildAreaPath(geographicMapCellPosition : GeographicMapCellPosition) : BasicArrayList;
 

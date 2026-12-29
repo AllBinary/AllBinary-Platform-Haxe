@@ -432,8 +432,16 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface impleme
         return this.showMoreCaptionStates;
     }
 
+    public function init(...args : Dynamic) : Dynamic {
+        if (args.length == 2) {
+            this.init_GeographicMapCellHistory_BasicArrayList(args[0], args[1]);
+            return null;
+        }
+        throw new jre.lang.IllegalArgumentException("No matching overload: init");
+    }
+
     // throws Exception
-    public function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
+    public function init_GeographicMapCellHistory_BasicArrayList(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
     }
 
     // throws Exception

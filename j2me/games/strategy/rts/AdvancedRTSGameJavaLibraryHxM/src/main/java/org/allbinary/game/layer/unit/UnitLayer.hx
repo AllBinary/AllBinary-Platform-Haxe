@@ -368,7 +368,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     }
 
     // throws Exception
-    public override function init(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
+    public override function init_GeographicMapCellHistory_BasicArrayList(geographicMapCellHistory : GeographicMapCellHistory, geographicMapCellPositionBasicArrayList : BasicArrayList) : Void {
         geographicMapCellHistory.trackAll(geographicMapCellPositionBasicArrayList);
     }
 
