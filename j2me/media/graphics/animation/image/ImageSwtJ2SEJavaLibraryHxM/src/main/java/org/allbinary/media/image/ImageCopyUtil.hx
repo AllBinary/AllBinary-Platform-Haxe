@@ -98,7 +98,7 @@ class ImageCopyUtil {
         }
         var originalImage2 : Image = originalImage;
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
-            if (originalImage.getType() >= OpenGLESImage.TYPE) {
+            if (jre.lang.JavaNumber.promoted(originalImage.getType() >= OpenGLESImage.TYPE)) {
                 final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
                 originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
             }
@@ -126,7 +126,7 @@ class ImageCopyUtil {
             if (SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage)) {
                 return this.createImage2(originalImage, width, height, mutable);
             }
-            if (originalImage.getType() >= OpenGLESImage.TYPE) {
+            if (jre.lang.JavaNumber.promoted(originalImage.getType() >= OpenGLESImage.TYPE)) {
                 final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
                 originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
             }
@@ -172,7 +172,7 @@ class ImageCopyUtil {
         var image : Image = null;
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             final displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance();
-            if (originalImage.getType() >= OpenGLESImage.TYPE) {
+            if (jre.lang.JavaNumber.promoted(originalImage.getType() >= OpenGLESImage.TYPE)) {
                 final openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
                 final openGLESImageProperties : OpenGLESImageProperties = openGLESImage.openGLESImageProperties;
                 final openGLWidth : Int = openGLESImage.openGLBitmap.getWidth();
@@ -181,8 +181,8 @@ class ImageCopyUtil {
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
                 openGLESImageProperties.scaleY2 = ((height) / openGLHeight);
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
-                openGLESImageProperties.scaleX = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.75;
-                openGLESImageProperties.scaleY = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.75;
+                openGLESImageProperties.scaleX = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.75);
+                openGLESImageProperties.scaleY = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.75);
                 if (originalImage.getHeight() % 2 != 0) {
                     jre.lang.JavaField.op(openGLESImageProperties.scaleX2 += 1.0 / openGLWidth);
                     jre.lang.JavaField.op(openGLESImageProperties.scaleY2 += 1.0 / openGLHeight);
@@ -199,17 +199,17 @@ class ImageCopyUtil {
                 if (jre.lang.JavaString.startsWith(image.getName(), this.INFORMATION)) {
                     openGLESImage.openGLESImageTranslate = new OpenGLESDeviceImageTranslate();
                     final openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate = (cast openGLESImage.openGLESImageTranslate : OpenGLESDeviceImageTranslate);
-                    openGLESDeviceImageTranslate.translateX = jre.lang.JavaNumber.divide(jre.lang.JavaNumber.toFloat(displayInfoSingleton.getLastWidth()) /1.4, openGLESImageProperties.scaleX);
-                    openGLESDeviceImageTranslate.translateY = jre.lang.JavaNumber.divide(jre.lang.JavaNumber.divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY);
-                    openGLESImageProperties.scaleX = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.25;
-                    openGLESImageProperties.scaleY = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.25;
+                    openGLESDeviceImageTranslate.translateX = jre.lang.JavaNumber.assigned(openGLESDeviceImageTranslate.translateX, jre.lang.JavaNumber.divide(jre.lang.JavaNumber.toFloat(displayInfoSingleton.getLastWidth()) /1.4, openGLESImageProperties.scaleX));
+                    openGLESDeviceImageTranslate.translateY = jre.lang.JavaNumber.assigned(openGLESDeviceImageTranslate.translateY, jre.lang.JavaNumber.divide(jre.lang.JavaNumber.divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY));
+                    openGLESImageProperties.scaleX = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.25);
+                    openGLESImageProperties.scaleY = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.25);
                 } else {
-                    openGLESImageProperties.scaleX = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.75;
-                    openGLESImageProperties.scaleY = jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.75;
+                    openGLESImageProperties.scaleX = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleX) *0.75);
+                    openGLESImageProperties.scaleY = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(openGLESImageProperties.scaleY) *0.75);
                     if (jre.lang.JavaString.startsWith(image.getName(), this.LEADERBOARD)) {
                         openGLESImage.openGLESImageTranslate = new OpenGLESDeviceImageTranslate();
                         final openGLESDeviceImageTranslate : OpenGLESDeviceImageTranslate = (cast openGLESImage.openGLESImageTranslate : OpenGLESDeviceImageTranslate);
-                        openGLESDeviceImageTranslate.translateX = jre.lang.JavaNumber.divide(jre.lang.JavaNumber.divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX);
+                        openGLESDeviceImageTranslate.translateX = jre.lang.JavaNumber.assigned(openGLESDeviceImageTranslate.translateX, jre.lang.JavaNumber.divide(jre.lang.JavaNumber.divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX));
                     }
                     if (jre.lang.JavaString.startsWith(image.getName(), this.LEADERBOARD)) {
                     } else {
@@ -250,8 +250,8 @@ class ImageCopyUtil {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        var newWidth : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getWidth()) *canvasScale));
-        var newHeight : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.toFloat(originalImage.getHeight()) *canvasScale));
+        var newWidth : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(originalImage.getWidth()) *canvasScale)));
+        var newHeight : Int = jre.lang.JavaNumber.toInt((jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(originalImage.getHeight()) *canvasScale)));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;
@@ -264,40 +264,40 @@ class ImageCopyUtil {
         if (image.isMutable()) {
             var originalImageData : ImageData = ((cast originalImage.getImage() : org.eclipse.swt.graphics.Image)).getImageData();
             final mutableImage2 : SwtMutableImage = (cast image : SwtMutableImage);
-            final halfWidthDelta : Int = jre.lang.JavaNumber.divide((newWidth - originalImage.getWidth()), 2);
-            final halfHeightDelta : Int = jre.lang.JavaNumber.divide((newHeight - originalImage.getHeight()), 2);
-            final originalPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...originalImage.getWidth() * originalImage.getHeight()) 0]);
-            final newPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...image.getWidth() * image.getHeight()) 0]);
+            final halfWidthDelta : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide((newWidth - originalImage.getWidth()), 2));
+            final halfHeightDelta : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide((newHeight - originalImage.getHeight()), 2));
+            final originalPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...jre.lang.JavaNumber.promoted(originalImage.getWidth() * originalImage.getHeight())) 0]);
+            final newPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...jre.lang.JavaNumber.promoted(image.getWidth() * image.getHeight())) 0]);
             final width : Int = originalImage.getWidth();
             final height : Int = originalImage.getHeight();
             for (i in 0...height) {
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width));
+                originalImageData.getPixels_int_int_int_intArray_int(0, i, width, originalPixelArray, (i * width));
             }
             for (index in halfWidthDelta...width) {
                 for (index2 in halfHeightDelta...height) {
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            ((cast mutableImage2.getImage() : org.eclipse.swt.graphics.Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            ((cast mutableImage2.getImage() : org.eclipse.swt.graphics.Image)).getImageData().setPixels_int_int_int_intArray_int(0, 0, image.getWidth(), newPixelArray, 0);
             return image;
         } else {
             final originalImmutableImage : SwtImmutableImage = (cast image : SwtImmutableImage);
             var originalImageData : ImageData = ((cast originalImage.getImage() : org.eclipse.swt.graphics.Image)).getImageData();
-            final halfWidthDelta : Int = jre.lang.JavaNumber.divide((newWidth - originalImage.getWidth()), 2);
-            final halfHeightDelta : Int = jre.lang.JavaNumber.divide((newHeight - originalImage.getHeight()), 2);
-            final originalPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...originalImage.getWidth() * originalImage.getHeight()) 0]);
-            final newPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...image.getWidth() * image.getHeight()) 0]);
+            final halfWidthDelta : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide((newWidth - originalImage.getWidth()), 2));
+            final halfHeightDelta : Int = jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.divide((newHeight - originalImage.getHeight()), 2));
+            final originalPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...jre.lang.JavaNumber.promoted(originalImage.getWidth() * originalImage.getHeight())) 0]);
+            final newPixelArray : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...jre.lang.JavaNumber.promoted(image.getWidth() * image.getHeight())) 0]);
             final width : Int = originalImage.getWidth();
             final height : Int = originalImage.getHeight();
             for (i in 0...height) {
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width));
+                originalImageData.getPixels_int_int_int_intArray_int(0, i, width, originalPixelArray, (i * width));
             }
             for (index in halfWidthDelta...width) {
                 for (index2 in halfHeightDelta...height) {
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            ((cast originalImmutableImage.getImage() : org.eclipse.swt.graphics.Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            ((cast originalImmutableImage.getImage() : org.eclipse.swt.graphics.Image)).getImageData().setPixels_int_int_int_intArray_int(0, 0, image.getWidth(), newPixelArray, 0);
             return image;
         }
     }
